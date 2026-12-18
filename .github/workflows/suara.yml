@@ -16,7 +16,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Buat suara (hanya adegan yang berubah)
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}                 # secret lama, tetap didukung
+          GEMINI_API_KEY_PRIMARY: ${{ secrets.GEMINI_API_KEY_PRIMARY }}
+          GEMINI_API_KEY_FALLBACK: ${{ secrets.GEMINI_API_KEY_FALLBACK }}
+          GEMINI_TTS_MODEL: gemini-3.8-flash-tts
         run: python3 tools/gh_tts.py
       - name: Simpan hasil ke repo
         run: |
