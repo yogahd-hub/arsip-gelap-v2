@@ -8,8 +8,12 @@
   "vo_speed": 1.08,
   "vo_max_pause": 0.45,
   "characters": {
-    "rina": {"desc": "perempuan muda, rambut hitam panjang lurus terurai, piyama biru muda bermotif bintang kecil, kulit sawo matang"},
-    "ibu": {"desc": "ibu paruh baya, kerudung cokelat susu, daster batik hijau tua, wajah teduh"}
+    "rina": {
+      "desc": "perempuan muda, rambut hitam panjang lurus terurai, piyama biru muda bermotif bintang kecil, kulit sawo matang"
+    },
+    "ibu": {
+      "desc": "ibu paruh baya, kerudung cokelat susu, daster batik hijau tua, wajah teduh"
+    }
   },
   "scenes": [
     {
@@ -19,11 +23,33 @@
       "visual": "Kamar tidur gelap, Rina tidur di kasur, di seberangnya lemari bercermin besar memantulkan kasur dan Rina yang sedang tidur",
       "background": "kamar_tidur",
       "background_variant": "gelap",
-      "camera": {"move": "creep", "strength": 0.6, "focus": {"x": 540, "y": 1000}},
+      "camera": {
+        "move": "creep",
+        "strength": 0.6,
+        "focus": {
+          "x": 540,
+          "y": 1000
+        }
+      },
       "elements": [
-        {"kind": "prop", "ref": "cermin", "x": 790, "y": 1300, "pose": "pantul_tidur"},
-        {"kind": "character", "ref": "rina", "x": 360, "y": 1420, "pose": "tidur"},
-        {"kind": "fx", "ref": "debu"}
+        {
+          "kind": "prop",
+          "ref": "cermin",
+          "x": 790,
+          "y": 1300,
+          "pose": "pantul_tidur"
+        },
+        {
+          "kind": "character",
+          "ref": "rina",
+          "x": 360,
+          "y": 1420,
+          "pose": "tidur"
+        },
+        {
+          "kind": "fx",
+          "ref": "debu"
+        }
       ],
       "sfx": "angin",
       "transition": "fade"
@@ -35,11 +61,40 @@
       "visual": "Ibu menutup cermin lemari dengan kain batik, Rina duduk di kasur menatap bingung",
       "background": "kamar_tidur",
       "background_variant": "redup",
-      "camera": {"move": "push_in", "strength": 0.35},
+      "camera": {
+        "move": "push_in",
+        "strength": 0.35
+      },
       "elements": [
-        {"kind": "prop", "ref": "cermin", "x": 790, "y": 1300, "pose": "kain", "enter": "fade", "at": "ditutup"},
-        {"kind": "character", "ref": "ibu", "x": 600, "y": 1440, "pose": "menutup", "eyes": "sipit", "mouth": "bicara", "talking": true},
-        {"kind": "character", "ref": "rina", "x": 250, "y": 1460, "scale": 0.9, "pose": "duduk", "eyes": "normal", "mouth": "cemberut"}
+        {
+          "kind": "prop",
+          "ref": "cermin",
+          "x": 790,
+          "y": 1300,
+          "pose": "kain",
+          "enter": "fade",
+          "at": "ditutup"
+        },
+        {
+          "kind": "character",
+          "ref": "ibu",
+          "x": 600,
+          "y": 1440,
+          "pose": "menutup",
+          "eyes": "sipit",
+          "mouth": "bicara",
+          "talking": true
+        },
+        {
+          "kind": "character",
+          "ref": "rina",
+          "x": 250,
+          "y": 1460,
+          "scale": 0.9,
+          "pose": "duduk",
+          "eyes": "normal",
+          "mouth": "cemberut"
+        }
       ],
       "sfx": "none",
       "transition": "cut"
@@ -52,11 +107,33 @@
       "visual": "Rina tidur pulas di kasur, sosok Rina yang tembus pandang dan bercahaya pucat terangkat pelan keluar dari tubuhnya",
       "background": "kamar_tidur",
       "background_variant": "gelap",
-      "camera": {"move": "pull_back", "strength": 0.4},
+      "camera": {
+        "move": "pull_back",
+        "strength": 0.4
+      },
       "elements": [
-        {"kind": "character", "ref": "rina", "x": 420, "y": 1420, "pose": "tidur"},
-        {"kind": "character", "ref": "rina", "x": 430, "y": 1230, "pose": "jiwa", "anim": "float", "enter": "rise", "at": "jiwa", "z": 2000},
-        {"kind": "fx", "ref": "kunang"}
+        {
+          "kind": "character",
+          "ref": "rina",
+          "x": 420,
+          "y": 1420,
+          "pose": "tidur"
+        },
+        {
+          "kind": "character",
+          "ref": "rina",
+          "x": 430,
+          "y": 1230,
+          "pose": "jiwa",
+          "anim": "float",
+          "enter": "rise",
+          "at": "jiwa",
+          "z": 2000
+        },
+        {
+          "kind": "fx",
+          "ref": "kunang"
+        }
       ],
       "sfx": "bisikan",
       "sfx_at": "jiwa",
@@ -70,10 +147,32 @@
       "visual": "Jiwa Rina yang tembus pandang melayang di depan cermin, di dalam cermin terlihat bayangannya sendiri menatap balik",
       "background": "kamar_tidur",
       "background_variant": "gelap",
-      "camera": {"move": "dutch", "strength": 0.5, "focus": {"x": 700, "y": 1000}},
+      "camera": {
+        "move": "dutch",
+        "strength": 0.5,
+        "focus": {
+          "x": 700,
+          "y": 1000
+        }
+      },
       "elements": [
-        {"kind": "prop", "ref": "cermin", "x": 760, "y": 1320, "scale": 1.1, "pose": "pantul_jiwa"},
-        {"kind": "character", "ref": "rina", "x": 330, "y": 1250, "pose": "jiwa", "anim": "float", "flip": true}
+        {
+          "kind": "prop",
+          "ref": "cermin",
+          "x": 760,
+          "y": 1320,
+          "scale": 1.1,
+          "pose": "pantul_jiwa"
+        },
+        {
+          "kind": "character",
+          "ref": "rina",
+          "x": 330,
+          "y": 1380,
+          "pose": "jiwa_berdiri",
+          "anim": "float",
+          "flip": true
+        }
       ],
       "sfx": "none",
       "music": "redup",
@@ -86,9 +185,20 @@
       "visual": "Close-up permukaan cermin yang gelap, dari dalam kaca muncul dua telapak tangan pucat menempel dan sepasang mata menyala",
       "background": "cermin_dekat",
       "background_variant": "tangan",
-      "camera": {"move": "snap_zoom", "strength": 0.5, "focus": {"x": 540, "y": 900}, "at": "mengintip"},
+      "camera": {
+        "move": "snap_zoom",
+        "strength": 0.5,
+        "focus": {
+          "x": 540,
+          "y": 900
+        },
+        "at": "mengintip"
+      },
       "elements": [
-        {"kind": "fx", "ref": "debu"}
+        {
+          "kind": "fx",
+          "ref": "debu"
+        }
       ],
       "sfx": "derit",
       "sfx_at": "pintu",
@@ -102,10 +212,33 @@
       "visual": "Rina duduk terbangun di kasur menatap cermin, di dalam cermin bayangannya masih berbaring lalu menoleh dan tersenyum lebar dengan mata hitam",
       "background": "kamar_tidur",
       "background_variant": "gelap",
-      "camera": {"move": "snap_zoom", "strength": 0.6, "focus": {"x": 790, "y": 950}, "at": "bergerak"},
+      "camera": {
+        "move": "snap_zoom",
+        "strength": 0.6,
+        "focus": {
+          "x": 790,
+          "y": 950
+        },
+        "at": "bergerak"
+      },
       "elements": [
-        {"kind": "prop", "ref": "cermin", "x": 790, "y": 1300, "pose": "bayangan_senyum"},
-        {"kind": "character", "ref": "rina", "x": 320, "y": 1460, "pose": "duduk", "eyes": "takut", "mouth": "takut"}
+        {
+          "kind": "prop",
+          "ref": "cermin",
+          "x": 780,
+          "y": 1330,
+          "pose": "bayangan_senyum",
+          "scale": 1.2
+        },
+        {
+          "kind": "character",
+          "ref": "rina",
+          "x": 320,
+          "y": 1460,
+          "pose": "duduk",
+          "eyes": "takut",
+          "mouth": "takut"
+        }
       ],
       "sfx": "stinger",
       "sfx_at": "bergerak",
@@ -119,12 +252,42 @@
       "visual": "Rina menjerit kaget dengan kedua tangan di pipi, cermin di belakangnya retak, garis kaget di sekitar kepala, layar berguncang",
       "background": "kamar_tidur",
       "background_variant": "gelap",
-      "camera": {"move": "shake", "strength": 0.7},
+      "camera": {
+        "move": "shake",
+        "strength": 0.7
+      },
       "elements": [
-        {"kind": "prop", "ref": "cermin", "x": 800, "y": 1300, "pose": "retak"},
-        {"kind": "character", "ref": "rina", "x": 420, "y": 1480, "pose": "kaget", "eyes": "kaget", "mouth": "teriak", "anim": "tremble"},
-        {"kind": "fx", "ref": "garis_kaget", "x": 420, "y": 820, "scale": 1.2},
-        {"kind": "fx", "ref": "keringat", "x": 560, "y": 760, "scale": 1.1}
+        {
+          "kind": "prop",
+          "ref": "cermin",
+          "x": 800,
+          "y": 1300,
+          "pose": "retak"
+        },
+        {
+          "kind": "character",
+          "ref": "rina",
+          "x": 420,
+          "y": 1480,
+          "pose": "kaget",
+          "eyes": "kaget",
+          "mouth": "teriak",
+          "anim": "tremble"
+        },
+        {
+          "kind": "fx",
+          "ref": "garis_kaget",
+          "x": 420,
+          "y": 820,
+          "scale": 1.2
+        },
+        {
+          "kind": "fx",
+          "ref": "keringat",
+          "x": 560,
+          "y": 760,
+          "scale": 1.1
+        }
       ],
       "sfx": "hit+detak",
       "transition": "flash"
@@ -136,10 +299,27 @@
       "visual": "Kamar tidur dengan lampu menyala terang, Rina tersenyum lega sambil menutup cermin dengan kain batik",
       "background": "kamar_tidur",
       "background_variant": "terang",
-      "camera": {"move": "pull_back", "strength": 0.4},
+      "camera": {
+        "move": "pull_back",
+        "strength": 0.4
+      },
       "elements": [
-        {"kind": "prop", "ref": "cermin", "x": 790, "y": 1300, "pose": "kain"},
-        {"kind": "character", "ref": "rina", "x": 560, "y": 1470, "pose": "menutup", "eyes": "senang", "mouth": "senyum"}
+        {
+          "kind": "prop",
+          "ref": "cermin",
+          "x": 790,
+          "y": 1300,
+          "pose": "kain"
+        },
+        {
+          "kind": "character",
+          "ref": "rina",
+          "x": 560,
+          "y": 1470,
+          "pose": "menutup",
+          "eyes": "senang",
+          "mouth": "senyum"
+        }
       ],
       "sfx": "none",
       "music": "redup",
@@ -153,7 +333,14 @@
       "visual": "Close-up cermin yang tertutup kain batik di kamar gelap, ujung kain tersingkap sedikit dan dari celahnya terlihat satu mata menyala mengintip",
       "background": "cermin_dekat",
       "background_variant": "kain_mata",
-      "camera": {"move": "creep", "strength": 0.8, "focus": {"x": 640, "y": 1050}},
+      "camera": {
+        "move": "creep",
+        "strength": 0.8,
+        "focus": {
+          "x": 640,
+          "y": 1050
+        }
+      },
       "elements": [],
       "sfx": "bisikan",
       "music": "redup",
