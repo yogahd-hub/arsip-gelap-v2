@@ -18,17 +18,19 @@ def gemini(text, style, voice):
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"voice": voice}}}}
     req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
                                  data=json.dumps(body).encode(), headers={"x-goog-api-key": KEY, "Content-Type": "application/json"})
-    for attempt in range(4):
+    for attempt in range(6):
         try:
             r = json.load(urllib.request.urlopen(req, timeout=180))
             return base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"]), None
         except urllib.error.HTTPError as e:
             msg = e.read().decode()[:300]
-            if e.code in (500, 503) and attempt < 3: time.sleep(6 * (attempt + 1)); continue
-            if e.code == 429: return None, "kuota Gemini habis (429)"
+            if e.code in (500, 503) and attempt < 5: time.sleep(6 * (attempt + 1)); continue
+            if e.code == 429 and attempt < 5 and "PerDay" not in msg and "per day" not in msg.lower():
+                print("batas per menit, tunggu…"); time.sleep(35); continue  # batas per menit: tunggu lalu coba lagi
+            if e.code == 429: return None, "kuota Gemini habis (429)" + (" harian" if "day" in msg.lower() else "")
             return None, f"HTTP {e.code}: {msg}"
         except Exception as e:
-            if attempt == 3: return None, str(e)
+            if attempt == 5: return None, str(e)
             time.sleep(4)
 
 
@@ -51,7 +53,7 @@ def main():
             if err:
                 status["scenes"][sc["id"]] = "GAGAL: " + err; failed = True; print(sc["id"], err); continue
             open(wav, "wb").write(pcm); open(hf, "w").write(h)
-            status["scenes"][sc["id"]] = "baru"; print(sc["id"], "ok"); time.sleep(1)
+            status["scenes"][sc["id"]] = "baru"; print(sc["id"], "ok"); time.sleep(8)
         status["selesai"] = not any(v.startswith("GAGAL") for v in status["scenes"].values())
         json.dump(status, open(f"{d}/audio/status.json", "w"), ensure_ascii=False, indent=1)
     if failed: print("::warning::Sebagian adegan gagal; lihat status.json")
