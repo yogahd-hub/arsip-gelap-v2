@@ -1,0 +1,162 @@
+{
+  "id": "bersiul_malam",
+  "title": "Jangan Bersiul di Malam Hari",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "narator cerita horor Indonesia, suara rendah, pelan dan berat seperti bercerita tengah malam dengan lampu dimatikan, banyak jeda menggantung",
+  "vo_speed": 1.08,
+  "vo_max_pause": 0.45,
+  "characters": {
+    "bayu": {"desc": "pemuda kurus, rambut hitam ikal pendek, kaus oblong kuning mustard, celana pendek abu-abu, sandal jepit"},
+    "bapak": {"desc": "bapak paruh baya berkumis, peci hitam, kaus putih, sarung hijau kotak-kotak"},
+    "sosok": {"desc": "sosok perempuan tinggi berbaju putih panjang lusuh, rambut hitam panjang menutupi wajah, kaki tidak terlihat"}
+  },
+  "cover_options": [],
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Pernah ditegur orang tua, gara-gara bersiul pas malam hari?",
+      "vo_style": "membuka cerita, rendah dan pelan, bertanya seolah curiga",
+      "visual": "Bayu berjalan sendirian di jalan desa malam hari sambil bersiul, ada not musik kecil melayang dari mulutnya, rumpun bambu dan lampu jalan redup",
+      "background": "jalan_desa",
+      "background_variant": "malam",
+      "camera": {"move": "creep", "strength": 0.5, "focus": {"x": 540, "y": 1000}},
+      "elements": [
+        {"kind": "character", "ref": "bayu", "x": 520, "y": 1480, "pose": "siul", "eyes": "senang", "anim": "walk"},
+        {"kind": "fx", "ref": "debu"}
+      ],
+      "sfx": "angin",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Kata orang tua dulu, siulan di malam hari itu seperti panggilan.",
+      "vo_style": "menirukan nasihat orang tua, tegas tapi pelan",
+      "visual": "Bapak berdiri di teras rumah menunjuk tegas sambil menegur, Bayu berhenti di depan teras dengan wajah cemberut",
+      "background": "teras_rumah",
+      "background_variant": "malam",
+      "camera": {"move": "push_in", "strength": 0.35},
+      "elements": [
+        {"kind": "character", "ref": "bapak", "x": 640, "y": 1420, "pose": "menegur", "eyes": "marah", "mouth": "bicara", "talking": true},
+        {"kind": "character", "ref": "bayu", "x": 260, "y": 1490, "scale": 0.9, "pose": "berdiri", "eyes": "normal", "mouth": "cemberut"}
+      ],
+      "sfx": "none",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "<whispers> Dan yang menjawab, belum tentu manusia. <long pause>",
+      "vo_style": "berbisik, menggantung, membuat merinding",
+      "vo_fx": "bisik",
+      "visual": "Rumpun bambu gelap bergoyang pelan di pinggir jalan, di sela batang bambu muncul sepasang mata merah menyala",
+      "background": "rumpun_bambu",
+      "camera": {"move": "snap_zoom", "strength": 0.6, "focus": {"x": 560, "y": 900}, "at": "manusia"},
+      "elements": [
+        {"kind": "fx", "ref": "debu"}
+      ],
+      "sfx": "bisikan",
+      "sfx_at": "manusia",
+      "music": "hening",
+      "transition": "fade"
+    },
+    {
+      "id": "s04",
+      "narration": "Konon, makhluk halus mengira siulan itu sapaan, lalu mengikuti dari belakang.",
+      "vo_style": "lambat dan berat, penekanan pada kata mengikuti",
+      "visual": "Bayu berjalan di jalan desa tanpa sadar, jauh di belakangnya sosok perempuan berbaju putih samar mengikuti",
+      "background": "jalan_desa",
+      "background_variant": "malam",
+      "camera": {"move": "dutch", "strength": 0.5, "focus": {"x": 540, "y": 1050}},
+      "elements": [
+        {"kind": "character", "ref": "sosok", "x": 790, "y": 1250, "scale": 0.7, "pose": "melayang", "enter": "fade", "at": "mengikuti", "z": 500},
+        {"kind": "character", "ref": "bayu", "x": 380, "y": 1490, "pose": "siul", "eyes": "senang", "anim": "walk", "z": 2000},
+        {"kind": "fx", "ref": "kabut_bawah"}
+      ],
+      "sfx": "none",
+      "music": "redup",
+      "transition": "cut"
+    },
+    {
+      "id": "s05",
+      "narration": "Ada juga yang bilang, siulan malam bisa mengundang angin kencang, dan ular masuk rumah.",
+      "vo_style": "pelan dan dingin",
+      "visual": "Angin kencang menggoyang pohon dan daun beterbangan di depan teras, seekor ular hitam melata di lantai teras menuju pintu",
+      "background": "teras_rumah",
+      "background_variant": "angin",
+      "camera": {"move": "pan_right", "strength": 0.4},
+      "elements": [
+        {"kind": "prop", "ref": "ular", "x": 520, "y": 1500, "scale": 1.0, "enter": "slide_left", "at": "ular"},
+        {"kind": "fx", "ref": "debu"}
+      ],
+      "sfx": "angin",
+      "music": "redup",
+      "transition": "fade"
+    },
+    {
+      "id": "s06",
+      "narration": "Kalau siulanmu tiba-tiba dibalas dari kejauhan <short pause> jangan pernah menoleh.",
+      "vo_style": "tegang, berbisik, lalu tajam di kalimat terakhir",
+      "visual": "Bayu berhenti kaku ketakutan dengan keringat, di ujung jalan di bawah lampu jalan berdiri sosok perempuan berbaju putih berambut panjang",
+      "background": "jalan_desa",
+      "background_variant": "malam",
+      "camera": {"move": "snap_zoom", "strength": 0.6, "focus": {"x": 760, "y": 1000}, "at": "menoleh"},
+      "elements": [
+        {"kind": "character", "ref": "sosok", "x": 760, "y": 1260, "scale": 0.8, "pose": "berdiri", "z": 500},
+        {"kind": "character", "ref": "bayu", "x": 330, "y": 1500, "pose": "kaku", "eyes": "takut", "mouth": "takut", "anim": "tremble", "z": 2000},
+        {"kind": "fx", "ref": "keringat", "x": 430, "y": 800, "scale": 1.0}
+      ],
+      "sfx": "stinger",
+      "sfx_at": "menoleh",
+      "music": "hening",
+      "transition": "cut"
+    },
+    {
+      "id": "s07",
+      "narration": "<gasp> Langsung masuk rumah, dan jangan bersiul lagi malam itu.",
+      "vo_style": "cepat dan cemas, terengah",
+      "visual": "Bayu berlari panik ke arah pintu rumah dengan mata melotot dan mulut berteriak, garis kaget di sekitar kepala, layar berguncang",
+      "background": "teras_rumah",
+      "background_variant": "malam",
+      "camera": {"move": "shake", "strength": 0.7},
+      "elements": [
+        {"kind": "character", "ref": "bayu", "x": 520, "y": 1500, "pose": "lari", "eyes": "kaget", "mouth": "teriak", "anim": "tremble"},
+        {"kind": "fx", "ref": "garis_kaget", "x": 520, "y": 820, "scale": 1.2}
+      ],
+      "sfx": "hit+detak",
+      "transition": "flash"
+    },
+    {
+      "id": "s08",
+      "narration": "Secara logika, malam itu waktunya istirahat, dan siulan keras bisa mengganggu tetangga.",
+      "vo_style": "lebih tenang, menjelaskan dengan sabar",
+      "visual": "Teras rumah dengan lampu menyala terang, Bapak tersenyum menepuk bahu Bayu yang tersenyum malu",
+      "background": "teras_rumah",
+      "background_variant": "terang",
+      "camera": {"move": "pull_back", "strength": 0.4},
+      "elements": [
+        {"kind": "character", "ref": "bapak", "x": 640, "y": 1420, "pose": "senyum", "eyes": "senang", "mouth": "senyum"},
+        {"kind": "character", "ref": "bayu", "x": 360, "y": 1470, "pose": "berdiri", "eyes": "senang", "mouth": "senyum"}
+      ],
+      "sfx": "none",
+      "music": "redup",
+      "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "<whispers> Kamu pernah dengar siulan balasan, di malam hari? Tulis di komentar.",
+      "vo_style": "berbisik dingin, seolah tepat di telinga pendengar",
+      "vo_fx": "bisik",
+      "visual": "Jalan desa kosong di malam hari, lampu jalan berkedip, di bawahnya sosok perempuan berbaju putih berdiri menunduk",
+      "background": "jalan_desa",
+      "background_variant": "lampu_kedip",
+      "camera": {"move": "creep", "strength": 0.8, "focus": {"x": 760, "y": 1050}},
+      "elements": [
+        {"kind": "character", "ref": "sosok", "x": 760, "y": 1260, "scale": 0.8, "pose": "berdiri"}
+      ],
+      "sfx": "bisikan",
+      "music": "redup",
+      "transition": "fade"
+    }
+  ]
+}
