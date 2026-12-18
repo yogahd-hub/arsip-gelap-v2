@@ -1,4 +1,0 @@
-{"id":"tes_koneksi","title":"Tes koneksi suara","mood":"horor","tts":"gemini","voice":"Algenib",
- "vo_style":"narator cerita horor Jawa, suara rendah, pelan dan berat",
- "characters":{},
- "scenes":[{"id":"s01","narration":"<whispers> Tes suara dari GitHub. Kalau kamu mendengar ini, semuanya berjalan.","visual":"tes koneksi suara saja tanpa gambar","background":"tes","camera":{"move":"static"},"elements":[]}]}
