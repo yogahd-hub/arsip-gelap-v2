@@ -40,10 +40,13 @@ def gemini(text, style, voice):
             try:
                 return call(key, body), None
             except urllib.error.HTTPError as e:
-                msg = e.read().decode()[:400]; last = f"HTTP {e.code}: {msg[:160]}"
+                msg = e.read().decode(); last = f"HTTP {e.code}: {msg[:160]}"
                 if e.code == 429:
-                    if "day" in msg.lower():     # kuota harian habis: jangan pindah kunci, berhenti
-                        raise QuotaExhausted("kuota harian Gemini habis (429)")
+                    low = msg.lower()
+                    # kuota harian habis (PerDay / per day / daily), atau sudah 3x menunggu tetap 429: berhenti, jangan pindah kunci
+                    if "perday" in low or "per day" in low or "daily" in low or attempt >= 2:
+                        print("429:", msg[:600].replace("\n", " "))
+                        raise QuotaExhausted("kuota Gemini habis (429)")
                     print("batas per menit, tunggu…"); time.sleep(35); continue   # kunci yang sama
                 if e.code in (401, 403):
                     print(f"kunci {'utama' if ki == 0 else 'cadangan'} ditolak ({e.code})"); break   # -> fallback
