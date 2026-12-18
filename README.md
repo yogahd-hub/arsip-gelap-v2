@@ -1,2 +1,17 @@
-# arsip-gelap-v2
-Arsip Gelap v2 - suara Gemini TTS untuk video animasi horor (render di Claude)
+# Arsip Gelap v2
+
+Perantara suara **Gemini TTS** untuk video animasi horor Arsip Gelap v2. Render video tetap di Claude.
+
+## Alur
+1. Claude menaruh naskah di `episodes/<id>/episode.json` lalu push.
+2. GitHub Actions (**Suara Gemini TTS**) membuat suara per adegan memakai secret `GEMINI_API_KEY`
+   dan menyimpannya ke `episodes/<id>/audio/` (`<adegan>_gemini.wav` + `status.json`).
+   Hanya adegan yang narasinya berubah yang dibuat ulang, supaya kuota Gemini hemat.
+3. Claude mengambil suaranya, menambah efek seram, lalu menggambar, mengecek pratinjau, dan merender.
+
+## Pengaturan sekali
+Settings → Secrets and variables → Actions → **New repository secret**
+- Name: `GEMINI_API_KEY`
+- Secret: API key dari Google AI Studio
+
+Jangan menulis API key di file mana pun di repo ini.
