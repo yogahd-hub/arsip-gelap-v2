@@ -1,27 +1,33 @@
 name: Suara Gemini TTS
+
 on:
   push:
     paths: ["episodes/*/episode.json"]
   workflow_dispatch:
+
 permissions:
   contents: write
+
 concurrency:
   group: suara
   cancel-in-progress: false
+
 jobs:
   tts:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+
       - name: Buat suara (hanya adegan yang berubah)
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}                 # secret lama, tetap didukung
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_PRIMARY: ${{ secrets.GEMINI_API_KEY_PRIMARY }}
           GEMINI_API_KEY_FALLBACK: ${{ secrets.GEMINI_API_KEY_FALLBACK }}
           GEMINI_API_KEY_FALLBACK_2: ${{ secrets.GEMINI_API_KEY_FALLBACK_2 }}
-          GEMINI_TTS_MODEL: gemini-3.8-flash-tts
+          GEMINI_TTS_MODEL: gemini-2.5-flash-preview-tts
         run: python3 tools/gh_tts.py
+
       - name: Simpan hasil ke repo
         run: |
           git config user.name "suara-bot"
