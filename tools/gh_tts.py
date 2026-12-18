@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
 """Dijalankan oleh GitHub Actions: buat suara Gemini TTS untuk setiap episode di episodes/<id>/episode.json.
 
-Failover kunci (primary -> fallback) HANYA untuk gangguan ketersediaan/otorisasi:
-  - server error 5xx, timeout / koneksi putus
-  - kunci utama ditolak (401/403), mis. sudah dihapus atau sedang dirotasi
-Untuk 429 / RESOURCE_EXHAUSTED TIDAK pindah kunci: batas per menit -> tunggu lalu coba lagi dengan kunci yang sama;
-kuota harian habis -> berhenti dan tandai adegan gagal (dilanjutkan besok atau generate manual).
+Failover kunci (primary -> fallback -> fallback_2):
+- server error 5xx, timeout / koneksi putus
+- kunci ditolak (401/403)
+- 429 / RESOURCE_EXHAUSTED: batas per menit -> tunggu lalu coba lagi; kuota harian habis -> pindah ke kunci berikutnya.
 
 Hanya adegan yang narasi/gaya/suaranya berubah yang di-generate ulang (hemat kuota).
 Hasil: episodes/<id>/audio/<scene>_gemini.wav + <scene>.hash + status.json.
 """
 import base64, glob, hashlib, json, os, sys, time, urllib.error, urllib.request
 
-MODEL = os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
-KEYS = [k for k in (os.environ.get("GEMINI_API_KEY_PRIMARY") or os.environ.get("GEMINI_API_KEY", ""),
-                    os.environ.get("GEMINI_API_KEY_FALLBACK", "")) if k]
+MODEL = os.environ.get("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts")
+KEYS = [k for k in (
+    os.environ.get("GEMINI_API_KEY_PRIMARY") or os.environ.get("GEMINI_API_KEY", ""),
+    os.environ.get("GEMINI_API_KEY_FALLBACK", ""),
+    os.environ.get("GEMINI_API_KEY_FALLBACK_2", ""),
+) if k]
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 
 
@@ -35,7 +37,9 @@ def gemini(text, style, voice):
     body = {"contents": [{"role": "user", "parts": [part]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"voice": voice}}}}
     last = None
-    for ki, key in enumerate(KEYS):              # ki 0 = primary, 1 = fallback
+    all_429 = True
+    for ki, key in enumerate(KEYS):              # ki 0 = primary, 1 = fallback, 2 = fallback_2
+        label = "utama" if ki == 0 else f"cadangan-{ki}"
         for attempt in range(5):
             try:
                 return call(key, body), None
@@ -43,20 +47,24 @@ def gemini(text, style, voice):
                 msg = e.read().decode(); last = f"HTTP {e.code}: {msg[:160]}"
                 if e.code == 429:
                     low = msg.lower()
-                    # kuota harian habis (PerDay / per day / daily), atau sudah 3x menunggu tetap 429: berhenti, jangan pindah kunci
+                    # kuota harian habis atau sudah 3x menunggu tetap 429 -> pindah ke kunci berikutnya
                     if "perday" in low or "per day" in low or "daily" in low or attempt >= 2:
-                        print("429:", msg[:600].replace("\n", " "))
-                        raise QuotaExhausted("kuota Gemini habis (429)")
-                    print("batas per menit, tunggu…"); time.sleep(35); continue   # kunci yang sama
+                        print(f"429 pada kunci {label}:", msg[:300].replace("\n", " "))
+                        break
+                    print(f"batas per menit pada kunci {label}, tunggu…"); time.sleep(35); continue
+                all_429 = False
                 if e.code in (401, 403):
-                    print(f"kunci {'utama' if ki == 0 else 'cadangan'} ditolak ({e.code})"); break   # -> fallback
+                    print(f"kunci {label} ditolak ({e.code})"); break   # -> fallback
                 if e.code >= 500:
                     time.sleep(6 * (attempt + 1)); continue
                 return None, last                # 400 dll: kesalahan permintaan, ganti kunci tidak membantu
             except (urllib.error.URLError, TimeoutError, OSError) as e:
+                all_429 = False
                 last = f"koneksi: {e}"; time.sleep(6 * (attempt + 1)); continue
-        if ki == 0 and len(KEYS) > 1:
-            print("pindah ke kunci cadangan (gangguan pada kunci utama)")
+        if ki < len(KEYS) - 1:
+            print(f"pindah ke kunci cadangan-{ki + 1}")
+    if all_429:
+        raise QuotaExhausted("semua kunci Gemini habis kuota (429)")
     return None, last or "gagal"
 
 
@@ -76,7 +84,7 @@ def main():
             if os.path.exists(wav) and os.path.exists(hf) and open(hf).read().strip() == h:
                 status["scenes"][sc["id"]] = "sudah ada"; continue
             if stop:
-                status["scenes"][sc["id"]] = "GAGAL: kuota harian Gemini habis (429)"; continue
+                status["scenes"][sc["id"]] = "GAGAL: semua kuota harian Gemini habis (429)"; continue
             try:
                 pcm, err = gemini(sc["narration"], style, voice)
             except QuotaExhausted as q:
