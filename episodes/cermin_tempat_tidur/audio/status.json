@@ -1,17 +1,17 @@
 {
  "episode": "cermin_tempat_tidur",
- "model": "gemini-3.8-flash-tts",
+ "model": "gemini-2.5-flash-preview-tts",
  "voice": "Algenib",
  "scenes": {
-  "s01": "sudah ada",
-  "s02": "sudah ada",
-  "s03": "sudah ada",
-  "s04": "sudah ada",
-  "s05": "sudah ada",
-  "s06": "sudah ada",
-  "s07": "sudah ada",
-  "s08": "sudah ada",
-  "s09": "sudah ada"
+  "s01": "GAGAL: HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Speech metadata is not supported for this model.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
+  "s02": "GAGAL: HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Speech metadata is not supported for this model.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
+  "s03": "GAGAL: HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Speech metadata is not supported for this model.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
+  "s04": "GAGAL: HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Speech metadata is not supported for this model.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
+  "s05": "GAGAL: HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Speech metadata is not supported for this model.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
+  "s06": "GAGAL: HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Speech metadata is not supported for this model.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
+  "s07": "GAGAL: HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Speech metadata is not supported for this model.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
+  "s08": "GAGAL: HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Speech metadata is not supported for this model.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n",
+  "s09": "GAGAL: HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Speech metadata is not supported for this model.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
  },
- "selesai": true
+ "selesai": false
 }
