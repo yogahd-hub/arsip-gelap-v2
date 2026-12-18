@@ -1,0 +1,9 @@
+{
+ "episode": "tes_koneksi",
+ "model": "gemini-3.8-flash-tts",
+ "voice": "Algenib",
+ "scenes": {
+  "s01": "baru"
+ },
+ "selesai": true
+}
