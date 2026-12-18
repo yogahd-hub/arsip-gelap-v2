@@ -1,0 +1,17 @@
+{
+ "episode": "bersiul_malam",
+ "model": "gemini-3.8-flash-tts",
+ "voice": "Algenib",
+ "scenes": {
+  "s01": "GAGAL: kuota Gemini habis (429)",
+  "s02": "GAGAL: kuota harian Gemini habis (429)",
+  "s03": "GAGAL: kuota harian Gemini habis (429)",
+  "s04": "GAGAL: kuota harian Gemini habis (429)",
+  "s05": "GAGAL: kuota harian Gemini habis (429)",
+  "s06": "GAGAL: kuota harian Gemini habis (429)",
+  "s07": "GAGAL: kuota harian Gemini habis (429)",
+  "s08": "GAGAL: kuota harian Gemini habis (429)",
+  "s09": "GAGAL: kuota harian Gemini habis (429)"
+ },
+ "selesai": false
+}
