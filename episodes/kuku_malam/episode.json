@@ -1,0 +1,457 @@
+{
+ "id": "kuku_malam",
+ "title": "Potongan Kuku Malam Hari",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_style": "narator cerita horor Indonesia, suara rendah, pelan dan berat seperti bercerita tengah malam dengan lampu dimatikan, banyak jeda menggantung",
+ "vo_speed": 1.08,
+ "vo_max_pause": 0.45,
+ "characters": {
+  "nenek": {
+   "desc": "nenek kurus berkebaya gelap dan berkain, rambut putih disanggul, tampak sebagai siluet hitam dengan mata pucat"
+  },
+  "pria": {
+   "desc": "pria muda kurus, rambut hitam pendek berantakan, kaus abu-abu tua, celana training hitam"
+  },
+  "makhluk": {
+   "desc": "makhluk kurus pucat keabu-abuan, rambut hitam panjang kusut, jari panjang berkuku hitam, wajah tidak jelas dalam gelap"
+  }
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Kalau kuku yang kamu potong malam ini jatuh ke lantai dan hilang... <short pause> berhenti mencarinya.",
+   "vo_style": "langsung dingin, pelan, seperti peringatan mendesak",
+   "visual": "Lantai kamar gelap, sebuah gunting kuku tergeletak di samping satu serpihan kuku putih",
+   "background": "lantai_kamar",
+   "camera": {
+    "move": "creep",
+    "strength": 0.5,
+    "focus": {
+     "x": 540,
+     "y": 1050
+    }
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "gunting_kuku",
+     "x": 470,
+     "y": 1080,
+     "scale": 1.3,
+     "enter": "fade"
+    },
+    {
+     "kind": "prop",
+     "ref": "kuku",
+     "x": 720,
+     "y": 1150,
+     "scale": 2.2,
+     "at": "kuku",
+     "enter": "fade"
+    },
+    {
+     "kind": "fx",
+     "ref": "debu"
+    }
+   ],
+   "sfx": "ting+rumble",
+   "sfx_at": "potong",
+   "music": "normal",
+   "transition": "fade"
+  },
+  {
+   "id": "s02",
+   "narration": "Orang tua dulu bilang, potong kuku malam hari bikin pendek umur. Itu cuma alasan supaya kamu tidak banyak tanya.",
+   "vo_style": "merendah, sedikit sinis, seolah membongkar kebohongan lama",
+   "visual": "Seorang nenek berdiri di pintu kamar gelap menatap tajam ke arah dalam, siluet dengan cahaya lampu lorong di belakangnya",
+   "background": "pintu_kamar",
+   "background_variant": "lorong_terang",
+   "camera": {
+    "move": "push_in",
+    "strength": 0.5,
+    "focus": {
+     "x": 540,
+     "y": 950
+    }
+   },
+   "elements": [
+    {
+     "kind": "character",
+     "ref": "nenek",
+     "x": 540,
+     "y": 1380,
+     "scale": 1.05,
+     "pose": "siluet",
+     "eyes": "marah",
+     "mouth": "diam"
+    }
+   ],
+   "sfx": "none",
+   "music": "redup",
+   "transition": "fade"
+  },
+  {
+   "id": "s03",
+   "narration": "<whispers> Alasan aslinya, karena malam hari adalah waktu mereka mengumpulkan \"bagian\" dari manusia. <long pause>",
+   "vo_style": "berbisik dekat, menekan kata bagian, jeda menggantung",
+   "vo_fx": "bisik",
+   "visual": "Close-up celah di bawah pintu kayu, dua jari kurus pucat dan panjang perlahan meraba debu lantai di dalam ruangan",
+   "background": "pintu_kamar",
+   "background_variant": "celah_bawah",
+   "camera": {
+    "move": "snap_zoom",
+    "strength": 0.6,
+    "focus": {
+     "x": 540,
+     "y": 1230
+    },
+    "at": "bagian"
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "jari",
+     "x": 560,
+     "y": 1490,
+     "scale": 1.2,
+     "pose": "meraba",
+     "at": "mengumpulkan",
+     "anim": "sway",
+     "enter": "slide_left"
+    },
+    {
+     "kind": "fx",
+     "ref": "debu"
+    }
+   ],
+   "sfx": "derit",
+   "sfx_at": "bagian",
+   "music": "hening",
+   "transition": "cut"
+  },
+  {
+   "id": "s04",
+   "narration": "Dulu, ada warga yang mengabaikan larangan ini. Ia memotong kuku di teras belakang saat lampu mati.",
+   "vo_style": "mulai bercerita dengan ritme sedang, nada serius",
+   "visual": "Pria muda duduk di kursi plastik teras belakang yang remang, hanya diterangi cahaya layar HP, sedang memotong kuku",
+   "background": "teras_belakang",
+   "background_variant": "malam",
+   "camera": {
+    "move": "pan_right",
+    "strength": 0.5,
+    "focus": {
+     "x": 540,
+     "y": 1000
+    }
+   },
+   "elements": [
+    {
+     "kind": "character",
+     "ref": "pria",
+     "x": 520,
+     "y": 1380,
+     "pose": "duduk_potong",
+     "eyes": "normal",
+     "mouth": "diam"
+    },
+    {
+     "kind": "prop",
+     "ref": "gunting_kuku",
+     "x": 600,
+     "y": 1150,
+     "scale": 0.6,
+     "at": "memotong"
+    }
+   ],
+   "sfx": "jangkrik",
+   "sfx_at": "mati",
+   "music": "redup",
+   "transition": "fade"
+  },
+  {
+   "id": "s05",
+   "narration": "Satu potong kuku mental ke arah kebun gelap. Ia sempat dengar suara... seperti ada yang memungutnya.",
+   "vo_style": "pelan, penuh kecurigaan, tegang",
+   "visual": "Close-up semak-semak gelap di pinggir teras, di antara dedaunan terlihat samar sosok berjongkok menghadap tanah",
+   "background": "teras_belakang",
+   "background_variant": "semak",
+   "camera": {
+    "move": "dutch",
+    "strength": 0.5,
+    "focus": {
+     "x": 540,
+     "y": 1200
+    }
+   },
+   "elements": [
+    {
+     "kind": "character",
+     "ref": "makhluk",
+     "x": 560,
+     "y": 1400,
+     "scale": 1.45,
+     "pose": "jongkok",
+     "at": "suara",
+     "enter": "fade",
+     "z": 500
+    },
+    {
+     "kind": "prop",
+     "ref": "daun_depan",
+     "x": 540,
+     "y": 1640,
+     "scale": 1.0,
+     "z": 1500
+    }
+   ],
+   "sfx": "hit",
+   "sfx_at": "memungutnya",
+   "music": "hening",
+   "transition": "cut"
+  },
+  {
+   "id": "s06",
+   "narration": "Malam itu juga, ia mulai merasa tidak sendirian. <short pause> Ada yang bernapas tepat di tengkuknya... dan baunya, seperti tanah basah.",
+   "vo_style": "tegang, berbisik cepat, suara sedikit bergetar",
+   "visual": "Pria itu berbaring kaku di kasur, mata melotot menatap plafon, di sisi kasur yang gelap bayangan kepala perlahan naik sejajar telinganya",
+   "background": "kamar_tidur",
+   "background_variant": "gelap",
+   "camera": {
+    "move": "snap_zoom",
+    "strength": 0.6,
+    "focus": {
+     "x": 820,
+     "y": 1000
+    },
+    "at": "tengkuknya"
+   },
+   "elements": [
+    {
+     "kind": "character",
+     "ref": "pria",
+     "x": 520,
+     "y": 1150,
+     "pose": "berbaring",
+     "eyes": "takut",
+     "mouth": "takut",
+     "anim": "tremble",
+     "z": 1000
+    },
+    {
+     "kind": "character",
+     "ref": "makhluk",
+     "x": 990,
+     "y": 1210,
+     "pose": "kepala_naik",
+     "at": "bernapas",
+     "enter": "rise",
+     "z": 1100,
+     "scale": 0.85
+    },
+    {
+     "kind": "fx",
+     "ref": "keringat",
+     "x": 470,
+     "y": 980
+    }
+   ],
+   "sfx": "bisikan+stinger",
+   "sfx_at": "tengkuknya",
+   "music": "hening",
+   "transition": "cut"
+  },
+  {
+   "id": "s07",
+   "narration": "<gasp> Konon, dengan sepotong kuku itu, mereka tidak perlu mengetuk pintu untuk bisa memanggil namamu.",
+   "vo_style": "tajam, cemas, tarikan napas cepat di awal",
+   "visual": "Wajah pria itu berkeringat dingin, pintu kamarnya perlahan terbuka sendiri memperlihatkan lorong hitam pekat",
+   "background": "kamar_tidur",
+   "background_variant": "pintu_terbuka",
+   "camera": {
+    "move": "shake",
+    "strength": 0.4,
+    "focus": {
+     "x": 540,
+     "y": 1000
+    }
+   },
+   "elements": [
+    {
+     "kind": "character",
+     "ref": "pria",
+     "x": 330,
+     "y": 1480,
+     "pose": "duduk_kaget",
+     "eyes": "takut",
+     "mouth": "takut",
+     "anim": "tremble"
+    },
+    {
+     "kind": "fx",
+     "ref": "keringat",
+     "x": 330,
+     "y": 880
+    }
+   ],
+   "sfx": "hit+detak",
+   "sfx_at": "pintu",
+   "music": "hening",
+   "transition": "flash"
+  },
+  {
+   "id": "s08",
+   "narration": "Besok paginya, ia ditemukan sadar... tapi kuku di jari kelingkingnya yang tadi dipotong, sudah tumbuh hitam.",
+   "vo_style": "kembali dingin, datar, dan berat",
+   "visual": "Close-up tangan pria itu di atas seprai putih, kuku jari kelingkingnya gelap kehitaman dan sedikit retak",
+   "background": "seprai_pagi",
+   "camera": {
+    "move": "pull_back",
+    "strength": 0.5,
+    "focus": {
+     "x": 640,
+     "y": 1000
+    }
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "tangan",
+     "x": 540,
+     "y": 1050,
+     "scale": 1.4,
+     "pose": "kuku_hitam"
+    }
+   ],
+   "sfx": "stinger",
+   "sfx_at": "hitam",
+   "music": "redup",
+   "transition": "fade"
+  },
+  {
+   "id": "s09",
+   "narration": "<whispers> Jadi kalau ada suara gunting kuku di sebelah kamarmu malam ini... pastikan itu benar-benar manusia.",
+   "vo_style": "berbisik sangat dekat, dingin, menggantung",
+   "vo_fx": "bisik",
+   "visual": "Kamar kosong yang gelap, di lantai dekat sudut lemari satu potongan kuku perlahan terseret masuk ke dalam gelap",
+   "background": "kamar_tidur",
+   "background_variant": "sudut_lemari",
+   "camera": {
+    "move": "creep",
+    "strength": 0.5,
+    "focus": {
+     "x": 700,
+     "y": 1250
+    }
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "kuku",
+     "x": 560,
+     "y": 1420,
+     "scale": 1.9,
+     "pose": "terseret",
+     "at": "kuku"
+    }
+   ],
+   "sfx": "bisikan+derit",
+   "sfx_at": "manusia",
+   "music": "hening",
+   "transition": "fade"
+  }
+ ],
+ "watermark": "ARSIP GELAP",
+ "cover_options": [
+  {
+   "kicker": "PAMALI",
+   "title": [
+    "JANGAN POTONG",
+    "KUKU",
+    "MALAM HARI"
+   ],
+   "accent": [
+    1
+   ],
+   "size": 96,
+   "text_y": 240,
+   "background": "lantai_kamar",
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "gunting_kuku",
+     "x": 430,
+     "y": 1200,
+     "scale": 1.5
+    },
+    {
+     "kind": "prop",
+     "ref": "kuku",
+     "x": 740,
+     "y": 1260,
+     "scale": 2.6
+    }
+   ],
+   "circle": {
+    "x": 740,
+    "y": 1215,
+    "r": 150
+   }
+  },
+  {
+   "kicker": "JANGAN DIABAIKAN",
+   "title": [
+    "MEREKA",
+    "MENGUMPULKAN",
+    "KUKUMU..."
+   ],
+   "accent": [
+    1
+   ],
+   "size": 100,
+   "text_y": 220,
+   "background": "pintu_kamar",
+   "background_variant": "celah_bawah",
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "jari",
+     "x": 560,
+     "y": 1490,
+     "scale": 1.2,
+     "pose": "meraba"
+    }
+   ]
+  },
+  {
+   "title": [
+    "SIAPA YANG",
+    "MEMUNGUT",
+    "KUKUMU?"
+   ],
+   "accent": [
+    1
+   ],
+   "size": 112,
+   "text_y": 220,
+   "background": "teras_belakang",
+   "background_variant": "semak",
+   "elements": [
+    {
+     "kind": "character",
+     "ref": "makhluk",
+     "x": 560,
+     "y": 1450,
+     "scale": 1.5,
+     "pose": "jongkok"
+    }
+   ],
+   "circle": {
+    "x": 440,
+    "y": 1170,
+    "r": 170
+   }
+  }
+ ]
+}
