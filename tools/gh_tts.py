@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dijalankan oleh GitHub Actions: buat suara Gemini TTS untuk setiap episode di episodes/<id>/episode.json.
 
-Failover kunci (primary -> fallback -> fallback_2):
+Failover kunci (primary -> fallback -> fallback_2 -> fallback_3):
 - server error 5xx, timeout / koneksi putus
 - kunci ditolak (401/403)
 - 429 / RESOURCE_EXHAUSTED: batas per menit -> tunggu lalu coba lagi; kuota harian habis -> pindah ke kunci berikutnya.
@@ -16,6 +16,7 @@ KEYS = [k for k in (
     os.environ.get("GEMINI_API_KEY_PRIMARY") or os.environ.get("GEMINI_API_KEY", ""),
     os.environ.get("GEMINI_API_KEY_FALLBACK", ""),
     os.environ.get("GEMINI_API_KEY_FALLBACK_2", ""),
+    os.environ.get("GEMINI_API_KEY_FALLBACK_3", ""),
 ) if k]
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 
@@ -32,13 +33,21 @@ def call(key, body):
 
 
 def gemini(text, style, voice):
-    part = {"text": text}
-    if style: part["speech_metadata"] = {"style": style}
-    body = {"contents": [{"role": "user", "parts": [part]}],
-            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"voice": voice}}}}
+    prompt = f"Bacakan dengan gaya: {style}.\n\n{text}" if style else text
+    body = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {
+                "voiceConfig": {
+                    "prebuiltVoiceConfig": {"voiceName": voice}
+                }
+            },
+        },
+    }
     last = None
     all_429 = True
-    for ki, key in enumerate(KEYS):              # ki 0 = primary, 1 = fallback, 2 = fallback_2
+    for ki, key in enumerate(KEYS):
         label = "utama" if ki == 0 else f"cadangan-{ki}"
         for attempt in range(5):
             try:
@@ -47,17 +56,16 @@ def gemini(text, style, voice):
                 msg = e.read().decode(); last = f"HTTP {e.code}: {msg[:160]}"
                 if e.code == 429:
                     low = msg.lower()
-                    # kuota harian habis atau sudah 3x menunggu tetap 429 -> pindah ke kunci berikutnya
                     if "perday" in low or "per day" in low or "daily" in low or attempt >= 2:
                         print(f"429 pada kunci {label}:", msg[:300].replace("\n", " "))
                         break
                     print(f"batas per menit pada kunci {label}, tunggu…"); time.sleep(35); continue
                 all_429 = False
                 if e.code in (401, 403):
-                    print(f"kunci {label} ditolak ({e.code})"); break   # -> fallback
+                    print(f"kunci {label} ditolak ({e.code})"); break
                 if e.code >= 500:
                     time.sleep(6 * (attempt + 1)); continue
-                return None, last                # 400 dll: kesalahan permintaan, ganti kunci tidak membantu
+                return None, last
             except (urllib.error.URLError, TimeoutError, OSError) as e:
                 all_429 = False
                 last = f"koneksi: {e}"; time.sleep(6 * (attempt + 1)); continue
