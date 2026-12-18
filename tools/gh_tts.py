@@ -26,10 +26,21 @@ class QuotaExhausted(Exception):
 
 
 def call(key, body):
-    req = urllib.request.Request(URL, data=json.dumps(body).encode(),
-                                 headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+    req = urllib.request.Request(
+        URL,
+        data=json.dumps(body).encode(),
+        headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+    )
     r = json.load(urllib.request.urlopen(req, timeout=180))
-    return base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+    cand = r.get("candidates", [{}])[0]
+    content = cand.get("content")
+    if not content or "parts" not in content:
+        reason = cand.get("finishReason", "UNKNOWN")
+        raise ValueError(f"respons kosong (finishReason={reason}): {json.dumps(r)[:300]}")
+    data = content["parts"][0].get("inlineData", {}).get("data")
+    if not data:
+        raise ValueError(f"tidak ada inlineData audio: {json.dumps(cand)[:300]}")
+    return base64.b64decode(data)
 
 
 def gemini(text, style, voice):
@@ -52,6 +63,14 @@ def gemini(text, style, voice):
         for attempt in range(5):
             try:
                 return call(key, body), None
+            except ValueError as e:
+                all_429 = False
+                last = str(e)
+                print(f"peringatan pada kunci {label} (percobaan {attempt + 1}): {last}")
+                if attempt < 2:
+                    time.sleep(5)
+                    continue
+                return None, last
             except urllib.error.HTTPError as e:
                 msg = e.read().decode(); last = f"HTTP {e.code}: {msg[:160]}"
                 if e.code == 429:
