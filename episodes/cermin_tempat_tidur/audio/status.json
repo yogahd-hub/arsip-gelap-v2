@@ -1,0 +1,17 @@
+{
+ "episode": "cermin_tempat_tidur",
+ "model": "gemini-3.8-flash-tts",
+ "voice": "Algenib",
+ "scenes": {
+  "s01": "baru",
+  "s02": "baru",
+  "s03": "baru",
+  "s04": "baru",
+  "s05": "GAGAL: kuota Gemini habis (429)",
+  "s06": "baru",
+  "s07": "baru",
+  "s08": "baru",
+  "s09": "GAGAL: kuota Gemini habis (429)"
+ },
+ "selesai": false
+}
