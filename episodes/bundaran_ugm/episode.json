@@ -1,0 +1,164 @@
+{
+  "id": "bundaran_ugm",
+  "title": "Jangan Nyanyi Lagu Ini di Bundaran UGM",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "narator cerita misteri dokumenter berbahasa Indonesia, suara rendah, serak dan berat, tenang seperti bercerita di jalan sepi tengah malam, jeda menggantung di kalimat penting",
+  "vo_speed": 1.12,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {},
+  "cover_options": [
+    {
+      "title": ["JANGAN NYANYI", "LAGU INI", "DI BUNDARAN UGM"],
+      "accent": [1],
+      "kicker": "LEWAT TENGAH MALAM",
+      "background": "bundaran_malam",
+      "background_variant": "malam",
+      "photo_at": 3,
+      "text_y": 230,
+      "size": 112,
+      "circle": {"x": 790, "y": 1080, "r": 150}
+    },
+    {
+      "title": ["KENAPA LAGU INI", "DILARANG", "DI BUNDARAN UGM?"],
+      "accent": [1],
+      "background": "jalan_tikungan",
+      "background_variant": "kabut",
+      "photo_at": 3,
+      "text_y": 230,
+      "size": 104,
+      "elements": [{"kind": "prop", "ref": "stang_motor", "x": 540, "y": 1920, "scale": 1.15}],
+      "circle": {"x": 540, "y": 1060, "r": 170}
+    },
+    {
+      "title": ["LAGU APA YANG", "DILARANG DI", "BUNDARAN UGM?"],
+      "accent": [2],
+      "background": "lampu_terakhir",
+      "photo_at": 1,
+      "text_y": 230,
+      "size": 104,
+      "circle": {"x": 540, "y": 1180, "r": 130}
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Di Jogja, ada satu bundaran kampus yang sudah puluhan tahun punya aturan tak tertulis: kalau lewat tengah malam, jangan pernah menyanyikan lagu \"Gugur Bunga\".",
+      "vo_style": "membuka cerita, rendah dan pelan, memberi penekanan berat pada judul lagu di akhir",
+      "visual": "Jalan melingkar (bundaran) malam hari dari atas-depan, dikelilingi pohon rindang besar dan lampu jalan kuning redup, aspal kosong",
+      "background": "bundaran_malam",
+      "background_variant": "malam",
+      "camera": {"move": "creep", "strength": 0.45, "focus": {"x": 540, "y": 1050}},
+      "elements": [{"kind": "fx", "ref": "kabut_bawah"}],
+      "sfx": "angin",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Lokasinya tepat di Bundaran Fakultas Teknik UGM. Di siang hari, ini cuma jalan umum yang ramai mahasiswa dan pengendara menuju kawasan Pogung atau rumah sakit.",
+      "vo_style": "nada informatif, sedikit lebih ringan, lalu merendah di akhir",
+      "visual": "Bundaran yang sama: awalnya sore jingga dengan motor-motor kecil lewat, langit perlahan gelap sampai malam dan jalan kosong",
+      "background": "bundaran_malam",
+      "background_variant": "sore_ke_malam",
+      "camera": {"move": "pull_back", "strength": 0.3},
+      "elements": [],
+      "sfx": "whoosh",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Tapi catatan dan kesaksian alumni menyebut cerita larangan ini sudah hidup sejak akhir tahun delapan puluhan—tanpa ada satu pun yang tahu pasti siapa yang pertama kali memulainya.",
+      "vo_style": "seperti membaca arsip lama, datar dan misterius",
+      "visual": "Layar hitam, angka 1988 muncul tipis gaya mesin tik, lalu berganti foto lama sepia: siluet pohon tua besar di pinggir aspal",
+      "background": "arsip_1988",
+      "camera": {"move": "push_in", "strength": 0.3},
+      "elements": [],
+      "sfx": "detak",
+      "transition": "fade"
+    },
+    {
+      "id": "s04",
+      "narration": "Aturannya sederhana. Begitu lewat tengah malam, jangan menyanyikan... bahkan kalau bisa, jangan asal menyebut judul lagu itu saat melintas di sana.",
+      "vo_style": "lebih pelan, berbisik di bagian jangan menyanyikan, jeda menggantung",
+      "visual": "Close-up stang sepeda motor dari belakang pengendara, lampu depan menyorot kabut tipis di tikungan gelap",
+      "background": "jalan_tikungan",
+      "background_variant": "kabut",
+      "camera": {"move": "push_in", "strength": 0.35, "focus": {"x": 540, "y": 1000}},
+      "elements": [
+        {"kind": "prop", "ref": "stang_motor", "x": 540, "y": 1920, "scale": 1.15, "anim": "tremble", "z": 3000}
+      ],
+      "music": "redup",
+      "sfx": "rumble",
+      "transition": "cut"
+    },
+    {
+      "id": "s05",
+      "narration": "Banyak alumni dan mahasiswa lintas angkatan mengaku pernah mengalami hal janggal begitu pantangan itu dilanggar—atau sekadar dijadikan bahan candaan di atas motor.",
+      "vo_style": "bercerita, tegang tapi tertahan",
+      "visual": "Sudut pandang pengendara di atas motor: jalan menikung, batang-batang pohon tinggi gelap di kiri-kanan, bayangannya melintang di aspal",
+      "background": "jalan_tikungan",
+      "background_variant": "pov",
+      "camera": {"move": "creep", "strength": 0.5, "focus": {"x": 540, "y": 1000}},
+      "elements": [
+        {"kind": "prop", "ref": "stang_motor", "x": 540, "y": 2040, "scale": 1.3, "anim": "tremble", "z": 3000}
+      ],
+      "sfx": "angin",
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Mulai dari ban motor yang mendadak terasa sangat berat, aroma wangi tajam di tengah udara lembap, sampai perasaan berputar-putar melewati bundaran yang sama padahal jalan hanya satu arah.",
+      "vo_style": "semakin cepat dan menekan, napas tertahan",
+      "visual": "Roda/ban motor besar berhenti di aspal gelap, cahaya lampu sorot berkedip, asap wangi tipis melayang",
+      "background": "aspal_malam",
+      "camera": {"move": "snap_zoom", "strength": 0.5, "at": "berputar-putar", "focus": {"x": 540, "y": 1100}},
+      "elements": [
+        {"kind": "prop", "ref": "roda_motor", "x": 540, "y": 1440, "scale": 1, "enter": "slide_right", "at": "ban"},
+        {"kind": "fx", "ref": "asap", "x": 760, "y": 900}
+      ],
+      "sfx": "hit+rumble",
+      "sfx_at": "ban",
+      "transition": "flash"
+    },
+    {
+      "id": "s07",
+      "narration": "Secara logis, kondisi jalan yang gelap, rindang, dan agak menurun memang rawan membuat pengendara kehilangan fokus—apalagi jika sudah lebih dulu diliputi rasa takut.",
+      "vo_style": "tenang dan rasional, seperti menjelaskan",
+      "visual": "Wide shot statis aspal kosong bundaran, bayangan dahan pohon bergoyang pelan di bawah lampu jalan",
+      "background": "bundaran_malam",
+      "background_variant": "kosong",
+      "camera": {"move": "static"},
+      "elements": [],
+      "sfx": "jangkrik",
+      "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Tapi ada satu hal yang membuat cerita ini terus bertahan hampir empat dekade: kawasan Bulaksumur tempat kampus ini berdiri dulu adalah area hutan dan basis pejuang.",
+      "vo_style": "merendah dan berat, penekanan pada hutan dan basis pejuang",
+      "visual": "Peta kuno sepia gelap, wilayah Bulaksumur ditandai garis batas putus-putus dan lingkaran, gambar pohon-pohon hutan di peta",
+      "background": "peta_bulaksumur",
+      "camera": {"move": "push_in", "strength": 0.45, "focus": {"x": 560, "y": 980}},
+      "elements": [],
+      "music": "redup",
+      "sfx": "bisikan",
+      "sfx_at": "Bulaksumur",
+      "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "Jadi kalau suatu malam kamu melintas di Bundaran Teknik UGM dan suasana mendadak terasa dingin... jangan coba-coba membuktikan apakah lagu itu benar-benar memanggil seseorang dari masa lalu.",
+      "vo_style": "penutup, berbisik berat, sangat pelan di akhir",
+      "visual": "Layar hampir hitam, satu lampu jalan kuning kecil jauh di tengah, lalu padam total",
+      "background": "lampu_terakhir",
+      "camera": {"move": "push_in", "strength": 0.25, "focus": {"x": 540, "y": 1180}},
+      "elements": [],
+      "music": "hening",
+      "sfx": "angin",
+      "vo_fx": "bisik",
+      "transition": "fade"
+    }
+  ]
+}
