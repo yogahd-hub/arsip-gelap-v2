@@ -1,0 +1,129 @@
+{
+  "id": "darmo_uji",
+  "title": "Kenapa Rumah Mewah di Darmo Ini Dibiarkan Terbengkalai Puluhan Tahun?",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "narator cerita misteri dokumenter berbahasa Indonesia, suara rendah, serak dan berat, tenang seperti bercerita di depan rumah kosong tengah malam, jeda menggantung di kalimat penting",
+  "vo_speed": 1.15,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {},
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Di salah satu kawasan elite Kota Surabaya, berdiri satu rumah mewah bertingkat yang sudah dibiarkan kosong dan terbengkalai selama puluhan tahun.",
+      "vo_style": "membuka cerita, rendah dan pelan",
+      "visual": "Wide shot rumah besar dua lantai terbengkalai malam hari, pagar besi berkarat di depan, pohon rimbun menutupi sebagian fasad, lampu jalan oranye",
+      "background": "rumah_darmo",
+      "background_variant": "malam",
+      "camera": {"move": "creep", "strength": 0.45, "focus": {"x": 540, "y": 900}},
+      "elements": [{"kind": "fx", "ref": "kabut_bawah"}],
+      "sfx": "rumble",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Warga mengenalnya sebagai Rumah Hantu Darmo. Bangunan tua di Jalan Puncak Permai Utara ini dulunya adalah hunian megah milik keluarga kaya sebelum mendadak ditinggalkan begitu saja.",
+      "vo_style": "seperti membaca arsip, datar dan berat",
+      "visual": "Close-up pilar beton retak berlumut dan jendela lantai dua tanpa kaca, tulisan arsip tipis RUMAH DARMO — SURABAYA muncul gaya mesin tik",
+      "background": "pilar_arsip",
+      "camera": {"move": "pan_up", "strength": 0.35},
+      "elements": [],
+      "sfx": "detak+rumble",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Di tengah deretan perumahan modern yang terang benderang, bangunan ini jadi satu-satunya titik gelap yang bahkan di siang hari terasa lembap dan sunyi.",
+      "vo_style": "bercerita, sedikit mengalir lalu merendah di akhir",
+      "visual": "Jalan perumahan rapi dan terang dengan rumah modern di kiri-kanan, di ujung jalan satu gerbang rumah gelap penuh ilalang, cahaya meredup ke arah gerbang",
+      "background": "rumah_darmo",
+      "background_variant": "jalan",
+      "camera": {"move": "push_in", "strength": 0.5, "focus": {"x": 540, "y": 980}},
+      "elements": [],
+      "sfx": "whoosh",
+      "music": "redup",
+      "transition": "flash"
+    },
+    {
+      "id": "s04",
+      "narration": "Urban legend yang beredar dari mulut ke mulut menyebut penghuninya dulu hilang secara misterius—sebelum rumah itu dibiarkan membusuk tanpa pernah benar-benar dibongkar.",
+      "vo_style": "lambat dan berat, jeda sebelum hilang secara misterius",
+      "visual": "Push-in menembus celah pagar besi berkarat ke arah pintu utama kayu lapuk yang setengah terbuka, gelap pekat di dalam",
+      "background": "pagar_pintu",
+      "camera": {"move": "push_in", "strength": 0.7, "focus": {"x": 540, "y": 960}},
+      "elements": [],
+      "sfx": "stinger",
+      "sfx_at": "hilang",
+      "music": "hening",
+      "transition": "cut"
+    },
+    {
+      "id": "s05",
+      "narration": "Banyak warga dan pengendara yang melintas lewat tengah malam mengaku sering mendengar suara langkah kaki atau seperti ada bayangan bergerak dari balik jendela lantai dua.",
+      "vo_style": "tegang tertahan, berbisik di bagian bayangan bergerak",
+      "vo_fx": "bisik",
+      "visual": "POV dari seberang jalan menatap ke atas jendela gelap lantai dua yang berkedip pantulan lampu jalan, siluet perempuan berambut panjang melintas di balik jendela",
+      "background": "rumah_darmo",
+      "background_variant": "jendela",
+      "camera": {"move": "snap_zoom", "strength": 0.5, "at": "bayangan", "focus": {"x": 560, "y": 760}},
+      "elements": [
+        {"kind": "prop", "ref": "bayangan_jendela", "x": 560, "y": 940, "scale": 1, "enter": "fade", "at": "bayangan"}
+      ],
+      "sfx": "detak",
+      "sfx_at": "langkah",
+      "music": "hening",
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Beberapa orang yang pernah nekat masuk ke halaman dalam juga menceritakan hawa panas berubah mendadak menjadi dingin, disertai bau tanah basah dan suara pintu berderit sendiri.",
+      "vo_style": "pelan lalu makin dingin, menekan di pintu berderit",
+      "visual": "Lorong dalam rumah gelap dengan lantai penuh puing dan ubin pecah, di ujung lorong pintu kayu tua berayun sedikit tanpa angin",
+      "background": "lorong_puing",
+      "camera": {"move": "dutch", "strength": 0.5, "focus": {"x": 540, "y": 900}},
+      "elements": [{"kind": "fx", "ref": "debu"}],
+      "sfx": "derit+hit",
+      "sfx_at": "berderit",
+      "transition": "flash"
+    },
+    {
+      "id": "s07",
+      "narration": "Secara faktual, tidak pernah ada bukti resmi yang mengonfirmasi cerita tragis di balik keluarga pemiliknya—dan status sengketa lahan sering disebut sebagai alasan mengapa bangunan itu tak kunjung disentuh.",
+      "vo_style": "tenang dan rasional, seperti menjelaskan",
+      "visual": "Wide shot statis sisi luar bangunan penuh coretan dinding dan tanaman rambat di bawah cahaya lampu jalan oranye",
+      "background": "rumah_darmo",
+      "background_variant": "samping",
+      "camera": {"move": "static"},
+      "elements": [],
+      "sfx": "jangkrik",
+      "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Tapi tetap saja, tidak ada satu pun tetangga yang berani membuka pagar atau masuk ke halaman belakangnya begitu matahari mulai tenggelam.",
+      "vo_style": "merendah dan berat",
+      "visual": "Shot simetris lurus ke lorong samping rumah yang gelap gulita di antara dua dinding tinggi, tanpa lampu",
+      "background": "lorong_samping",
+      "camera": {"move": "creep", "strength": 0.6, "focus": {"x": 540, "y": 950}},
+      "elements": [],
+      "sfx": "rumble",
+      "music": "redup",
+      "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "Jadi kalau suatu malam kamu melintas di kawasan Darmo dan melihat satu rumah megah yang paling gelap di antara tetangganya... cukup lewat saja. Tidak semua bangunan kosong benar-benar sedang tidak berpenghuni.",
+      "vo_style": "penutup, berbisik berat, sangat pelan di akhir",
+      "vo_fx": "bisik",
+      "visual": "Layar hampir hitam, satu kotak jendela lantai dua yang gelap samar, lalu padam total",
+      "background": "jendela_terakhir",
+      "camera": {"move": "push_in", "strength": 0.25, "focus": {"x": 540, "y": 900}},
+      "elements": [],
+      "sfx": "angin",
+      "music": "hening",
+      "transition": "fade"
+    }
+  ]
+}
