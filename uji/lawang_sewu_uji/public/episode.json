@@ -1,0 +1,527 @@
+{
+  "id": "lawang_sewu_uji",
+  "title": "Kenapa Ruang Bawah Tanah Lawang Sewu Selalu Dingin & Dilarang Masuk?",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "narator cerita misteri dokumenter berbahasa Indonesia, suara rendah, serak dan berat, tenang seperti bercerita di lorong bawah tanah tengah malam, jeda menggantung di kalimat penting",
+  "vo_speed": 1.15,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {
+    "kunti": {
+      "desc": "kuntilanak: gaun putih panjang kusam, rambut hitam sangat panjang menutup sebagian wajah, wajah pucat kehijauan, mata merah, kuku hitam panjang"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Di tengah Kota Semarang, berdiri bangunan kolonial dengan ratusan pintu yang menyimpan satu ruang bawah tanah terlarang.",
+      "vo_style": "membuka cerita, rendah dan pelan",
+      "visual": "Fasad Lawang Sewu malam disorot biru; deretan lengkungan pintu dari bawah; teralis berkarat menutup tangga turun",
+      "background": "lawang_luar",
+      "background_variant": "fasad",
+      "camera": {
+        "move": "creep",
+        "strength": 0.45
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "lawang_luar",
+          "background_variant": "fasad",
+          "camera": {
+            "move": "creep",
+            "strength": 0.45,
+            "focus": {
+              "x": 540,
+              "y": 900
+            }
+          },
+          "elements": [
+            {
+              "kind": "fx",
+              "ref": "kabut_bawah"
+            }
+          ],
+          "visual": "WIDE fasad megah gelap, sorot biru dari bawah"
+        },
+        {
+          "at": "ratusan",
+          "background": "lawang_luar",
+          "background_variant": "lengkung_bawah",
+          "camera": {
+            "move": "pan_up",
+            "strength": 0.4
+          },
+          "visual": "DARI BAWAH deretan lengkungan pintu simetris"
+        },
+        {
+          "at": "bawah",
+          "background": "ruang_bawah",
+          "background_variant": "teralis_tangga",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.5,
+            "focus": {
+              "x": 540,
+              "y": 1000
+            }
+          },
+          "visual": "CLOSE-UP teralis berkarat menutup tangga turun"
+        }
+      ],
+      "sfx": "rumble",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Bangunan yang dikenal sebagai Lawang Sewu ini dibangun pada tahun 1904 sebagai kantor perusahaan kereta api Hindia Belanda.",
+      "vo_style": "seperti membaca arsip, datar dan berat",
+      "visual": "Dinding bata berlumut dengan pelat 1904; lorong lantai dua panjang kosong dari atas",
+      "background": "lawang_dalam",
+      "background_variant": "bata_1904",
+      "camera": {
+        "move": "pan_down",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "lawang_dalam",
+          "background_variant": "bata_1904",
+          "camera": {
+            "move": "pan_down",
+            "strength": 0.3
+          },
+          "visual": "MEDIUM bata berlumut + pelat 1904"
+        },
+        {
+          "at": "kantor",
+          "background": "lawang_dalam",
+          "background_variant": "lorong_atas",
+          "camera": {
+            "move": "pull_back",
+            "strength": 0.35
+          },
+          "visual": "DARI ATAS lorong lantai dua kosong"
+        }
+      ],
+      "sfx": "detak+rumble",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Di balik kemegahan lorong atasnya, bagian yang paling sering membuat pengunjung merinding justru adalah ruang penampungan air di bawah tanah.",
+      "vo_style": "bercerita, mengalir lalu merendah di akhir",
+      "visual": "Lorong lantai dasar dengan kaca patri; POV menuruni tangga lembap ke genangan; permukaan air gelap memantulkan langit-langit",
+      "background": "lawang_dalam",
+      "background_variant": "lorong_dasar",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.4
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "lawang_dalam",
+          "background_variant": "lorong_dasar",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4,
+            "focus": {
+              "x": 540,
+              "y": 850
+            }
+          },
+          "visual": "WIDE lorong dasar, kaca patri di ujung"
+        },
+        {
+          "at": "merinding",
+          "background": "ruang_bawah",
+          "background_variant": "tangga_turun",
+          "camera": {
+            "move": "creep",
+            "strength": 0.7,
+            "focus": {
+              "x": 540,
+              "y": 1100
+            }
+          },
+          "visual": "POV menuruni tangga beton lembap ke genangan"
+        },
+        {
+          "at": "penampungan",
+          "background": "ruang_bawah",
+          "background_variant": "air",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "EXTREME CLOSE-UP air gelap memantulkan langit-langit"
+        }
+      ],
+      "sfx": "ting",
+      "sfx_at": "penampungan",
+      "music": "redup",
+      "transition": "flash"
+    },
+    {
+      "id": "s04",
+      "narration": "Urban legend yang bertahan puluhan tahun menyebut ruangan bawah tanah itu terasa pengap, dingin, dan tidak pernah benar-benar sunyi meski sedang kosong.",
+      "vo_style": "lambat dan berat, menggantung di akhir",
+      "visual": "Dari balik celah pintu besi: pilar berlumut; lampu kuning redup berkedip di atas genangan; embun di dinding batu retak",
+      "background": "ruang_bawah",
+      "background_variant": "celah_pintu",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.4
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "ruang_bawah",
+          "background_variant": "celah_pintu",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.45,
+            "focus": {
+              "x": 540,
+              "y": 950
+            }
+          },
+          "visual": "DARI BALIK celah pintu besi: pilar berlumut"
+        },
+        {
+          "at": "pengap",
+          "background": "ruang_bawah",
+          "background_variant": "lampu",
+          "camera": {
+            "move": "dutch",
+            "strength": 0.4
+          },
+          "visual": "MEDIUM lampu kuning redup berkedip di atas genangan"
+        },
+        {
+          "at": "sunyi",
+          "background": "ruang_bawah",
+          "background_variant": "embun",
+          "camera": {
+            "move": "creep",
+            "strength": 0.5
+          },
+          "visual": "CLOSE-UP embun di dinding batu retak"
+        }
+      ],
+      "sfx": "rumble",
+      "music": "hening",
+      "transition": "cut"
+    },
+    {
+      "id": "s05",
+      "narration": "Banyak penjaga dan pengunjung malam mengaku sering mendengar suara langkah kaki berat atau tangisan perempuan lirih dari ujung lorong yang gelap.",
+      "vo_style": "tegang tertahan, berbisik di bagian tangisan perempuan",
+      "vo_fx": "bisik",
+      "visual": "Lorong bawah tanah simetris kosong; riak air bergetar; kuntilanak setengah badan dari balik pilar menghadap dinding",
+      "background": "ruang_bawah",
+      "background_variant": "lorong",
+      "camera": {
+        "move": "creep",
+        "strength": 0.5
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "ruang_bawah",
+          "background_variant": "lorong",
+          "camera": {
+            "move": "creep",
+            "strength": 0.55,
+            "focus": {
+              "x": 540,
+              "y": 950
+            }
+          },
+          "visual": "WIDE lorong bawah tanah simetris kosong"
+        },
+        {
+          "at": "langkah",
+          "background": "ruang_bawah",
+          "background_variant": "riak",
+          "camera": {
+            "move": "shake",
+            "strength": 0.25
+          },
+          "visual": "EXTREME CLOSE-UP riak air bergetar"
+        },
+        {
+          "at": "tangisan",
+          "background": "ruang_bawah",
+          "background_variant": "pilar",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4,
+            "focus": {
+              "x": 640,
+              "y": 900
+            }
+          },
+          "elements": [
+            {
+              "kind": "character",
+              "ref": "kunti",
+              "x": 650,
+              "y": 1460,
+              "scale": 0.9,
+              "pose": "belakang",
+              "anim": "float",
+              "z": 10
+            },
+            {
+              "kind": "prop",
+              "ref": "pilar_depan",
+              "x": 330,
+              "y": 1920,
+              "z": 50
+            }
+          ],
+          "visual": "DARI BALIK pilar: kuntilanak menghadap dinding"
+        }
+      ],
+      "sfx": "detak+bisikan",
+      "sfx_at": "langkah",
+      "music": "hening",
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Beberapa saksi bahkan pernah melihat sosok kuntilanak atau perempuan Belanda bermata merah melayang pelan di dekat jendela tinggi lantai atas.",
+      "vo_style": "pelan lalu makin dingin",
+      "visual": "Jendela lengkung tinggi dari bawah; kuntilanak bermata merah di balik kaca jendela; close-up wajah pucat mata merah",
+      "background": "lawang_luar",
+      "background_variant": "jendela_bawah",
+      "camera": {
+        "move": "pan_up",
+        "strength": 0.4
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "lawang_luar",
+          "background_variant": "jendela_bawah",
+          "camera": {
+            "move": "pan_up",
+            "strength": 0.4
+          },
+          "visual": "DARI BAWAH jendela lengkung tinggi gelap"
+        },
+        {
+          "at": "kuntilanak",
+          "background": "lawang_luar",
+          "background_variant": "jendela_kaca",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35,
+            "focus": {
+              "x": 540,
+              "y": 900
+            }
+          },
+          "elements": [
+            {
+              "kind": "character",
+              "ref": "kunti",
+              "x": 540,
+              "y": 1400,
+              "scale": 0.82,
+              "pose": "melayang",
+              "z": 10
+            },
+            {
+              "kind": "prop",
+              "ref": "kaca_jendela",
+              "x": 540,
+              "y": 1920,
+              "z": 50
+            }
+          ],
+          "visual": "MEDIUM kuntilanak di balik kaca jendela lantai dua"
+        },
+        {
+          "at": "melayang",
+          "background": "ruang_bawah",
+          "background_variant": "gelap",
+          "camera": {
+            "move": "snap_zoom",
+            "strength": 0.4,
+            "at": "jendela",
+            "focus": {
+              "x": 540,
+              "y": 800
+            }
+          },
+          "elements": [
+            {
+              "kind": "character",
+              "ref": "kunti",
+              "x": 540,
+              "y": 1450,
+              "scale": 1.0,
+              "pose": "wajah",
+              "anim": "tremble"
+            }
+          ],
+          "transition": "flash",
+          "visual": "CLOSE-UP wajah pucat, mata merah menyala"
+        }
+      ],
+      "sfx": "derit+hit",
+      "sfx_at": "kuntilanak",
+      "transition": "fade"
+    },
+    {
+      "id": "s07",
+      "narration": "Secara sejarah, pengelola telah meluruskan bahwa ruang bawah tanah tersebut aslinya adalah sistem drainase dan pendingin alami bangunan, bukan penjara penyiksaan.",
+      "vo_style": "tenang dan rasional, seperti menjelaskan",
+      "visual": "Ruang drainase diterangi lampu kerja redup; pipa besi tua dan ventilasi di sudut dinding bata",
+      "background": "ruang_bawah",
+      "background_variant": "drainase",
+      "camera": {
+        "move": "static"
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "ruang_bawah",
+          "background_variant": "drainase",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "WIDE ruang drainase, lampu kerja redup"
+        },
+        {
+          "at": "pendingin",
+          "background": "ruang_bawah",
+          "background_variant": "pipa",
+          "camera": {
+            "move": "pan_right",
+            "strength": 0.3
+          },
+          "visual": "MEDIUM pipa besi tua + ventilasi persegi"
+        }
+      ],
+      "sfx": "ting",
+      "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Meski fakta resminya sudah jelas, tetap saja setiap kali pintu besi bawah tanah ditutup saat sore hari, suasana di dalamnya kembali terasa seperti ada yang menunggu.",
+      "vo_style": "merendah dan berat, berbisik di ada yang menunggu",
+      "visual": "Dari atas bayangan pintu besi memotong tangga; gembok berkarat di rantai; POV celah teralis, mata merah di ujung ruang gelap",
+      "background": "ruang_bawah",
+      "background_variant": "bayang_pintu",
+      "camera": {
+        "move": "creep",
+        "strength": 0.4
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "ruang_bawah",
+          "background_variant": "bayang_pintu",
+          "camera": {
+            "move": "creep",
+            "strength": 0.4
+          },
+          "visual": "DARI ATAS bayangan pintu besi di tangga"
+        },
+        {
+          "at": "ditutup",
+          "background": "ruang_bawah",
+          "background_variant": "gembok",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35,
+            "focus": {
+              "x": 540,
+              "y": 900
+            }
+          },
+          "visual": "CLOSE-UP gembok besar di rantai berkarat"
+        },
+        {
+          "at": "kembali",
+          "background": "ruang_bawah",
+          "background_variant": "celah_mata",
+          "camera": {
+            "move": "snap_zoom",
+            "strength": 0.5,
+            "at": "menunggu",
+            "focus": {
+              "x": 540,
+              "y": 880
+            }
+          },
+          "visual": "POV celah teralis, mata merah di ujung gelap"
+        }
+      ],
+      "sfx": "rumble+stinger",
+      "sfx_at": "menunggu",
+      "music": "redup",
+      "transition": "cut"
+    },
+    {
+      "id": "s09",
+      "narration": "Kalau suatu saat kamu berkunjung ke Lawang Sewu dan merasa udara di dekat tangga bawah mendadak berubah dingin... jangan coba-coba menoleh ke belakang sebelum sampai di luar.",
+      "vo_style": "penutup, berbisik berat, sangat pelan di akhir",
+      "vo_fx": "bisik",
+      "visual": "Tangga keluar menuju cahaya biru; jejak kaki basah muncul di anak tangga teratas; pintu besi tertutup, rantai bergoyang",
+      "background": "lawang_luar",
+      "background_variant": "tangga_keluar",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "lawang_luar",
+          "background_variant": "tangga_keluar",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3,
+            "focus": {
+              "x": 540,
+              "y": 800
+            }
+          },
+          "visual": "MEDIUM tangga keluar menuju cahaya biru"
+        },
+        {
+          "at": "dingin",
+          "background": "ruang_bawah",
+          "background_variant": "jejak",
+          "camera": {
+            "move": "creep",
+            "strength": 0.5
+          },
+          "visual": "EXTREME CLOSE-UP jejak kaki basah muncul di anak tangga"
+        },
+        {
+          "at": "menoleh",
+          "background": "ruang_bawah",
+          "background_variant": "pintu_tutup",
+          "camera": {
+            "move": "shake",
+            "strength": 0.4
+          },
+          "transition": "flash",
+          "visual": "WIDE pintu besi tertutup, rantai bergoyang"
+        }
+      ],
+      "sfx": "hit",
+      "sfx_at": "menoleh",
+      "music": "hening",
+      "transition": "fade"
+    }
+  ]
+}
