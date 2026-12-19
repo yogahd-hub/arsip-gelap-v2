@@ -1,7 +1,8 @@
 name: Uji render paralel
 
-# Hanya untuk branch uji. Video dipecah ke beberapa mesin, tiap mesin merender potongan frame-nya,
-# audio dirender sekali utuh, lalu semuanya digabung dan diunggah ke Releases bersama laporan cek sambungan.
+# Hanya untuk branch uji. Video dipecah ke beberapa mesin; tiap mesin merender potongan frame-nya
+# lengkap dengan audio PCM (tanpa kompresi), lalu potongan disambung, audio dikompres sekali,
+# dan hasilnya diunggah ke Releases bersama laporan cek sambungan & waktu.
 on:
   push:
     branches: [uji-render-paralel]
@@ -10,14 +11,15 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: render-paralel
   cancel-in-progress: false
 
 env:
-  PROJ: uji/uji_kunti
-  PARTS: "6"
+  PROJ: uji/darmo_uji
+  PARTS: "19"
 
 jobs:
   rencana:
@@ -60,22 +62,24 @@ jobs:
       - name: Pasang
         working-directory: ${{ env.PROJ }}
         run: npm ci --no-audit --no-fund --loglevel=error
-      - name: Render frame ${{ matrix.a }}-${{ matrix.b }}
+      - name: Render frame ${{ matrix.a }}-${{ matrix.b }} (video + audio PCM)
         working-directory: ${{ env.PROJ }}
         run: |
           S=$(date +%s)
-          npx remotion render Episode out/part_${{ matrix.i }}.mp4 --frames=${{ matrix.a }}-${{ matrix.b }} --muted --log=error
-          echo "potong ${{ matrix.i }} (frame ${{ matrix.a }}-${{ matrix.b }}): $(( $(date +%s) - S )) detik render" > out/waktu_${{ matrix.i }}.txt
+          npx remotion render Episode out/part_${{ matrix.i }}.mkv --frames=${{ matrix.a }}-${{ matrix.b }} \
+            --codec=h264-mkv --audio-codec=pcm-16 --concurrency=2 --log=error
+          printf "potong %02d (frame %s-%s): %s detik render\n" ${{ matrix.i }} ${{ matrix.a }} ${{ matrix.b }} $(( $(date +%s) - S )) > out/waktu_${{ matrix.i }}.txt
           cat out/waktu_${{ matrix.i }}.txt
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.i }}
           path: |
-            ${{ env.PROJ }}/out/part_${{ matrix.i }}.mp4
+            ${{ env.PROJ }}/out/part_${{ matrix.i }}.mkv
             ${{ env.PROJ }}/out/waktu_${{ matrix.i }}.txt
           retention-days: 3
 
-  audio:
+  acuan:
+    # berjalan bersamaan dengan potong: render ulang frame di titik sambungan sebagai pembanding
     needs: rencana
     runs-on: ubuntu-latest
     steps:
@@ -88,15 +92,15 @@ jobs:
       - working-directory: ${{ env.PROJ }}
         run: |
           npm ci --no-audit --no-fund --loglevel=error
-          npx remotion render Episode out/audio.wav --codec=wav --log=error
+          node tools/seam.mjs out/acuan "${{ needs.rencana.outputs.seams }}"
       - uses: actions/upload-artifact@v4
         with:
-          name: audio
-          path: ${{ env.PROJ }}/out/audio.wav
+          name: acuan
+          path: ${{ env.PROJ }}/out/acuan/
           retention-days: 3
 
   gabung:
-    needs: [rencana, potong, audio]
+    needs: [rencana, potong, acuan]
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
@@ -104,34 +108,31 @@ jobs:
       SEAMS: ${{ needs.rencana.outputs.seams }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: ${{ env.PROJ }}/package-lock.json
       - uses: actions/download-artifact@v4
         with:
+          pattern: part-*
           path: hasil
           merge-multiple: true
-      - name: Gabung potongan + audio
+      - uses: actions/download-artifact@v4
+        with:
+          name: acuan
+          path: acuan
+      - name: Sambung potongan, kompres audio sekali
         run: |
           command -v ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null; }
-          ls hasil
           : > list.txt
-          for f in $(ls hasil/part_*.mp4 | sort -V); do echo "file '$PWD/$f'" >> list.txt; done
-          ffmpeg -v error -f concat -safe 0 -i list.txt -i hasil/audio.wav \
-            -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -movflags +faststart -shortest "$ID.mp4"
-          ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames:format=duration -of compact "$ID.mp4"
-      - name: Cek sambungan (render ulang frame sambungan, bandingkan)
-        working-directory: ${{ env.PROJ }}
+          for f in $(ls hasil/part_*.mkv | sort -V); do echo "file '$PWD/$f'" >> list.txt; done
+          ffmpeg -v error -f concat -safe 0 -i list.txt -map 0:v -map 0:a -c:v copy -c:a aac -b:a 320k -movflags +faststart "$ID.mp4"
+          ffprobe -v error -show_entries stream=codec_name,width,height:format=duration -of compact "$ID.mp4"
+      - name: Laporan
         run: |
-          npm ci --no-audit --no-fund --loglevel=error
-          node tools/seam.mjs ../../acuan "$SEAMS"
-          cd ../..
+          set +e
+          TOTAL=$(python3 -c "import json;print(json.load(open('$PROJ/public/timeline.json'))['total_frames'])")
           {
             echo "LAPORAN UJI RENDER PARALEL"
-            echo "Video: $ID.mp4"
-            echo "Jumlah frame video: $(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$ID.mp4") (seharusnya $(python3 -c "import json;print(json.load(open('$PROJ/public/timeline.json'))['total_frames'])"))"
+            echo "Video: $ID.mp4 · ${{ env.PARTS }} potongan"
+            echo "Jumlah frame video: $(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$ID.mp4" | tr -d ,) (seharusnya $TOTAL)"
+            echo "Durasi video: $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$ID.mp4") detik (seharusnya $(python3 -c "print(round($TOTAL/30,3))"))"
             echo
             echo "Kemiripan frame video dengan render acuan (PSNR, makin tinggi makin sama)."
             echo "Frame tengah potongan (bukan sambungan) = pembanding: kalau angka frame sambungan setara, sambungannya bersih."
@@ -142,10 +143,11 @@ jobs:
             done
             echo
             echo "Waktu render tiap potongan:"
-            cat hasil/waktu_*.txt | sed 's/^/  /'
+            cat hasil/waktu_*.txt | sort | sed 's/^/  /'
             START=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq .run_started_at)
+            NOW=$(date +%s); SEC=$(( NOW - $(date -d "$START" +%s) ))
             echo
-            echo "Total dari mulai sampai gabung selesai: $(( ( $(date +%s) - $(date -d "$START" +%s) ) / 60 )) menit"
+            echo "Total dari mulai sampai video jadi: $(( SEC / 60 )) menit $(( SEC % 60 )) detik"
           } | tee laporan.txt
       - name: Unggah ke Releases
         run: |
