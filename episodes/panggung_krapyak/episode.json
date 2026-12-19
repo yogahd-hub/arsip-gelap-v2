@@ -1,0 +1,160 @@
+{
+  "id": "panggung_krapyak",
+  "title": "Kenapa Panggung Krapyak Selalu Dingin di Malam Hari?",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "narator cerita misteri dokumenter berbahasa Indonesia, suara rendah, serak dan berat, tenang seperti bercerita di jalan sepi tengah malam, jeda menggantung di kalimat penting",
+  "vo_speed": 1.15,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {},
+  "cover_options": [
+    {
+      "title": ["KENAPA PANGGUNG", "KRAPYAK SELALU", "DINGIN DI", "MALAM HARI?"],
+      "accent": [2, 3],
+      "background": "krapyak_malam",
+      "background_variant": "bawah",
+      "photo_at": 3,
+      "text_y": 200,
+      "size": 104,
+      "circle": {"x": 540, "y": 1010, "r": 120}
+    },
+    {
+      "title": ["ADA YANG", "MENATAP DARI", "JENDELA INI?"],
+      "accent": [2],
+      "background": "jendela_teralis",
+      "photo_at": 3,
+      "text_y": 200,
+      "size": 110,
+      "circle": {"x": 540, "y": 1050, "r": 230}
+    },
+    {
+      "title": ["SIAPA YANG", "MENGAMATI DARI", "KANDANG MENJANGAN?"],
+      "accent": [2],
+      "background": "krapyak_malam",
+      "background_variant": "simetris",
+      "photo_at": 3,
+      "text_y": 200,
+      "size": 96,
+      "circle": {"x": 540, "y": 1000, "r": 110}
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Di tengah pemukiman padat selatan Jogja, berdiri satu bangunan batu bata kuno yang pintu-pintunya selalu dikunci rapat—bahkan di siang hari bolong.",
+      "vo_style": "membuka cerita, rendah dan pelan",
+      "visual": "Bangunan bata kuno persegi dua lantai (Panggung Krapyak) malam hari dari sudut bawah, tampak tinggi, pintu lengkung tertutup teralis, disorot lampu jalan, rumah warga di kiri-kanan",
+      "background": "krapyak_malam",
+      "background_variant": "bawah",
+      "camera": {"move": "creep", "strength": 0.45, "focus": {"x": 540, "y": 1000}},
+      "elements": [{"kind": "fx", "ref": "kabut_bawah"}],
+      "sfx": "angin",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Warga lokal lebih mengenalnya sebagai Kandang Menjangan. Secara resmi, bangunan ini dibangun sekitar tahun seribu tujuh ratus enam puluh pada masa Sultan Hamengkubuwono Pertama.",
+      "vo_style": "seperti membaca arsip, datar dan berat",
+      "visual": "Dinding bata tua dari dekat dengan lengkungan pintu besar, tulisan arsip tipis PANGGUNG KRAPYAK — 1760",
+      "background": "bata_arsip",
+      "camera": {"move": "pan_up", "strength": 0.35},
+      "elements": [],
+      "sfx": "whoosh+detak",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Dulu, tempat ini bukan berada di pinggir jalan raya. Ini adalah panggung pemantauan di tengah hutan lebat tempat berburu rusa—dan bagian dari sumbu filosofis yang menghubungkan Laut Selatan hingga Gunung Merapi.",
+      "vo_style": "bercerita, sedikit lebih mengalir",
+      "visual": "Peta gelap sepia: garis lurus vertikal dari Laut Selatan di bawah, Krapyak di tengah hutan, Keraton, Tugu, sampai Gunung Merapi di atas; rusa kecil di hutan",
+      "background": "peta_sumbu",
+      "camera": {"move": "pan_up", "strength": 0.4},
+      "elements": [
+        {"kind": "prop", "ref": "rusa", "x": 330, "y": 1330, "scale": 0.9, "enter": "fade", "at": "rusa"}
+      ],
+      "sfx": "angin",
+      "transition": "fade"
+    },
+    {
+      "id": "s04",
+      "narration": "Hutan itu sekarang sudah hilang, berganti menjadi jalanan aspal, lampu lalu lintas, dan rumah warga. Tapi anehnya... hawa dingin di sekitar bangunan ini seolah tidak pernah ikut berubah.",
+      "vo_style": "datar lalu merendah dan berbisik di bagian hawa dingin",
+      "visual": "Jalan raya sepi malam dengan lampu lalu lintas kuning berkedip dan rumah warga, lalu berganti ke pintu lengkung bangunan yang dikunci teralis besi hitam",
+      "background": "jalan_krapyak",
+      "background_variant": "ke_teralis",
+      "camera": {"move": "push_in", "strength": 0.35, "focus": {"x": 540, "y": 1000}},
+      "elements": [],
+      "music": "redup",
+      "sfx": "angin",
+      "sfx_at": "dingin",
+      "transition": "cut"
+    },
+    {
+      "id": "s05",
+      "narration": "Banyak pengendara yang melintas lewat tengah malam mengaku suasana mendadak hening begitu melewati tikungan Panggung Krapyak—seperti ada sesuatu yang sedang mengamati dari jendela-jendela tingginya.",
+      "vo_style": "tegang tertahan, pelan di akhir",
+      "visual": "Sudut pandang pengendara motor (stang terlihat di bawah) melewati dinding luar bangunan bata, mendongak ke jendela lantai atas yang gelap gulita",
+      "background": "krapyak_malam",
+      "background_variant": "pov",
+      "camera": {"move": "creep", "strength": 0.5, "focus": {"x": 540, "y": 800}},
+      "elements": [
+        {"kind": "prop", "ref": "stang_motor", "x": 540, "y": 1760, "scale": 1.2, "anim": "tremble", "z": 3000}
+      ],
+      "sfx": "rumble+angin",
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Cerita yang paling sering berulang dari mulut ke mulut adalah penampakan sosok di balik teralis atas, hingga suara langkah kaki berat yang terdengar menggema dari ruangan tengah yang kosong.",
+      "vo_style": "berbisik berat, makin pelan dan menekan",
+      "visual": "Close-up jendela berteralis besi yang gelap, kamera mendekat ke ruangan gelap di dalam; samar sosok bayangan di balik teralis",
+      "background": "jendela_teralis",
+      "background_variant": "sosok",
+      "camera": {"move": "push_in", "strength": 0.7, "focus": {"x": 540, "y": 1050}},
+      "elements": [],
+      "music": "redup",
+      "sfx": "hit+detak",
+      "sfx_at": "langkah",
+      "transition": "flash"
+    },
+    {
+      "id": "s07",
+      "narration": "Secara logis, ruang batu setebal itu memang akan menyimpan hawa lembap, gelap, dan memantulkan suara sekecil apa pun dari luar jalan.",
+      "vo_style": "tenang dan rasional, seperti menjelaskan",
+      "visual": "Dalam ruang batu: dinding lembap berlumut tipis, lengkungan atap tua, lewat lengkung pintu terlihat aspal kosong dengan bayangan tiang lampu",
+      "background": "ruang_batu",
+      "camera": {"move": "pan_right", "strength": 0.35},
+      "elements": [],
+      "sfx": "rumble",
+      "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Tapi ada satu hal yang membuat warga sekitar tetap memilih menjaga jarak saat malam turun: bangunan ini dibangun tepat di jalur yang dipercaya sebagai gerbang awal sebelum memasuki pusat Kota Jogja.",
+      "vo_style": "merendah dan berat, penekanan pada gerbang awal",
+      "visual": "Shot simetris lurus ke pintu gerbang lengkung bangunan di tengah gelap malam, tanpa rumah di sekitar",
+      "background": "krapyak_malam",
+      "background_variant": "simetris",
+      "camera": {"move": "push_in", "strength": 0.4, "focus": {"x": 540, "y": 1150}},
+      "elements": [],
+      "sfx": "rumble",
+      "sfx_at": "gerbang",
+      "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "Jadi kalau suatu malam kamu berhenti di lampu merah dekat Kandang Menjangan... coba jangan terlalu lama menatap ke jendela lantai atasnya. Siapa tahu, dari dalam sana, ada yang juga sedang menatap balik ke arahmu.",
+      "vo_style": "penutup, berbisik berat, sangat pelan di akhir",
+      "visual": "Layar hampir hitam, satu kotak jendela gelap samar di bagian atas, lalu padam total",
+      "background": "jendela_terakhir",
+      "camera": {"move": "push_in", "strength": 0.25, "focus": {"x": 540, "y": 900}},
+      "elements": [],
+      "music": "hening",
+      "sfx": "bisikan",
+      "vo_fx": "bisik",
+      "transition": "fade"
+    }
+  ]
+}
