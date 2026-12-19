@@ -3,12 +3,12 @@
  "model": "gemini-2.5-flash-preview-tts",
  "voice": "Algenib",
  "scenes": {
-  "s01": "baru",
-  "s02": "baru",
-  "s03": "baru",
-  "s04": "GAGAL: semua kunci Gemini habis kuota (429)",
-  "s05": "GAGAL: semua kuota harian Gemini habis (429)",
-  "s06": "GAGAL: semua kuota harian Gemini habis (429)",
+  "s01": "sudah ada",
+  "s02": "sudah ada",
+  "s03": "sudah ada",
+  "s04": "baru",
+  "s05": "baru",
+  "s06": "GAGAL: semua kunci Gemini habis kuota (429)",
   "s07": "GAGAL: semua kuota harian Gemini habis (429)",
   "s08": "GAGAL: semua kuota harian Gemini habis (429)",
   "s09": "GAGAL: semua kuota harian Gemini habis (429)"
