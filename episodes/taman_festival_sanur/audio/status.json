@@ -3,15 +3,15 @@
  "model": "gemini-2.5-flash-preview-tts",
  "voice": "Algenib",
  "scenes": {
-  "s01": "baru",
+  "s01": "sudah ada",
   "s02": "baru",
-  "s03": "baru",
-  "s04": "baru",
-  "s05": "baru",
-  "s06": "baru",
-  "s07": "baru",
-  "s08": "baru",
-  "s09": "baru"
+  "s03": "sudah ada",
+  "s04": "sudah ada",
+  "s05": "sudah ada",
+  "s06": "sudah ada",
+  "s07": "sudah ada",
+  "s08": "sudah ada",
+  "s09": "sudah ada"
  },
  "selesai": true
 }
