@@ -10,15 +10,35 @@
   "watermark": "ARSIP GELAP",
   "characters": {},
   "cover": {
-    "title": ["KENAPA TAMAN", "FESTIVAL SANUR", "DIBIARKAN MEMBUSUK", "DI PINGGIR PANTAI?"],
-    "accent": [2, 3],
+    "title": [
+      "KENAPA TAMAN",
+      "FESTIVAL SANUR",
+      "DIBIARKAN MEMBUSUK",
+      "DI PINGGIR PANTAI?"
+    ],
+    "accent": [
+      2,
+      3
+    ],
     "background": "taman",
     "background_variant": "pilar",
     "photo_at": 3,
     "text_y": 90,
     "size": 80,
-    "elements": [{"kind": "prop", "ref": "genderuwo", "x": 560, "y": 1500, "scale": 1}],
-    "circle": {"x": 560, "y": 720, "r": 140}
+    "elements": [
+      {
+        "kind": "prop",
+        "ref": "genderuwo",
+        "x": 560,
+        "y": 1500,
+        "scale": 1
+      }
+    ],
+    "circle": {
+      "x": 560,
+      "y": 720,
+      "r": 140
+    }
   },
   "scenes": [
     {
@@ -26,115 +46,446 @@
       "narration": "Di pesisir timur Pulau Bali, berdiri satu taman hiburan raksasa yang sudah dibiarkan kosong dan ditelan hutan liar selama lebih dari dua puluh tahun.",
       "vo_style": "membuka cerita, rendah dan pelan",
       "visual": "WIDE malam: gerbang besar taman hiburan berkarat ditutupi akar pohon dan semak gelap",
-      "background": "taman", "background_variant": "gerbang", "camera": {"move": "creep", "strength": 0.45}, "elements": [],
+      "background": "taman",
+      "background_variant": "gerbang",
+      "camera": {
+        "move": "creep",
+        "strength": 0.45
+      },
+      "elements": [],
       "shots": [
-        {"background": "taman", "background_variant": "gerbang", "camera": {"move": "creep", "strength": 0.45}, "visual": "WIDE malam: gerbang besar taman hiburan berkarat ditutupi akar pohon dan semak gelap"},
-        {"at": "kosong", "background": "pantai", "background_variant": "atap", "camera": {"move": "pan_up", "strength": 0.3}, "visual": "DARI ATAS: deretan atap bangunan terbengkalai berlumut tebal di tepi pantai"},
-        {"at": "hutan", "background": "taman", "background_variant": "papan", "camera": {"move": "push_in", "strength": 0.3}, "visual": "CLOSE-UP papan petunjuk taman pudar dan retak di antara rumput tinggi"}
+        {
+          "background": "taman",
+          "background_variant": "gerbang",
+          "camera": {
+            "move": "creep",
+            "strength": 0.45
+          },
+          "visual": "WIDE malam: gerbang besar taman hiburan berkarat ditutupi akar pohon dan semak gelap"
+        },
+        {
+          "at": "kosong",
+          "background": "pantai",
+          "background_variant": "atap",
+          "camera": {
+            "move": "pan_up",
+            "strength": 0.3
+          },
+          "visual": "DARI ATAS: deretan atap bangunan terbengkalai berlumut tebal di tepi pantai"
+        },
+        {
+          "at": "hutan",
+          "background": "taman",
+          "background_variant": "papan",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP papan petunjuk taman pudar dan retak di antara rumput tinggi"
+        }
       ],
-      "sfx": "angin", "transition": "fade"
+      "sfx": "angin",
+      "transition": "fade"
     },
     {
       "id": "s02",
       "narration": "Namanya Taman Festival Sanur. Tempat ini dulu dibangun megah pada tahun seribu sembilan ratus sembilan puluh tujuh sebagai destinasi wisata modern sebelum mendadak tutup tak lama kemudian.",
-      "vo_style": "seperti membaca arsip, datar dan berat",
+      "vo_style": "seperti membaca arsip, datar dan berat, tempo wajar tanpa jeda panjang",
       "visual": "MEDIUM fasad gedung tiket hancur, cat mengelupas, coretan di dinding",
-      "background": "taman", "background_variant": "tiket", "camera": {"move": "push_in", "strength": 0.3}, "elements": [],
+      "background": "taman",
+      "background_variant": "tiket",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.3
+      },
+      "elements": [],
       "shots": [
-        {"background": "taman", "background_variant": "tiket", "camera": {"move": "push_in", "strength": 0.3}, "visual": "MEDIUM fasad gedung tiket hancur, cat mengelupas, coretan di dinding"},
-        {"at": "dibangun", "background": "taman", "background_variant": "patung", "camera": {"move": "pan_up", "strength": 0.35}, "visual": "DARI BAWAH: siluet patung batu besar berlumut di tengah alun-alun taman gelap"}
+        {
+          "background": "taman",
+          "background_variant": "tiket",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "MEDIUM fasad gedung tiket hancur, cat mengelupas, coretan di dinding"
+        },
+        {
+          "at": "dibangun",
+          "background": "taman",
+          "background_variant": "patung",
+          "camera": {
+            "move": "pan_up",
+            "strength": 0.35
+          },
+          "visual": "DARI BAWAH: siluet patung batu besar berlumut di tengah alun-alun taman gelap"
+        }
       ],
-      "sfx": "detak", "transition": "cut"
+      "sfx": "detak",
+      "transition": "cut"
     },
     {
       "id": "s03",
       "narration": "Di balik suara deburan ombak pantai yang tenang, bagian dalam kawasan ini berubah menjadi labirin beton lembap yang jarang disentuh manusia begitu matahari terbenam.",
       "vo_style": "merendah, misterius",
       "visual": "WIDE lorong terbuka menuju gedung teater lama dikelilingi pohon beringin besar",
-      "background": "taman", "background_variant": "lorong", "camera": {"move": "creep", "strength": 0.4}, "elements": [],
+      "background": "taman",
+      "background_variant": "lorong",
+      "camera": {
+        "move": "creep",
+        "strength": 0.4
+      },
+      "elements": [],
       "shots": [
-        {"background": "taman", "background_variant": "lorong", "camera": {"move": "creep", "strength": 0.4}, "visual": "WIDE lorong terbuka menuju gedung teater lama dikelilingi pohon beringin besar"},
-        {"at": "bagian", "background": "taman", "background_variant": "teater_dalam", "camera": {"move": "push_in", "strength": 0.3}, "visual": "DARI BALIK akar gantung: ruang dalam teater gelap, kursi beton berlumut, atap jebol"},
-        {"at": "lembap", "background": "taman", "background_variant": "genangan", "camera": {"move": "push_in", "strength": 0.35}, "visual": "EXTREME CLOSE-UP air hujan menggenang di lantai retak memantulkan langit malam biru gelap"}
+        {
+          "background": "taman",
+          "background_variant": "lorong",
+          "camera": {
+            "move": "creep",
+            "strength": 0.4
+          },
+          "visual": "WIDE lorong terbuka menuju gedung teater lama dikelilingi pohon beringin besar"
+        },
+        {
+          "at": "bagian",
+          "background": "taman",
+          "background_variant": "teater_dalam",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "DARI BALIK akar gantung: ruang dalam teater gelap, kursi beton berlumut, atap jebol"
+        },
+        {
+          "at": "lembap",
+          "background": "taman",
+          "background_variant": "genangan",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35
+          },
+          "visual": "EXTREME CLOSE-UP air hujan menggenang di lantai retak memantulkan langit malam biru gelap"
+        }
       ],
-      "sfx": "angin", "transition": "fade"
+      "sfx": "angin",
+      "transition": "fade"
     },
     {
       "id": "s04",
       "narration": "Urban legend yang beredar di kalangan warga lokal menyebut kawasan terbengkalai ini kini menjadi rumah bagi makhluk halus sejak pertama kali ditinggalkan.",
       "vo_style": "pelan dan berat",
       "visual": "MEDIUM kolam tua kering penuh lumpur hijau dan ranting patah",
-      "background": "taman", "background_variant": "kolam", "camera": {"move": "push_in", "strength": 0.3}, "elements": [],
+      "background": "taman",
+      "background_variant": "kolam",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.3
+      },
+      "elements": [],
       "shots": [
-        {"background": "taman", "background_variant": "kolam", "camera": {"move": "push_in", "strength": 0.3}, "visual": "MEDIUM kolam tua kering penuh lumpur hijau dan ranting patah"},
-        {"at": "kawasan", "background": "taman", "background_variant": "bayangan", "camera": {"move": "creep", "strength": 0.3}, "visual": "DARI ATAS: bayangan panjang pohon beringin jatuh melintasi halaman gedung kosong"},
-        {"at": "menjadi", "background": "taman", "background_variant": "jendela", "camera": {"move": "push_in", "strength": 0.3}, "visual": "CLOSE-UP jendela besi berkarat sedikit berayun ditiup angin malam"}
+        {
+          "background": "taman",
+          "background_variant": "kolam",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "MEDIUM kolam tua kering penuh lumpur hijau dan ranting patah"
+        },
+        {
+          "at": "kawasan",
+          "background": "taman",
+          "background_variant": "bayangan",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "DARI ATAS: bayangan panjang pohon beringin jatuh melintasi halaman gedung kosong"
+        },
+        {
+          "at": "menjadi",
+          "background": "taman",
+          "background_variant": "jendela",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP jendela besi berkarat sedikit berayun ditiup angin malam"
+        }
       ],
-      "music": "redup", "sfx": "derit", "sfx_at": "menjadi", "transition": "cut"
+      "music": "redup",
+      "sfx": "derit",
+      "sfx_at": "menjadi",
+      "transition": "cut"
     },
     {
       "id": "s05",
       "narration": "Beberapa penjaga malam dan pengunjung nekat mengaku pernah melihat genderuwo bertubuh tinggi besar berdiri di balik pilar beton saat kabut laut mulai turun.",
       "vo_style": "tegang, menekan di kata genderuwo",
       "visual": "POV menyusuri koridor luar gedung berselimut kabut tipis biru",
-      "background": "taman", "background_variant": "koridor", "camera": {"move": "creep", "strength": 0.5}, "elements": [],
+      "background": "taman",
+      "background_variant": "koridor",
+      "camera": {
+        "move": "creep",
+        "strength": 0.5
+      },
+      "elements": [],
       "shots": [
-        {"background": "taman", "background_variant": "koridor", "camera": {"move": "creep", "strength": 0.5}, "visual": "POV menyusuri koridor luar gedung berselimut kabut tipis biru"},
-        {"at": "genderuwo", "background": "taman", "background_variant": "pilar", "camera": {"move": "push_in", "strength": 0.3, "focus": {"x": 560, "y": 900}}, "elements": [{"kind": "prop", "ref": "genderuwo", "x": 560, "y": 1500, "scale": 1, "enter": "fade"}], "visual": "DARI BALIK pilar beton: genderuwo sangat tinggi besar, kulit gelap berbulu lebat, mata merah menyala, di bawah atap teater"},
-        {"at": "berdiri", "background": "taman", "background_variant": "dinding_retak", "camera": {"move": "snap_zoom", "strength": 0.4, "at": "kabut"}, "elements": [{"kind": "prop", "ref": "genderuwo", "x": 540, "y": 1700, "pose": "cakar"}], "transition": "flash", "visual": "EXTREME CLOSE-UP bahu berbulu lebat dan tangan bercakar panjang mencengkeram tepi dinding retak"}
+        {
+          "background": "taman",
+          "background_variant": "koridor",
+          "camera": {
+            "move": "creep",
+            "strength": 0.5
+          },
+          "visual": "POV menyusuri koridor luar gedung berselimut kabut tipis biru"
+        },
+        {
+          "at": "genderuwo",
+          "background": "taman",
+          "background_variant": "pilar",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3,
+            "focus": {
+              "x": 560,
+              "y": 900
+            }
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "genderuwo",
+              "x": 560,
+              "y": 1500,
+              "scale": 1,
+              "enter": "fade"
+            }
+          ],
+          "visual": "DARI BALIK pilar beton: genderuwo sangat tinggi besar, kulit gelap berbulu lebat, mata merah menyala, di bawah atap teater"
+        },
+        {
+          "at": "berdiri",
+          "background": "taman",
+          "background_variant": "dinding_retak",
+          "camera": {
+            "move": "snap_zoom",
+            "strength": 0.4,
+            "at": "kabut"
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "genderuwo",
+              "x": 540,
+              "y": 1700,
+              "pose": "cakar"
+            }
+          ],
+          "transition": "flash",
+          "visual": "EXTREME CLOSE-UP bahu berbulu lebat dan tangan bercakar panjang mencengkeram tepi dinding retak"
+        }
       ],
-      "sfx": "rumble+hit", "sfx_at": "berdiri", "transition": "cut"
+      "sfx": "rumble+hit",
+      "sfx_at": "berdiri",
+      "transition": "cut"
     },
     {
       "id": "s06",
       "narration": "Di sudut lain dekat panggung terbuka, ada pula saksi yang mendengar tawa lirih dan melihat kuntilanak melayang pelan di atas kursi batu yang berlumut.",
       "vo_style": "berbisik berat, pelan",
       "visual": "WIDE panggung teater terbuka gelap di bawah pohon beringin raksasa",
-      "background": "taman", "background_variant": "panggung", "camera": {"move": "creep", "strength": 0.35}, "elements": [],
+      "background": "taman",
+      "background_variant": "panggung",
+      "camera": {
+        "move": "creep",
+        "strength": 0.35
+      },
+      "elements": [],
       "shots": [
-        {"background": "taman", "background_variant": "panggung", "camera": {"move": "creep", "strength": 0.35}, "visual": "WIDE panggung teater terbuka gelap di bawah pohon beringin raksasa"},
-        {"at": "melihat", "background": "taman", "background_variant": "kursi", "camera": {"move": "push_in", "strength": 0.3}, "elements": [{"kind": "prop", "ref": "kuntilanak", "x": 540, "y": 1180, "scale": 0.95, "enter": "fade"}], "visual": "MEDIUM kuntilanak bergaun putih panjang kusam, rambut hitam panjang menutup sebagian wajah, melayang setengah badan di atas kursi beton berlumut"},
-        {"at": "kursi", "background": "taman", "background_variant": "gelap_biru", "camera": {"move": "push_in", "strength": 0.4}, "elements": [{"kind": "prop", "ref": "kuntilanak", "x": 540, "y": 1920, "pose": "wajah"}], "transition": "flash", "visual": "CLOSE-UP wajah pucat kuntilanak, mata merah menyala, kuku hitam panjang"}
+        {
+          "background": "taman",
+          "background_variant": "panggung",
+          "camera": {
+            "move": "creep",
+            "strength": 0.35
+          },
+          "visual": "WIDE panggung teater terbuka gelap di bawah pohon beringin raksasa"
+        },
+        {
+          "at": "melihat",
+          "background": "taman",
+          "background_variant": "kursi",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "kuntilanak",
+              "x": 540,
+              "y": 1180,
+              "scale": 0.95,
+              "enter": "fade"
+            }
+          ],
+          "visual": "MEDIUM kuntilanak bergaun putih panjang kusam, rambut hitam panjang menutup sebagian wajah, melayang setengah badan di atas kursi beton berlumut"
+        },
+        {
+          "at": "kursi",
+          "background": "taman",
+          "background_variant": "gelap_biru",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "kuntilanak",
+              "x": 540,
+              "y": 1920,
+              "pose": "wajah"
+            }
+          ],
+          "transition": "flash",
+          "visual": "CLOSE-UP wajah pucat kuntilanak, mata merah menyala, kuku hitam panjang"
+        }
       ],
-      "sfx": "bisikan+stinger", "sfx_at": "kursi", "transition": "cut"
+      "sfx": "bisikan+stinger",
+      "sfx_at": "kursi",
+      "transition": "cut"
     },
     {
       "id": "s07",
       "narration": "Secara faktual, taman ini terbengkalai akibat krisis ekonomi dan sengketa pengelolaan yang membuatnya tidak pernah lagi direnovasi selama puluhan tahun.",
       "vo_style": "tenang dan rasional",
       "visual": "WIDE statis: deretan kios kosong tanpa atap di tengah ilalang tinggi, cahaya bulan redup",
-      "background": "taman", "background_variant": "kios", "camera": {"move": "static"}, "elements": [],
+      "background": "taman",
+      "background_variant": "kios",
+      "camera": {
+        "move": "static"
+      },
+      "elements": [],
       "shots": [
-        {"background": "taman", "background_variant": "kios", "camera": {"move": "static"}, "visual": "WIDE statis: deretan kios kosong tanpa atap di tengah ilalang tinggi, cahaya bulan redup"},
-        {"at": "sengketa", "background": "taman", "background_variant": "dinding_lumut", "camera": {"move": "pan_right", "strength": 0.3}, "visual": "MEDIUM dinding beton penuh lumut hijau dengan pagar pembatas roboh"}
+        {
+          "background": "taman",
+          "background_variant": "kios",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "WIDE statis: deretan kios kosong tanpa atap di tengah ilalang tinggi, cahaya bulan redup"
+        },
+        {
+          "at": "sengketa",
+          "background": "taman",
+          "background_variant": "dinding_lumut",
+          "camera": {
+            "move": "pan_right",
+            "strength": 0.3
+          },
+          "visual": "MEDIUM dinding beton penuh lumut hijau dengan pagar pembatas roboh"
+        }
       ],
-      "sfx": "jangkrik", "transition": "fade"
+      "sfx": "jangkrik",
+      "transition": "fade"
     },
     {
       "id": "s08",
       "narration": "Namun tetap saja, bahkan di siang hari yang ramai wisatawan pantai, tidak banyak orang lokal yang berani melangkah jauh ke dalam area teater lamanya.",
       "vo_style": "merendah dan berat",
       "visual": "DARI ATAS: jalur masuk gelap memisahkan pasir pantai terang dan hutan taman pekat",
-      "background": "pantai", "background_variant": "jalur_atas", "camera": {"move": "push_in", "strength": 0.3}, "elements": [],
+      "background": "pantai",
+      "background_variant": "jalur_atas",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.3
+      },
+      "elements": [],
       "shots": [
-        {"background": "pantai", "background_variant": "jalur_atas", "camera": {"move": "push_in", "strength": 0.3}, "visual": "DARI ATAS: jalur masuk gelap memisahkan pasir pantai terang dan hutan taman pekat"},
-        {"at": "berani", "background": "taman", "background_variant": "pintu_akar", "camera": {"move": "push_in", "strength": 0.3}, "visual": "CLOSE-UP akar beringin tebal melilit pintu besi tua yang tertutup rapat"},
-        {"at": "dalam", "background": "taman", "background_variant": "celah_mata", "camera": {"move": "push_in", "strength": 0.4}, "visual": "DARI BALIK celah pintu: sepasang mata merah besar menyala samar di kegelapan"}
+        {
+          "background": "pantai",
+          "background_variant": "jalur_atas",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "DARI ATAS: jalur masuk gelap memisahkan pasir pantai terang dan hutan taman pekat"
+        },
+        {
+          "at": "berani",
+          "background": "taman",
+          "background_variant": "pintu_akar",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP akar beringin tebal melilit pintu besi tua yang tertutup rapat"
+        },
+        {
+          "at": "dalam",
+          "background": "taman",
+          "background_variant": "celah_mata",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4
+          },
+          "visual": "DARI BALIK celah pintu: sepasang mata merah besar menyala samar di kegelapan"
+        }
       ],
-      "music": "redup", "sfx": "rumble", "sfx_at": "dalam", "transition": "fade"
+      "music": "redup",
+      "sfx": "rumble",
+      "sfx_at": "dalam",
+      "transition": "fade"
     },
     {
       "id": "s09",
       "narration": "Jadi kalau suatu malam kamu berjalan di sekitar Pantai Sanur dan menemukan gerbang tua yang terbuka sedikit di balik semak, cukup lanjutkan langkahmu tanpa perlu menoleh ke dalam.",
       "vo_style": "penutup, berbisik berat, sangat pelan di akhir",
       "visual": "MEDIUM gerbang besi tua berkarat terbuka sedikit di antara semak pantai gelap",
-      "background": "pantai", "background_variant": "gerbang_buka", "camera": {"move": "push_in", "strength": 0.25}, "elements": [],
+      "background": "pantai",
+      "background_variant": "gerbang_buka",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.25
+      },
+      "elements": [],
       "shots": [
-        {"background": "pantai", "background_variant": "gerbang_buka", "camera": {"move": "push_in", "strength": 0.25}, "visual": "MEDIUM gerbang besi tua berkarat terbuka sedikit di antara semak pantai gelap"},
-        {"at": "menemukan", "background": "pantai", "background_variant": "pasir_kamera", "camera": {"move": "creep", "strength": 0.3}, "visual": "WIDE pasir pantai basah dekat gerbang, satu kamera saku tua tertinggal di tanah"},
-        {"at": "tanpa", "background": "pantai", "background_variant": "jejak", "camera": {"move": "push_in", "strength": 0.4}, "visual": "EXTREME CLOSE-UP jejak telapak kaki raksasa bercakar di pasir basah mengarah ke dalam taman"}
+        {
+          "background": "pantai",
+          "background_variant": "gerbang_buka",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM gerbang besi tua berkarat terbuka sedikit di antara semak pantai gelap"
+        },
+        {
+          "at": "menemukan",
+          "background": "pantai",
+          "background_variant": "pasir_kamera",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "WIDE pasir pantai basah dekat gerbang, satu kamera saku tua tertinggal di tanah"
+        },
+        {
+          "at": "tanpa",
+          "background": "pantai",
+          "background_variant": "jejak",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4
+          },
+          "visual": "EXTREME CLOSE-UP jejak telapak kaki raksasa bercakar di pasir basah mengarah ke dalam taman"
+        }
       ],
-      "music": "hening", "sfx": "whoosh", "sfx_at": "tanpa", "vo_fx": "bisik", "transition": "fade"
+      "music": "hening",
+      "sfx": "whoosh",
+      "sfx_at": "tanpa",
+      "vo_fx": "bisik",
+      "transition": "fade"
     }
   ]
 }
