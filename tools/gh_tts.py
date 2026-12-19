@@ -17,6 +17,7 @@ KEYS = [k for k in (
     os.environ.get("GEMINI_API_KEY_FALLBACK", ""),
     os.environ.get("GEMINI_API_KEY_FALLBACK_2", ""),
     os.environ.get("GEMINI_API_KEY_FALLBACK_3", ""),
+    os.environ.get("GEMINI_API_KEY_FALLBACK_4", ""),
 ) if k]
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 
