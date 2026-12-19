@@ -1,0 +1,17 @@
+{
+ "episode": "taman_maluku",
+ "model": "gemini-2.5-flash-preview-tts",
+ "voice": "Algenib",
+ "scenes": {
+  "s01": "baru",
+  "s02": "baru",
+  "s03": "baru",
+  "s04": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "s05": "GAGAL: semua kuota harian Gemini habis (429)",
+  "s06": "GAGAL: semua kuota harian Gemini habis (429)",
+  "s07": "GAGAL: semua kuota harian Gemini habis (429)",
+  "s08": "GAGAL: semua kuota harian Gemini habis (429)",
+  "s09": "GAGAL: semua kuota harian Gemini habis (429)"
+ },
+ "selesai": false
+}
