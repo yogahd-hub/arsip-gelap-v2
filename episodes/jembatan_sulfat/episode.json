@@ -1,0 +1,209 @@
+{
+  "id": "jembatan_sulfat",
+  "title": "Kenapa Jembatan Sulfat Malang Sering Terdengar Suara Tangisan?",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "narator cerita misteri dokumenter berbahasa Indonesia, suara rendah, serak dan berat, tenang seperti bercerita di jembatan sepi tengah malam, jeda menggantung di kalimat penting",
+  "vo_speed": 1.15,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {},
+  "cover_options": [
+    {
+      "title": ["KENAPA JEMBATAN", "SULFAT MALANG", "SERING TERDENGAR", "SUARA TANGISAN?"],
+      "accent": [3],
+      "background": "sungai",
+      "background_variant": "tepi_lampu",
+      "photo_at": 3,
+      "text_y": 120,
+      "size": 88,
+      "elements": [{"kind": "prop", "ref": "kuntilanak", "x": 720, "y": 1500, "scale": 0.8}],
+      "circle": {"x": 720, "y": 1180, "r": 200}
+    },
+    {
+      "title": ["SIAPA YANG", "MENANGIS DI BAWAH", "JEMBATAN INI?"],
+      "accent": [1],
+      "background": "jembatan",
+      "background_variant": "wide",
+      "photo_at": 3,
+      "text_y": 140,
+      "size": 96,
+      "circle": {"x": 540, "y": 1330, "r": 170}
+    },
+    {
+      "title": ["ADA YANG", "BERDIRI DI BALIK", "TIANG INI?"],
+      "accent": [1],
+      "background": "jembatan",
+      "background_variant": "tiang",
+      "photo_at": 3,
+      "text_y": 140,
+      "size": 100,
+      "elements": [{"kind": "prop", "ref": "pocong", "x": 600, "y": 1500, "scale": 1, "pose": "balik_tiang"}],
+      "circle": {"x": 640, "y": 1000, "r": 190}
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Di salah satu jalur sibuk Kota Malang, ada satu jembatan tua yang sering membuat pengendara merinding begitu jam menunjukkan lewat tengah malam.",
+      "vo_style": "membuka cerita, rendah dan pelan",
+      "visual": "WIDE malam: jembatan besi tua merah bata melintasi sungai gelap, lampu jalan kuning berkabut",
+      "background": "jembatan",
+      "background_variant": "wide",
+      "camera": {"move": "creep", "strength": 0.45},
+      "elements": [{"kind": "fx", "ref": "kabut_bawah"}],
+      "shots": [
+        {"background": "jembatan", "background_variant": "wide", "camera": {"move": "creep", "strength": 0.45}, "elements": [{"kind": "fx", "ref": "kabut_bawah"}], "visual": "WIDE malam: jembatan besi tua merah bata melintasi sungai gelap, lampu jalan kuning berkabut"},
+        {"at": "jembatan", "background": "jembatan", "background_variant": "bawah", "camera": {"move": "pan_up", "strength": 0.35}, "visual": "DARI BAWAH: struktur beton bawah jembatan yang lembap, penuh bayangan"},
+        {"at": "membuat", "background": "jembatan", "background_variant": "pagar", "camera": {"move": "shake", "strength": 0.2}, "visual": "CLOSE-UP pagar besi berkarat jembatan bergetar tipis terkena angin"}
+      ],
+      "sfx": "angin",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Warga lokal mengenalnya sebagai Jembatan Sulfat. Di siang hari, jembatan ini cuma jalur padat penghubung pemukiman yang selalu ramai kendaraan.",
+      "vo_style": "informatif, sedikit lebih ringan",
+      "visual": "MEDIUM plang jalan tua bertulis JEMBATAN SULFAT di tepi aspal, cahaya matahari sore redup",
+      "background": "jembatan",
+      "background_variant": "plang",
+      "camera": {"move": "push_in", "strength": 0.3},
+      "elements": [],
+      "shots": [
+        {"background": "jembatan", "background_variant": "plang", "camera": {"move": "push_in", "strength": 0.3}, "visual": "MEDIUM plang jalan tua bertulis JEMBATAN SULFAT di tepi aspal, cahaya matahari sore redup"},
+        {"at": "jalur", "background": "jembatan", "background_variant": "atas_senja", "camera": {"move": "pull_back", "strength": 0.3}, "visual": "DARI ATAS: jembatan lurus lengang, senja berubah malam"}
+      ],
+      "sfx": "whoosh",
+      "sfx_at": "jalur",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Tapi di balik ramainya lalu lintas, cerita lama tentang penghuni di sekitar sungai bawah jembatan ini sudah beredar sejak puluhan tahun lalu.",
+      "vo_style": "merendah, misterius",
+      "visual": "WIDE tepi sungai gelap di bawah jembatan dengan rumpun bambu tinggi",
+      "background": "sungai",
+      "background_variant": "tepi_bambu",
+      "camera": {"move": "creep", "strength": 0.4},
+      "elements": [],
+      "shots": [
+        {"background": "sungai", "background_variant": "tepi_bambu", "camera": {"move": "creep", "strength": 0.4}, "visual": "WIDE tepi sungai gelap di bawah jembatan dengan rumpun bambu tinggi"},
+        {"at": "cerita", "background": "sungai", "background_variant": "air", "camera": {"move": "pan_right", "strength": 0.3}, "visual": "DARI BALIK daun bambu: air sungai hitam mengalir lambat memantulkan cahaya kuning"},
+        {"at": "bawah", "background": "sungai", "background_variant": "dinding", "camera": {"move": "push_in", "strength": 0.4}, "visual": "EXTREME CLOSE-UP dinding beton retak berlumut di pinggir aliran air"}
+      ],
+      "sfx": "angin",
+      "transition": "fade"
+    },
+    {
+      "id": "s04",
+      "narration": "Banyak warga yang melintas sendirian di malam hari mengaku pernah mendengar suara tangisan lirih dari arah bawah pagar jembatan sebelum suasana mendadak hening.",
+      "vo_style": "pelan, berbisik di bagian tangisan lirih",
+      "visual": "DARI ATAS: bayangan tiang lampu memanjang di trotoar jembatan kosong",
+      "background": "jembatan",
+      "background_variant": "trotoar",
+      "camera": {"move": "creep", "strength": 0.35},
+      "elements": [],
+      "shots": [
+        {"background": "jembatan", "background_variant": "trotoar", "camera": {"move": "creep", "strength": 0.35}, "visual": "DARI ATAS: bayangan tiang lampu memanjang di trotoar jembatan kosong"},
+        {"at": "mendengar", "background": "jembatan", "background_variant": "pagar_lebar", "camera": {"move": "push_in", "strength": 0.3}, "elements": [{"kind": "prop", "ref": "pejalan", "x": 500, "y": 1450, "scale": 1}], "visual": "MEDIUM: seorang pejalan kaki berhenti di tepi pagar jembatan, menunduk menatap ke bawah"},
+        {"at": "lirih", "background": "jembatan", "background_variant": "pagar", "camera": {"move": "push_in", "strength": 0.25}, "elements": [{"kind": "prop", "ref": "pejalan", "x": 540, "y": 1300, "pose": "tangan"}], "visual": "CLOSE-UP tangan mencengkeram erat pagar besi berkarat, sungai gelap di belakang"}
+      ],
+      "music": "redup",
+      "sfx": "bisikan",
+      "sfx_at": "tangisan",
+      "transition": "cut"
+    },
+    {
+      "id": "s05",
+      "narration": "Ada pula yang bersumpah sempat melihat sosok kuntilanak berdiri kaku di tepi sungai tepat di bawah sorot lampu jalan yang mulai berkedip.",
+      "vo_style": "tegang, menekan di kata kuntilanak",
+      "visual": "WIDE tepi sungai gelap di bawah jembatan, satu lampu jalan kuning berkedip di atas",
+      "background": "sungai",
+      "background_variant": "tepi_lampu",
+      "camera": {"move": "creep", "strength": 0.4},
+      "elements": [],
+      "shots": [
+        {"background": "sungai", "background_variant": "tepi_lampu", "camera": {"move": "creep", "strength": 0.4}, "visual": "WIDE tepi sungai gelap di bawah jembatan, satu lampu jalan kuning berkedip di atas"},
+        {"at": "sosok", "background": "sungai", "background_variant": "tepi_lampu", "camera": {"move": "push_in", "strength": 0.35, "focus": {"x": 540, "y": 1050}}, "elements": [{"kind": "prop", "ref": "kuntilanak", "x": 540, "y": 1500, "scale": 1, "pose": "balik_pagar", "enter": "fade"}], "visual": "DARI BALIK pagar besi: kuntilanak bergaun putih panjang kusam, rambut hitam panjang menutupi sebagian wajah, berdiri setengah badan di tepi air"},
+        {"at": "tepi", "background": "sungai", "background_variant": "gelap", "camera": {"move": "snap_zoom", "strength": 0.4, "at": "berkedip"}, "elements": [{"kind": "prop", "ref": "kuntilanak", "x": 540, "y": 1920, "pose": "wajah"}], "transition": "flash", "visual": "CLOSE-UP wajah pucat kuntilanak, mata merah menyala samar, kuku hitam panjang"}
+      ],
+      "sfx": "rumble+hit",
+      "sfx_at": "berkedip",
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Di waktu lain, beberapa pengendara yang melintas pelan justru mengaku melihat pocong berdiri diam di balik tiang jembatan saat kabut malam mulai turun.",
+      "vo_style": "berbisik berat, pelan",
+      "visual": "POV menyusuri trotoar jembatan berselimut kabut tipis kuning",
+      "background": "jembatan",
+      "background_variant": "pov",
+      "camera": {"move": "creep", "strength": 0.5},
+      "elements": [],
+      "shots": [
+        {"background": "jembatan", "background_variant": "pov", "camera": {"move": "creep", "strength": 0.5}, "visual": "POV menyusuri trotoar jembatan berselimut kabut tipis kuning"},
+        {"at": "melihat", "background": "jembatan", "background_variant": "tiang", "camera": {"move": "push_in", "strength": 0.3}, "elements": [{"kind": "prop", "ref": "pocong", "x": 600, "y": 1500, "scale": 1, "pose": "balik_tiang", "enter": "fade"}], "visual": "MEDIUM pocong berkain kafan putih kusam, ikatan di atas kepala, leher dan kaki, berdiri mematung di balik tiang beton"},
+        {"at": "balik", "background": "jembatan", "background_variant": "kabut_gelap", "camera": {"move": "push_in", "strength": 0.4}, "elements": [{"kind": "prop", "ref": "pocong", "x": 540, "y": 1920, "pose": "wajah"}], "transition": "flash", "visual": "EXTREME CLOSE-UP wajah pucat abu pocong, rongga mata hitam, di tengah kabut"}
+      ],
+      "sfx": "angin+stinger",
+      "sfx_at": "balik",
+      "transition": "cut"
+    },
+    {
+      "id": "s07",
+      "narration": "Secara logis, suara gemuruh air sungai yang memantul di dinding beton jembatan memang sangat mudah terdengar menyerupai suara bisikan atau tangisan manusia.",
+      "vo_style": "tenang dan rasional",
+      "visual": "WIDE statis: air sungai deras menghantam tiang beton bawah jembatan",
+      "background": "sungai",
+      "background_variant": "deras",
+      "camera": {"move": "static"},
+      "elements": [],
+      "shots": [
+        {"background": "sungai", "background_variant": "deras", "camera": {"move": "static"}, "visual": "WIDE statis: air sungai deras menghantam tiang beton bawah jembatan"},
+        {"at": "memantul", "background": "jembatan", "background_variant": "celah", "camera": {"move": "push_in", "strength": 0.3}, "visual": "MEDIUM celah sempit di bawah konstruksi jembatan penuh bayangan gelap"}
+      ],
+      "sfx": "jangkrik",
+      "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Namun anehnya, setiap kali ada kejadian janggal di tengah malam, hawa dingin di sekitar pagar jembatan selalu turun jauh lebih cepat dari area sekitarnya.",
+      "vo_style": "merendah dan berat",
+      "visual": "DARI ATAS: seluruh bentang jembatan sunyi di bawah selimut kabut kuning tebal",
+      "background": "jembatan",
+      "background_variant": "kabut_atas",
+      "camera": {"move": "push_in", "strength": 0.3},
+      "elements": [],
+      "shots": [
+        {"background": "jembatan", "background_variant": "kabut_atas", "camera": {"move": "push_in", "strength": 0.3}, "visual": "DARI ATAS: seluruh bentang jembatan sunyi di bawah selimut kabut kuning tebal"},
+        {"at": "dingin", "background": "jembatan", "background_variant": "embun", "camera": {"move": "push_in", "strength": 0.3}, "visual": "CLOSE-UP embun basah menetes pelan dari besi pagar jembatan ke aspal gelap"},
+        {"at": "selalu", "background": "jembatan", "background_variant": "tiang", "camera": {"move": "creep", "strength": 0.3}, "elements": [{"kind": "prop", "ref": "kuntilanak", "x": 600, "y": 1500, "pose": "ujung_gaun"}], "visual": "DARI BALIK tiang beton: ujung gaun putih panjang kusam sedikit bergeser di balik bayangan"}
+      ],
+      "music": "redup",
+      "sfx": "rumble",
+      "sfx_at": "selalu",
+      "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "Jadi kalau suatu malam kamu melewati Jembatan Sulfat dan lampu jalan di depanmu mulai berkedip, sebaiknya tetap melaju tanpa perlu menengok ke arah sungai.",
+      "vo_style": "penutup, berbisik berat, sangat pelan di akhir",
+      "visual": "MEDIUM lampu jalan kuning di ujung jembatan berkedip dua kali lalu meredup",
+      "background": "jembatan",
+      "background_variant": "lampu",
+      "camera": {"move": "push_in", "strength": 0.25},
+      "elements": [],
+      "shots": [
+        {"background": "jembatan", "background_variant": "lampu", "camera": {"move": "push_in", "strength": 0.25}, "visual": "MEDIUM lampu jalan kuning di ujung jembatan berkedip dua kali lalu meredup"},
+        {"at": "lampu", "background": "jembatan", "background_variant": "sandal", "camera": {"move": "creep", "strength": 0.3}, "visual": "WIDE trotoar jembatan kosong, satu sandal jepit tertinggal dekat pagar besi"},
+        {"at": "tetap", "background": "jembatan", "background_variant": "pagar_bawah", "camera": {"move": "push_in", "strength": 0.4}, "elements": [{"kind": "prop", "ref": "pocong", "x": 540, "y": 1560, "pose": "ikatan"}], "visual": "EXTREME CLOSE-UP ikatan atas kepala pocong muncul samar tepat di balik pagar bawah jembatan"}
+      ],
+      "music": "hening",
+      "sfx": "ting",
+      "sfx_at": "tetap",
+      "vo_fx": "bisik",
+      "transition": "fade"
+    }
+  ]
+}
