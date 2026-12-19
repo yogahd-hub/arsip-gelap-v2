@@ -1,0 +1,154 @@
+name: Uji render paralel
+
+# Hanya untuk branch uji. Video dipecah ke beberapa mesin, tiap mesin merender potongan frame-nya,
+# audio dirender sekali utuh, lalu semuanya digabung dan diunggah ke Releases bersama laporan cek sambungan.
+on:
+  push:
+    branches: [uji-render-paralel]
+    paths: ["uji/**", ".github/workflows/render-paralel.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-paralel
+  cancel-in-progress: false
+
+env:
+  PROJ: uji/uji_kunti
+  PARTS: "6"
+
+jobs:
+  rencana:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      seams: ${{ steps.p.outputs.seams }}
+      id: ${{ steps.p.outputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+          proj = os.environ['PROJ']; parts = int(os.environ['PARTS'])
+          total = json.load(open(f'{proj}/public/timeline.json'))['total_frames']
+          vid = json.load(open(f'{proj}/public/episode.json'))['id']
+          size = -(-total // parts)
+          chunks = [{'i': i, 'a': i * size, 'b': min(total, (i + 1) * size) - 1} for i in range(parts) if i * size < total]
+          # frame terakhir tiap potongan + frame pertama potongan berikutnya, plus dua frame tengah sebagai pembanding
+          seams = sorted({x for c in chunks[1:] for x in (c['a'] - 1, c['a'])} | {chunks[0]['b'] // 2, chunks[-1]['a'] + 15})
+          print('matrix=' + json.dumps({'include': chunks}))
+          print('seams=' + ','.join(map(str, seams)))
+          print('id=' + vid)
+          EOF
+
+  potong:
+    needs: rencana
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJson(needs.rencana.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ env.PROJ }}/package-lock.json
+      - name: Pasang
+        working-directory: ${{ env.PROJ }}
+        run: npm ci --no-audit --no-fund --loglevel=error
+      - name: Render frame ${{ matrix.a }}-${{ matrix.b }}
+        working-directory: ${{ env.PROJ }}
+        run: |
+          S=$(date +%s)
+          npx remotion render Episode out/part_${{ matrix.i }}.mp4 --frames=${{ matrix.a }}-${{ matrix.b }} --muted --log=error
+          echo "potong ${{ matrix.i }} (frame ${{ matrix.a }}-${{ matrix.b }}): $(( $(date +%s) - S )) detik render" > out/waktu_${{ matrix.i }}.txt
+          cat out/waktu_${{ matrix.i }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.i }}
+          path: |
+            ${{ env.PROJ }}/out/part_${{ matrix.i }}.mp4
+            ${{ env.PROJ }}/out/waktu_${{ matrix.i }}.txt
+          retention-days: 3
+
+  audio:
+    needs: rencana
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ env.PROJ }}/package-lock.json
+      - working-directory: ${{ env.PROJ }}
+        run: |
+          npm ci --no-audit --no-fund --loglevel=error
+          npx remotion render Episode out/audio.wav --codec=wav --log=error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio
+          path: ${{ env.PROJ }}/out/audio.wav
+          retention-days: 3
+
+  gabung:
+    needs: [rencana, potong, audio]
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ID: ${{ needs.rencana.outputs.id }}
+      SEAMS: ${{ needs.rencana.outputs.seams }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ env.PROJ }}/package-lock.json
+      - uses: actions/download-artifact@v4
+        with:
+          path: hasil
+          merge-multiple: true
+      - name: Gabung potongan + audio
+        run: |
+          command -v ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null; }
+          ls hasil
+          : > list.txt
+          for f in $(ls hasil/part_*.mp4 | sort -V); do echo "file '$PWD/$f'" >> list.txt; done
+          ffmpeg -v error -f concat -safe 0 -i list.txt -i hasil/audio.wav \
+            -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -movflags +faststart -shortest "$ID.mp4"
+          ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames:format=duration -of compact "$ID.mp4"
+      - name: Cek sambungan (render ulang frame sambungan, bandingkan)
+        working-directory: ${{ env.PROJ }}
+        run: |
+          npm ci --no-audit --no-fund --loglevel=error
+          node tools/seam.mjs ../../acuan "$SEAMS"
+          cd ../..
+          {
+            echo "LAPORAN UJI RENDER PARALEL"
+            echo "Video: $ID.mp4"
+            echo "Jumlah frame video: $(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$ID.mp4") (seharusnya $(python3 -c "import json;print(json.load(open('$PROJ/public/timeline.json'))['total_frames'])"))"
+            echo
+            echo "Kemiripan frame video dengan render acuan (PSNR, makin tinggi makin sama)."
+            echo "Frame tengah potongan (bukan sambungan) = pembanding: kalau angka frame sambungan setara, sambungannya bersih."
+            for f in ${SEAMS//,/ }; do
+              ffmpeg -v error -i "$ID.mp4" -vf "select=eq(n\,$f)" -vsync 0 -frames:v 1 "v$f.png"
+              p=$(ffmpeg -i "v$f.png" -i "acuan/f$f.png" -lavfi psnr -f null - 2>&1 | grep -o 'average:[0-9.inf]*' | cut -d: -f2)
+              echo "  frame $f: $p dB"
+            done
+            echo
+            echo "Waktu render tiap potongan:"
+            cat hasil/waktu_*.txt | sed 's/^/  /'
+            START=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq .run_started_at)
+            echo
+            echo "Total dari mulai sampai gabung selesai: $(( ( $(date +%s) - $(date -d "$START" +%s) ) / 60 )) menit"
+          } | tee laporan.txt
+      - name: Unggah ke Releases
+        run: |
+          gh release create "uji-render-${{ github.run_number }}" "$ID.mp4" laporan.txt \
+            --target "${{ github.sha }}" --prerelease \
+            --title "Uji render paralel #${{ github.run_number }} ($ID)" --notes-file laporan.txt

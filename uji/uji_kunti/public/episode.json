@@ -1,0 +1,203 @@
+{
+  "id": "uji_kunti",
+  "title": "Kenapa Jemuran Tidak Boleh Ditinggal Sampai Malam?",
+  "mood": "horor",
+  "tts": "edge",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "-4%",
+  "watermark": "ARSIP GELAP",
+  "characters": {
+    "kunti": {
+      "desc": "kuntilanak: perempuan bergaun putih panjang kusam sampai menutupi kaki, rambut hitam sangat panjang kusut menutupi sebagian wajah, wajah pucat kehijauan, rongga mata hitam dengan pupil merah kecil, kuku hitam panjang"
+    },
+    "pocong": {
+      "desc": "pocong: tubuh terbungkus kain kafan putih kusam bernoda tanah, ikatan tali di atas kepala, di leher dan di kaki, wajah pucat abu kebiruan dengan rongga mata hitam dalam, kapas di lubang hidung"
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Kenapa orang tua melarang jemuran ditinggal sampai malam?",
+      "visual": "Extreme close-up tali jemuran malam, satu daster putih bergoyang sendiri padahal baju lain diam, cahaya bulan hijau pucat",
+      "background": "halaman_jemuran",
+      "background_variant": "dekat",
+      "camera": {
+        "move": "creep",
+        "strength": 0.5,
+        "focus": {
+          "x": 560,
+          "y": 820
+        }
+      },
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "daster",
+          "x": 560,
+          "y": 1250,
+          "scale": 1.5,
+          "anim": "swing",
+          "pivot": "top"
+        },
+        {
+          "kind": "fx",
+          "ref": "debu"
+        }
+      ],
+      "sfx": "angin",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Konon, baju putih yang tertinggal di luar bisa dipinjam oleh sesuatu yang lewat.",
+      "visual": "Wide shot dari atas atap: halaman rumah kampung, tali jemuran dengan daster putih, pohon besar gelap di pojok, bayangan panjang",
+      "background": "halaman_jemuran",
+      "background_variant": "atas",
+      "camera": {
+        "move": "pull_back",
+        "strength": 0.35
+      },
+      "elements": [],
+      "sfx": "whoosh",
+      "music": "redup",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Katanya, ia suka duduk di dahan pohon dekat rumah, dengan rambut panjang menjuntai ke bawah.",
+      "visual": "Low angle dari bawah pohon: kuntilanak bergaun putih duduk di dahan, rambut hitam panjang menjuntai hampir ke tanah, bulan di belakang",
+      "background": "pohon_bawah",
+      "camera": {
+        "move": "pan_up",
+        "strength": 0.45
+      },
+      "elements": [
+        {
+          "kind": "character",
+          "ref": "kunti",
+          "x": 600,
+          "y": 1450,
+          "scale": 0.95,
+          "pose": "bertengger",
+          "anim": "float"
+        }
+      ],
+      "sfx": "bisikan",
+      "sfx_at": "rambut",
+      "music": "hening",
+      "transition": "fade"
+    },
+    {
+      "id": "s04",
+      "narration": "Kalau kamu mendengar tawanya terdengar jauh, justru ia sedang sangat dekat.",
+      "visual": "Close-up wajah kuntilanak pucat kehijauan, rambut menutupi separuh wajah, mata hitam dengan pupil merah, mulut menyeringai",
+      "background": "gelap_hijau",
+      "camera": {
+        "move": "snap_zoom",
+        "strength": 0.55,
+        "at": "dekat",
+        "focus": {
+          "x": 540,
+          "y": 820
+        }
+      },
+      "elements": [
+        {
+          "kind": "character",
+          "ref": "kunti",
+          "x": 540,
+          "y": 1450,
+          "scale": 1.0,
+          "pose": "wajah",
+          "anim": "tremble"
+        }
+      ],
+      "sfx": "stinger",
+      "sfx_at": "dekat",
+      "transition": "flash"
+    },
+    {
+      "id": "s05",
+      "narration": "Lain lagi kalau yang terdengar suara melompat, pelan, dari ujung gang.",
+      "visual": "POV mengintip dari celah gorden jendela kamar: gang sempit, lampu jalan kuning, di ujung gang pocong putih berdiri tegak",
+      "background": "jendela_gang",
+      "background_variant": "jauh",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.4,
+        "focus": {
+          "x": 560,
+          "y": 900
+        }
+      },
+      "elements": [
+        {
+          "kind": "character",
+          "ref": "pocong",
+          "x": 560,
+          "y": 1060,
+          "scale": 0.32,
+          "pose": "berdiri",
+          "anim": "bounce"
+        }
+      ],
+      "sfx": "detak",
+      "sfx_at": "melompat",
+      "music": "hening",
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Jangan pernah membuka jendela untuk melihatnya.",
+      "visual": "Extreme close-up wajah pocong menempel di kaca jendela, ikatan kafan di atas kepala, rongga mata hitam, kaca berembun",
+      "background": "jendela_gang",
+      "background_variant": "kaca",
+      "camera": {
+        "move": "shake",
+        "strength": 0.5
+      },
+      "elements": [
+        {
+          "kind": "character",
+          "ref": "pocong",
+          "x": 540,
+          "y": 1500,
+          "scale": 1.05,
+          "pose": "wajah",
+          "enter": "rise",
+          "at": "jendela"
+        },
+        {
+          "kind": "prop",
+          "ref": "kaca_embun",
+          "x": 540,
+          "y": 1920,
+          "z": 9999
+        }
+      ],
+      "sfx": "hit+detak",
+      "sfx_at": "jendela",
+      "transition": "flash"
+    },
+    {
+      "id": "s07",
+      "narration": "Malam ini, jemuranmu sudah diangkat? Tulis di komentar.",
+      "visual": "Medium shot tali jemuran dari samping, semua baju masih ada kecuali daster putih yang hilang, tinggal jepitan bergoyang",
+      "background": "halaman_jemuran",
+      "background_variant": "kosong",
+      "camera": {
+        "move": "pan_left",
+        "strength": 0.35
+      },
+      "elements": [
+        {
+          "kind": "fx",
+          "ref": "kabut_bawah"
+        }
+      ],
+      "sfx": "angin",
+      "music": "redup",
+      "transition": "fade"
+    }
+  ]
+}
