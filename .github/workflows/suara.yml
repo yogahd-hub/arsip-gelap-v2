@@ -25,6 +25,7 @@ jobs:
           GEMINI_API_KEY_PRIMARY: ${{ secrets.GEMINI_API_KEY_PRIMARY }}
           GEMINI_API_KEY_FALLBACK: ${{ secrets.GEMINI_API_KEY_FALLBACK }}
           GEMINI_API_KEY_FALLBACK_2: ${{ secrets.GEMINI_API_KEY_FALLBACK_2 }}
+          GEMINI_API_KEY_FALLBACK_3: ${{ secrets.GEMINI_API_KEY_FALLBACK_3 }}
           GEMINI_TTS_MODEL: gemini-2.5-flash-preview-tts
         run: python3 tools/gh_tts.py
 
