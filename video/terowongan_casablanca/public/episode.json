@@ -1,0 +1,486 @@
+{
+  "id": "terowongan_casablanca",
+  "title": "Kenapa Pengendara Selalu Klakson Tiga Kali di Terowongan Casablanca?",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "narator cerita misteri dokumenter berbahasa Indonesia, suara rendah, serak dan berat, tenang seperti bercerita di terowongan sepi tengah malam, jeda menggantung di kalimat penting",
+  "vo_speed": 1.15,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {},
+  "cover": {
+    "title": [
+      "KENAPA PENGENDARA",
+      "SELALU KLAKSON",
+      "TIGA KALI DI",
+      "TEROWONGAN",
+      "CASABLANCA?"
+    ],
+    "accent": [
+      2,
+      3,
+      4
+    ],
+    "background": "terowongan",
+    "background_variant": "tiang_trotoar",
+    "photo_at": 3,
+    "text_y": 80,
+    "size": 74,
+    "elements": [
+      {
+        "kind": "prop",
+        "ref": "kuntilanak",
+        "x": 880,
+        "y": 1330,
+        "scale": 0.72
+      }
+    ],
+    "circle": {
+      "x": 895,
+      "y": 585,
+      "r": 110
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Di tengah padatnya lalu lintas Jakarta Selatan, ada satu terowongan bawah tanah dengan aturan tak tertulis yang masih dilakukan ribuan pengendara sampai hari ini.",
+      "vo_style": "membuka cerita, rendah dan pelan",
+      "visual": "WIDE malam: mulut terowongan jalan raya gelap, deretan lampu hijau neon redup",
+      "background": "terowongan",
+      "background_variant": "mulut",
+      "camera": {
+        "move": "creep",
+        "strength": 0.45
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "terowongan",
+          "background_variant": "mulut",
+          "camera": {
+            "move": "creep",
+            "strength": 0.45
+          },
+          "visual": "WIDE malam: mulut terowongan jalan raya gelap, deretan lampu hijau neon redup"
+        },
+        {
+          "at": "terowongan",
+          "background": "terowongan",
+          "background_variant": "langit",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35
+          },
+          "visual": "DARI BAWAH: langit-langit beton terowongan panjang melengkung dan lembap"
+        },
+        {
+          "at": "aturan",
+          "background": "terowongan",
+          "background_variant": "papan",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP papan penunjuk jalan tua berdebu di atas jalur masuk terowongan"
+        }
+      ],
+      "sfx": "angin",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Namanya Terowongan Casablanca. Banyak orang percaya, setiap kali melintas sendirian di malam hari, kamu wajib membunyikan klakson tiga kali sebagai tanda permisi.",
+      "vo_style": "bercerita, penekanan pada klakson tiga kali",
+      "visual": "MEDIUM dinding beton dalam terowongan, garis marka kuning memanjang",
+      "background": "terowongan",
+      "background_variant": "dinding_marka",
+      "camera": {
+        "move": "pan_right",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "terowongan",
+          "background_variant": "dinding_marka",
+          "camera": {
+            "move": "pan_right",
+            "strength": 0.3
+          },
+          "visual": "MEDIUM dinding beton dalam terowongan, garis marka kuning memanjang"
+        },
+        {
+          "at": "melintas",
+          "background": "detail_motor",
+          "background_variant": "klakson",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "EXTREME CLOSE-UP ibu jari menekan tombol klakson di stang motor, cahaya redup"
+        },
+        {
+          "at": "tiga",
+          "background": "terowongan",
+          "background_variant": "atas_motor",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "DARI ATAS: satu sepeda motor melaju pelan di tengah jalur terowongan sepi"
+        }
+      ],
+      "sfx": "ting",
+      "sfx_at": "klakson",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Di siang hari, jalur ini cuma jalan penghubung sibuk yang penuh suara mesin. Tapi begitu lewat tengah malam, suasananya mendadak berubah dingin dan memantulkan gema aneh.",
+      "vo_style": "ringan di awal, lalu merendah dan berat",
+      "visual": "WIDE jalur terowongan siang hari padat mobil, cahaya mulai meredup",
+      "background": "terowongan",
+      "background_variant": "siang",
+      "camera": {
+        "move": "pull_back",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "terowongan",
+          "background_variant": "siang",
+          "camera": {
+            "move": "pull_back",
+            "strength": 0.3
+          },
+          "visual": "WIDE jalur terowongan siang hari padat mobil, cahaya mulai meredup"
+        },
+        {
+          "at": "malam",
+          "background": "terowongan",
+          "background_variant": "balik_tiang",
+          "camera": {
+            "move": "creep",
+            "strength": 0.35
+          },
+          "visual": "DARI BALIK tiang pembatas: lorong beton terowongan kosong melompong tengah malam"
+        },
+        {
+          "at": "berubah",
+          "background": "terowongan",
+          "background_variant": "neon",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP lampu neon panjang di langit-langit terowongan berkedip satu kali"
+        }
+      ],
+      "sfx": "whoosh",
+      "sfx_at": "malam",
+      "transition": "cut"
+    },
+    {
+      "id": "s04",
+      "narration": "Urban legend yang bertahan puluhan tahun menyebut kawasan ini dulunya berada dekat area pemakaman tua sebelum dibangun menjadi jalan raya bertingkat.",
+      "vo_style": "merendah, misterius, penekanan pada pemakaman tua",
+      "visual": "MEDIUM dinding samping terowongan basah, berlumut hijau tipis",
+      "background": "terowongan",
+      "background_variant": "lumut",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "terowongan",
+          "background_variant": "lumut",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "MEDIUM dinding samping terowongan basah, berlumut hijau tipis"
+        },
+        {
+          "at": "kawasan",
+          "background": "makam_layang",
+          "background_variant": "layang",
+          "camera": {
+            "move": "pan_down",
+            "strength": 0.3
+          },
+          "visual": "DARI ATAS: bayangan pohon tua menjulang gelap tepat di atas struktur jalan layang"
+        },
+        {
+          "at": "pemakaman",
+          "background": "makam_layang",
+          "background_variant": "nisan",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35
+          },
+          "visual": "CLOSE-UP satu nisan batu kuno berlumut di balik pagar besi di sisi gelap jalan"
+        }
+      ],
+      "music": "redup",
+      "sfx": "angin",
+      "sfx_at": "pemakaman",
+      "transition": "fade"
+    },
+    {
+      "id": "s05",
+      "narration": "Banyak saksi mengaku pernah melihat sosok kuntilanak berdiri kaku di tepi trotoar sempit dalam terowongan, tepat saat mereka lupa membunyikan klakson.",
+      "vo_style": "tegang, menekan di kata kuntilanak",
+      "visual": "POV lurus ke depan melewati aspal basah menuju sudut gelap terowongan",
+      "background": "terowongan",
+      "background_variant": "pov",
+      "camera": {
+        "move": "creep",
+        "strength": 0.5
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "terowongan",
+          "background_variant": "pov",
+          "camera": {
+            "move": "creep",
+            "strength": 0.5
+          },
+          "visual": "POV lurus ke depan melewati aspal basah menuju sudut gelap terowongan"
+        },
+        {
+          "at": "sosok",
+          "background": "terowongan",
+          "background_variant": "tiang_trotoar",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3,
+            "focus": {
+              "x": 800,
+              "y": 1000
+            }
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "kuntilanak",
+              "x": 880,
+              "y": 1330,
+              "scale": 0.72,
+              "enter": "fade"
+            }
+          ],
+          "visual": "DARI BALIK tiang beton: kuntilanak bergaun putih panjang kusam, rambut hitam panjang menutup sebagian wajah, berdiri diam di trotoar sempit dalam terowongan"
+        },
+        {
+          "at": "tepi",
+          "background": "terowongan",
+          "background_variant": "gelap_hijau",
+          "camera": {
+            "move": "snap_zoom",
+            "strength": 0.4,
+            "at": "lupa"
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "kuntilanak",
+              "x": 540,
+              "y": 1920,
+              "pose": "wajah"
+            }
+          ],
+          "transition": "flash",
+          "visual": "EXTREME CLOSE-UP wajah pucat kuntilanak, mata merah menyala samar, kuku hitam panjang di depan wajah"
+        }
+      ],
+      "sfx": "rumble+hit",
+      "sfx_at": "lupa",
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Beberapa pengendara mobil bahkan menceritakan momen lebih janggal: kaca spion tengah mereka tiba-tiba menampakkan pocong berdiri di kursi belakang saat keluar terowongan.",
+      "vo_style": "berbisik berat, pelan",
+      "visual": "WIDE dari dalam kabin mobil: jalan terowongan gelap terlihat lewat kaca depan",
+      "background": "kabin_mobil",
+      "background_variant": "kabin",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "kabin_mobil",
+          "background_variant": "kabin",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "WIDE dari dalam kabin mobil: jalan terowongan gelap terlihat lewat kaca depan"
+        },
+        {
+          "at": "spion",
+          "background": "kabin_mobil",
+          "background_variant": "spion",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP kaca spion tengah mobil memantulkan jalan belakang sepi berkabut tipis"
+        },
+        {
+          "at": "pocong",
+          "background": "kabin_mobil",
+          "background_variant": "spion_pocong",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.45
+          },
+          "transition": "flash",
+          "visual": "EXTREME CLOSE-UP pantulan spion: pocong berkain kafan putih kusam, ikatan kepala, wajah pucat abu, rongga mata hitam, di kursi belakang"
+        }
+      ],
+      "sfx": "rumble+stinger",
+      "sfx_at": "pocong",
+      "transition": "cut"
+    },
+    {
+      "id": "s07",
+      "narration": "Secara logis, terowongan beton yang panjang memang mudah memicu ilusi bayangan akibat sorot lampu kendaraan dan gema suara mesin yang memantul di dinding.",
+      "vo_style": "tenang dan rasional",
+      "visual": "WIDE statis: sorot lampu mobil menyapu dinding beton terowongan, bayangan panjang",
+      "background": "terowongan",
+      "background_variant": "sorot",
+      "camera": {
+        "move": "static"
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "terowongan",
+          "background_variant": "sorot",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "WIDE statis: sorot lampu mobil menyapu dinding beton terowongan, bayangan panjang"
+        },
+        {
+          "at": "memicu",
+          "background": "terowongan",
+          "background_variant": "ventilasi",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM ventilasi udara besi besar di dinding atas terowongan, kipas berputar lambat"
+        }
+      ],
+      "sfx": "rumble",
+      "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Namun anehnya, kebiasaan membunyikan klakson itu tidak pernah benar-benar hilang—bahkan di antara pengendara yang sebenarnya tidak percaya pada cerita mistis sekalipun.",
+      "vo_style": "merendah dan berat",
+      "visual": "DARI ATAS: dua jalur aspal kosong terowongan di bawah cahaya hijau neon redup",
+      "background": "terowongan",
+      "background_variant": "atas_kosong",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "terowongan",
+          "background_variant": "atas_kosong",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "DARI ATAS: dua jalur aspal kosong terowongan di bawah cahaya hijau neon redup"
+        },
+        {
+          "at": "klakson",
+          "background": "detail_motor",
+          "background_variant": "spion_motor",
+          "camera": {
+            "move": "shake",
+            "strength": 0.15
+          },
+          "visual": "CLOSE-UP kaca spion motor bergetar pelan memantulkan lampu belakang merah yang menjauh"
+        },
+        {
+          "at": "percaya",
+          "background": "terowongan",
+          "background_variant": "celah_mata",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4
+          },
+          "visual": "DARI BALIK celah ventilasi: mata merah menyala samar mengintip ke jalanan"
+        }
+      ],
+      "music": "redup",
+      "sfx": "rumble",
+      "sfx_at": "percaya",
+      "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "Jadi kalau malam ini kamu melewati Terowongan Casablanca dan mendengar suara klakson lain membalas dari arah belakang... jangan berhenti, cukup pastikan jalan di belakangmu memang ada kendaraan.",
+      "vo_style": "penutup, berbisik berat, sangat pelan di akhir",
+      "visual": "MEDIUM ujung keluar terowongan menuju malam Jakarta berkabut tipis",
+      "background": "terowongan",
+      "background_variant": "keluar",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.25
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "terowongan",
+          "background_variant": "keluar",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM ujung keluar terowongan menuju malam Jakarta berkabut tipis"
+        },
+        {
+          "at": "melewati",
+          "background": "terowongan",
+          "background_variant": "helm",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "WIDE trotoar sempit kosong dalam terowongan, satu helm jatuh tergeletak dekat tiang beton"
+        },
+        {
+          "at": "belakang",
+          "background": "terowongan",
+          "background_variant": "helm_pantul",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4
+          },
+          "visual": "EXTREME CLOSE-UP kaca helm memantulkan ujung kain kafan putih kusam berdiri tepat di belakang"
+        }
+      ],
+      "music": "hening",
+      "sfx": "ting",
+      "sfx_at": "belakang",
+      "vo_fx": "bisik",
+      "transition": "fade"
+    }
+  ]
+}
