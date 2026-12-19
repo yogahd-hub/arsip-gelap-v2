@@ -6,12 +6,12 @@
   "s01": "sudah ada",
   "s02": "sudah ada",
   "s03": "sudah ada",
-  "s04": "baru",
-  "s05": "baru",
-  "s06": "GAGAL: semua kunci Gemini habis kuota (429)",
-  "s07": "GAGAL: semua kuota harian Gemini habis (429)",
-  "s08": "GAGAL: semua kuota harian Gemini habis (429)",
-  "s09": "GAGAL: semua kuota harian Gemini habis (429)"
+  "s04": "sudah ada",
+  "s05": "sudah ada",
+  "s06": "baru",
+  "s07": "baru",
+  "s08": "baru",
+  "s09": "baru"
  },
- "selesai": false
+ "selesai": true
 }
