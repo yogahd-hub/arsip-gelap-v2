@@ -15,3 +15,9 @@ Settings → Secrets and variables → Actions → **New repository secret**
 - Secret: API key dari Google AI Studio
 
 Jangan menulis API key di file mana pun di repo ini.
+
+## Render video otomatis (render paralel)
+- `mesin/` = mesin video (Remotion), mendukung beberapa shot per adegan (`shots` di episode.json).
+- Claude mem-push gambar + suara olahan satu episode ke `video/<id>/` (berisi `public/` dan `src/episode/`).
+- Workflow **Render video** (`.github/workflows/render.yml`) otomatis jalan: video dibagi ke 19 mesin GitHub,
+  disambung, lalu MP4-nya muncul di tab **Releases**. Render ulang manual: Actions → Render video → Run workflow → isi nama episode.

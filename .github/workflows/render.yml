@@ -1,0 +1,140 @@
+name: Render video
+
+# Render paralel episode Arsip Gelap v2.
+# Claude mem-push gambar + suara olahan ke video/<id>/ (isi: public/ dan src/episode/).
+# Workflow ini menggabungkan mesin/ + video/<id>/, membagi video ke banyak mesin GitHub,
+# menyambung hasilnya, lalu mengunggah MP4 ke Releases.
+on:
+  push:
+    branches: [main]
+    paths: ["video/**"]
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Nama episode (folder di video/), contoh: lawang_sewu"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: render-video
+  cancel-in-progress: false
+
+env:
+  PARTS: "19"
+
+jobs:
+  rencana:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      ids: ${{ steps.p.outputs.ids }}
+      ada: ${{ steps.p.outputs.ada }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: p
+        env:
+          INPUT_ID: ${{ github.event.inputs.id }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os, subprocess
+          ids = [os.environ.get('INPUT_ID', '').strip()] if os.environ.get('INPUT_ID', '').strip() else []
+          if not ids:
+              before = os.environ.get('BEFORE', '')
+              rng = f'{before}..HEAD' if before and not before.startswith('0000') else 'HEAD~1..HEAD'
+              files = subprocess.run(['git', 'diff', '--name-only', rng, '--', 'video/'], capture_output=True, text=True).stdout.split()
+              ids = sorted({f.split('/')[1] for f in files if f.count('/') >= 2})
+          parts = int(os.environ['PARTS'])
+          inc, ok = [], []
+          for vid in ids:
+              tl = f'video/{vid}/public/timeline.json'; epf = f'video/{vid}/public/episode.json'
+              if not (os.path.exists(tl) and os.path.exists(epf)): continue
+              ep = json.load(open(epf))
+              cover = round(ep.get('cover_seconds', 0.8) * 30) if ep.get('cover') else 0
+              total = json.load(open(tl))['total_frames'] + cover
+              size = -(-total // parts)
+              inc += [{'id': vid, 'i': i, 'a': i * size, 'b': min(total, (i + 1) * size) - 1} for i in range(parts) if i * size < total]
+              ok.append(vid)
+          print('matrix=' + json.dumps({'include': inc}))
+          print('ids=' + json.dumps(ok))
+          print('ada=' + ('ya' if ok else 'tidak'))
+          EOF
+          cat "$GITHUB_OUTPUT"
+
+  potong:
+    needs: rencana
+    if: needs.rencana.outputs.ada == 'ya'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJson(needs.rencana.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mesin/package-lock.json
+      - name: Siapkan proyek (mesin + episode ${{ matrix.id }})
+        run: |
+          cp -r mesin kerja
+          cp -r video/${{ matrix.id }}/. kerja/
+          cd kerja && npm ci --no-audit --no-fund --loglevel=error
+      - name: Render frame ${{ matrix.a }}-${{ matrix.b }}
+        working-directory: kerja
+        run: |
+          S=$(date +%s)
+          npx remotion render Episode out/part_${{ matrix.i }}.mkv --frames=${{ matrix.a }}-${{ matrix.b }} \
+            --codec=h264-mkv --audio-codec=pcm-16 --concurrency=4 --log=error
+          printf "potong %02d (frame %s-%s): %s detik\n" ${{ matrix.i }} ${{ matrix.a }} ${{ matrix.b }} $(( $(date +%s) - S )) > out/waktu_${{ matrix.i }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.id }}-${{ matrix.i }}
+          path: |
+            kerja/out/part_${{ matrix.i }}.mkv
+            kerja/out/waktu_${{ matrix.i }}.txt
+          retention-days: 3
+
+  gabung:
+    needs: [rencana, potong]
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        id: ${{ fromJson(needs.rencana.outputs.ids) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ID: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-${{ matrix.id }}-*
+          path: hasil
+          merge-multiple: true
+      - name: Sambung potongan, kompres audio sekali
+        run: |
+          command -v ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null; }
+          : > list.txt
+          for f in $(ls hasil/part_*.mkv | sort -V); do echo "file '$PWD/$f'" >> list.txt; done
+          ffmpeg -v error -f concat -safe 0 -i list.txt -map 0:v -map 0:a -c:v copy -c:a aac -b:a 320k -movflags +faststart "$ID.mp4"
+      - name: Laporan
+        run: |
+          set +e
+          START=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq .run_started_at)
+          SEC=$(( $(date +%s) - $(date -d "$START" +%s) ))
+          {
+            echo "Video: $ID.mp4"
+            echo "Durasi: $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$ID.mp4") detik · $(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$ID.mp4" | tr -d ,) frame"
+            echo "Waktu render di GitHub: $(( SEC / 60 )) menit $(( SEC % 60 )) detik"
+            echo
+            cat hasil/waktu_*.txt | sort
+          } | tee laporan.txt
+      - name: Unggah ke Releases
+        run: |
+          gh release create "video-$ID-${{ github.run_number }}" "$ID.mp4" \
+            --target "${{ github.sha }}" --title "$ID (render #${{ github.run_number }})" --notes-file laporan.txt
