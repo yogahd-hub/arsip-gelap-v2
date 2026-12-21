@@ -1,0 +1,512 @@
+{
+  "id": "benteng_pendem",
+  "title": "Jangan Terpisah dari Rombongan di Lorong Benteng Pendem",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "pria muda bercerita pengalamannya sendiri, suara rendah dan serak, tegang tertahan, jeda menggantung di kalimat penting, tanpa jeda yang terlalu panjang",
+  "vo_speed": 1.15,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {},
+  "cover": {
+    "title": [
+      "JANGAN TERPISAH",
+      "DARI ROMBONGAN",
+      "DI LORONG BENTENG PENDEM"
+    ],
+    "accent": [
+      0
+    ],
+    "background": "pendem",
+    "background_variant": "sel",
+    "photo_at": 3,
+    "text_y": 90,
+    "size": 74,
+    "elements": [
+      {
+        "kind": "prop",
+        "ref": "kuntilanak",
+        "x": 540,
+        "y": 1430,
+        "scale": 0.85,
+        "pose": "diam"
+      },
+      {
+        "kind": "prop",
+        "ref": "jeruji_depan",
+        "x": 540,
+        "y": 1920,
+        "z": 3000
+      }
+    ],
+    "circle": {
+      "x": 540,
+      "y": 700,
+      "r": 170
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Awalnya aku cuma ikut rombongan teman liburan ke Pantai Teluk Penyu di Cilacap. Tapi begitu kakiku melangkah masuk ke dalam Benteng Pendem, udara panas pantai langsung hilang dalam satu detik.",
+      "vo_style": "membuka cerita santai lalu merendah tegang",
+      "visual": "WIDE gerbang batu bata tua Benteng Pendem berlumut di balik pohon pantai, rombongan teman berjalan masuk",
+      "background": "pendem",
+      "background_variant": "gerbang",
+      "camera": {
+        "move": "creep",
+        "strength": 0.35
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "pendem",
+          "background_variant": "gerbang",
+          "camera": {
+            "move": "creep",
+            "strength": 0.35
+          },
+          "visual": "WIDE gerbang batu bata tua Benteng Pendem berlumut di balik pohon pantai, rombongan teman berjalan masuk"
+        },
+        {
+          "background": "pendem",
+          "background_variant": "lorong_masuk",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "POV berjalan masuk melewati lorong melengkung gelap dan basah",
+          "at": "melangkah"
+        },
+        {
+          "background": "pendem",
+          "background_variant": "tetes",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "CLOSE-UP tetesan air rembesan menetes dari langit-langit beton tua",
+          "at": "udara"
+        }
+      ],
+      "sfx": "rumble",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Bangunan pertahanan peninggalan abad kesembilan belas ini memang dikelilingi terowongan bawah tanah, bekas barak, dan ruang penjara yang lembapnya terasa menusuk sampai ke tulang.",
+      "vo_style": "berat, informatif",
+      "visual": "MEDIUM deretan pintu lengkung ruang barak tua gelap berjajar simetris",
+      "background": "pendem",
+      "background_variant": "barak",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.25
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "pendem",
+          "background_variant": "barak",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM deretan pintu lengkung ruang barak tua gelap berjajar simetris"
+        },
+        {
+          "background": "pendem",
+          "background_variant": "genangan",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "DARI ATAS lorong batu panjang tergenang air tipis memantulkan cahaya redup",
+          "at": "terowongan"
+        }
+      ],
+      "sfx": "detak",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Kesalahanku cuma satu: aku terlalu asyik ambil foto di sudut barak belakang, sampai nggak sadar suara tawa teman-temanku sudah menghilang di ujung lorong.",
+      "vo_style": "menyesal, makin pelan",
+      "visual": "MEDIUM siluet satu pengunjung berdiri sendiri di ruang batu gelap memegang ponsel yang menyala redup",
+      "background": "pendem",
+      "background_variant": "ruang_gelap",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.25
+      },
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "pengunjung",
+          "x": 540,
+          "y": 1450,
+          "scale": 1
+        }
+      ],
+      "shots": [
+        {
+          "background": "pendem",
+          "background_variant": "ruang_gelap",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM siluet satu pengunjung berdiri sendiri di ruang batu gelap memegang ponsel yang menyala redup",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pengunjung",
+              "x": 540,
+              "y": 1450,
+              "scale": 1
+            }
+          ]
+        },
+        {
+          "background": "pendem",
+          "background_variant": "layar_foto",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP layar kamera ponsel menampilkan foto lorong kosong yang sedikit kabur",
+          "at": "foto"
+        },
+        {
+          "background": "pendem",
+          "background_variant": "pintu_lengkung",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "DARI BALIK pintu lengkung: lorong panjang gelap tanpa satu pun bayangan manusia",
+          "at": "tawa"
+        }
+      ],
+      "music": "redup",
+      "sfx": "angin",
+      "transition": "cut"
+    },
+    {
+      "id": "s04",
+      "narration": "Aku buru-buru jalan balik mengikuti arah cahaya luar. Tapi anehnya, makin aku melangkah cepat, lorong batu di depanku terasa makin panjang—dan bau karat bercampur tanah basah mendadak menyengat.",
+      "vo_style": "terengah, tergesa",
+      "visual": "POV melangkah cepat di lantai batu basah menuju cahaya biru tipis di kejauhan",
+      "background": "pendem",
+      "background_variant": "pov_cepat",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "pendem",
+          "background_variant": "pov_cepat",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "POV melangkah cepat di lantai batu basah menuju cahaya biru tipis di kejauhan"
+        },
+        {
+          "background": "pendem",
+          "background_variant": "sepatu",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "EXTREME CLOSE-UP sepatu menginjak genangan air tipis yang memercik",
+          "at": "melangkah"
+        },
+        {
+          "background": "pendem",
+          "background_variant": "dinding_retak",
+          "camera": {
+            "move": "pan_up",
+            "strength": 0.3
+          },
+          "visual": "DARI BAWAH dinding bata tua retak penuh lumut basah dan bercak gelap",
+          "at": "bau"
+        }
+      ],
+      "sfx": "detak",
+      "transition": "cut"
+    },
+    {
+      "id": "s05",
+      "narration": "Tepat di persimpangan menuju bekas ruang penjara, aku mendengar suara tawa lirih perempuan dari dalam sel paling ujung. Waktu aku refleks menoleh, kuntilanak berdiri kaku di balik jeruji berkarat menatap lurus ke arahku.",
+      "vo_style": "tegang, berbisik",
+      "visual": "WIDE lorong penjara batu gelap dan sempit dengan deretan jeruji besi tua",
+      "background": "pendem",
+      "background_variant": "penjara",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "pendem",
+          "background_variant": "penjara",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "WIDE lorong penjara batu gelap dan sempit dengan deretan jeruji besi tua"
+        },
+        {
+          "background": "pendem",
+          "background_variant": "sel",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "DARI BALIK jeruji besi: kuntilanak bergaun putih kusam, rambut hitam panjang menutup sebagian wajah, berdiri kaku di dalam sel, bahu terguncang tertawa",
+          "at": "tawa",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "kuntilanak",
+              "x": 540,
+              "y": 1430,
+              "scale": 0.85,
+              "enter": "fade"
+            },
+            {
+              "kind": "prop",
+              "ref": "jeruji_depan",
+              "x": 540,
+              "y": 1920,
+              "z": 3000
+            }
+          ]
+        },
+        {
+          "background": "pendem",
+          "background_variant": "sel_dekat",
+          "camera": {
+            "move": "snap_zoom",
+            "strength": 0.35
+          },
+          "visual": "EXTREME CLOSE-UP wajah pucat kuntilanak, mata merah menyala, kuku hitam panjang mencengkeram besi berkarat",
+          "at": "menoleh",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "kuntilanak",
+              "x": 540,
+              "y": 1920,
+              "pose": "wajah"
+            }
+          ],
+          "transition": "flash"
+        }
+      ],
+      "sfx": "bisikan+hit",
+      "sfx_at": "kuntilanak",
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Jantungku langsung berhenti. Aku lari mundur tanpa berani berkedip—sampai lampu senter HP-ku tak sengaja menyorot ke sudut barak seberang, tepat ke arah pocong yang berdiri mematung di antara dua pilar batu.",
+      "vo_style": "panik, napas tertahan",
+      "visual": "CLOSE-UP sorot senter ponsel bergetar liar di dinding bata basah",
+      "background": "pendem",
+      "background_variant": "senter_dinding",
+      "camera": {
+        "move": "shake",
+        "strength": 0.15
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "pendem",
+          "background_variant": "senter_dinding",
+          "camera": {
+            "move": "shake",
+            "strength": 0.15
+          },
+          "visual": "CLOSE-UP sorot senter ponsel bergetar liar di dinding bata basah"
+        },
+        {
+          "background": "pendem",
+          "background_variant": "pilar",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM pocong berkain kafan putih kusam, ikatan kepala, leher dan kaki, berdiri diam di antara dua pilar batu lembap",
+          "at": "menyorot",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pocong",
+              "x": 540,
+              "y": 1440,
+              "scale": 0.9,
+              "enter": "fade"
+            }
+          ]
+        },
+        {
+          "background": "pendem",
+          "background_variant": "gelap_senter",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4
+          },
+          "visual": "EXTREME CLOSE-UP wajah pucat abu pocong, rongga mata hitam menatap datar ke cahaya senter",
+          "at": "mematung",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pocong",
+              "x": 540,
+              "y": 1920,
+              "pose": "wajah"
+            }
+          ],
+          "transition": "flash"
+        }
+      ],
+      "sfx": "stinger",
+      "sfx_at": "pocong",
+      "transition": "cut"
+    },
+    {
+      "id": "s07",
+      "narration": "Secara logis, lorong bawah tanah bekas benteng militer memang sangat mudah memicu rasa sesak dan gema suara, apalagi saat kamu sendirian di tempat yang minim cahaya.",
+      "vo_style": "tenang dan rasional",
+      "visual": "WIDE statis bagian luar Benteng Pendem sunyi, rumput tinggi bergoyang di bawah cahaya senja",
+      "background": "pendem",
+      "background_variant": "luar",
+      "camera": {
+        "move": "static"
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "pendem",
+          "background_variant": "luar",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "WIDE statis bagian luar Benteng Pendem sunyi, rumput tinggi bergoyang di bawah cahaya senja"
+        },
+        {
+          "background": "pendem",
+          "background_variant": "ventilasi",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM celah ventilasi beton kecil di dinding tebal dimasuki angin pantai",
+          "at": "sesak"
+        }
+      ],
+      "sfx": "angin",
+      "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Tapi sebelum aku benar-benar berhasil keluar ke halaman terbuka, aku sempat mendengar suara temanku memanggil namaku... bukan dari arah pintu keluar, tapi dari dalam lorong gelap yang baru saja kutinggalkan.",
+      "vo_style": "merendah, berat",
+      "visual": "DARI ATAS satu titik cahaya pintu keluar jauh di ujung lorong batu panjang gelap",
+      "background": "pendem",
+      "background_variant": "lorong_jauh",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.25
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "pendem",
+          "background_variant": "lorong_jauh",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "DARI ATAS satu titik cahaya pintu keluar jauh di ujung lorong batu panjang gelap"
+        },
+        {
+          "background": "pendem",
+          "background_variant": "hp_tangan",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "CLOSE-UP tangan menggenggam ponsel layar redup yang bergetar",
+          "at": "mendengar"
+        },
+        {
+          "background": "pendem",
+          "background_variant": "celah_mata",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4
+          },
+          "visual": "DARI BALIK celah dinding belakang: sepasang mata merah menyala mengintip ke arah punggung",
+          "at": "pintu"
+        }
+      ],
+      "music": "redup",
+      "sfx": "rumble",
+      "sfx_at": "pintu",
+      "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "Kalau nanti kamu liburan ke Benteng Pendem, pastikan selalu jalan bareng rombongan. Dan kalau ada yang memanggil namamu dari dalam lorong gelap... jangan pernah putar balik untuk menjawabnya.",
+      "vo_style": "penutup, berbisik berat",
+      "visual": "MEDIUM pintu keluar benteng menuju halaman rumput hijau diterpa cahaya biru sore",
+      "background": "pendem",
+      "background_variant": "pintu_keluar",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.25
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "pendem",
+          "background_variant": "pintu_keluar",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM pintu keluar benteng menuju halaman rumput hijau diterpa cahaya biru sore"
+        },
+        {
+          "background": "pendem",
+          "background_variant": "topi",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "WIDE lantai lorong batu kosong, satu topi liburan tertinggal di dekat genangan air",
+          "at": "pastikan"
+        },
+        {
+          "background": "pendem",
+          "background_variant": "jejak",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35
+          },
+          "visual": "EXTREME CLOSE-UP jejak kaki basah tanpa alas muncul satu per satu mengarah masuk ke sel gelap",
+          "at": "memanggil"
+        }
+      ],
+      "music": "hening",
+      "sfx": "bisikan",
+      "sfx_at": "memanggil",
+      "vo_fx": "bisik",
+      "transition": "fade"
+    }
+  ]
+}
