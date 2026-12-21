@@ -1,0 +1,97 @@
+{
+ "id": "es_krim_pelangi",
+ "title": "Misteri Es Krim Pelangi yang Hilang",
+ "mood": "ceria",
+ "style": "roblox3d",
+ "tts": "gemini",
+ "voice": "Puck",
+ "vo_style": "pendongeng cerita anak berbahasa Indonesia, ceria, hangat, ekspresif dan bersemangat, seperti membacakan petualangan detektif lucu untuk anak-anak",
+ "vo_speed": 1.15,
+ "vo_max_pause": 0.35,
+ "cover": {
+  "title": [
+   "MISTERI",
+   "ES KRIM PELANGI",
+   "YANG HILANG"
+  ],
+  "seconds": 0.8
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Suatu siang yang cerah di Kota Blox, Bobi dan Cici sudah tidak sabar membeli Es Krim Pelangi Raksasa yang terkenal di taman!",
+   "vo_style": "membuka cerita, riang",
+   "shots": [
+    {
+     "visual": "1A WIDE taman kota: pohon kotak, ayunan, air mancur biru; pan turun+zoom ke gerobak es krim"
+    },
+    {
+     "at": "Bobi",
+     "visual": "1B LOW-ANGLE tracking mundur: Bobi & Cici berlari, baling-baling topi Bobi berputar"
+    },
+    {
+     "at": "Es",
+     "visual": "1C CRASH ZOOM: Bobi mengerem, shocked face, gerobak kosong, papan nama miring bergoyang"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Oh tidak! Es Krim Pelanginya hilang! Tapi tunggu... lihat di tanah! Ada jejak tetesan es krim warna-warni yang mengarah ke balik semak!",
+   "vo_style": "kaget, lalu pelan dan penasaran",
+   "shots": [
+    {
+     "visual": "2A CLOSE-UP tetesan es krim balok pink/biru/kuning di rumput, berkilau; tilt up & dolly"
+    },
+    {
+     "at": "Tapi",
+     "visual": "2B OVER-THE-SHOULDER dari bahu Bobi: Cici membungkuk dengan kaca pembesar raksasa"
+    },
+    {
+     "at": "Ada",
+     "visual": "2C POV dari dalam semak: dua mata besar mengintip, daun bergoyang"
+    },
+    {
+     "at": "yang",
+     "visual": "2D SIDE TRUCK: Bobi & Cici berjingkat, tanda tanya melayang"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Satu... dua... tiga! Haaah?! Ternyata pelakunya bukan monster, melainkan si Noob Kecil dan anak anjing peliharaannya yang kepanasan!",
+   "vo_style": "menghitung tegang, lalu kaget dan geli",
+   "shots": [
+    {
+     "visual": "3A WHIP PAN: Bobi menyibak semak, daun balok terlempar"
+    },
+    {
+     "at": "Ternyata",
+     "visual": "3B ORBIT 180: anjing balok mulut belepotan pelangi di samping mangkuk es krim, ekor bergoyang; Noob Kecil di sebelahnya"
+    },
+    {
+     "at": "anak",
+     "visual": "3C STATIC CLOSE-UP: anjing menggonggong, menyodorkan cone es krim pelangi utuh bercahaya emas"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Akhirnya mereka berbagi es krim bersama di bawah pohon rindang. Ingat ya teman-teman, berbagi itu membuat segalanya jadi lebih manis!",
+   "vo_style": "hangat, menutup cerita dengan senyum",
+   "shots": [
+    {
+     "visual": "4A MEDIUM WIDE push-out: Bobi, Cici, anjing duduk di bangku taman memegang es krim, lompat kecil"
+    },
+    {
+     "at": "Ingat",
+     "visual": "4B CLOSE-UP arc: Bobi & Cici tertawa, acungkan jempol, partikel bintang & hati"
+    },
+    {
+     "at": "membuat",
+     "visual": "4C CRANE UP sore keemasan, layar meredup, teks BERSAMBUNG! memantul"
+    }
+   ]
+  }
+ ]
+}
