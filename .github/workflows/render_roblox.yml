@@ -1,0 +1,127 @@
+name: Render Roblox 3D
+
+# Uji gaya Roblox 3D (branch roblox). Isi roblox/<id>/: web/ (halaman three.js + spec.json),
+# audio_mix.flac, tools/film.mjs. Halaman difilmkan per potongan frame di banyak mesin, disambung, lalu ke Releases.
+on:
+  push:
+    branches: [roblox]
+    paths: ["roblox/**"]
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Nama video (folder di roblox/)"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: render-roblox
+  cancel-in-progress: false
+
+env:
+  PARTS: "12"
+
+jobs:
+  rencana:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      ids: ${{ steps.p.outputs.ids }}
+      ada: ${{ steps.p.outputs.ada }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: p
+        env:
+          INPUT_ID: ${{ github.event.inputs.id }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os, subprocess
+          ids = [os.environ.get('INPUT_ID', '').strip()] if os.environ.get('INPUT_ID', '').strip() else []
+          if not ids:
+              before = os.environ.get('BEFORE', '')
+              rng = f'{before}..HEAD' if before and not before.startswith('0000') else 'HEAD~1..HEAD'
+              files = subprocess.run(['git', 'diff', '--name-only', rng, '--', 'roblox/'], capture_output=True, text=True).stdout.split()
+              ids = sorted({f.split('/')[1] for f in files if f.count('/') >= 2})
+          parts = int(os.environ['PARTS']); inc, ok = [], []
+          for vid in ids:
+              sp = f'roblox/{vid}/web/spec.json'
+              if not os.path.exists(sp): continue
+              total = json.load(open(sp))['frames']; size = -(-total // parts)
+              inc += [{'id': vid, 'i': i, 'a': i * size, 'b': min(total, (i + 1) * size) - 1} for i in range(parts) if i * size < total]
+              ok.append(vid)
+          print('matrix=' + json.dumps({'include': inc})); print('ids=' + json.dumps(ok)); print('ada=' + ('ya' if ok else 'tidak'))
+          EOF
+          cat "$GITHUB_OUTPUT"
+
+  potong:
+    needs: rencana
+    if: needs.rencana.outputs.ada == 'ya'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJson(needs.rencana.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pasang Playwright
+        working-directory: roblox/${{ matrix.id }}/tools
+        run: npm install --no-audit --no-fund --loglevel=error
+      - name: Film frame ${{ matrix.a }}-${{ matrix.b }}
+        working-directory: roblox/${{ matrix.id }}/tools
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          command -v ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null; }
+          S=$(date +%s)
+          node film.mjs ../web part_${{ matrix.i }}.mp4 ${{ matrix.a }} ${{ matrix.b }}
+          printf "potong %02d (frame %s-%s): %s detik\n" ${{ matrix.i }} ${{ matrix.a }} ${{ matrix.b }} $(( $(date +%s) - S )) > waktu_${{ matrix.i }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rb-${{ matrix.id }}-${{ matrix.i }}
+          path: |
+            roblox/${{ matrix.id }}/tools/part_${{ matrix.i }}.mp4
+            roblox/${{ matrix.id }}/tools/waktu_${{ matrix.i }}.txt
+          retention-days: 3
+
+  gabung:
+    needs: [rencana, potong]
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        id: ${{ fromJson(needs.rencana.outputs.ids) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ID: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rb-${{ matrix.id }}-*
+          path: hasil
+          merge-multiple: true
+      - name: Sambung potongan + audio
+        run: |
+          command -v ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null; }
+          : > list.txt
+          for f in $(ls hasil/part_*.mp4 | sort -V); do echo "file '$PWD/$f'" >> list.txt; done
+          ffmpeg -v error -f concat -safe 0 -i list.txt -i roblox/$ID/audio_mix.flac -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart "$ID.mp4"
+      - name: Laporan
+        run: |
+          set +e
+          START=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq .run_started_at)
+          SEC=$(( $(date +%s) - $(date -d "$START" +%s) ))
+          { echo "Video: $ID.mp4 (gaya Roblox 3D, branch roblox)"
+            echo "Durasi: $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$ID.mp4") detik"
+            echo "Waktu render di GitHub: $(( SEC / 60 )) menit $(( SEC % 60 )) detik"; echo
+            cat hasil/waktu_*.txt | sort; } | tee laporan.txt
+      - name: Unggah ke Releases
+        run: |
+          gh release create "roblox-$ID-${{ github.run_number }}" "$ID.mp4" \
+            --target "${{ github.sha }}" --title "$ID · Roblox 3D (render #${{ github.run_number }})" --notes-file laporan.txt --prerelease
