@@ -1,0 +1,520 @@
+{
+  "id": "cadas_pangeran",
+  "title": "Kenapa Jalur Cadas Pangeran Sering Bikin Pengendara Tersesat di Malam Hari?",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "narator cerita misteri dokumenter berbahasa Indonesia, suara rendah, serak dan berat, tenang seperti bercerita di jalan gunung berkabut tengah malam, jeda menggantung di kalimat penting, tanpa jeda yang terlalu panjang",
+  "vo_speed": 1.15,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {},
+  "cover": {
+    "title": [
+      "KENAPA JALUR",
+      "CADAS PANGERAN",
+      "SERING BIKIN PENGENDARA",
+      "TERSESAT DI MALAM HARI?"
+    ],
+    "accent": [
+      2,
+      3
+    ],
+    "background": "cadas",
+    "background_variant": "semak",
+    "photo_at": 3,
+    "text_y": 70,
+    "size": 64,
+    "elements": [
+      {
+        "kind": "prop",
+        "ref": "pocong",
+        "x": 640,
+        "y": 1640,
+        "scale": 0.8
+      },
+      {
+        "kind": "prop",
+        "ref": "semak_depan",
+        "x": 540,
+        "y": 1920,
+        "z": 3000
+      }
+    ],
+    "circle": {
+      "x": 640,
+      "y": 800,
+      "r": 115
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Di jalur pegunungan penghubung Bandung dan Sumedang, ada satu tebing batu curam yang terkenal menyimpan ratusan cerita mistis begitu kabut malam mulai turun.",
+      "vo_style": "membuka cerita, rendah dan pelan",
+      "visual": "WIDE malam: jalan aspal sempit berkelok membelah tebing batu hitam, kabut tipis kuning",
+      "background": "cadas",
+      "background_variant": "wide",
+      "camera": {
+        "move": "creep",
+        "strength": 0.45
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cadas",
+          "background_variant": "wide",
+          "camera": {
+            "move": "creep",
+            "strength": 0.45
+          },
+          "visual": "WIDE malam: jalan aspal sempit berkelok membelah tebing batu hitam, kabut tipis kuning"
+        },
+        {
+          "at": "tebing",
+          "background": "cadas",
+          "background_variant": "tebing_bawah",
+          "camera": {
+            "move": "pan_up",
+            "strength": 0.35
+          },
+          "visual": "DARI BAWAH: dinding batu raksasa basah menjulang menutup sebagian langit malam"
+        },
+        {
+          "at": "menyimpan",
+          "background": "cadas",
+          "background_variant": "papan",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP papan peringatan tikungan tajam berkarat, basah terkena embun"
+        }
+      ],
+      "sfx": "angin",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Tempat ini dikenal sebagai Cadas Pangeran. Jalan berkelok di tepi jurang ini dibelah langsung dari bukit batu keras pada masa kolonial awal abad kesembilan belas.",
+      "vo_style": "seperti membaca arsip, datar dan berat",
+      "visual": "MEDIUM dinding batu cadas berlumut penuh bekas pahatan tua",
+      "background": "cadas",
+      "background_variant": "dinding_pahat",
+      "camera": {
+        "move": "pan_right",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cadas",
+          "background_variant": "dinding_pahat",
+          "camera": {
+            "move": "pan_right",
+            "strength": 0.3
+          },
+          "visual": "MEDIUM dinding batu cadas berlumut penuh bekas pahatan tua"
+        },
+        {
+          "at": "berkelok",
+          "background": "cadas",
+          "background_variant": "tikungan_atas",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "DARI ATAS: tikungan jalan di pinggir jurang gelap melengkung tajam di antara pepohonan rimbun"
+        }
+      ],
+      "sfx": "detak",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Di siang hari, jalur ini ramai dilintasi kendaraan antar kota. Namun begitu lewat tengah malam, suara angin dari arah jurang terdengar jauh lebih dingin dan sunyi.",
+      "vo_style": "ringan di awal, lalu merendah dan dingin",
+      "visual": "WIDE jalur tebing saat sore menjelang gelap, kabut merayap naik dari dasar jurang",
+      "background": "cadas",
+      "background_variant": "sore",
+      "camera": {
+        "move": "pull_back",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cadas",
+          "background_variant": "sore",
+          "camera": {
+            "move": "pull_back",
+            "strength": 0.3
+          },
+          "visual": "WIDE jalur tebing saat sore menjelang gelap, kabut merayap naik dari dasar jurang"
+        },
+        {
+          "at": "tengah",
+          "background": "cadas",
+          "background_variant": "jurang",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "DARI BALIK pagar besi pembatas: jurang gelap tak berdasar tertutup awan tipis kuning"
+        },
+        {
+          "at": "jurang",
+          "background": "cadas",
+          "background_variant": "rumput",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "EXTREME CLOSE-UP rumput liar di tepi tebing bergoyang cepat diterpa angin lembah"
+        }
+      ],
+      "sfx": "whoosh+angin",
+      "sfx_at": "tengah",
+      "transition": "cut"
+    },
+    {
+      "id": "s04",
+      "narration": "Urban legend yang bertahan puluhan tahun menyebut banyak pengendara mendadak merasa jalanan menjadi lebih sempit dan berputar-putar di tikungan yang sama.",
+      "vo_style": "pelan, misterius",
+      "visual": "POV melaju pelan di jalan aspal gelap, jarak pandang terbatas kabut kuning tebal",
+      "background": "cadas",
+      "background_variant": "pov_kabut",
+      "camera": {
+        "move": "creep",
+        "strength": 0.5
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cadas",
+          "background_variant": "pov_kabut",
+          "camera": {
+            "move": "creep",
+            "strength": 0.5
+          },
+          "visual": "POV melaju pelan di jalan aspal gelap, jarak pandang terbatas kabut kuning tebal"
+        },
+        {
+          "at": "merasa",
+          "background": "cadas",
+          "background_variant": "marka",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP garis marka putih pudar di tepi jurang menghilang ke dalam kabut"
+        },
+        {
+          "at": "berputar-putar",
+          "background": "cadas",
+          "background_variant": "atas_lampu",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "DARI ATAS: lampu satu kendaraan berbelok perlahan di tikungan gelap dikelilingi tebing batu"
+        }
+      ],
+      "music": "redup",
+      "sfx": "rumble",
+      "transition": "cut"
+    },
+    {
+      "id": "s05",
+      "narration": "Sejumlah saksi yang melintas sendirian mengaku sempat melihat pocong berdiri diam tepat di tepi pagar pembatas jurang saat sorot lampu mereka menembus kabut.",
+      "vo_style": "tegang, menekan di kata pocong",
+      "visual": "WIDE tepi jalan berkelok kosong di bawah sorot lampu jalan kuning redup",
+      "background": "cadas",
+      "background_variant": "tepi_lampu",
+      "camera": {
+        "move": "creep",
+        "strength": 0.4
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cadas",
+          "background_variant": "tepi_lampu",
+          "camera": {
+            "move": "creep",
+            "strength": 0.4
+          },
+          "visual": "WIDE tepi jalan berkelok kosong di bawah sorot lampu jalan kuning redup"
+        },
+        {
+          "at": "pocong",
+          "background": "cadas",
+          "background_variant": "semak",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3,
+            "focus": {
+              "x": 640,
+              "y": 1000
+            }
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pocong",
+              "x": 640,
+              "y": 1380,
+              "scale": 0.95,
+              "enter": "fade"
+            },
+            {
+              "kind": "prop",
+              "ref": "semak_depan",
+              "x": 540,
+              "y": 1920,
+              "z": 3000
+            }
+          ],
+          "visual": "DARI BALIK semak tepi tebing: pocong berkain kafan putih kusam, ikatan di atas kepala, leher dan kaki, berdiri mematung dekat pagar jurang"
+        },
+        {
+          "at": "tepi",
+          "background": "cadas",
+          "background_variant": "gelap_kabut",
+          "camera": {
+            "move": "snap_zoom",
+            "strength": 0.4,
+            "at": "sorot"
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pocong",
+              "x": 540,
+              "y": 1920,
+              "pose": "wajah"
+            }
+          ],
+          "transition": "flash",
+          "visual": "EXTREME CLOSE-UP wajah pucat abu pocong, rongga mata hitam, di tengah kabut"
+        }
+      ],
+      "sfx": "rumble+hit",
+      "sfx_at": "sorot",
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Di sudut lain dekat tebing batu yang tinggi, ada pula pengendara yang mendengar geraman berat dan melihat genderuwo berdiri di balik bayangan pohon tua.",
+      "vo_style": "berbisik berat, menekan di geraman",
+      "visual": "DARI BAWAH: batang pohon tua besar menjorok di atas aspal gelap di sisi tebing",
+      "background": "cadas",
+      "background_variant": "pohon_bawah",
+      "camera": {
+        "move": "pan_up",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cadas",
+          "background_variant": "pohon_bawah",
+          "camera": {
+            "move": "pan_up",
+            "strength": 0.3
+          },
+          "visual": "DARI BAWAH: batang pohon tua besar menjorok di atas aspal gelap di sisi tebing"
+        },
+        {
+          "at": "geraman",
+          "background": "cadas",
+          "background_variant": "akar",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "genderuwo",
+              "x": 540,
+              "y": 1500,
+              "scale": 1,
+              "enter": "fade"
+            },
+            {
+              "kind": "prop",
+              "ref": "akar_depan",
+              "x": 540,
+              "y": 1920,
+              "z": 3000
+            }
+          ],
+          "visual": "MEDIUM genderuwo sangat tinggi besar, kulit gelap berbulu lebat, mata merah menyala, setengah badan di balik akar pohon"
+        },
+        {
+          "at": "berdiri",
+          "background": "cadas",
+          "background_variant": "batu_basah",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "genderuwo",
+              "x": 540,
+              "y": 1500,
+              "pose": "cakar"
+            }
+          ],
+          "transition": "flash",
+          "visual": "CLOSE-UP tangan besar bercakar panjang mencengkeram batu basah di pinggir jalan"
+        }
+      ],
+      "sfx": "rumble+stinger",
+      "sfx_at": "geraman",
+      "transition": "cut"
+    },
+    {
+      "id": "s07",
+      "narration": "Secara logis, jalur yang berkelok tajam, tebing gelap tanpa lampu memadai, serta kabut gunung tebal memang sangat rawan mengacaukan konsentrasi pengendara.",
+      "vo_style": "tenang dan rasional",
+      "visual": "WIDE statis: tikungan tajam dalam kabut tebal, dinding batu basah di satu sisi",
+      "background": "cadas",
+      "background_variant": "tikungan_kabut",
+      "camera": {
+        "move": "static"
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cadas",
+          "background_variant": "tikungan_kabut",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "WIDE statis: tikungan tajam dalam kabut tebal, dinding batu basah di satu sisi"
+        },
+        {
+          "at": "kabut",
+          "background": "cadas",
+          "background_variant": "tetes",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "MEDIUM air hujan tipis menetes dari celah batu tebing ke aspal gelap"
+        }
+      ],
+      "sfx": "jangkrik",
+      "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Meski begitu, warga lokal tetap punya pesan sederhana bagi siapa pun yang melintas di malam hari: jaga fokus, bunyikan klakson di tikungan, dan jangan menoleh ke dasar jurang.",
+      "vo_style": "merendah dan berat",
+      "visual": "DARI ATAS: jalur gelap membelah hutan tebing yang sunyi",
+      "background": "cadas",
+      "background_variant": "atas_hutan",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cadas",
+          "background_variant": "atas_hutan",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "DARI ATAS: jalur gelap membelah hutan tebing yang sunyi"
+        },
+        {
+          "at": "pesan",
+          "background": "cadas",
+          "background_variant": "klakson",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP klakson motor berdebu di tengah sorot lampu jalan kuning redup"
+        },
+        {
+          "at": "menoleh",
+          "background": "cadas",
+          "background_variant": "mata_jurang",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4
+          },
+          "visual": "DARI BALIK pagar besi: sepasang mata merah besar menyala samar di tengah kabut jurang"
+        }
+      ],
+      "music": "redup",
+      "sfx": "rumble",
+      "sfx_at": "menoleh",
+      "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "Jadi kalau malam ini kamu melewati Cadas Pangeran dan merasa kabut di depanmu mendadak terasa terlalu pekat... cukup pelankan laju dan teruslah menatap lurus ke jalan.",
+      "vo_style": "penutup, berbisik berat, pelan di akhir, tanpa jeda panjang",
+      "visual": "MEDIUM sepeda motor berhenti kosong di bahu jalan gelap dekat pagar jurang, lampu sein berkedip",
+      "background": "cadas",
+      "background_variant": "motor_sein",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.25
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cadas",
+          "background_variant": "motor_sein",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM sepeda motor berhenti kosong di bahu jalan gelap dekat pagar jurang, lampu sein berkedip"
+        },
+        {
+          "at": "kabut",
+          "background": "cadas",
+          "background_variant": "tikungan_tebal",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "WIDE tikungan tebing batu kosong diselimuti kabut kuning makin tebal"
+        },
+        {
+          "at": "pelankan",
+          "background": "cadas",
+          "background_variant": "pagar_atas",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "genderuwo",
+              "x": 540,
+              "y": 1500,
+              "pose": "jari"
+            }
+          ],
+          "visual": "EXTREME CLOSE-UP jari bercakar panjang berbulu lebat muncul perlahan memegang tepi atas pagar besi pembatas jalan"
+        }
+      ],
+      "music": "hening",
+      "sfx": "detak",
+      "sfx_at": "pelankan",
+      "vo_fx": "bisik",
+      "transition": "fade"
+    }
+  ]
+}
