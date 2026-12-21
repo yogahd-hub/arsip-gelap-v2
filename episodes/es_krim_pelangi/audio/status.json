@@ -1,0 +1,12 @@
+{
+ "episode": "es_krim_pelangi",
+ "model": "gemini-2.5-flash-preview-tts",
+ "voice": "Puck",
+ "scenes": {
+  "s01": "baru",
+  "s02": "baru",
+  "s03": "baru",
+  "s04": "baru"
+ },
+ "selesai": true
+}
