@@ -1,0 +1,97 @@
+{
+ "id": "jembatan_pelangi",
+ "title": "Jembatan Pelangi yang Putus di Hutan Bintang",
+ "mood": "ceria",
+ "style": "roblox3d",
+ "tts": "gemini",
+ "voice": "Puck",
+ "vo_style": "pendongeng cerita anak berbahasa Indonesia, ceria, hangat, ekspresif dan bersemangat, seperti membacakan petualangan fantasi untuk anak-anak",
+ "vo_speed": 1.15,
+ "vo_max_pause": 0.35,
+ "cover": {
+  "title": [
+   "JEMBATAN PELANGI",
+   "YANG PUTUS",
+   "DI HUTAN BINTANG"
+  ],
+  "seconds": 0.8
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Di ujung Kota Blox, ada Hutan Bintang yang penuh pohon berkilau. Tapi sore itu, Raka dan Lila terhenti di depan jurang kecil karena Jembatan Pelangi tiba-tiba putus!",
+   "vo_style": "membuka cerita dengan takjub, lalu kaget",
+   "shots": [
+    {
+     "visual": "1A AERIAL CRANE DOWN hutan bintang pohon kotak daun biru muda berkilau ke tepi jurang, kunang-kunang kotak, kabut di dasar jurang"
+    },
+    {
+     "at": "Tapi",
+     "visual": "1B TRACKING SAMPING Raka & Lila berjalan cepat di jalan tanah kotak lalu berhenti di bibir jurang, daun kering beterbangan"
+    },
+    {
+     "at": "depan",
+     "visual": "1C TILT DOWN jembatan balok pelangi putus di tengah, balok berjatuhan berputar dan hilang dalam sparkle"
+    },
+    {
+     "at": "Jembatan",
+     "visual": "1D MEDIUM CLOSE-UP Raka menggaruk kepala bingung, Lila menunjuk ke seberang, ikon ! dan ?"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Jangan panik! Lila menemukan tiga balok warna yang tersembunyi di sekitar pohon besar. Tapi balok itu terlalu berat kalau diangkat sendirian!",
+   "vo_style": "menenangkan, lalu lucu saat berat",
+   "shots": [
+    {
+     "visual": "2A DOLLY IN lewat celah rumput kotak ke tiga balok merah kuning biru bercahaya berdenyut di akar pohon besar"
+    },
+    {
+     "at": "Tapi",
+     "visual": "2B LOW-ANGLE Raka mengangkat balok merah sendirian, wajah mengejan, balok jatuh DUG + debu"
+    },
+    {
+     "at": "berat",
+     "visual": "2C FAST PAN Lila berlari kiri ke kanan ikut memegang sisi lain balok, garis semangat"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Satu, dua, angkat! Saat mereka bekerja sama, balok-balok itu terasa ringan dan langsung menempel kembali menjadi jembatan pelangi yang kokoh!",
+   "vo_style": "bersemangat seperti aba-aba, lalu takjub",
+   "shots": [
+    {
+     "visual": "3A SIDE TRACKING Raka & Lila kompak membawa balok ke tepi jurang, langkah seirama, jejak garis cahaya"
+    },
+    {
+     "at": "terasa",
+     "visual": "3B QUICK ZOOM-IN tiap balok menempel ke bagian jembatan yang putus, snap + ledakan bintang"
+    },
+    {
+     "at": "jembatan",
+     "visual": "3C ORBIT dari bawah jembatan naik ke atas, jembatan utuh menyala berurutan (wave glow)"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Hore! Raka dan Lila berhasil menyeberang menuju Menara Bintang. Ingat ya, pekerjaan berat akan terasa ringan kalau dikerjakan bersama!",
+   "vo_style": "gembira, lalu hangat menutup cerita",
+   "shots": [
+    {
+     "visual": "4A FOLLOW dari belakang Raka & Lila berlari di jembatan menuju gerbang Menara Bintang bercahaya, riak cahaya di bawah sepatu"
+    },
+    {
+     "at": "Ingat",
+     "visual": "4B MEDIUM LOW-ANGLE high-five dan lompat gembira di ujung jembatan, konfeti kotak"
+    },
+    {
+     "at": "terasa",
+     "visual": "4C CRANE UP PULL BACK langit senja penuh bintang kotak, teks KERJA SAMA = HEBAT! memantul"
+    }
+   ]
+  }
+ ]
+}
