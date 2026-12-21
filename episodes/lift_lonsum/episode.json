@@ -1,0 +1,143 @@
+{
+  "id": "lift_lonsum",
+  "title": "Kenapa Lift Kuno di Gedung Lonsum Medan Sering Bergerak Sendiri?",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "narator cerita misteri dokumenter berbahasa Indonesia, suara rendah, serak dan berat, tenang seperti bercerita di gedung tua sepi tengah malam, jeda menggantung di kalimat penting",
+  "vo_speed": 1.15,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {},
+  "cover": {
+    "title": ["KENAPA LIFT KUNO", "DI GEDUNG LONSUM", "MEDAN SERING", "BERGERAK SENDIRI?"],
+    "accent": [2, 3],
+    "background": "lift",
+    "background_variant": "celah_dalam",
+    "photo_at": 3,
+    "text_y": 90,
+    "size": 82,
+    "elements": [
+      {"kind": "prop", "ref": "kuntilanak", "x": 540, "y": 1560, "scale": 0.95},
+      {"kind": "prop", "ref": "teralis_depan", "x": 540, "y": 1920, "z": 3000}
+    ],
+    "circle": {"x": 540, "y": 760, "r": 140}
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Di pusat Kota Medan, berdiri gedung kolonial berusia lebih dari seratus tahun yang masih menyimpan satu lift sangkar besi paling tua di Pulau Sumatra.",
+      "vo_style": "membuka cerita, rendah dan pelan",
+      "visual": "WIDE malam: fasad putih tua gedung kolonial empat-lima lantai diterangi lampu jalan kuning redup",
+      "background": "gedung_luar", "background_variant": "fasad", "camera": {"move": "creep", "strength": 0.45}, "elements": [],
+      "shots": [
+        {"background": "gedung_luar", "background_variant": "fasad", "camera": {"move": "creep", "strength": 0.45}, "visual": "WIDE malam: fasad putih tua gedung kolonial diterangi lampu jalan kuning redup"},
+        {"at": "gedung", "background": "gedung_luar", "background_variant": "pilar", "camera": {"move": "pan_up", "strength": 0.35}, "visual": "DARI BAWAH: deretan pilar tinggi dan jendela kayu gelap menghadap langit malam"},
+        {"at": "menyimpan", "background": "lift", "background_variant": "teralis_lift", "camera": {"move": "push_in", "strength": 0.3}, "visual": "CLOSE-UP teralis besi berkarat lift kuno dengan jarum penunjuk lantai kuningan"}
+      ],
+      "sfx": "rumble", "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Namanya Gedung London Sumatra, dibangun tahun seribu sembilan ratus sembilan. Di balik lorong-lorong sunyinya, lift besi ini masih bekerja naik turun melewati lima lantai batu.",
+      "vo_style": "seperti membaca arsip, datar dan berat",
+      "visual": "MEDIUM pelat angka tahun 1909 menempel di dinding batu tua sedikit retak",
+      "background": "interior", "background_variant": "pelat", "camera": {"move": "push_in", "strength": 0.3}, "elements": [],
+      "shots": [
+        {"background": "interior", "background_variant": "pelat", "camera": {"move": "push_in", "strength": 0.3}, "visual": "MEDIUM pelat angka tahun 1909 menempel di dinding batu tua sedikit retak"},
+        {"at": "lorong-lorong", "background": "interior", "background_variant": "lorong_atas", "camera": {"move": "creep", "strength": 0.3}, "visual": "DARI ATAS: lorong lantai tengah panjang, gelap, memantulkan cahaya redup"}
+      ],
+      "sfx": "detak", "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Di siang hari, gedung ini ramai aktivitas kantor. Namun begitu malam tiba, suara derit kabel baja lift sering terdengar menggema padahal tidak ada satu pun orang di dalam.",
+      "vo_style": "ringan di awal, lalu merendah dan berat",
+      "visual": "WIDE lobi gedung kosong melompong saat lampu utama mulai dipadamkan",
+      "background": "interior", "background_variant": "lobi", "camera": {"move": "pull_back", "strength": 0.3}, "elements": [],
+      "shots": [
+        {"background": "interior", "background_variant": "lobi", "camera": {"move": "pull_back", "strength": 0.3}, "visual": "WIDE lobi gedung kosong melompong saat lampu utama mulai dipadamkan"},
+        {"at": "malam", "background": "lift", "background_variant": "sangkar", "camera": {"move": "push_in", "strength": 0.3}, "visual": "DARI BALIK teralis lift: sangkar lift besi tua gelap menggantung diam di lantai dasar"},
+        {"at": "derit", "background": "lift", "background_variant": "kabel", "camera": {"move": "shake", "strength": 0.15}, "visual": "EXTREME CLOSE-UP kabel baja tebal di atas poros lift bergetar dan tertarik perlahan"}
+      ],
+      "sfx": "derit", "sfx_at": "derit", "transition": "cut"
+    },
+    {
+      "id": "s04",
+      "narration": "Urban legend yang bertahan puluhan tahun menyebut lift kuno itu kerap berhenti sendiri di lantai atas sebelum pintunya berbunyi seolah ada yang baru saja masuk.",
+      "vo_style": "pelan, menekan di bagian pintunya berbunyi",
+      "visual": "MEDIUM pintu lipat besi lift kuno tertutup rapat dengan celah sempit di tengah",
+      "background": "lift", "background_variant": "pintu_lipat", "camera": {"move": "push_in", "strength": 0.3}, "elements": [],
+      "shots": [
+        {"background": "lift", "background_variant": "pintu_lipat", "camera": {"move": "push_in", "strength": 0.3}, "visual": "MEDIUM pintu lipat besi lift kuno tertutup rapat dengan celah sempit di tengah"},
+        {"at": "kerap", "background": "lift", "background_variant": "jarum", "camera": {"move": "push_in", "strength": 0.3}, "visual": "CLOSE-UP jarum penunjuk lantai kuningan berputar pelan dari angka 1 ke angka 4"},
+        {"at": "sebelum", "background": "interior", "background_variant": "lorong_gelap", "camera": {"move": "creep", "strength": 0.4}, "visual": "POV menatap lurus ke lorong lantai empat yang gelap gulita tanpa lampu"}
+      ],
+      "music": "redup", "sfx": "ting", "sfx_at": "berbunyi", "transition": "cut"
+    },
+    {
+      "id": "s05",
+      "narration": "Beberapa petugas jaga malam mengaku pernah melihat sosok kuntilanak berdiri kaku di dalam sangkar lift tepat saat pintu besinya terbuka di lantai paling atas.",
+      "vo_style": "tegang, menekan di kata kuntilanak",
+      "visual": "WIDE lantai paling atas gedung sunyi, cahaya kuning redup dari sudut lorong",
+      "background": "interior", "background_variant": "lantai_atas", "camera": {"move": "creep", "strength": 0.4}, "elements": [],
+      "shots": [
+        {"background": "interior", "background_variant": "lantai_atas", "camera": {"move": "creep", "strength": 0.4}, "visual": "WIDE lantai paling atas gedung sunyi, cahaya kuning redup dari sudut lorong"},
+        {"at": "sosok", "background": "lift", "background_variant": "celah_dalam", "camera": {"move": "push_in", "strength": 0.3, "focus": {"x": 540, "y": 1000}}, "elements": [{"kind": "prop", "ref": "kuntilanak", "x": 540, "y": 1560, "scale": 0.95, "enter": "fade"}, {"kind": "prop", "ref": "teralis_depan", "x": 540, "y": 1920, "z": 3000}], "visual": "DARI BALIK celah pintu besi lift: kuntilanak bergaun putih panjang kusam, rambut hitam panjang menutup sebagian wajah, berdiri diam di tengah sangkar lift"},
+        {"at": "sangkar", "background": "lift", "background_variant": "gelap_dalam", "camera": {"move": "snap_zoom", "strength": 0.4, "at": "terbuka"}, "elements": [{"kind": "prop", "ref": "kuntilanak", "x": 540, "y": 1920, "pose": "wajah"}, {"kind": "prop", "ref": "teralis_depan", "x": 540, "y": 1920, "pose": "rapat", "z": 3000}, {"kind": "prop", "ref": "kuntilanak", "x": 540, "y": 1500, "pose": "tangan", "z": 3100}], "transition": "flash", "visual": "EXTREME CLOSE-UP wajah pucat kuntilanak, mata merah menyala samar, kuku hitam panjang memegang teralis"}
+      ],
+      "sfx": "hit+rumble", "sfx_at": "terbuka", "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Di lain waktu, saat lampu lorong tiba-tiba berkedip, ada pula saksi yang melihat pocong berdiri diam di sudut tangga darurat tepat di sebelah poros lift.",
+      "vo_style": "berbisik berat, pelan",
+      "visual": "POV melangkah pelan melewati lorong sempit dengan lampu neon berkedip tipis",
+      "background": "interior", "background_variant": "lorong_kedip", "camera": {"move": "creep", "strength": 0.5}, "elements": [],
+      "shots": [
+        {"background": "interior", "background_variant": "lorong_kedip", "camera": {"move": "creep", "strength": 0.5}, "visual": "POV melangkah pelan melewati lorong sempit dengan lampu neon berkedip tipis"},
+        {"at": "melihat", "background": "interior", "background_variant": "tangga", "camera": {"move": "push_in", "strength": 0.3}, "elements": [{"kind": "prop", "ref": "pocong", "x": 760, "y": 1420, "scale": 0.9, "enter": "fade"}], "visual": "MEDIUM pocong berkain kafan putih kusam, ikatan di atas kepala, leher dan kaki, berdiri mematung di sudut tangga beton dekat poros lift"},
+        {"at": "sudut", "background": "interior", "background_variant": "gelap_wajah", "camera": {"move": "push_in", "strength": 0.4}, "elements": [{"kind": "prop", "ref": "pocong", "x": 540, "y": 1920, "pose": "wajah"}], "transition": "flash", "visual": "CLOSE-UP wajah pucat abu pocong, rongga mata hitam menatap lurus ke kamera"}
+      ],
+      "sfx": "stinger", "sfx_at": "sudut", "transition": "cut"
+    },
+    {
+      "id": "s07",
+      "narration": "Secara teknis, getaran mesin tua dan tegangan listrik bangunan kolonial memang dapat membuat pintu lift atau indikator lantai terasa janggal di waktu-waktu tertentu.",
+      "vo_style": "tenang dan rasional",
+      "visual": "WIDE statis: ruang mesin atas gedung penuh roda besi tua dan bayangan panjang",
+      "background": "interior", "background_variant": "ruang_mesin", "camera": {"move": "static"}, "elements": [],
+      "shots": [
+        {"background": "interior", "background_variant": "ruang_mesin", "camera": {"move": "static"}, "visual": "WIDE statis: ruang mesin atas gedung penuh roda besi tua dan bayangan panjang"},
+        {"at": "tegangan", "background": "interior", "background_variant": "panel", "camera": {"move": "push_in", "strength": 0.25}, "visual": "MEDIUM panel sakelar listrik kuno berdebu di dinding bata"}
+      ],
+      "sfx": "rumble", "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Meski begitu, penjaga malam tetap punya aturan tak tertulis: kalau lift turun sendiri ke lobi lewat tengah malam, jangan pernah memaksa masuk ke dalamnya.",
+      "vo_style": "merendah dan berat",
+      "visual": "DARI ATAS: lobi gedung sunyi, lantai marmer gelap memantulkan bayangan lift",
+      "background": "interior", "background_variant": "lobi_atas", "camera": {"move": "push_in", "strength": 0.3}, "elements": [],
+      "shots": [
+        {"background": "interior", "background_variant": "lobi_atas", "camera": {"move": "push_in", "strength": 0.3}, "visual": "DARI ATAS: lobi gedung sunyi, lantai marmer gelap memantulkan bayangan lift"},
+        {"at": "aturan", "background": "lift", "background_variant": "gembok", "camera": {"move": "push_in", "strength": 0.3}, "visual": "CLOSE-UP gembok kecil dan rantai tipis menggantung di gagang pintu teralis lantai dasar"},
+        {"at": "turun", "background": "lift", "background_variant": "sangkar_turun", "camera": {"move": "static"}, "visual": "DARI BALIK teralis: sangkar lift perlahan turun lalu berhenti di lantai dasar, kosong tanpa cahaya"}
+      ],
+      "music": "redup", "sfx": "rumble", "sfx_at": "turun", "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "Jadi kalau suatu malam kamu melewati Gedung Lonsum dan jarum penunjuk lantainya kembali bergerak ke atas... biarkan saja. Mungkin ada penumpang lama yang belum selesai turun.",
+      "vo_style": "penutup, berbisik berat, sangat pelan di akhir",
+      "visual": "MEDIUM jarum penunjuk lantai kuningan di dinding lobi berhenti di angka 1 lalu bergetar pelan",
+      "background": "lift", "background_variant": "jarum_satu", "camera": {"move": "push_in", "strength": 0.25}, "elements": [],
+      "shots": [
+        {"background": "lift", "background_variant": "jarum_satu", "camera": {"move": "push_in", "strength": 0.25}, "visual": "MEDIUM jarum penunjuk lantai kuningan di dinding lobi berhenti di angka 1 lalu bergetar pelan"},
+        {"at": "melewati", "background": "interior", "background_variant": "lobi_kertas", "camera": {"move": "creep", "strength": 0.3}, "visual": "WIDE lobi kosong, satu berkas kertas tua tergeletak tepat di depan pintu lift"},
+        {"at": "kembali", "background": "lift", "background_variant": "tombol", "camera": {"move": "push_in", "strength": 0.4}, "visual": "EXTREME CLOSE-UP tombol angka lantai 5 di panel kuningan dalam lift tiba-tiba menyala merah sendiri"}
+      ],
+      "music": "hening", "sfx": "ting", "sfx_at": "biarkan", "vo_fx": "bisik", "transition": "fade"
+    }
+  ]
+}
