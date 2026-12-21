@@ -3,10 +3,10 @@
  "model": "gemini-2.5-flash-preview-tts",
  "voice": "Puck",
  "scenes": {
-  "s01": "baru",
-  "s02": "baru",
-  "s03": "baru",
-  "s04": "baru"
+  "s01": "sudah ada",
+  "s02": "sudah ada",
+  "s03": "sudah ada",
+  "s04": "sudah ada"
  },
  "selesai": true
 }
