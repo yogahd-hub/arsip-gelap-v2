@@ -1,0 +1,493 @@
+{
+  "id": "parangtritis",
+  "title": "Kenapa Orang Tua Selalu Melarang Pakai Baju Hijau di Parangtritis?",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "pria muda bercerita pengalamannya sendiri, suara rendah dan serak, tegang tertahan, jeda menggantung di kalimat penting, tanpa jeda yang terlalu panjang",
+  "vo_speed": 1.15,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {},
+  "cover": {
+    "title": [
+      "KENAPA ORANG TUA",
+      "SELALU MELARANG PAKAI",
+      "BAJU HIJAU",
+      "DI PARANGTRITIS?"
+    ],
+    "accent": [
+      2
+    ],
+    "background": "parangtritis",
+    "background_variant": "malam_laut",
+    "photo_at": 3,
+    "text_y": 90,
+    "size": 72,
+    "elements": [
+      {
+        "kind": "prop",
+        "ref": "kuntilanak",
+        "x": 540,
+        "y": 1920,
+        "pose": "wajah"
+      }
+    ],
+    "circle": {
+      "x": 540,
+      "y": 840,
+      "r": 230
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Waktu masih kecil, setiap kali keluarga mengajak liburan ke Pantai Parangtritis, ada satu aturan yang selalu diulang ibu di dalam mobil: Jangan pakai baju hijau ya.",
+      "vo_style": "mengenang masa kecil, hangat lalu merendah",
+      "visual": "WIDE hamparan pasir hitam Parangtritis saat senja berubah biru gelap, ombak besar bergulung di kejauhan",
+      "background": "parangtritis",
+      "background_variant": "senja",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "parangtritis",
+          "background_variant": "senja",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "WIDE hamparan pasir hitam Parangtritis saat senja berubah biru gelap, ombak besar bergulung di kejauhan"
+        },
+        {
+          "background": "parangtritis",
+          "background_variant": "keluarga",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM siluet keluarga berdiri di pinggir pantai menatap laut yang mulai gelap, rambut dan baju tertiup angin",
+          "at": "liburan"
+        },
+        {
+          "background": "parangtritis",
+          "background_variant": "kain_hijau",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP sehelai kain hijau pucat berkibar di atas pasir basah tertiup angin laut",
+          "at": "aturan"
+        }
+      ],
+      "sfx": "rumble",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Dulu aku pikir itu cuma larangan orang tua zaman dulu biar kita gampang dicari di keramaian. Sampai suatu malam, aku nekat ikut teman duduk di tepi pasir lewat jam sepuluh.",
+      "vo_style": "santai lalu tegang",
+      "visual": "POV melangkah pelan di pasir hitam basah menuju garis ombak gelap",
+      "background": "parangtritis",
+      "background_variant": "pov_pasir",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "parangtritis",
+          "background_variant": "pov_pasir",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "POV melangkah pelan di pasir hitam basah menuju garis ombak gelap"
+        },
+        {
+          "background": "parangtritis",
+          "background_variant": "atas_duduk",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "DARI ATAS dua orang duduk jauh dari deretan lampu warung pantai, buih ombak maju-mundur",
+          "at": "nekat"
+        }
+      ],
+      "sfx": "detak",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Begitu angin pantai makin kencang dan suara tawa dari warung belakang mulai hilang, suasana di depan ombak mendadak terasa beda. Bukan cuma dingin—tapi seperti ada yang sedang memperhatikan dari balik buih putih.",
+      "vo_style": "tegang, berbisik",
+      "visual": "MEDIUM buih ombak putih pucat pecah di kegelapan di bawah bulan tipis",
+      "background": "parangtritis",
+      "background_variant": "buih",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.25
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "parangtritis",
+          "background_variant": "buih",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM buih ombak putih pucat pecah di kegelapan di bawah bulan tipis"
+        },
+        {
+          "background": "parangtritis",
+          "background_variant": "rumput_laut",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "CLOSE-UP rumput laut kering terseret angin di atas pasir hitam basah",
+          "at": "suara"
+        },
+        {
+          "background": "parangtritis",
+          "background_variant": "kabut_laut",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "DARI BALIK kabut tipis pantai: garis laut hitam yang tampak tenang namun dalam",
+          "at": "memperhatikan"
+        }
+      ],
+      "music": "redup",
+      "sfx": "angin",
+      "transition": "cut"
+    },
+    {
+      "id": "s04",
+      "narration": "Kata warga lokal di sana, pantangan itu bukan dibuat untuk menakut-nakuti. Pantai Selatan sejak lama punya batas yang tidak boleh dilanggar, terutama begitu langit sudah benar-benar gelap.",
+      "vo_style": "berat, serius",
+      "visual": "WIDE papan peringatan larangan mandi berdiri miring di tepi pasir gelap",
+      "background": "parangtritis",
+      "background_variant": "papan",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "parangtritis",
+          "background_variant": "papan",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "WIDE papan peringatan larangan mandi berdiri miring di tepi pasir gelap"
+        },
+        {
+          "background": "parangtritis",
+          "background_variant": "gumuk",
+          "camera": {
+            "move": "pan_up",
+            "strength": 0.3
+          },
+          "visual": "DARI BAWAH gundukan pasir tinggi dengan pohon cemara udang gelap bergoyang",
+          "at": "batas"
+        },
+        {
+          "background": "parangtritis",
+          "background_variant": "air_hitam",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "EXTREME CLOSE-UP permukaan air laut hitam memantulkan cahaya biru langit malam",
+          "at": "terutama"
+        }
+      ],
+      "sfx": "rumble+whoosh",
+      "transition": "fade"
+    },
+    {
+      "id": "s05",
+      "narration": "Malam itu, saat aku mau berdiri dan mengajak pulang, aku sempat melihat kuntilanak berdiri kaku di tepi gumuk pasir sebelah timur—gaun putihnya berkibar kencang melawan arah angin laut.",
+      "vo_style": "tegang, makin pelan",
+      "visual": "POV menoleh ke gumuk pasir gelap penuh bayangan pohon cemara",
+      "background": "parangtritis",
+      "background_variant": "pov_gumuk",
+      "camera": {
+        "move": "pan_right",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "parangtritis",
+          "background_variant": "pov_gumuk",
+          "camera": {
+            "move": "pan_right",
+            "strength": 0.3
+          },
+          "visual": "POV menoleh ke gumuk pasir gelap penuh bayangan pohon cemara"
+        },
+        {
+          "background": "parangtritis",
+          "background_variant": "gumuk_atas",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "DARI BALIK semak pantai: kuntilanak bergaun putih kusam, rambut hitam panjang menutup sebagian wajah, berdiri kaku di atas gundukan pasir, gaun berkibar melawan arah angin",
+          "at": "melihat",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "kuntilanak",
+              "x": 560,
+              "y": 1260,
+              "scale": 0.75,
+              "enter": "fade"
+            },
+            {
+              "kind": "prop",
+              "ref": "semak_depan",
+              "x": 540,
+              "y": 1920,
+              "z": 3000
+            }
+          ]
+        },
+        {
+          "background": "parangtritis",
+          "background_variant": "malam_laut",
+          "camera": {
+            "move": "snap_zoom",
+            "strength": 0.35
+          },
+          "visual": "EXTREME CLOSE-UP wajah pucat kuntilanak, mata merah menyala, kuku hitam panjang, menatap ke arah laut",
+          "at": "berkibar",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "kuntilanak",
+              "x": 540,
+              "y": 1920,
+              "pose": "wajah"
+            }
+          ],
+          "transition": "flash"
+        }
+      ],
+      "sfx": "angin+hit",
+      "sfx_at": "kuntilanak",
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Belum selesai kaget, temanku langsung menarik lenganku tanpa suara. Di belakang warung kosong yang sudah tutup, ada pocong berdiri mematung menghadap ke arah kami di antara tiang bambu.",
+      "vo_style": "berbisik panik",
+      "visual": "CLOSE-UP tangan menarik lengan baju tiba-tiba dalam cahaya redup",
+      "background": "parangtritis",
+      "background_variant": "tarik",
+      "camera": {
+        "move": "shake",
+        "strength": 0.12
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "parangtritis",
+          "background_variant": "tarik",
+          "camera": {
+            "move": "shake",
+            "strength": 0.12
+          },
+          "visual": "CLOSE-UP tangan menarik lengan baju tiba-tiba dalam cahaya redup"
+        },
+        {
+          "background": "parangtritis",
+          "background_variant": "warung",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM pocong berkain kafan putih kusam, ikatan kepala, leher dan kaki, berdiri diam di balik tiang bambu warung yang tutup",
+          "at": "warung",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pocong",
+              "x": 540,
+              "y": 1440,
+              "scale": 0.85,
+              "enter": "fade"
+            },
+            {
+              "kind": "prop",
+              "ref": "bambu_depan",
+              "x": 540,
+              "y": 1920,
+              "z": 3000
+            }
+          ]
+        },
+        {
+          "background": "parangtritis",
+          "background_variant": "kabut",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4
+          },
+          "visual": "EXTREME CLOSE-UP wajah pucat abu pocong, rongga mata hitam, di tengah kabut tipis pantai",
+          "at": "mematung",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pocong",
+              "x": 540,
+              "y": 1920,
+              "pose": "wajah"
+            }
+          ],
+          "transition": "flash"
+        }
+      ],
+      "sfx": "derit+stinger",
+      "sfx_at": "pocong",
+      "transition": "cut"
+    },
+    {
+      "id": "s07",
+      "narration": "Secara ilmiah, warna hijau memang sulit terlihat oleh tim penyelamat di tengah laut yang berarus deras dan berwarna kehijauan—itulah alasan paling logis di balik larangan tersebut.",
+      "vo_style": "tenang dan rasional",
+      "visual": "WIDE statis arus ombak pantai selatan yang kuat pecah di pasir hitam malam hari",
+      "background": "parangtritis",
+      "background_variant": "arus",
+      "camera": {
+        "move": "static"
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "parangtritis",
+          "background_variant": "arus",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "WIDE statis arus ombak pantai selatan yang kuat pecah di pasir hitam malam hari"
+        },
+        {
+          "background": "parangtritis",
+          "background_variant": "menara",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM menara pantau kayu kosong di tepi pantai di bawah langit biru gelap, bendera berkibar",
+          "at": "penyelamat"
+        }
+      ],
+      "sfx": "rumble",
+      "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Tapi meski kita sudah tahu penjelasan ilmiahnya, entah kenapa setiap kali berdiri di tepi Parangtritis menjelang malam, rasa hormat dan merinding itu selalu muncul sendiri tanpa perlu diminta.",
+      "vo_style": "merendah, berat",
+      "visual": "DARI ATAS garis pantai hitam memanjang di bawah selimut kabut tipis biru",
+      "background": "parangtritis",
+      "background_variant": "pantai_atas",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.2
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "parangtritis",
+          "background_variant": "pantai_atas",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.2
+          },
+          "visual": "DARI ATAS garis pantai hitam memanjang di bawah selimut kabut tipis biru"
+        },
+        {
+          "background": "parangtritis",
+          "background_variant": "jejak",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "CLOSE-UP jejak kaki di pasir basah perlahan tersapu rata oleh buih ombak",
+          "at": "berdiri"
+        },
+        {
+          "background": "parangtritis",
+          "background_variant": "cahaya_hijau",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35
+          },
+          "visual": "DARI BALIK ombak gelap: satu titik cahaya hijau pucat berkilat samar lalu menghilang",
+          "at": "merinding"
+        }
+      ],
+      "music": "redup",
+      "sfx": "rumble",
+      "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "Kalau kamu sendiri pernah liburan ke pantai atau tempat wisata lain, ada nggak pantangan atau momen janggal yang masih kamu ingat sampai sekarang? Ceritain di kolom komentar ya—siapa tahu pengalamanmu juga pernah dialami teman-teman lain di sini.",
+      "vo_style": "penutup hangat tapi misterius",
+      "visual": "MEDIUM satu sandal jepit tertinggal di tepi pasir basah saat ombak mundur",
+      "background": "parangtritis",
+      "background_variant": "sandal",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "parangtritis",
+          "background_variant": "sandal",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "MEDIUM satu sandal jepit tertinggal di tepi pasir basah saat ombak mundur"
+        },
+        {
+          "background": "parangtritis",
+          "background_variant": "langit_warung",
+          "camera": {
+            "move": "creep",
+            "strength": 0.25
+          },
+          "visual": "WIDE langit malam biru gelap di atas Parangtritis dengan lampu warung jauh menyala hangat",
+          "at": "pantai"
+        },
+        {
+          "background": "parangtritis",
+          "background_variant": "kain_tenggelam",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP kain hijau pucat perlahan terseret masuk ke gelapnya air laut",
+          "at": "pantangan"
+        }
+      ],
+      "music": "hening",
+      "sfx": "whoosh",
+      "sfx_at": "pantangan",
+      "transition": "fade"
+    }
+  ]
+}
