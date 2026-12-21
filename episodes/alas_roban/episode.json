@@ -1,0 +1,142 @@
+{
+  "id": "alas_roban",
+  "title": "Kenapa Sopir Truk Tidak Pernah Berhenti di Tikungan Ini?",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "pria yang bercerita pengalamannya sendiri sebagai sopir truk, suara rendah, serak dan berat, tegang tertahan seperti mengenang malam yang menakutkan, jeda menggantung di kalimat penting, tanpa jeda yang terlalu panjang",
+  "vo_speed": 1.15,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {},
+  "cover": {
+    "title": ["KENAPA SOPIR TRUK", "TIDAK PERNAH BERHENTI", "DI TIKUNGAN INI?"],
+    "accent": [1],
+    "background": "roban",
+    "background_variant": "balik_jati",
+    "photo_at": 3,
+    "text_y": 90,
+    "size": 78,
+    "elements": [
+      {"kind": "prop", "ref": "kuntilanak", "x": 640, "y": 1420, "scale": 0.85},
+      {"kind": "prop", "ref": "batang_depan", "x": 540, "y": 1920, "z": 3000}
+    ],
+    "circle": {"x": 640, "y": 650, "r": 130}
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Kalau ada satu hal yang paling dihindari sopir lintas Pantura saat jam dua pagi, itu bukan jalan berlubang... tapi berhenti di tengah hutan jati Alas Roban.",
+      "vo_style": "membuka cerita, rendah dan pelan",
+      "visual": "WIDE malam: jalur aspal gelap membelah hutan jati tinggi, lampu rem merah jauh di depan",
+      "background": "roban", "background_variant": "wide", "camera": {"move": "creep", "strength": 0.45}, "elements": [],
+      "shots": [
+        {"background": "roban", "background_variant": "wide", "camera": {"move": "creep", "strength": 0.45}, "visual": "WIDE malam: jalur aspal gelap membelah hutan jati tinggi, lampu rem merah jauh di depan"},
+        {"at": "dihindari", "background": "roban", "background_variant": "kanopi", "camera": {"move": "push_in", "strength": 0.3}, "visual": "DARI BAWAH: kanopi daun jati tebal menutup seluruh langit malam"},
+        {"at": "berhenti", "background": "roban", "background_variant": "spion_truk", "camera": {"move": "shake", "strength": 0.15}, "visual": "CLOSE-UP spion samping truk besar bergetar memantulkan lampu merah yang meredup"}
+      ],
+      "sfx": "rumble", "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Saya baru benar-benar paham alasannya ketika ban belakang truk kami kempes tepat di tikungan menurun yang tidak punya satu pun lampu jalan.",
+      "vo_style": "bercerita, sedikit tegang",
+      "visual": "POV dari balik kaca depan kabin truk: aspal gelap dan dinding pohon jati di kiri kanan",
+      "background": "roban", "background_variant": "pov_kabin", "camera": {"move": "creep", "strength": 0.4}, "elements": [],
+      "shots": [
+        {"background": "roban", "background_variant": "pov_kabin", "camera": {"move": "creep", "strength": 0.4}, "visual": "POV dari balik kaca depan kabin truk: aspal gelap dan dinding pohon jati di kiri kanan"},
+        {"at": "ban", "background": "roban", "background_variant": "ban", "camera": {"move": "push_in", "strength": 0.3}, "visual": "EXTREME CLOSE-UP ban belakang truk kempes miring di aspal basah penuh daun jati kering"}
+      ],
+      "sfx": "whoosh", "sfx_at": "kempes", "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Kernet saya langsung melarang saya turun sendirian. Katanya, jangan keluar dari kabin kalau kamu mencium bau bunga tajam atau mendengar suara anak kecil dari dalam hutan.",
+      "vo_style": "berbisik, menirukan peringatan",
+      "visual": "MEDIUM pintu kabin truk tertutup rapat, cahaya merah redup dari dasbor menyinari sisi dalam",
+      "background": "roban", "background_variant": "pintu_kabin", "camera": {"move": "push_in", "strength": 0.3}, "elements": [],
+      "shots": [
+        {"background": "roban", "background_variant": "pintu_kabin", "camera": {"move": "push_in", "strength": 0.3}, "visual": "MEDIUM pintu kabin truk tertutup rapat, cahaya merah redup dari dasbor menyinari sisi dalam"},
+        {"at": "turun", "background": "roban", "background_variant": "pintu_kabin", "camera": {"move": "push_in", "strength": 0.35, "focus": {"x": 600, "y": 1000}}, "elements": [{"kind": "prop", "ref": "tangan", "x": 600, "y": 1300, "scale": 1}], "visual": "CLOSE-UP tangan menggenggam kuat gagang pintu kabin dari dalam"},
+        {"at": "mencium", "background": "roban", "background_variant": "jendela_embun", "camera": {"move": "push_in", "strength": 0.3}, "visual": "DARI BALIK kaca jendela berembun: deretan batang pohon jati gelap berdiri rapat seperti dinding"}
+      ],
+      "music": "redup", "sfx": "jangkrik", "transition": "cut"
+    },
+    {
+      "id": "s04",
+      "narration": "Awalnya saya pikir itu cuma takhayul lama. Jalur Alas Roban di Batang memang terkenal sejak era kolonial karena tanjakannya curam dan sering menelan korban kecelakaan.",
+      "vo_style": "datar, sedikit meremehkan lalu berat",
+      "visual": "WIDE jalur tanjakan berkelok di hutan jati berkabut tipis hijau gelap",
+      "background": "roban", "background_variant": "tanjakan", "camera": {"move": "creep", "strength": 0.35}, "elements": [],
+      "shots": [
+        {"background": "roban", "background_variant": "tanjakan", "camera": {"move": "creep", "strength": 0.35}, "visual": "WIDE jalur tanjakan berkelok di hutan jati berkabut tipis hijau gelap"},
+        {"at": "terkenal", "background": "roban", "background_variant": "tikungan_atas", "camera": {"move": "push_in", "strength": 0.3}, "visual": "DARI ATAS: tikungan tajam aspal kosong dikelilingi pohon tinggi tanpa pagar pembatas"}
+      ],
+      "sfx": "detak", "transition": "fade"
+    },
+    {
+      "id": "s05",
+      "narration": "Tapi lima menit kemudian, dari balik deretan pohon jati di sisi kiri jalan, seorang perempuan berambut panjang muncul sambil melangkah sangat pelan ke arah bahu aspal.",
+      "vo_style": "tegang, makin pelan",
+      "visual": "POV ke sisi kiri jalan yang hanya diterangi lampu sein berkedip",
+      "background": "roban", "background_variant": "sisi_kiri", "camera": {"move": "creep", "strength": 0.35}, "elements": [],
+      "shots": [
+        {"background": "roban", "background_variant": "sisi_kiri", "camera": {"move": "creep", "strength": 0.35}, "visual": "POV ke sisi kiri jalan yang hanya diterangi lampu sein berkedip"},
+        {"at": "balik", "background": "roban", "background_variant": "balik_jati", "camera": {"move": "push_in", "strength": 0.3, "focus": {"x": 640, "y": 950}}, "elements": [{"kind": "prop", "ref": "kuntilanak", "x": 640, "y": 1420, "scale": 0.85, "enter": "fade"}, {"kind": "prop", "ref": "batang_depan", "x": 540, "y": 1920, "z": 3000}], "visual": "DARI BALIK batang pohon jati: kuntilanak bergaun putih panjang kusam, rambut hitam panjang menutup sebagian wajah, berdiri kaku di tepi aspal"},
+        {"at": "melangkah", "background": "roban", "background_variant": "kaca_jendela", "camera": {"move": "snap_zoom", "strength": 0.4, "at": "pelan"}, "elements": [{"kind": "prop", "ref": "kuntilanak", "x": 540, "y": 1920, "pose": "wajah"}], "transition": "flash", "visual": "EXTREME CLOSE-UP wajah pucat kuntilanak di balik kaca jendela, mata merah menyala samar, kuku hitam panjang menempel di dekat kaca"}
+      ],
+      "sfx": "hit+rumble", "sfx_at": "muncul", "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Tidak hanya itu. Saat saya refleks melirik ke kaca spion kanan, ada pocong berdiri mematung tepat di belakang bak truk—hanya berjarak beberapa langkah dari ban yang sedang kempes.",
+      "vo_style": "berbisik berat, tegang",
+      "visual": "CLOSE-UP kaca spion kanan truk bergetar memantulkan kegelapan di belakang kendaraan",
+      "background": "roban", "background_variant": "spion_kanan", "camera": {"move": "shake", "strength": 0.12}, "elements": [],
+      "shots": [
+        {"background": "roban", "background_variant": "spion_kanan", "camera": {"move": "shake", "strength": 0.12}, "visual": "CLOSE-UP kaca spion kanan truk bergetar memantulkan kegelapan di belakang kendaraan"},
+        {"at": "spion", "background": "roban", "background_variant": "belakang_truk", "camera": {"move": "push_in", "strength": 0.3}, "elements": [{"kind": "prop", "ref": "pocong", "x": 560, "y": 1420, "scale": 0.9, "enter": "fade"}], "visual": "MEDIUM pocong berkain kafan putih kusam, ikatan di kepala, leher dan kaki, berdiri diam di aspal tepat di belakang bak truk"},
+        {"at": "berdiri", "background": "roban", "background_variant": "gelap", "camera": {"move": "push_in", "strength": 0.4}, "elements": [{"kind": "prop", "ref": "pocong", "x": 540, "y": 1920, "pose": "wajah"}], "transition": "flash", "visual": "EXTREME CLOSE-UP wajah pucat abu pocong, rongga mata hitam menatap lurus ke cermin spion"}
+      ],
+      "sfx": "detak+stinger", "sfx_at": "pocong", "transition": "cut"
+    },
+    {
+      "id": "s07",
+      "narration": "Secara logis, hutan jati yang lebat memang membuat suhu malam turun drastis, dan kelelahan berkendara berjam-jam sangat mudah memicu ilusi di pinggir jalan.",
+      "vo_style": "tenang dan rasional",
+      "visual": "WIDE statis: hamparan hutan jati gelap di bawah bulan pucat berkabut tipis",
+      "background": "roban", "background_variant": "hutan_bulan", "camera": {"move": "static"}, "elements": [],
+      "shots": [
+        {"background": "roban", "background_variant": "hutan_bulan", "camera": {"move": "static"}, "visual": "WIDE statis: hamparan hutan jati gelap di bawah bulan pucat berkabut tipis"},
+        {"at": "lebat", "background": "roban", "background_variant": "daun_jatuh", "camera": {"move": "push_in", "strength": 0.25}, "visual": "MEDIUM daun jati kering berjatuhan pelan di aspal basah di samping roda truk"}
+      ],
+      "sfx": "angin", "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Tapi malam itu, suara klakson kami tidak pernah dijawab satu pun kendaraan lain yang melintas—dan setiap kali saya menoleh ke hutan, rasa dinginnya seolah ikut masuk ke dalam kabin.",
+      "vo_style": "merendah dan berat",
+      "visual": "DARI ATAS: satu truk berhenti sunyi di tengah jalur hutan jati panjang dan gelap",
+      "background": "roban", "background_variant": "atas_truk", "camera": {"move": "push_in", "strength": 0.3}, "elements": [],
+      "shots": [
+        {"background": "roban", "background_variant": "atas_truk", "camera": {"move": "push_in", "strength": 0.3}, "visual": "DARI ATAS: satu truk berhenti sunyi di tengah jalur hutan jati panjang dan gelap"},
+        {"at": "klakson", "background": "roban", "background_variant": "embun_kaca", "camera": {"move": "push_in", "strength": 0.25}, "visual": "CLOSE-UP embun tipis mulai menutupi bagian dalam kaca depan kabin truk"},
+        {"at": "menoleh", "background": "roban", "background_variant": "mata_bak", "camera": {"move": "push_in", "strength": 0.4}, "visual": "DARI BALIK kaca belakang kabin: sepasang mata merah menyala samar di gelap bak truk"}
+      ],
+      "music": "redup", "sfx": "rumble", "sfx_at": "menoleh", "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "Kalau suatu malam kamu melintas di Alas Roban dan lampu indikator kendaraanmu mendadak menyala... jangan pernah berhenti di tempat gelap. Tarik terus sampai menemukan warung terang pertama di ujung hutan.",
+      "vo_style": "penutup, berbisik berat, pelan di akhir",
+      "visual": "MEDIUM jalur aspal lurus menuju keluar hutan, satu lampu rem truk jauh menyala merah",
+      "background": "roban", "background_variant": "keluar", "camera": {"move": "push_in", "strength": 0.25}, "elements": [],
+      "shots": [
+        {"background": "roban", "background_variant": "keluar", "camera": {"move": "push_in", "strength": 0.25}, "visual": "MEDIUM jalur aspal lurus menuju keluar hutan, satu lampu rem truk jauh menyala merah"},
+        {"at": "melintas", "background": "roban", "background_variant": "kunci_roda", "camera": {"move": "creep", "strength": 0.3}, "visual": "WIDE bahu jalan hutan jati kosong, satu kunci roda besi tertinggal di aspal basah"},
+        {"at": "mendadak", "background": "roban", "background_variant": "spion_kuku", "camera": {"move": "push_in", "strength": 0.4}, "visual": "EXTREME CLOSE-UP lampu rem merah di kejauhan padam total, bayangan kuku hitam panjang menempel di kaca spion samping"}
+      ],
+      "music": "hening", "sfx": "detak", "sfx_at": "mendadak", "vo_fx": "bisik", "transition": "fade"
+    }
+  ]
+}
