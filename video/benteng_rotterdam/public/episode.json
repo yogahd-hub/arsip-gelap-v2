@@ -1,0 +1,531 @@
+{
+  "id": "benteng_rotterdam",
+  "title": "Jangan Menyandarkan Punggung di Dinding Sel Benteng Rotterdam",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "narator cerita misteri dokumenter berbahasa Indonesia, suara rendah, serak dan berat, tenang seperti berbisik di dalam sel batu sempit, jeda menggantung di kalimat penting, tanpa jeda yang terlalu panjang",
+  "vo_speed": 1.15,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {},
+  "cover": {
+    "title": [
+      "JANGAN MENYANDARKAN",
+      "PUNGGUNG DI DINDING SEL",
+      "BENTENG ROTTERDAM"
+    ],
+    "accent": [
+      0
+    ],
+    "background": "sel",
+    "background_variant": "kosong_jeruji",
+    "photo_at": 3,
+    "text_y": 90,
+    "size": 70,
+    "elements": [
+      {
+        "kind": "prop",
+        "ref": "kuntilanak",
+        "x": 760,
+        "y": 1420,
+        "scale": 0.85
+      },
+      {
+        "kind": "prop",
+        "ref": "jeruji_depan",
+        "x": 540,
+        "y": 1920,
+        "z": 3000
+      }
+    ],
+    "circle": {
+      "x": 775,
+      "y": 520,
+      "r": 120
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Bayangkan kamu berdiri di dalam kotak batu seluas dua kali tiga meter. Tanpa jendela. Tanpa udara. Satu-satunya cahaya masuk dari celah besi selebar tiga jari di atas kepalamu.",
+      "vo_style": "membuka cerita, berbisik rendah, menekan rasa sesak",
+      "visual": "POV menatap langit-langit batu rendah yang gelap di ruangan sempit",
+      "background": "sel",
+      "background_variant": "langit",
+      "camera": {
+        "move": "creep",
+        "strength": 0.35
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "sel",
+          "background_variant": "langit",
+          "camera": {
+            "move": "creep",
+            "strength": 0.35
+          },
+          "visual": "POV menatap langit-langit batu rendah yang gelap di ruangan sempit"
+        },
+        {
+          "at": "jendela",
+          "background": "sel",
+          "background_variant": "dinding",
+          "camera": {
+            "move": "pan_right",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP dinding batu karang lembap penuh lumut cokelat tanpa lubang ventilasi"
+        },
+        {
+          "at": "celah",
+          "background": "sel",
+          "background_variant": "celah_atas",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "DARI ATAS: berkas cahaya biru malam tipis menembus jeruji besi sempit di atas ruang batu"
+        }
+      ],
+      "sfx": "rumble",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Ini bukan lokasi film. Kamu sedang membayangkan sel bawah tanah Benteng Rotterdam di Makassar—bangunan batu karang peninggalan abad ketujuh belas yang dulu mengurung ribuan tahanan.",
+      "vo_style": "seperti membaca arsip, datar dan berat",
+      "visual": "WIDE deretan bangunan batu tua benteng di tepi pantai malam hari di bawah lampu redup",
+      "background": "benteng",
+      "background_variant": "deret",
+      "camera": {
+        "move": "creep",
+        "strength": 0.4
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "benteng",
+          "background_variant": "deret",
+          "camera": {
+            "move": "creep",
+            "strength": 0.4
+          },
+          "visual": "WIDE deretan bangunan batu tua benteng di tepi pantai malam hari di bawah lampu redup"
+        },
+        {
+          "at": "bawah",
+          "background": "benteng",
+          "background_variant": "tangga",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "DARI BAWAH: tangga batu turun menuju pintu kayu tebal berengsel besi berkarat"
+        }
+      ],
+      "sfx": "detak",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Ada satu pantangan aneh yang sering dibisikkan juru kunci kepada pengunjung sebelum pintu kayu tebal itu dilewati: jangan pernah menyandarkan punggungmu ke dinding belakang.",
+      "vo_style": "berbisik, menekan di jangan pernah",
+      "visual": "MEDIUM pintu kayu jati tua terbuka sedikit memperlihatkan lorong sel yang pekat",
+      "background": "sel",
+      "background_variant": "pintu_buka",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "sel",
+          "background_variant": "pintu_buka",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "MEDIUM pintu kayu jati tua terbuka sedikit memperlihatkan lorong sel yang pekat"
+        },
+        {
+          "at": "dibisikkan",
+          "background": "sel",
+          "background_variant": "dinding",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "tangan_juru",
+              "x": 300,
+              "y": 1500,
+              "scale": 1
+            }
+          ],
+          "visual": "CLOSE-UP tangan juru kunci menunjuk pelan ke arah dinding batu bagian belakang"
+        },
+        {
+          "at": "menyandarkan",
+          "background": "sel",
+          "background_variant": "tekstur",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35
+          },
+          "visual": "EXTREME CLOSE-UP tekstur dinding batu karang kasar, basah oleh embun garam laut"
+        }
+      ],
+      "music": "redup",
+      "sfx": "derit",
+      "sfx_at": "pintu",
+      "transition": "cut"
+    },
+    {
+      "id": "s04",
+      "narration": "Bukan karena dinding itu rapuh. Beberapa orang yang melanggar pantangan itu mengaku merasakan satu hal yang sama persis: dinding batu yang seharusnya kasar mendadak terasa dingin seperti es, lalu seperti ada sesuatu yang bernapas tepat di balik pundak mereka.",
+      "vo_style": "pelan, tegang, berbisik di bagian bernapas",
+      "visual": "POV melangkah mundur perlahan mendekati dinding batu belakang di ruang gelap",
+      "background": "sel",
+      "background_variant": "mundur",
+      "camera": {
+        "move": "pull_back",
+        "strength": 0.35
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "sel",
+          "background_variant": "mundur",
+          "camera": {
+            "move": "pull_back",
+            "strength": 0.35
+          },
+          "visual": "POV melangkah mundur perlahan mendekati dinding batu belakang di ruang gelap"
+        },
+        {
+          "at": "melanggar",
+          "background": "sel",
+          "background_variant": "ruang",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pengunjung",
+              "x": 560,
+              "y": 1450,
+              "scale": 1
+            }
+          ],
+          "visual": "MEDIUM siluet satu pengunjung berdiri diam, bahu hampir menyentuh dinding batu"
+        },
+        {
+          "at": "mendadak",
+          "background": "sel",
+          "background_variant": "tetes",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pengunjung",
+              "x": 760,
+              "y": 1920,
+              "pose": "bahu"
+            }
+          ],
+          "visual": "EXTREME CLOSE-UP tetesan air dingin merembes cepat dari celah batu tepat di belakang bahu"
+        }
+      ],
+      "sfx": "bisikan",
+      "sfx_at": "bernapas",
+      "transition": "cut"
+    },
+    {
+      "id": "s05",
+      "narration": "Dalam catatan lisan masyarakat lokal, ruang tahanan sempit ini dulu tidak hanya menyimpan tubuh yang kelelahan—tapi juga sisa kemarahan. Beberapa saksi bersumpah sempat melihat kuntilanak berdiri menempel di sudut sel, menghadap dinding tanpa pernah menoleh.",
+      "vo_style": "merendah, menekan di kata kuntilanak",
+      "visual": "WIDE ruang sel batu kosong, bayangan jeruji besi memotong lantai",
+      "background": "sel",
+      "background_variant": "kosong_jeruji",
+      "camera": {
+        "move": "creep",
+        "strength": 0.35
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "sel",
+          "background_variant": "kosong_jeruji",
+          "camera": {
+            "move": "creep",
+            "strength": 0.35
+          },
+          "visual": "WIDE ruang sel batu kosong, bayangan jeruji besi memotong lantai"
+        },
+        {
+          "at": "saksi",
+          "background": "sel",
+          "background_variant": "kosong_jeruji",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3,
+            "focus": {
+              "x": 760,
+              "y": 1000
+            }
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "kuntilanak",
+              "x": 760,
+              "y": 1420,
+              "scale": 0.85,
+              "pose": "belakang",
+              "enter": "fade"
+            },
+            {
+              "kind": "prop",
+              "ref": "jeruji_depan",
+              "x": 540,
+              "y": 1920,
+              "z": 3000
+            }
+          ],
+          "visual": "DARI BALIK jeruji besi: kuntilanak bergaun putih panjang kusam, rambut hitam panjang, berdiri kaku di sudut sel menghadap dinding belakang"
+        },
+        {
+          "at": "sudut",
+          "background": "sel",
+          "background_variant": "tekstur",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "kuntilanak",
+              "x": 540,
+              "y": 1400,
+              "pose": "kuku"
+            }
+          ],
+          "transition": "flash",
+          "visual": "EXTREME CLOSE-UP kuku hitam panjang menempel di dinding batu karang, menggores permukaannya"
+        }
+      ],
+      "sfx": "rumble+hit",
+      "sfx_at": "sudut",
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Cerita lain datang dari penjaga yang patroli lewat jam dua pagi. Mereka tidak lagi kaget saat mendengar suara rantai besi diseret pelan—sampai suatu malam, seorang petugas melihat pocong berbaring miring tepat di atas lantai batu sel nomor empat.",
+      "vo_style": "berbisik berat, pelan",
+      "visual": "POV senter menyorot lantai batu lorong sel yang basah memantulkan cahaya dingin",
+      "background": "sel",
+      "background_variant": "lorong_senter",
+      "camera": {
+        "move": "creep",
+        "strength": 0.45
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "sel",
+          "background_variant": "lorong_senter",
+          "camera": {
+            "move": "creep",
+            "strength": 0.45
+          },
+          "visual": "POV senter menyorot lantai batu lorong sel yang basah memantulkan cahaya dingin"
+        },
+        {
+          "at": "rantai",
+          "background": "sel",
+          "background_variant": "sudut_lantai",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pocong",
+              "x": 560,
+              "y": 1400,
+              "scale": 1,
+              "pose": "baring",
+              "enter": "fade"
+            }
+          ],
+          "visual": "MEDIUM pocong berkain kafan putih kusam, ikatan di kepala, leher dan kaki, terbaring miring diam di sudut lantai batu sel"
+        },
+        {
+          "at": "tepat",
+          "background": "sel",
+          "background_variant": "gelap_senter",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4
+          },
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pocong",
+              "x": 540,
+              "y": 1700,
+              "pose": "wajah"
+            }
+          ],
+          "transition": "flash",
+          "visual": "CLOSE-UP wajah pucat abu pocong miring di lantai, rongga mata hitam menatap datar ke sorot senter"
+        }
+      ],
+      "sfx": "derit+stinger",
+      "sfx_at": "rantai",
+      "transition": "cut"
+    },
+    {
+      "id": "s07",
+      "narration": "Secara medis, ruang batu tertutup memang bisa memicu rasa sesak dan halusinasi suara akibat gema dinding tebal yang memantulkan detak jantungmu sendiri.",
+      "vo_style": "tenang dan rasional",
+      "visual": "WIDE statis: halaman dalam benteng batu luas dan sunyi di bawah cahaya bulan biru",
+      "background": "benteng",
+      "background_variant": "halaman",
+      "camera": {
+        "move": "static"
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "benteng",
+          "background_variant": "halaman",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "WIDE statis: halaman dalam benteng batu luas dan sunyi di bawah cahaya bulan biru"
+        },
+        {
+          "at": "dinding",
+          "background": "benteng",
+          "background_variant": "lengkung",
+          "camera": {
+            "move": "pan_right",
+            "strength": 0.3
+          },
+          "visual": "MEDIUM deretan lengkungan batu tua dengan bayangan panjang menyapu tanah"
+        }
+      ],
+      "sfx": "angin",
+      "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Tapi kalau semua itu cuma gema detak jantung... kenapa setiap kali ada yang menyandarkan punggung terlalu lama di dinding itu, hawa di dalam sel selalu turun dua derajat lebih dingin dari luar?",
+      "vo_style": "merendah, menggantung, berat",
+      "visual": "DARI ATAS: satu sel batu gelap terpisah dari lorong utama berlampu kuning tipis",
+      "background": "sel",
+      "background_variant": "atas_sel",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "sel",
+          "background_variant": "atas_sel",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "DARI ATAS: satu sel batu gelap terpisah dari lorong utama berlampu kuning tipis"
+        },
+        {
+          "at": "terlalu",
+          "background": "sel",
+          "background_variant": "paku",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP embun tipis mulai membeku di permukaan paku besi tua di dinding"
+        },
+        {
+          "at": "turun",
+          "background": "sel",
+          "background_variant": "intip",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35
+          },
+          "visual": "DARI BALIK celah pintu kayu: wajah pucat bermata merah mengintip pelan dari kegelapan"
+        }
+      ],
+      "music": "redup",
+      "sfx": "rumble",
+      "sfx_at": "turun",
+      "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "Lain kali kamu masuk ke sel batu tua mana pun, cukup berdiri di tengah ruangan. Jangan coba-coba bersandar... karena kamu tidak pernah tahu siapa yang masih berdiri tepat di belakangmu.",
+      "vo_style": "penutup, berbisik berat, sangat pelan di akhir",
+      "visual": "MEDIUM sel kosong, satu senter jatuh menyala di lantai batu menghadap dinding belakang",
+      "background": "sel",
+      "background_variant": "senter_lantai",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.25
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "sel",
+          "background_variant": "senter_lantai",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM sel kosong, satu senter jatuh menyala di lantai batu menghadap dinding belakang"
+        },
+        {
+          "at": "berdiri",
+          "background": "sel",
+          "background_variant": "pintu_tutup",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "WIDE pintu kayu sel perlahan berayun menutup, sisa cahaya biru tipis dari celah atas"
+        },
+        {
+          "at": "bersandar",
+          "background": "sel",
+          "background_variant": "telapak",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4
+          },
+          "visual": "EXTREME CLOSE-UP di dinding batu yang disorot senter: bekas telapak tangan berkuku panjang masih basah"
+        }
+      ],
+      "music": "hening",
+      "sfx": "hit",
+      "sfx_at": "bersandar",
+      "vo_fx": "bisik",
+      "transition": "fade"
+    }
+  ]
+}
