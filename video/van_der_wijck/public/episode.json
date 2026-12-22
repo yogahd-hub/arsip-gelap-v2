@@ -51,7 +51,14 @@
         "move": "creep",
         "strength": 0.3
       },
-      "elements": [],
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "rombongan",
+          "x": 540,
+          "y": 1920
+        }
+      ],
       "shots": [
         {
           "background": "vanderwijck",
@@ -60,7 +67,15 @@
             "move": "creep",
             "strength": 0.3
           },
-          "visual": "WIDE halaman dalam benteng segi delapan bata merah dua lantai berlengkung, lantai beton retak basah, langit senja biru gelap berawan"
+          "visual": "WIDE halaman dalam benteng segi delapan bata merah dua lantai berlengkung, lantai beton retak basah, langit senja biru gelap berawan ; rombongan siswa study tour berjalan melintasi halaman",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "rombongan",
+              "x": 540,
+              "y": 1920
+            }
+          ]
         },
         {
           "background": "vanderwijck",
@@ -96,7 +111,16 @@
         "move": "creep",
         "strength": 0.25
       },
-      "elements": [],
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "siswa",
+          "x": 560,
+          "y": 1720,
+          "scale": 0.85,
+          "pose": "belakang"
+        }
+      ],
       "shots": [
         {
           "background": "vanderwijck",
@@ -105,7 +129,17 @@
             "move": "creep",
             "strength": 0.25
           },
-          "visual": "POV melangkah pelan di lorong bata merah lembap yang melengkung, pintu lengkung dan jendela krepyak di kiri"
+          "visual": "DARI BELAKANG (orang ketiga): siswa berkemeja putih bertas ransel berjalan pelan menjauh di lorong bata merah lembap yang melengkung",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "siswa",
+              "x": 560,
+              "y": 1720,
+              "scale": 0.85,
+              "pose": "belakang"
+            }
+          ]
         },
         {
           "background": "vanderwijck",
@@ -135,10 +169,11 @@
       "elements": [
         {
           "kind": "prop",
-          "ref": "pengunjung",
-          "x": 420,
-          "y": 1500,
-          "scale": 1
+          "ref": "siswa",
+          "x": 430,
+          "y": 1560,
+          "scale": 0.72,
+          "pose": "jongkok"
         }
       ],
       "shots": [
@@ -149,14 +184,15 @@
             "move": "push_in",
             "strength": 0.25
           },
-          "visual": "MEDIUM siluet satu pengunjung berjongkok di sudut koridor batu lantai dua yang mulai gelap, teman-teman menjauh di ujung",
+          "visual": "MEDIUM siswa berjongkok satu lutut di lantai mengikat tali sepatu di sudut koridor lantai dua, teman-teman menjauh di ujung, lalu ia mendongak",
           "elements": [
             {
               "kind": "prop",
-              "ref": "pengunjung",
-              "x": 420,
-              "y": 1500,
-              "scale": 1
+              "ref": "siswa",
+              "x": 430,
+              "y": 1560,
+              "scale": 0.72,
+              "pose": "jongkok"
             }
           ]
         },
@@ -166,7 +202,7 @@
           "camera": {
             "move": "static"
           },
-          "visual": "EXTREME CLOSE-UP tangan mengikat tali sepatu di atas lantai bata berdebu yang redup",
+          "visual": "EXTREME CLOSE-UP tulang kering bercelana abu-abu, sepatu hitam di lantai bata berdebu, dua tangan menarik tali sepatu",
           "at": "berhenti"
         },
         {
@@ -195,7 +231,16 @@
         "move": "creep",
         "strength": 0.3
       },
-      "elements": [],
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "siswa",
+          "x": 380,
+          "y": 1640,
+          "scale": 0.7,
+          "pose": "toleh"
+        }
+      ],
       "shots": [
         {
           "background": "vanderwijck",
@@ -204,7 +249,17 @@
             "move": "creep",
             "strength": 0.3
           },
-          "visual": "WIDE koridor lantai dua gelap memanjang melengkung ke kanan"
+          "visual": "WIDE siswa berdiri sendirian memegang ponsel menyala di koridor lantai dua yang gelap melengkung ke kanan, kepala menoleh kiri-kanan",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "siswa",
+              "x": 380,
+              "y": 1640,
+              "scale": 0.7,
+              "pose": "toleh"
+            }
+          ]
         },
         {
           "background": "vanderwijck",
@@ -223,8 +278,18 @@
             "move": "push_in",
             "strength": 0.35
           },
-          "visual": "POV menatap kegelapan di sudut lorong tempat pintu terbuka sedikit",
-          "at": "berderit"
+          "visual": "DARI BALIK BAHU siswa: menatap kegelapan di sudut lorong tempat pintu terbuka sedikit",
+          "at": "berderit",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "siswa",
+              "x": 540,
+              "y": 1920,
+              "pose": "bahu",
+              "z": 2500
+            }
+          ]
         }
       ],
       "sfx": "derit",
@@ -242,7 +307,16 @@
         "move": "pan_up",
         "strength": 0.25
       },
-      "elements": [],
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "siswa",
+          "x": 560,
+          "y": 1880,
+          "scale": 0.6,
+          "pose": "mundur"
+        }
+      ],
       "shots": [
         {
           "background": "vanderwijck",
@@ -251,7 +325,17 @@
             "move": "pan_up",
             "strength": 0.25
           },
-          "visual": "DARI BAWAH ambang pintu lengkung bata merah tinggi dan gelap di koridor tengah"
+          "visual": "DARI BAWAH ambang pintu lengkung bata merah tinggi dan gelap; siswa kecil di depannya kaget melangkah mundur",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "siswa",
+              "x": 560,
+              "y": 1880,
+              "scale": 0.6,
+              "pose": "mundur"
+            }
+          ]
         },
         {
           "background": "vanderwijck",
@@ -316,7 +400,16 @@
         "move": "shake",
         "strength": 0.15
       },
-      "elements": [],
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "siswa",
+          "x": 540,
+          "y": 1560,
+          "scale": 0.8,
+          "pose": "lari"
+        }
+      ],
       "shots": [
         {
           "background": "vanderwijck",
@@ -325,7 +418,17 @@
             "move": "shake",
             "strength": 0.15
           },
-          "visual": "CLOSE-UP anak tangga batu dan pegangan besi tua bergetar saat langkah tergesa melintas"
+          "visual": "CLOSE-UP siswa berlari menuruni anak tangga batu, pegangan besi tua bergetar",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "siswa",
+              "x": 540,
+              "y": 1560,
+              "scale": 0.8,
+              "pose": "lari"
+            }
+          ]
         },
         {
           "background": "vanderwijck",

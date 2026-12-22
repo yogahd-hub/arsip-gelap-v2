@@ -209,26 +209,32 @@ const Vanderwijck: React.FC<AssetProps> = ({frame: f, durationInFrames: D, pose}
   </>);
 
   if (m === 'tali_sepatu') {
-    const p = (f % 60) / 60; const pull = Math.sin(p * Math.PI * 2);
+    // close-up samping: tulang kering bercelana abu-abu turun ke sepatu hitam di lantai bata, dua tangan menarik tali
+    const p = (f % 50) / 50; const pull = Math.sin(p * Math.PI * 2);
     return svg(<>
-      <rect width="1080" height="1920" fill="url(#vb)" /><rect width="1080" height="1920" fill="#000" opacity="0.45" />
-      {Array.from({length: 30}, (_, i) => <circle key={i} cx={(i * 173) % 1080} cy={(i * 311) % 1920} r={2 + (i % 3)} fill="#a89a88" opacity="0.4" />)}
-      {/* sepatu sekolah hitam tampak samping: ujung kanan, tumit kiri, sol putih */}
-      <path d="M140 1500 Q130 1300 220 1240 L420 1220 Q520 1180 620 1200 Q820 1240 900 1330 Q960 1400 940 1480 L940 1520 H140 Z" fill="#1c1c20" stroke="#4a4a52" strokeWidth="8" />
-      <path d="M130 1520 H950 Q960 1560 930 1580 H150 Q120 1560 130 1520 Z" fill="#e8e4dc" stroke={INK} strokeWidth="6" />
-      <path d="M420 1220 Q520 1300 640 1220" stroke="#3a3a42" strokeWidth="10" fill="none" />
-      {[0, 1, 2, 3].map((i) => <g key={i}><circle cx={460 + i * 50} cy={1250 - i * 6} r="8" fill="#8a8a90" /><path d={`M${450 + i * 50} ${1240 - i * 6} L${500 + i * 50} ${1270 - i * 6}`} stroke="#e8e4dc" strokeWidth="9" /></g>)}
-      <g transform={`translate(620 1190) rotate(${pull * 14})`}>
-        <path d={`M0 0 q-110 ${-70 - pull * 30} -50 -150 q55 40 50 150`} stroke="#f0ece4" strokeWidth="12" fill="none" />
+      <rect width="1080" height="1920" fill="url(#vb)" /><rect width="1080" height="1920" fill="#000" opacity="0.5" />
+      <path d="M0 1400 H1080 V1920 H0 Z" fill="url(#vbs)" /><rect x="0" y="1400" width="1080" height="520" fill="#000" opacity="0.35" />
+      {Array.from({length: 24}, (_, i) => <circle key={i} cx={(i * 173) % 1080} cy={1420 + (i * 61) % 480} r={2 + (i % 3)} fill="#a89a88" opacity="0.5" />)}
+      {/* lutut & tulang kering (celana abu-abu) */}
+      <path d="M300 -40 Q360 300 470 620 Q520 900 520 1180 L700 1190 Q690 900 660 640 Q560 280 520 -40 Z" fill="#6a6e78" stroke={INK} strokeWidth="10" />
+      <path d="M430 200 Q500 500 590 700" stroke="#4e525a" strokeWidth="10" fill="none" />
+      <rect x="505" y="1150" width="210" height="60" fill="#e8e4dc" stroke={INK} strokeWidth="6" />
+      {/* sepatu */}
+      <path d="M460 1420 Q440 1250 520 1200 L720 1200 Q820 1220 900 1300 Q960 1360 950 1420 Z" fill="#141416" stroke="#4a4a52" strokeWidth="8" />
+      <path d="M440 1420 H960 Q970 1460 940 1480 H460 Q430 1460 440 1420 Z" fill="#e8e4dc" stroke={INK} strokeWidth="6" />
+      {[0, 1, 2, 3].map((i) => <path key={i} d={`M${600 + i * 50} ${1230 + i * 14} l40 26`} stroke="#e8e4dc" strokeWidth="9" />)}
+      <g transform={`translate(760 1250) rotate(${pull * 12})`}>
+        <path d={`M0 0 q-120 ${-60 - pull * 30} -60 -140 q55 40 60 140`} stroke="#f0ece4" strokeWidth="12" fill="none" />
         <path d={`M0 0 q110 ${-70 + pull * 30} 50 -150 q-55 40 -50 150`} stroke="#f0ece4" strokeWidth="12" fill="none" />
-        <path d={`M0 0 l${-60 - pull * 20} 80 M0 0 l${60 - pull * 20} 90`} stroke="#f0ece4" strokeWidth="12" />
       </g>
-      {[-1, 1].map((sd) => <g key={sd} transform={`translate(${620 + sd * (120 + pull * 25)} ${1040 - Math.abs(pull) * 20})`}>
-        <path d={`M${sd * 300} -700 Q${sd * 200} -200 0 0`} stroke="#c08a5a" strokeWidth="110" strokeLinecap="round" fill="none" />
-        <path d={`M${sd * 300} -700 Q${sd * 200} -200 ${sd * 60} -140`} stroke="#e8e6e0" strokeWidth="130" strokeLinecap="round" fill="none" />
-        <ellipse cx="0" cy="20" rx="70" ry="54" fill="#c08a5a" stroke={INK} strokeWidth="6" />
-        {[0, 1, 2].map((k) => <path key={k} d={`M${-sd * 10 - sd * k * 22} 40 l${-sd * 30} 60`} stroke="#c08a5a" strokeWidth="26" strokeLinecap="round" />)}
-      </g>)}
+      {/* dua tangan dari kanan atas */}
+      {[0, 1].map((k) => { const sd = k ? 1 : -1; const hx = 760 + sd * (90 + pull * 25), hy = 1120 - Math.abs(pull) * 15; return <g key={k}>
+        <path d={`M${1180} ${300 + k * 200} Q${980 + k * 40} ${700 + k * 60} ${hx + 20} ${hy - 30}`} stroke="#ecebe6" strokeWidth="120" strokeLinecap="round" fill="none" />
+        <path d={`M${1100} ${700 + k * 120} Q${1000} ${900} ${hx + 10} ${hy - 20}`} stroke={'#c08a5a'} strokeWidth="80" strokeLinecap="round" fill="none" />
+        <ellipse cx={hx} cy={hy} rx="64" ry="50" fill="#c08a5a" stroke={INK} strokeWidth="6" />
+        {[0, 1, 2].map((j) => <path key={j} d={`M${hx - 30 + j * 26} ${hy + 30} l${-sd * 10} 50`} stroke="#c08a5a" strokeWidth="24" strokeLinecap="round" />)}
+        {[0, 1, 2].map((j) => <path key={'o' + j} d={`M${hx - 30 + j * 26} ${hy + 30} l${-sd * 10} 50`} stroke={INK} strokeWidth="2" opacity="0.4" />)}
+      </g>; })}
     </>);
   }
 
@@ -283,11 +289,6 @@ const Vanderwijck: React.FC<AssetProps> = ({frame: f, durationInFrames: D, pose}
           <path d="M80 300 L980 1700" stroke={BESI} strokeWidth="30" />
           {Array.from({length: 8}, (_, i) => <path key={i} d={`M${140 + i * 115} ${390 + i * 178} V${630 + i * 170}`} stroke={BESI} strokeWidth="14" />)}
         </g>
-        <g transform={`translate(${-300 + run * 1600} ${1100 - run * 200})`} opacity="0.85">
-          <path d="M0 0 L60 -200 L120 0" stroke="#1a1e2a" strokeWidth="50" strokeLinecap="round" fill="none" />
-          <path d="M-20 10 h90 M100 10 h90" stroke="#e8e4dc" strokeWidth="34" strokeLinecap="round" />
-        </g>
-        {Array.from({length: 6}, (_, i) => <path key={'m' + i} d={`M${-300 + run * 1600 - 60 - i * 40} ${1050 - run * 200 + i * 20} h-120`} stroke="#e8e4dc" strokeWidth="4" opacity={0.3 - i * 0.04} />)}
       </>);
     }
     return svg(<>

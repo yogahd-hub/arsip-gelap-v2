@@ -3,9 +3,10 @@ import type {AssetMap} from '../engine/types';
 import vanderwijck from './backgrounds/vanderwijck';
 import daun_pintu from './props/daun_pintu';
 import kuntilanak from './props/kuntilanak';
-import pengunjung from './props/pengunjung';
 import pilar_depan from './props/pilar_depan';
 import pocong from './props/pocong';
+import rombongan from './props/rombongan';
+import siswa from './props/siswa';
 
 export const backgrounds: AssetMap = {
   vanderwijck,
@@ -14,9 +15,10 @@ export const backgrounds: AssetMap = {
 export const props: AssetMap = {
   daun_pintu,
   kuntilanak,
-  pengunjung,
   pilar_depan,
   pocong,
+  rombongan,
+  siswa,
 };
 
 export const characters: AssetMap = {
