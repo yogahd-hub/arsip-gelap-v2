@@ -1,0 +1,592 @@
+{
+ "id": "gunung_kemukus",
+ "title": "Aku Cuma Anter Teman ke Gunung Kemukus, tapi Pulangnya Nggak Berani Noleh Belakang",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_style": "pria muda bercerita pengalamannya sendiri, suara rendah dan serak, tegang tertahan, jeda menggantung di kalimat penting, tanpa jeda yang terlalu panjang",
+ "vo_speed": 1.15,
+ "vo_max_pause": 0.35,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "cover": {
+  "title": [
+   "AKU CUMA ANTER TEMAN",
+   "KE GUNUNG KEMUKUS,",
+   "TAPI PULANGNYA NGGAK",
+   "BERANI NOLEH BELAKANG"
+  ],
+  "accent": [
+   3
+  ],
+  "background": "kemukus",
+  "background_variant": "batang",
+  "photo_at": 3,
+  "text_y": 90,
+  "size": 66,
+  "elements": [
+   {
+    "kind": "prop",
+    "ref": "kuntilanak",
+    "x": 540,
+    "y": 1920,
+    "pose": "wajah"
+   }
+  ],
+  "circle": {
+   "x": 540,
+   "y": 800,
+   "r": 220
+  }
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Awalnya aku cuma nemenin temanku yang katanya mau ziarah ke sebuah bukit di Sragen pas malam Jumat Pon. Tapi begitu motorku masuk ke parkiran bawah Gunung Kemukus, suasana ramai di sana justru langsung bikin pundakku terasa berat.",
+   "vo_style": "membuka cerita santai lalu merendah",
+   "visual": "WIDE jalur tangga batu menanjak di lereng bukit gelap diapit pohon tinggi, deretan bohlam kuning warung tenda di kiri-kanan, makam joglo berasap di puncak",
+   "background": "kemukus",
+   "background_variant": "tangga_wide",
+   "camera": {
+    "move": "creep",
+    "strength": 0.3
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "kemukus",
+     "background_variant": "tangga_wide",
+     "camera": {
+      "move": "creep",
+      "strength": 0.3
+     },
+     "visual": "WIDE jalur tangga batu menanjak di lereng bukit gelap diapit pohon tinggi, deretan bohlam kuning warung tenda di kiri-kanan, makam joglo berasap di puncak"
+    },
+    {
+     "background": "kemukus",
+     "background_variant": "parkir",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM deretan motor terparkir rapat di bawah pohon besar gelap, kabut tipis menyapu tanah; dua pemuda turun dari motor",
+     "at": "ziarah",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 300,
+       "y": 1700,
+       "scale": 0.55,
+       "pose": "aku_jalan"
+      },
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 520,
+       "y": 1700,
+       "scale": 0.53,
+       "pose": "teman_jalan"
+      }
+     ]
+    },
+    {
+     "background": "kemukus",
+     "background_variant": "papan",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP papan petunjuk kayu tua berdebu di dekat mulut tangga menanjak",
+     "at": "suasana"
+    }
+   ],
+   "sfx": "rumble+bisikan",
+   "transition": "fade"
+  },
+  {
+   "id": "s02",
+   "narration": "Kami mulai jalan naik lewat tangga batu yang diapit pohon-pohon tinggi dan warung tenda kecil. Semakin ke atas, bau bunga tujuh rupa bercampur asap kemenyan pekat langsung menusuk hidung.",
+   "vo_style": "bercerita, makin berat",
+   "visual": "DARI BELAKANG (orang ketiga) dua pemuda menaiki anak tangga batu lembap di antara warung kayu berlampu kuning redup",
+   "background": "kemukus",
+   "background_variant": "tangga_naik",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "pemuda",
+     "x": 430,
+     "y": 1760,
+     "scale": 0.7,
+     "pose": "aku_belakang"
+    },
+    {
+     "kind": "prop",
+     "ref": "pemuda",
+     "x": 680,
+     "y": 1700,
+     "scale": 0.64,
+     "pose": "teman_belakang"
+    }
+   ],
+   "shots": [
+    {
+     "background": "kemukus",
+     "background_variant": "tangga_naik",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "DARI BELAKANG (orang ketiga) dua pemuda menaiki anak tangga batu lembap di antara warung kayu berlampu kuning redup",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 430,
+       "y": 1760,
+       "scale": 0.7,
+       "pose": "aku_belakang"
+      },
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 680,
+       "y": 1700,
+       "scale": 0.64,
+       "pose": "teman_belakang"
+      }
+     ]
+    },
+    {
+     "background": "kemukus",
+     "background_variant": "bara",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "EXTREME CLOSE-UP bara kemenyan menyala merah di mangkuk tanah liat, asap putih pekat mengepul",
+     "at": "pohon-pohon"
+    }
+   ],
+   "sfx": "detak",
+   "transition": "cut"
+  },
+  {
+   "id": "s03",
+   "narration": "Temanku langsung masuk ke area depan bangunan tua di puncak buat duduk diam. Aku milih nunggu di luar dekat tiang kayu sambil nyalain rokok—tapi anehnya, korekku gagal nyala sampai tiga kali berturut-turut.",
+   "vo_style": "pelan, curiga",
+   "visual": "MEDIUM bangunan makam tua beratap joglo kayu di puncak bukit, cahaya kuning redup di dalam, asap kemenyan; teman berjalan masuk",
+   "background": "kemukus",
+   "background_variant": "joglo",
+   "camera": {
+    "move": "push_in",
+    "strength": 0.25
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "pemuda",
+     "x": 560,
+     "y": 1640,
+     "scale": 0.45,
+     "pose": "teman_belakang"
+    }
+   ],
+   "shots": [
+    {
+     "background": "kemukus",
+     "background_variant": "joglo",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM bangunan makam tua beratap joglo kayu di puncak bukit, cahaya kuning redup di dalam, asap kemenyan; teman berjalan masuk",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 560,
+       "y": 1640,
+       "scale": 0.45,
+       "pose": "teman_belakang"
+      }
+     ]
+    },
+    {
+     "background": "kemukus",
+     "background_variant": "korek",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "CLOSE-UP tangan memantik korek gas berulang kali, apinya langsung mati",
+     "at": "nunggu"
+    },
+    {
+     "background": "kemukus",
+     "background_variant": "tirai",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "DARI BALIK tirai gelap bangunan: bayangan orang-orang duduk diam tanpa bergerak",
+     "at": "anehnya"
+    }
+   ],
+   "music": "redup",
+   "sfx": "ting",
+   "sfx_at": "korekku",
+   "transition": "cut"
+  },
+  {
+   "id": "s04",
+   "narration": "Pas aku sadar, suara orang-orang di warung bawah mendadak hilang kayak ketelan kabut. Tiba-tiba angin dingin menyapu punggungku, dan satu perempuan berkerudung tipis jalan melintas sangat dekat tanpa pernah menyentuh anak tangga.",
+   "vo_style": "berbisik tegang",
+   "visual": "WIDE puncak bukit diselimuti asap kemenyan dan kabut biru gelap; pemuda berdiri sendirian dekat tiang kayu, menoleh",
+   "background": "kemukus",
+   "background_variant": "puncak",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "pemuda",
+     "x": 380,
+     "y": 1640,
+     "scale": 0.62,
+     "pose": "aku_toleh"
+    }
+   ],
+   "shots": [
+    {
+     "background": "kemukus",
+     "background_variant": "puncak",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE puncak bukit diselimuti asap kemenyan dan kabut biru gelap; pemuda berdiri sendirian dekat tiang kayu, menoleh",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 380,
+       "y": 1640,
+       "scale": 0.62,
+       "pose": "aku_toleh"
+      }
+     ]
+    },
+    {
+     "background": "kemukus",
+     "background_variant": "tangga_atas",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "DARI ATAS jalur tangga batu yang tadi ramai kini sunyi dan kosong di bawah lampu redup",
+     "at": "hilang"
+    },
+    {
+     "background": "kemukus",
+     "background_variant": "gaun_melayang",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "EXTREME CLOSE-UP ujung gaun putih kusam melayang satu jengkal di atas batu basah, melintas pelan",
+     "at": "melintas"
+    }
+   ],
+   "sfx": "angin+rumble",
+   "transition": "cut"
+  },
+  {
+   "id": "s05",
+   "narration": "Jantungku langsung berhenti. Waktu aku refleks menoleh ke arah pohon beringin besar di samping tangga, kuntilanak berdiri kaku tepat di balik dahan rendah—rambut hitam panjangnya menutupi sebagian wajah sambil menatap lurus ke arahku.",
+   "vo_style": "tegang, makin pelan",
+   "visual": "DARI BAWAH pohon beringin besar rimbun berakar gantung menjulang di atas tangga batu puncak",
+   "background": "kemukus",
+   "background_variant": "beringin",
+   "camera": {
+    "move": "pan_up",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "kemukus",
+     "background_variant": "beringin",
+     "camera": {
+      "move": "pan_up",
+      "strength": 0.25
+     },
+     "visual": "DARI BAWAH pohon beringin besar rimbun berakar gantung menjulang di atas tangga batu puncak"
+    },
+    {
+     "background": "kemukus",
+     "background_variant": "dahan",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "DARI BALIK dahan rendah: kuntilanak bergaun putih kusam, rambut hitam panjang menutup sebagian wajah, berdiri kaku menghadap tangga, kepala menyentak",
+     "at": "menoleh",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "kuntilanak",
+       "x": 560,
+       "y": 1720,
+       "scale": 0.8,
+       "enter": "fade"
+      },
+      {
+       "kind": "prop",
+       "ref": "dahan_depan",
+       "x": 540,
+       "y": 1920,
+       "z": 3000
+      }
+     ]
+    },
+    {
+     "background": "kemukus",
+     "background_variant": "batang",
+     "camera": {
+      "move": "snap_zoom",
+      "strength": 0.35
+     },
+     "visual": "EXTREME CLOSE-UP wajah pucat kuntilanak, mata merah menyala, kuku hitam panjang menggores kulit batang pohon",
+     "at": "menatap",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "kuntilanak",
+       "x": 540,
+       "y": 1920,
+       "pose": "wajah"
+      }
+     ],
+     "transition": "flash"
+    }
+   ],
+   "sfx": "bisikan+hit",
+   "sfx_at": "kuntilanak",
+   "transition": "cut"
+  },
+  {
+   "id": "s06",
+   "narration": "Aku buru-buru narik lengan temanku buat turun secepatnya. Tapi pas kami sampai di tikungan tangga tengah, ada genderuwo bertubuh sangat tinggi besar berdiri membungkuk di balik warung kosong, matanya yang merah menyala ngikutin setiap langkah kami.",
+   "vo_style": "panik, terengah",
+   "visual": "CLOSE-UP langkah kaki dua orang tergesa menuruni anak tangga batu basah yang memantulkan cahaya kuning",
+   "background": "kemukus",
+   "background_variant": "langkah",
+   "camera": {
+    "move": "shake",
+    "strength": 0.1
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "kemukus",
+     "background_variant": "langkah",
+     "camera": {
+      "move": "shake",
+      "strength": 0.1
+     },
+     "visual": "CLOSE-UP langkah kaki dua orang tergesa menuruni anak tangga batu basah yang memantulkan cahaya kuning"
+    },
+    {
+     "background": "kemukus",
+     "background_variant": "warung_gelap",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM genderuwo sangat tinggi besar, kulit gelap berbulu lebat, mata merah menyala, berdiri setengah badan membungkuk di balik tiang kayu warung gelap",
+     "at": "tikungan",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "genderuwo",
+       "x": 560,
+       "y": 1720,
+       "scale": 0.8,
+       "enter": "rise"
+      },
+      {
+       "kind": "prop",
+       "ref": "tiang_depan",
+       "x": 540,
+       "y": 1920,
+       "z": 3000
+      }
+     ]
+    },
+    {
+     "background": "kemukus",
+     "background_variant": "tiang_bambu",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.3
+     },
+     "visual": "EXTREME CLOSE-UP tangan besar bercakar mencengkeram sisi tiang bambu warung hingga berderit",
+     "at": "ngikutin",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "genderuwo",
+       "x": 540,
+       "y": 1920,
+       "pose": "tangan"
+      }
+     ],
+     "transition": "flash"
+    }
+   ],
+   "sfx": "rumble+stinger",
+   "sfx_at": "genderuwo",
+   "transition": "cut"
+  },
+  {
+   "id": "s07",
+   "narration": "Sepanjang jalan pulang dari Sumberlawang, aku dan temanku sama-sama diam. Nggak ada yang berani bahas apa yang baru kami lihat—sampai akhirnya motor kami benar-benar masuk ke jalan raya yang terang.",
+   "vo_style": "pelan, lega tapi tegang",
+   "visual": "WIDE statis jalan gelap menuruni bukit menuju lampu kota jauh di bawah, satu lampu motor melaju turun",
+   "background": "kemukus",
+   "background_variant": "jalan_turun",
+   "camera": {
+    "move": "static"
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "kemukus",
+     "background_variant": "jalan_turun",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "WIDE statis jalan gelap menuruni bukit menuju lampu kota jauh di bawah, satu lampu motor melaju turun"
+    },
+    {
+     "background": "kemukus",
+     "background_variant": "kabut_jalan",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "MEDIUM dua siluet berboncengan di atas motor melaju cepat membelah kabut tipis malam",
+     "at": "bahas",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "motor",
+       "x": 540,
+       "y": 1520,
+       "scale": 0.9
+      }
+     ]
+    }
+   ],
+   "sfx": "rumble",
+   "transition": "fade"
+  },
+  {
+   "id": "s08",
+   "narration": "Yang bikin aku makin nggak habis pikir, waktu aku sampai rumah dan lepas jaket, bau kemenyan pekat dari puncak bukit tadi masih nempel kuat di baju—padahal kami cuma berhenti nggak sampai dua puluh menit.",
+   "vo_style": "merendah, berat",
+   "visual": "DARI ATAS jaket gelap tergeletak di kursi kamar redup diterangi lampu tidur kuning",
+   "background": "kemukus",
+   "background_variant": "kamar",
+   "camera": {
+    "move": "push_in",
+    "strength": 0.2
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "kemukus",
+     "background_variant": "kamar",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.2
+     },
+     "visual": "DARI ATAS jaket gelap tergeletak di kursi kamar redup diterangi lampu tidur kuning"
+    },
+    {
+     "background": "kemukus",
+     "background_variant": "jaket",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP kepulan asap tipis putih samar keluar dari lipatan kain jaket",
+     "at": "lepas"
+    },
+    {
+     "background": "kemukus",
+     "background_variant": "celah_pintu",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.35
+     },
+     "visual": "DARI BALIK celah pintu kamar: sepasang mata merah menyala samar mengintip lalu menghilang",
+     "at": "nempel"
+    }
+   ],
+   "music": "redup",
+   "sfx": "rumble",
+   "transition": "fade"
+  },
+  {
+   "id": "s09",
+   "narration": "Kalau kamu sendiri pernah nemenin teman ke tempat ziarah, bukit keramat, atau lokasi yang terkenal dengan cerita pesugihan, ada nggak kejadian aneh yang sampai sekarang masih kebayang? Ceritain di kolom komentar ya—aku pengin baca pengalaman kalian juga.",
+   "vo_style": "penutup hangat tapi misterius",
+   "visual": "MEDIUM jalur tangga batu kosong di tengah kabut tipis malam",
+   "background": "kemukus",
+   "background_variant": "tangga_kosong",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "kemukus",
+     "background_variant": "tangga_kosong",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM jalur tangga batu kosong di tengah kabut tipis malam"
+    },
+    {
+     "background": "kemukus",
+     "background_variant": "bohlam_warung",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.2
+     },
+     "visual": "WIDE bohlam kuning di atap warung tenda bergoyang pelan ditiup angin",
+     "at": "ziarah"
+    },
+    {
+     "background": "kemukus",
+     "background_variant": "bara_padam",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.3
+     },
+     "visual": "EXTREME CLOSE-UP bara kemenyan kecil di mangkuk tanah liat perlahan padam meninggalkan asap tipis putih",
+     "at": "kejadian"
+    }
+   ],
+   "music": "hening",
+   "sfx": "angin",
+   "transition": "fade"
+  }
+ ]
+}
