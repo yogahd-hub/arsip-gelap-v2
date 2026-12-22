@@ -1,0 +1,513 @@
+{
+  "id": "van_der_wijck",
+  "title": "Pernah Main ke Benteng Van Der Wijck tapi Merasa Diperhatikan dari Lantai Atas?",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "pria muda bercerita pengalamannya sendiri, suara rendah dan serak, tegang tertahan, jeda menggantung di kalimat penting, tanpa jeda yang terlalu panjang",
+  "vo_speed": 1.15,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {},
+  "cover": {
+    "title": [
+      "PERNAH MAIN KE BENTENG",
+      "VAN DER WIJCK TAPI",
+      "MERASA DIPERHATIKAN",
+      "DARI LANTAI ATAS?"
+    ],
+    "accent": [
+      2
+    ],
+    "background": "vanderwijck",
+    "background_variant": "kusen",
+    "photo_at": 3,
+    "text_y": 90,
+    "size": 70,
+    "elements": [
+      {
+        "kind": "prop",
+        "ref": "kuntilanak",
+        "x": 540,
+        "y": 1920,
+        "pose": "wajah"
+      }
+    ],
+    "circle": {
+      "x": 540,
+      "y": 840,
+      "r": 230
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Waktu masih sekolah, aku pernah ikut rombongan study tour mampir ke sebuah benteng bata merah raksasa di Gombong, Kebumen. Dari luar kelihatannya megah banget... sampai aku sadar semua jendelanya menghadap ke satu halaman kosong.",
+      "vo_style": "mengenang masa sekolah, santai lalu merendah",
+      "visual": "WIDE halaman dalam benteng segi delapan bata merah dua lantai berlengkung, lantai beton retak basah, langit senja biru gelap berawan",
+      "background": "vanderwijck",
+      "background_variant": "halaman",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "vanderwijck",
+          "background_variant": "halaman",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "WIDE halaman dalam benteng segi delapan bata merah dua lantai berlengkung, lantai beton retak basah, langit senja biru gelap berawan"
+        },
+        {
+          "background": "vanderwijck",
+          "background_variant": "aerial",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "DARI ATAS benteng oktagonal simetris: cincin bata luar, arkade dalam, halaman dengan jalan silang, rombongan kecil berjalan masuk",
+          "at": "rombongan"
+        },
+        {
+          "background": "vanderwijck",
+          "background_variant": "jendela",
+          "camera": {
+            "move": "pan_right",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP deretan jendela kayu lengkung tua tertutup rapat memantulkan bayangan gelap",
+          "at": "jendelanya"
+        }
+      ],
+      "sfx": "angin+rumble",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Bangunan peninggalan abad kesembilan belas ini memang dirancang melingkar penuh lorong—jadi kalau kamu jalan lurus terus di dalamnya, kamu bakal balik ke titik yang sama tanpa sadar.",
+      "vo_style": "informatif, misterius",
+      "visual": "POV melangkah pelan di lorong bata merah lembap yang melengkung, pintu lengkung dan jendela krepyak di kiri",
+      "background": "vanderwijck",
+      "background_variant": "pov_lorong",
+      "camera": {
+        "move": "creep",
+        "strength": 0.25
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "vanderwijck",
+          "background_variant": "pov_lorong",
+          "camera": {
+            "move": "creep",
+            "strength": 0.25
+          },
+          "visual": "POV melangkah pelan di lorong bata merah lembap yang melengkung, pintu lengkung dan jendela krepyak di kiri"
+        },
+        {
+          "background": "vanderwijck",
+          "background_variant": "koridor_pintu",
+          "camera": {
+            "move": "creep",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM koridor panjang berlantai batu tua, cahaya redup masuk dari deretan pintu kayu",
+          "at": "melingkar"
+        }
+      ],
+      "sfx": "detak",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Awalnya aku cuma penasaran naik ke lantai dua buat foto-foto bareng teman. Tapi waktu aku berhenti sebentar buat benerin tali sepatu, suara obrolan mereka di depan mendadak hilang kayak ketelan dinding tebal.",
+      "vo_style": "santai lalu tegang",
+      "visual": "MEDIUM siluet satu pengunjung berjongkok di sudut koridor batu lantai dua yang mulai gelap, teman-teman menjauh di ujung",
+      "background": "vanderwijck",
+      "background_variant": "sudut",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.25
+      },
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "pengunjung",
+          "x": 420,
+          "y": 1500,
+          "scale": 1
+        }
+      ],
+      "shots": [
+        {
+          "background": "vanderwijck",
+          "background_variant": "sudut",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM siluet satu pengunjung berjongkok di sudut koridor batu lantai dua yang mulai gelap, teman-teman menjauh di ujung",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pengunjung",
+              "x": 420,
+              "y": 1500,
+              "scale": 1
+            }
+          ]
+        },
+        {
+          "background": "vanderwijck",
+          "background_variant": "tali_sepatu",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "EXTREME CLOSE-UP tangan mengikat tali sepatu di atas lantai bata berdebu yang redup",
+          "at": "berhenti"
+        },
+        {
+          "background": "vanderwijck",
+          "background_variant": "balik_tiang",
+          "camera": {
+            "move": "creep",
+            "strength": 0.25
+          },
+          "visual": "DARI BALIK tiang bata: koridor melengkung kosong tanpa satu pun bayangan orang",
+          "at": "mendadak"
+        }
+      ],
+      "music": "redup",
+      "sfx": "angin",
+      "transition": "cut"
+    },
+    {
+      "id": "s04",
+      "narration": "Suasana di lantai atas itu langsung berubah hening. Nggak ada suara burung, nggak ada suara kendaraan dari luar—cuma bunyi pintu kayu tua yang berderit pelan di ujung lorong.",
+      "vo_style": "berbisik, tegang",
+      "visual": "WIDE koridor lantai dua gelap memanjang melengkung ke kanan",
+      "background": "vanderwijck",
+      "background_variant": "koridor_kanan",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "vanderwijck",
+          "background_variant": "koridor_kanan",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "WIDE koridor lantai dua gelap memanjang melengkung ke kanan"
+        },
+        {
+          "background": "vanderwijck",
+          "background_variant": "engsel",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP engsel besi berkarat pintu kayu tua berayun sendiri sedikit",
+          "at": "Nggak"
+        },
+        {
+          "background": "vanderwijck",
+          "background_variant": "pov_ujung",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35
+          },
+          "visual": "POV menatap kegelapan di sudut lorong tempat pintu terbuka sedikit",
+          "at": "berderit"
+        }
+      ],
+      "sfx": "derit",
+      "sfx_at": "berderit",
+      "transition": "cut"
+    },
+    {
+      "id": "s05",
+      "narration": "Waktu aku berdiri dan melangkah mundur, mataku nggak sengaja nangkep bayangan putih di salah satu ruangan tengah. Pas aku lihat lebih jelas, ada kuntilanak berdiri kaku tepat di ambang pintu menghadap ke arahku.",
+      "vo_style": "tegang, makin pelan",
+      "visual": "DARI BAWAH ambang pintu lengkung bata merah tinggi dan gelap di koridor tengah",
+      "background": "vanderwijck",
+      "background_variant": "ambang",
+      "camera": {
+        "move": "pan_up",
+        "strength": 0.25
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "vanderwijck",
+          "background_variant": "ambang",
+          "camera": {
+            "move": "pan_up",
+            "strength": 0.25
+          },
+          "visual": "DARI BAWAH ambang pintu lengkung bata merah tinggi dan gelap di koridor tengah"
+        },
+        {
+          "background": "vanderwijck",
+          "background_variant": "ruang_gelap",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "DARI BALIK daun pintu kayu: kuntilanak bergaun putih kusam, rambut hitam panjang menutup sebagian wajah, berdiri diam di ruang gelap lalu pelan maju",
+          "at": "bayangan",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "kuntilanak",
+              "x": 600,
+              "y": 1460,
+              "scale": 0.8,
+              "enter": "fade"
+            },
+            {
+              "kind": "prop",
+              "ref": "daun_pintu",
+              "x": 540,
+              "y": 1920,
+              "z": 3000
+            }
+          ]
+        },
+        {
+          "background": "vanderwijck",
+          "background_variant": "kusen",
+          "camera": {
+            "move": "snap_zoom",
+            "strength": 0.35
+          },
+          "visual": "EXTREME CLOSE-UP wajah pucat kuntilanak, mata merah menyala, kuku hitam panjang memegang tepi kusen kayu",
+          "at": "jelas",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "kuntilanak",
+              "x": 540,
+              "y": 1920,
+              "pose": "wajah"
+            }
+          ],
+          "transition": "flash"
+        }
+      ],
+      "sfx": "bisikan+hit",
+      "sfx_at": "kuntilanak",
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Aku langsung lari nyari tangga turun. Tapi di balik salah satu pilar dekat tangga besi, aku malah papasan dengan pocong yang berdiri mematung menghadap lurus ke arah dinding bata.",
+      "vo_style": "panik, napas tertahan",
+      "visual": "CLOSE-UP anak tangga batu dan pegangan besi tua bergetar saat langkah tergesa melintas",
+      "background": "vanderwijck",
+      "background_variant": "tangga",
+      "camera": {
+        "move": "shake",
+        "strength": 0.15
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "vanderwijck",
+          "background_variant": "tangga",
+          "camera": {
+            "move": "shake",
+            "strength": 0.15
+          },
+          "visual": "CLOSE-UP anak tangga batu dan pegangan besi tua bergetar saat langkah tergesa melintas"
+        },
+        {
+          "background": "vanderwijck",
+          "background_variant": "pilar_tangga",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM pocong berkain kafan putih kusam, ikatan kepala, leher dan kaki, berdiri diam menghadap dinding bata di balik pilar dekat tangga",
+          "at": "pilar",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pocong",
+              "x": 620,
+              "y": 1450,
+              "scale": 0.85,
+              "pose": "belakang",
+              "enter": "fade"
+            },
+            {
+              "kind": "prop",
+              "ref": "pilar_depan",
+              "x": 540,
+              "y": 1920,
+              "z": 3000
+            }
+          ]
+        },
+        {
+          "background": "vanderwijck",
+          "background_variant": "gelap_bata",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4
+          },
+          "visual": "EXTREME CLOSE-UP wajah pucat abu pocong, rongga mata hitam, menoleh samar ke arah tangga",
+          "at": "mematung",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pocong",
+              "x": 540,
+              "y": 1920,
+              "pose": "wajah"
+            }
+          ],
+          "transition": "flash"
+        }
+      ],
+      "sfx": "stinger",
+      "sfx_at": "pocong",
+      "transition": "cut"
+    },
+    {
+      "id": "s07",
+      "narration": "Secara logis, lorong melingkar berdinding bata tebal memang gampang bikin suara teredam dan memicu rasa panik waktu kita kepisah sendirian di bangunan tua yang luas.",
+      "vo_style": "tenang dan rasional",
+      "visual": "WIDE statis halaman luar benteng bata merah sunyi di bawah cahaya bulan pucat",
+      "background": "vanderwijck",
+      "background_variant": "luar_bulan",
+      "camera": {
+        "move": "static"
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "vanderwijck",
+          "background_variant": "luar_bulan",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "WIDE statis halaman luar benteng bata merah sunyi di bawah cahaya bulan pucat"
+        },
+        {
+          "background": "vanderwijck",
+          "background_variant": "bata_lumut",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.2
+          },
+          "visual": "MEDIUM permukaan bata merah tua berlumut dengan bayangan ranting pohon malam bergoyang",
+          "at": "suara"
+        }
+      ],
+      "sfx": "jangkrik",
+      "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Tapi entah kenapa, sampai aku akhirnya keluar lagi ke halaman parkiran, aku masih merasa ada tatapan dingin yang terus ngikutin dari salah satu jendela lantai dua.",
+      "vo_style": "merendah, berat",
+      "visual": "DARI ATAS satu titik lampu parkiran redup di luar dinding benteng oktagonal yang besar dan gelap",
+      "background": "vanderwijck",
+      "background_variant": "parkir_atas",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.2
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "vanderwijck",
+          "background_variant": "parkir_atas",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.2
+          },
+          "visual": "DARI ATAS satu titik lampu parkiran redup di luar dinding benteng oktagonal yang besar dan gelap"
+        },
+        {
+          "background": "vanderwijck",
+          "background_variant": "kaca_debu",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "CLOSE-UP kaca jendela lantai dua berdebu dan gelap gulita",
+          "at": "keluar"
+        },
+        {
+          "background": "vanderwijck",
+          "background_variant": "kisi_mata",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35
+          },
+          "visual": "DARI BALIK kisi kayu jendela: sepasang mata merah menyala samar mengintip ke halaman",
+          "at": "tatapan"
+        }
+      ],
+      "music": "redup",
+      "sfx": "rumble",
+      "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "Kalau kamu sendiri pernah ikut study tour atau liburan ke benteng dan bangunan tua, ada nggak momen aneh yang masih kebayang sampai sekarang? Ceritain di kolom komentar ya—aku pengin denger cerita kalian juga.",
+      "vo_style": "penutup hangat tapi misterius",
+      "visual": "MEDIUM gerbang bata merah benteng perlahan menjauh di tengah kegelapan malam",
+      "background": "vanderwijck",
+      "background_variant": "gerbang_jauh",
+      "camera": {
+        "move": "pull_back",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "vanderwijck",
+          "background_variant": "gerbang_jauh",
+          "camera": {
+            "move": "pull_back",
+            "strength": 0.3
+          },
+          "visual": "MEDIUM gerbang bata merah benteng perlahan menjauh di tengah kegelapan malam"
+        },
+        {
+          "background": "vanderwijck",
+          "background_variant": "topi",
+          "camera": {
+            "move": "creep",
+            "strength": 0.25
+          },
+          "visual": "WIDE koridor kosong lantai dua dengan satu topi sekolah tertinggal di lantai batu",
+          "at": "liburan"
+        },
+        {
+          "background": "vanderwijck",
+          "background_variant": "pintu_tutup",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP pintu kayu tua di sudut lorong perlahan berayun menutup rapat sendiri",
+          "at": "momen"
+        }
+      ],
+      "music": "hening",
+      "sfx": "hit",
+      "sfx_at": "Ceritain",
+      "transition": "fade"
+    }
+  ]
+}
