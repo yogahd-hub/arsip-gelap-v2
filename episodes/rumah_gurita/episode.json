@@ -1,0 +1,485 @@
+{
+  "id": "rumah_gurita",
+  "title": "Kenapa Rumah Gurita Bandung Selalu Bikin Orang Salah Fokus Saat Lewat Malam?",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "pria muda bercerita pengalamannya sendiri, suara rendah dan serak, tegang tertahan, jeda menggantung di kalimat penting, tanpa jeda yang terlalu panjang",
+  "vo_speed": 1.15,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {},
+  "cover": {
+    "title": [
+      "KENAPA RUMAH GURITA",
+      "BANDUNG SELALU BIKIN",
+      "ORANG SALAH FOKUS",
+      "SAAT LEWAT MALAM?"
+    ],
+    "accent": [
+      2
+    ],
+    "background": "gurita",
+    "background_variant": "balkon_dekat",
+    "photo_at": 3,
+    "text_y": 90,
+    "size": 70,
+    "elements": [
+      {
+        "kind": "prop",
+        "ref": "kuntilanak",
+        "x": 540,
+        "y": 1920,
+        "pose": "wajah"
+      }
+    ],
+    "circle": {
+      "x": 540,
+      "y": 840,
+      "r": 230
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Aku nggak pernah berniat lewat depan Rumah Gurita di Bandung malam itu. Tapi gara-gara jalan utama macet, aku belok masuk ke kawasan perumahan tenang yang hampir nggak ada motor lewat.",
+      "vo_style": "membuka cerita santai, pelan",
+      "visual": "WIDE jalan perumahan sepi dan rimbun, sorot lampu satu motor membelah malam biru gelap",
+      "background": "gurita",
+      "background_variant": "jalan_wide",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "gurita",
+          "background_variant": "jalan_wide",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "WIDE jalan perumahan sepi dan rimbun, sorot lampu satu motor membelah malam biru gelap"
+        },
+        {
+          "background": "gurita",
+          "background_variant": "pov_motor",
+          "camera": {
+            "move": "creep",
+            "strength": 0.25
+          },
+          "visual": "POV berkendara pelan, pagar tinggi rumah-rumah tua melintas di bawah bayangan pohon besar",
+          "at": "belok"
+        },
+        {
+          "background": "gurita",
+          "background_variant": "papan_jalan",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "CLOSE-UP papan nama jalan perumahan basah embun malam",
+          "at": "tenang"
+        }
+      ],
+      "sfx": "rumble",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Dari jauh saja, satu bangunan besar langsung bikin mataku terpaku. Di bagian atas atapnya, ada patung gurita hitam raksasa dengan tentakel panjang seolah sedang mencengkeram seluruh rumah.",
+      "vo_style": "terpana, merendah",
+      "visual": "DARI BAWAH siluet rumah tua besar dengan patung gurita hitam raksasa di atap, awan melintasi bulan",
+      "background": "gurita",
+      "background_variant": "rumah_bawah",
+      "camera": {
+        "move": "pan_up",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "gurita",
+          "background_variant": "rumah_bawah",
+          "camera": {
+            "move": "pan_up",
+            "strength": 0.3
+          },
+          "visual": "DARI BAWAH siluet rumah tua besar dengan patung gurita hitam raksasa di atap, awan melintasi bulan"
+        },
+        {
+          "background": "gurita",
+          "background_variant": "tentakel",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "EXTREME CLOSE-UP tentakel patung hitam bertekstur kasar menonjol di bawah cahaya bulan redup",
+          "at": "tentakel"
+        }
+      ],
+      "sfx": "detak",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Buat orang yang sering dengar cerita urban legend Bandung, rumah ini memang punya banyak rumor liar—mulai dari ruangan aneh tanpa jendela sampai suasana dalamnya yang katanya nggak pernah benar-benar terang.",
+      "vo_style": "bercerita, misterius",
+      "visual": "MEDIUM fasad depan rumah, pagar besi tinggi tertutup rapat, lampu teras kuning redup berkedip",
+      "background": "gurita",
+      "background_variant": "fasad",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "gurita",
+          "background_variant": "fasad",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "MEDIUM fasad depan rumah, pagar besi tinggi tertutup rapat, lampu teras kuning redup berkedip"
+        },
+        {
+          "background": "gurita",
+          "background_variant": "jendela_gorden",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP jendela lantai atas tertutup gorden gelap, gorden sedikit bergerak",
+          "at": "rumor"
+        },
+        {
+          "background": "gurita",
+          "background_variant": "halaman",
+          "camera": {
+            "move": "creep",
+            "strength": 0.25
+          },
+          "visual": "DARI BALIK pagar besi: halaman rumah penuh bayangan pohon tinggi yang tampak kosong",
+          "at": "suasana"
+        }
+      ],
+      "music": "redup",
+      "sfx": "angin",
+      "transition": "cut"
+    },
+    {
+      "id": "s04",
+      "narration": "Masalahnya, tepat waktu motorku melambat persis di depan gerbangnya, suasana sekitar mendadak hening total. Suara jangkrik berhenti, dan udara di balik helm terasa jauh lebih dingin.",
+      "vo_style": "tegang, makin pelan",
+      "visual": "POV melaju sangat pelan melewati gerbang besi rumah tua yang gelap",
+      "background": "gurita",
+      "background_variant": "pov_gerbang",
+      "camera": {
+        "move": "static"
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "gurita",
+          "background_variant": "pov_gerbang",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "POV melaju sangat pelan melewati gerbang besi rumah tua yang gelap"
+        },
+        {
+          "background": "gurita",
+          "background_variant": "gembok",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP gembok besar berkarat menggantung di gerbang, bayangan ranting bergoyang",
+          "at": "gerbangnya"
+        },
+        {
+          "background": "gurita",
+          "background_variant": "helm",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "EXTREME CLOSE-UP embun tipis mulai menempel di kaca helm pengendara",
+          "at": "udara"
+        }
+      ],
+      "sfx": "detak",
+      "transition": "cut"
+    },
+    {
+      "id": "s05",
+      "narration": "Waktu aku refleks melirik ke arah balkon lantai atas, napasku langsung tertahan. Di antara bayangan tentakel hitam itu, kuntilanak berdiri kaku menghadap ke jalan seolah sedang memperhatikanku melintas.",
+      "vo_style": "berbisik tegang",
+      "visual": "WIDE sudut atas bangunan tua dengan balkon gelap di bawah patung gurita",
+      "background": "gurita",
+      "background_variant": "balkon_wide",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.25
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "gurita",
+          "background_variant": "balkon_wide",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "WIDE sudut atas bangunan tua dengan balkon gelap di bawah patung gurita"
+        },
+        {
+          "background": "gurita",
+          "background_variant": "balkon",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "DARI BALIK pagar besi balkon: kuntilanak bergaun putih kusam, rambut hitam panjang menutup sebagian wajah, berdiri diam menghadap ke bawah, kepala pelan miring",
+          "at": "balkon",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "kuntilanak",
+              "x": 540,
+              "y": 1350,
+              "scale": 0.8,
+              "enter": "fade"
+            },
+            {
+              "kind": "prop",
+              "ref": "pagar_balkon",
+              "x": 540,
+              "y": 1920,
+              "z": 3000
+            }
+          ]
+        },
+        {
+          "background": "gurita",
+          "background_variant": "balkon_dekat",
+          "camera": {
+            "move": "snap_zoom",
+            "strength": 0.35
+          },
+          "visual": "EXTREME CLOSE-UP wajah pucat kuntilanak, mata merah menyala, kuku hitam panjang mencengkeram tepi besi balkon",
+          "at": "berdiri",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "kuntilanak",
+              "x": 540,
+              "y": 1920,
+              "pose": "wajah"
+            }
+          ],
+          "transition": "flash"
+        }
+      ],
+      "sfx": "bisikan+hit",
+      "sfx_at": "kuntilanak",
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Aku langsung tarik gas tanpa mikir panjang. Tapi sekilas di kaca spion kiri, aku malah melihat pocong berdiri mematung tepat di sisi tiang lampu jalan depan rumah itu.",
+      "vo_style": "panik, cepat lalu tertahan",
+      "visual": "CLOSE-UP kaca spion kiri motor bergetar memantulkan lampu teras rumah yang menjauh",
+      "background": "gurita",
+      "background_variant": "spion",
+      "camera": {
+        "move": "shake",
+        "strength": 0.12
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "gurita",
+          "background_variant": "spion",
+          "camera": {
+            "move": "shake",
+            "strength": 0.12
+          },
+          "visual": "CLOSE-UP kaca spion kiri motor bergetar memantulkan lampu teras rumah yang menjauh"
+        },
+        {
+          "background": "gurita",
+          "background_variant": "tiang_lampu",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM pocong berkain kafan putih kusam, ikatan kepala, leher dan kaki, berdiri diam di bawah sorot lampu kuning jalan",
+          "at": "melihat",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pocong",
+              "x": 620,
+              "y": 1460,
+              "scale": 0.85,
+              "enter": "fade"
+            }
+          ]
+        },
+        {
+          "background": "gurita",
+          "background_variant": "gelap_lampu",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4
+          },
+          "visual": "EXTREME CLOSE-UP wajah pucat abu pocong, rongga mata hitam menatap lurus ke arah spion",
+          "at": "tiang",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pocong",
+              "x": 540,
+              "y": 1920,
+              "pose": "wajah"
+            }
+          ],
+          "transition": "flash"
+        }
+      ],
+      "sfx": "whoosh+stinger",
+      "sfx_at": "pocong",
+      "transition": "cut"
+    },
+    {
+      "id": "s07",
+      "narration": "Secara faktual, rumah ini sebenarnya hanyalah rumah tinggal biasa dengan patung artistik di atas atapnya—dan sebagian besar cerita seramnya lahir dari imajinasi orang yang lewat malam hari.",
+      "vo_style": "tenang dan rasional",
+      "visual": "WIDE statis jalan perumahan kembali sunyi di bawah cahaya lampu kuning hangat",
+      "background": "gurita",
+      "background_variant": "jalan_hangat",
+      "camera": {
+        "move": "static"
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "gurita",
+          "background_variant": "jalan_hangat",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "WIDE statis jalan perumahan kembali sunyi di bawah cahaya lampu kuning hangat"
+        },
+        {
+          "background": "gurita",
+          "background_variant": "pohon",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.2
+          },
+          "visual": "MEDIUM siluet pohon rindang bergoyang diterpa angin malam di depan pagar rumah",
+          "at": "artistik"
+        }
+      ],
+      "sfx": "angin",
+      "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Tapi meski kita tahu itu cuma patung dan rumor lama, entah kenapa setiap kali melintas sendirian di depan rumah ini lewat tengah malam, rasa pengin cepat-cepat lewat selalu muncul sendiri.",
+      "vo_style": "merendah, berat",
+      "visual": "DARI ATAS satu titik cahaya motor melaju cepat meninggalkan sudut jalan perumahan gelap",
+      "background": "gurita",
+      "background_variant": "atas_motor",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.2
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "gurita",
+          "background_variant": "atas_motor",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.2
+          },
+          "visual": "DARI ATAS satu titik cahaya motor melaju cepat meninggalkan sudut jalan perumahan gelap"
+        },
+        {
+          "background": "gurita",
+          "background_variant": "speedo",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "CLOSE-UP spidometer motor menyala redup, jarum kecepatan naik perlahan",
+          "at": "melintas"
+        },
+        {
+          "background": "gurita",
+          "background_variant": "semak_mata",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35
+          },
+          "visual": "DARI BALIK semak halaman depan: sepasang mata merah menyala samar mengintip ke jalan",
+          "at": "tengah"
+        }
+      ],
+      "music": "redup",
+      "sfx": "rumble",
+      "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "Di kotamu sendiri, ada nggak sih satu rumah tua atau bangunan unik yang setiap kali kamu lewat depannya bikin langsung pengin ngebut? Ceritain di kolom komentar ya—aku pengin tahu versi urban legend di daerah kalian juga.",
+      "vo_style": "penutup hangat tapi misterius",
+      "visual": "MEDIUM ujung jalan perumahan bertemu cahaya lampu jalan raya ramai di kejauhan",
+      "background": "gurita",
+      "background_variant": "ujung_jalan",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.25
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "gurita",
+          "background_variant": "ujung_jalan",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM ujung jalan perumahan bertemu cahaya lampu jalan raya ramai di kejauhan"
+        },
+        {
+          "background": "gurita",
+          "background_variant": "fasad_kedip",
+          "camera": {
+            "move": "creep",
+            "strength": 0.25
+          },
+          "visual": "WIDE fasad rumah tua kosong, lampu teras kuning berkedip satu kali lalu stabil",
+          "at": "bangunan"
+        },
+        {
+          "background": "gurita",
+          "background_variant": "daun",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "CLOSE-UP satu helai daun kering jatuh pelan di aspal kosong tepat di depan gerbang besi",
+          "at": "lewat"
+        }
+      ],
+      "music": "hening",
+      "sfx": "whoosh",
+      "sfx_at": "lewat",
+      "transition": "fade"
+    }
+  ]
+}
