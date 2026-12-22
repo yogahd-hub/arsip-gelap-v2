@@ -1,0 +1,493 @@
+{
+  "id": "cemoro_sewu",
+  "title": "Kenapa Jalur Cemoro Sewu Terasa Berbeda Begitu Kabut Turun?",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "pria muda bercerita pengalamannya sendiri, suara rendah dan serak, tegang tertahan, jeda menggantung di kalimat penting, tanpa jeda yang terlalu panjang",
+  "vo_speed": 1.15,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {},
+  "cover": {
+    "title": [
+      "KENAPA JALUR",
+      "CEMORO SEWU",
+      "TERASA BERBEDA",
+      "BEGITU KABUT TURUN?"
+    ],
+    "accent": [
+      1
+    ],
+    "background": "cemorosewu",
+    "background_variant": "lampu_kuning",
+    "photo_at": 3,
+    "text_y": 90,
+    "size": 72,
+    "elements": [
+      {
+        "kind": "prop",
+        "ref": "kuntilanak",
+        "x": 540,
+        "y": 1920,
+        "pose": "wajah"
+      }
+    ],
+    "circle": {
+      "x": 540,
+      "y": 840,
+      "r": 230
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Awalnya aku kira pulang dari Tawangmangu lewat Cemoro Sewu bakal jadi perjalanan sore biasa. Tapi begitu matahari tenggelam di balik lereng, kabut tebal langsung menelan jalanan hanya dalam hitungan menit.",
+      "vo_style": "membuka cerita santai lalu merendah tegang",
+      "visual": "WIDE jalur aspal pegunungan berkelok di antara cemara tinggi berkabut kuning tipis, satu mobil melaju dengan lampu menyala",
+      "background": "cemorosewu",
+      "background_variant": "jalur",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cemorosewu",
+          "background_variant": "jalur",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "WIDE jalur aspal pegunungan berkelok di antara cemara tinggi berkabut kuning tipis, satu mobil melaju dengan lampu menyala"
+        },
+        {
+          "background": "cemorosewu",
+          "background_variant": "pucuk",
+          "camera": {
+            "move": "pan_up",
+            "strength": 0.25
+          },
+          "visual": "DARI BAWAH pucuk cemara gelap menjulang bergoyang menutup langit senja yang makin biru pekat",
+          "at": "tenggelam"
+        },
+        {
+          "background": "cemorosewu",
+          "background_variant": "kaca_embun",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "CLOSE-UP kaca depan berembun, wiper menyapu, sorot lampu kuning memantul kabur",
+          "at": "menelan"
+        }
+      ],
+      "sfx": "angin+rumble",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Di jalur penghubung Jawa Tengah dan Jawa Timur ini, kamu nggak cuma berhadapan dengan tanjakan curam dan suhu beku—tapi juga suasana sunyi yang tiba-tiba bikin semua orang di dalam mobil berhenti ngobrol.",
+      "vo_style": "informatif lalu merendah",
+      "visual": "POV aspal basah berkelok, jarak pandang terbatas kabut, marka jalan melaju ke arah kamera",
+      "background": "cemorosewu",
+      "background_variant": "pov_jalan",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cemorosewu",
+          "background_variant": "pov_jalan",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "POV aspal basah berkelok, jarak pandang terbatas kabut, marka jalan melaju ke arah kamera"
+        },
+        {
+          "background": "cemorosewu",
+          "background_variant": "kabin",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM siluet dua orang di kabin mobil terdiam diterangi cahaya redup dasbor",
+          "at": "suasana"
+        }
+      ],
+      "sfx": "detak",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Suara mesin kendaraan terdengar makin berat saat kami melewati tikungan yang dikelilingi deretan warung tutup. Anehnya, bau kayu bakar yang biasanya hangat mendadak berganti jadi aroma tanah basah yang menusuk.",
+      "vo_style": "berat, curiga",
+      "visual": "MEDIUM deretan warung kayu kecil tertutup papan rapat di pinggir jalan gunung, atap seng bergetar tertiup angin",
+      "background": "cemorosewu",
+      "background_variant": "warung",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cemorosewu",
+          "background_variant": "warung",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "MEDIUM deretan warung kayu kecil tertutup papan rapat di pinggir jalan gunung, atap seng bergetar tertiup angin"
+        },
+        {
+          "background": "cemorosewu",
+          "background_variant": "papan_arah",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "CLOSE-UP papan penunjuk arah berkarat basah kena kabut, berayun pelan",
+          "at": "melewati"
+        },
+        {
+          "background": "cemorosewu",
+          "background_variant": "jurang",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "DARI BALIK kabut tipis: cemara rapat di sisi jurang gelap gulita",
+          "at": "aroma"
+        }
+      ],
+      "music": "redup",
+      "sfx": "derit",
+      "transition": "cut"
+    },
+    {
+      "id": "s04",
+      "narration": "Kata warga sekitar lereng gunung, kabut di Cemoro Sewu bukan sekadar cuaca biasa. Ada jam-jam tertentu di mana jalanan terasa lebih sempit dan jarak antar tikungan seperti tidak kunjung habis.",
+      "vo_style": "berat, misterius",
+      "visual": "WIDE tikungan tajam jalan gunung kosong di tengah selimut kabut kuning dingin",
+      "background": "cemorosewu",
+      "background_variant": "tikungan",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cemorosewu",
+          "background_variant": "tikungan",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "WIDE tikungan tajam jalan gunung kosong di tengah selimut kabut kuning dingin"
+        },
+        {
+          "background": "cemorosewu",
+          "background_variant": "atas_hutan",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "DARI ATAS garis aspal gelap membelah hutan cemara luas, awan tipis melintas",
+          "at": "Ada"
+        },
+        {
+          "background": "cemorosewu",
+          "background_variant": "marka",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "EXTREME CLOSE-UP garis marka putih pudar menghilang ke dalam kabut pekat",
+          "at": "tikungan"
+        }
+      ],
+      "sfx": "angin",
+      "transition": "fade"
+    },
+    {
+      "id": "s05",
+      "narration": "Tepat di tikungan menurun sebelum batas hutan, sorot lampu kendaraan kami sempat menangkap sosok kuntilanak berdiri diam di tepi jalan—rambut panjangnya tertutup embun dan wajahnya menoleh pelan ke arah kami.",
+      "vo_style": "tegang, makin pelan",
+      "visual": "POV sorot lampu mobil menembus kabut tebal ke bahu jalan sebelah kiri",
+      "background": "cemorosewu",
+      "background_variant": "pov_lampu",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cemorosewu",
+          "background_variant": "pov_lampu",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "POV sorot lampu mobil menembus kabut tebal ke bahu jalan sebelah kiri"
+        },
+        {
+          "background": "cemorosewu",
+          "background_variant": "tepi_aspal",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "DARI BALIK batang cemara: kuntilanak bergaun putih kusam, rambut hitam panjang basah embun menutup sebagian wajah, berdiri kaku di tepi aspal, kepala pelan menoleh",
+          "at": "menangkap",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "kuntilanak",
+              "x": 600,
+              "y": 1420,
+              "scale": 0.8,
+              "enter": "fade"
+            },
+            {
+              "kind": "prop",
+              "ref": "cemara_depan",
+              "x": 540,
+              "y": 1920,
+              "z": 3000
+            }
+          ]
+        },
+        {
+          "background": "cemorosewu",
+          "background_variant": "lampu_kuning",
+          "camera": {
+            "move": "snap_zoom",
+            "strength": 0.35
+          },
+          "visual": "EXTREME CLOSE-UP wajah pucat kuntilanak menoleh, mata merah menyala, kuku hitam panjang, di bawah cahaya kuning lampu",
+          "at": "menoleh",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "kuntilanak",
+              "x": 540,
+              "y": 1920,
+              "pose": "wajah"
+            }
+          ],
+          "transition": "flash"
+        }
+      ],
+      "sfx": "hit+rumble",
+      "sfx_at": "kuntilanak",
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Belum selesai jantungku berdetak kencang, dari balik semak tinggi di sisi tebing, genderuwo bertubuh sangat besar tampak berdiri membungkuk—seolah sedang memperhatikan kendaraan kami yang melaju pelan.",
+      "vo_style": "berbisik panik",
+      "visual": "DARI BAWAH tebing tanah gelap dan semak tinggi bergoyang di pinggir jalur menurun",
+      "background": "cemorosewu",
+      "background_variant": "tebing",
+      "camera": {
+        "move": "pan_up",
+        "strength": 0.25
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cemorosewu",
+          "background_variant": "tebing",
+          "camera": {
+            "move": "pan_up",
+            "strength": 0.25
+          },
+          "visual": "DARI BAWAH tebing tanah gelap dan semak tinggi bergoyang di pinggir jalur menurun"
+        },
+        {
+          "background": "cemorosewu",
+          "background_variant": "tebing_semak",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM genderuwo sangat tinggi besar, kulit gelap berbulu lebat, mata merah menyala, berdiri membungkuk setengah badan di balik semak basah, napas berat",
+          "at": "semak",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "genderuwo",
+              "x": 560,
+              "y": 1600,
+              "scale": 0.85,
+              "enter": "rise"
+            },
+            {
+              "kind": "prop",
+              "ref": "semak_depan",
+              "x": 540,
+              "y": 1920,
+              "z": 3000
+            }
+          ]
+        },
+        {
+          "background": "cemorosewu",
+          "background_variant": "batang",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP tangan besar berbulu bercakar panjang mencengkeram batang cemara tua, serpihan kulit kayu jatuh",
+          "at": "memperhatikan",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "genderuwo",
+              "x": 540,
+              "y": 1920,
+              "pose": "tangan"
+            }
+          ],
+          "transition": "flash"
+        }
+      ],
+      "sfx": "rumble+stinger",
+      "sfx_at": "genderuwo",
+      "transition": "cut"
+    },
+    {
+      "id": "s07",
+      "narration": "Secara logis, jalur pegunungan tinggi yang berkabut tebal memang sangat mudah memicu kelelahan mata dan membuat bayangan pohon terlihat menyerupai sosok manusia.",
+      "vo_style": "tenang dan rasional",
+      "visual": "WIDE statis hutan cemara gelap di lereng gunung di bawah bulan pucat",
+      "background": "cemorosewu",
+      "background_variant": "lereng",
+      "camera": {
+        "move": "static"
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cemorosewu",
+          "background_variant": "lereng",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "WIDE statis hutan cemara gelap di lereng gunung di bawah bulan pucat"
+        },
+        {
+          "background": "cemorosewu",
+          "background_variant": "ranting",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.2
+          },
+          "visual": "MEDIUM ranting cemara basah bergoyang ditiup angin malam, tetes air jatuh",
+          "at": "bayangan"
+        }
+      ],
+      "sfx": "angin",
+      "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Tapi entah kenapa, sejak melewati tikungan itu, kami tidak lagi berani menurunkan kaca sedikit pun—sampai lampu jalan kota akhirnya terlihat kembali di bawah sana.",
+      "vo_style": "merendah, lega tapi tegang",
+      "visual": "DARI ATAS satu titik lampu mobil menuruni jalur gelap menuju kerlip lampu kota jauh",
+      "background": "cemorosewu",
+      "background_variant": "turun",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.2
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cemorosewu",
+          "background_variant": "turun",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.2
+          },
+          "visual": "DARI ATAS satu titik lampu mobil menuruni jalur gelap menuju kerlip lampu kota jauh"
+        },
+        {
+          "background": "cemorosewu",
+          "background_variant": "tombol",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "CLOSE-UP tangan menekan dan mengunci tombol kaca jendela mobil dalam cahaya redup",
+          "at": "menurunkan"
+        },
+        {
+          "background": "cemorosewu",
+          "background_variant": "kaca_belakang",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35
+          },
+          "visual": "DARI BALIK kaca belakang: sepasang mata merah besar menyala samar di tengah kabut lalu menghilang",
+          "at": "lampu"
+        }
+      ],
+      "music": "redup",
+      "sfx": "rumble",
+      "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "Kalau kamu sendiri pernah lewat jalur gunung berkabut waktu malam—baik itu Cemoro Sewu, Puncak, atau jalur lainnya—pernah nggak ngalamin momen yang bikin bulu kuduk berdiri? Ceritain di kolom komentar ya, aku pengin baca pengalaman kalian juga.",
+      "vo_style": "penutup hangat tapi misterius",
+      "visual": "MEDIUM jalur keluar hutan gunung, kabut mulai menipis di bawah cahaya biru malam",
+      "background": "cemorosewu",
+      "background_variant": "keluar",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.25
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "cemorosewu",
+          "background_variant": "keluar",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM jalur keluar hutan gunung, kabut mulai menipis di bawah cahaya biru malam"
+        },
+        {
+          "background": "cemorosewu",
+          "background_variant": "sarung_tangan",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "WIDE tikungan aspal kosong dengan satu sarung tangan motor tertinggal di bahu jalan",
+          "at": "baik"
+        },
+        {
+          "background": "cemorosewu",
+          "background_variant": "telapak",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "CLOSE-UP embun di kaca samping perlahan memperlihatkan jejak telapak tangan berkuku panjang mengarah ke dalam",
+          "at": "ngalamin"
+        }
+      ],
+      "music": "hening",
+      "sfx": "angin",
+      "transition": "fade"
+    }
+  ]
+}
