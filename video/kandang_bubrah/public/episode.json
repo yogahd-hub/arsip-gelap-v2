@@ -1,0 +1,614 @@
+{
+  "id": "kandang_bubrah",
+  "title": "Aku Dibayar Tiga Kali Lipat Buat Bongkar Tembok yang Baru Jadi Kemarin",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "pria tukang bangunan bercerita pengalamannya sendiri, suara rendah dan serak, tegang tertahan, jeda menggantung di kalimat penting, tanpa jeda yang terlalu panjang",
+  "vo_speed": 1.15,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {},
+  "cover": {
+    "title": [
+      "AKU DIBAYAR 3 KALI LIPAT",
+      "BUAT BONGKAR TEMBOK",
+      "YANG BARU JADI",
+      "KEMARIN"
+    ],
+    "accent": [
+      1
+    ],
+    "background": "kandang",
+    "background_variant": "gelap_bohlam",
+    "photo_at": 3,
+    "text_y": 90,
+    "size": 70,
+    "elements": [
+      {
+        "kind": "prop",
+        "ref": "genderuwo",
+        "x": 540,
+        "y": 1920,
+        "pose": "wajah"
+      }
+    ],
+    "circle": {
+      "x": 540,
+      "y": 750,
+      "r": 220
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Waktu ditawari kerja lembur bongkar tembok lantai dua dengan bayaran tiga kali lipat, aku langsung iyain tanpa mikir panjang. Anehnya... tembok yang disuruh aku hancurin malam itu baru saja aku aci rapi kemarin sore.",
+      "vo_style": "membuka cerita santai lalu merendah",
+      "visual": "WIDE fasad rumah besar dua lantai malam hari: setengah mewah berpilar marmer putih, setengah bata merah terbuka berperancah bambu, pasir & semen di halaman, bohlam kuning gantung berayun; tukang berjalan masuk",
+      "background": "kandang",
+      "background_variant": "fasad",
+      "camera": {
+        "move": "creep",
+        "strength": 0.3
+      },
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "tukang",
+          "x": 600,
+          "y": 1700,
+          "scale": 0.32,
+          "pose": "jalan"
+        }
+      ],
+      "shots": [
+        {
+          "background": "kandang",
+          "background_variant": "fasad",
+          "camera": {
+            "move": "creep",
+            "strength": 0.3
+          },
+          "visual": "WIDE fasad rumah besar dua lantai malam hari: setengah mewah berpilar marmer putih, setengah bata merah terbuka berperancah bambu, pasir & semen di halaman, bohlam kuning gantung berayun; tukang berjalan masuk",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "tukang",
+              "x": 600,
+              "y": 1700,
+              "scale": 0.32,
+              "pose": "jalan"
+            }
+          ]
+        },
+        {
+          "background": "kandang",
+          "background_variant": "dinding_basah",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM tukang berdiri memanggul palu godam di depan dinding abu-abu halus yang masih basah di bawah sorot bohlam kuning",
+          "at": "bayaran",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "tukang",
+              "x": 330,
+              "y": 1620,
+              "scale": 0.75,
+              "pose": "siap"
+            }
+          ]
+        },
+        {
+          "background": "kandang",
+          "background_variant": "godam",
+          "camera": {
+            "move": "shake",
+            "strength": 0.12
+          },
+          "visual": "CLOSE-UP palu godam berdebu menghantam dinding baru, retakan menjalar",
+          "at": "hancurin"
+        }
+      ],
+      "sfx": "rumble+hit",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Pemilik rumahnya cuma berpesan satu hal sebelum pergi: Jangan pernah berhenti sampai jam tiga pagi, Mas. Kalau sudah capek, ketuk-ketuk saja dindingnya pelan.",
+      "vo_style": "menirukan pesan dengan suara rendah",
+      "visual": "DARI BAWAH siluet pria pemilik rumah berdiri di depan gerbang gelap lalu menghilang di balik bayangan",
+      "background": "kandang",
+      "background_variant": "gerbang_pemilik",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.25
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "kandang",
+          "background_variant": "gerbang_pemilik",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "DARI BAWAH siluet pria pemilik rumah berdiri di depan gerbang gelap lalu menghilang di balik bayangan"
+        },
+        {
+          "background": "kandang",
+          "background_variant": "jam",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "EXTREME CLOSE-UP jam dinding tua berdebu menunjuk pukul sebelas malam, bandul berayun, cahaya kuning pucat",
+          "at": "berhenti"
+        }
+      ],
+      "sfx": "detak",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Awalnya aku kira beliau cuma perfeksionis. Tapi begitu aku mulai mengayunkan palu sendirian di lantai atas, ada bau menyan bercampur tanah basah yang tiba-tiba keluar dari celah bata yang baru pecah.",
+      "vo_style": "santai lalu tegang",
+      "visual": "MEDIUM (orang ketiga) tukang berjalan pelan di lantai dua terbuka penuh pecahan keramik dan debu semen",
+      "background": "kandang",
+      "background_variant": "lantai2",
+      "camera": {
+        "move": "creep",
+        "strength": 0.25
+      },
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "tukang",
+          "x": 540,
+          "y": 1600,
+          "scale": 0.7,
+          "pose": "jalan"
+        }
+      ],
+      "shots": [
+        {
+          "background": "kandang",
+          "background_variant": "lantai2",
+          "camera": {
+            "move": "creep",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM (orang ketiga) tukang berjalan pelan di lantai dua terbuka penuh pecahan keramik dan debu semen",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "tukang",
+              "x": 540,
+              "y": 1600,
+              "scale": 0.7,
+              "pose": "jalan"
+            }
+          ]
+        },
+        {
+          "background": "kandang",
+          "background_variant": "bata_jatuh",
+          "camera": {
+            "move": "shake",
+            "strength": 0.1
+          },
+          "visual": "CLOSE-UP tukang mengayunkan godam, bata merah hancur jatuh ke lantai mengepulkan debu",
+          "at": "mengayunkan",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "tukang",
+              "x": 330,
+              "y": 1700,
+              "scale": 0.8,
+              "pose": "ayun"
+            }
+          ]
+        },
+        {
+          "background": "kandang",
+          "background_variant": "ruang_rahasia",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35
+          },
+          "visual": "DARI BALIK dinding bata yang jebol: ruang kecil gelap gulita di balik tembok, asap menyan tipis keluar",
+          "at": "celah"
+        }
+      ],
+      "music": "redup",
+      "sfx": "angin",
+      "transition": "cut"
+    },
+    {
+      "id": "s04",
+      "narration": "Tanganku langsung berhenti. Waktu aku mendekat buat nyenter celah itu, suara adukan semen terdengar persis dari belakang punggungku—padahal seluruh tukang lain sudah pulang sejak jam lima sore.",
+      "vo_style": "berbisik tegang",
+      "visual": "WIDE lantai dua setengah jadi di bawah cahaya bulan pucat, tukang sendirian menyorot senter ke celah dinding",
+      "background": "kandang",
+      "background_variant": "lantai_bulan",
+      "camera": {
+        "move": "creep",
+        "strength": 0.25
+      },
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "tukang",
+          "x": 360,
+          "y": 1600,
+          "scale": 0.6,
+          "pose": "senter"
+        }
+      ],
+      "shots": [
+        {
+          "background": "kandang",
+          "background_variant": "lantai_bulan",
+          "camera": {
+            "move": "creep",
+            "strength": 0.25
+          },
+          "visual": "WIDE lantai dua setengah jadi di bawah cahaya bulan pucat, tukang sendirian menyorot senter ke celah dinding",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "tukang",
+              "x": 360,
+              "y": 1600,
+              "scale": 0.6,
+              "pose": "senter"
+            }
+          ]
+        },
+        {
+          "background": "kandang",
+          "background_variant": "ember",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "CLOSE-UP ember adukan semen masih beriak pelan dengan cetok besi menancap di tepinya",
+          "at": "nyenter"
+        },
+        {
+          "background": "kandang",
+          "background_variant": "bohlam_atas",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "DARI ATAS bohlam kuning gantung berayun sendiri, lingkaran cahaya bergeser di lantai",
+          "at": "belakang"
+        }
+      ],
+      "sfx": "derit",
+      "sfx_at": "belakang",
+      "transition": "cut"
+    },
+    {
+      "id": "s05",
+      "narration": "Aku refleks menoleh ke arah perancah bambu di samping jendela. Di sana, genderuwo bertubuh sangat tinggi besar berdiri membungkuk di atas papan kayu—matanya yang merah menyala menatap lurus ke arah palu di tanganku.",
+      "vo_style": "tegang, napas tertahan",
+      "visual": "DARI BAWAH perancah bambu tinggi menempel di dinding bata gelap lantai dua; tukang menoleh kaget di bawah",
+      "background": "kandang",
+      "background_variant": "perancah",
+      "camera": {
+        "move": "pan_up",
+        "strength": 0.25
+      },
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "tukang",
+          "x": 760,
+          "y": 1880,
+          "scale": 0.5,
+          "pose": "toleh"
+        }
+      ],
+      "shots": [
+        {
+          "background": "kandang",
+          "background_variant": "perancah",
+          "camera": {
+            "move": "pan_up",
+            "strength": 0.25
+          },
+          "visual": "DARI BAWAH perancah bambu tinggi menempel di dinding bata gelap lantai dua; tukang menoleh kaget di bawah",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "tukang",
+              "x": 760,
+              "y": 1880,
+              "scale": 0.5,
+              "pose": "toleh"
+            }
+          ]
+        },
+        {
+          "background": "kandang",
+          "background_variant": "perancah_dekat",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "DARI BALIK celah bambu: genderuwo sangat tinggi besar, kulit gelap berbulu lebat, mata merah menyala, berdiri membungkuk di atas papan kayu, napas berat",
+          "at": "perancah",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "genderuwo",
+              "x": 560,
+              "y": 1700,
+              "scale": 0.8,
+              "enter": "rise"
+            },
+            {
+              "kind": "prop",
+              "ref": "bambu_depan",
+              "x": 540,
+              "y": 1920,
+              "z": 3000
+            }
+          ]
+        },
+        {
+          "background": "kandang",
+          "background_variant": "tiang_bambu",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "EXTREME CLOSE-UP tangan besar bercakar panjang mencengkeram tiang bambu hingga berderit",
+          "at": "membungkuk",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "genderuwo",
+              "x": 540,
+              "y": 1920,
+              "pose": "tangan"
+            }
+          ],
+          "transition": "flash"
+        }
+      ],
+      "sfx": "derit+hit",
+      "sfx_at": "genderuwo",
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Lututku langsung lemas. Aku buru-buru turun tangga mau kabur ke halaman—tapi tepat di bawah satu-satunya bohlam kuning di atas tumpukan pasir, ada pocong berdiri mematung menghadap lurus ke arah gerbang yang terkunci.",
+      "vo_style": "panik, terengah",
+      "visual": "CLOSE-UP gundukan pasir gelap di bawah sorot bohlam kuning gantung; tukang berlari melintas",
+      "background": "kandang",
+      "background_variant": "pasir",
+      "camera": {
+        "move": "creep",
+        "strength": 0.25
+      },
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "tukang",
+          "x": 540,
+          "y": 1560,
+          "scale": 0.6,
+          "pose": "lari"
+        }
+      ],
+      "shots": [
+        {
+          "background": "kandang",
+          "background_variant": "pasir",
+          "camera": {
+            "move": "creep",
+            "strength": 0.25
+          },
+          "visual": "CLOSE-UP gundukan pasir gelap di bawah sorot bohlam kuning gantung; tukang berlari melintas",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "tukang",
+              "x": 540,
+              "y": 1560,
+              "scale": 0.6,
+              "pose": "lari"
+            }
+          ]
+        },
+        {
+          "background": "kandang",
+          "background_variant": "pasir_lebar",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM pocong berkain kafan putih kusam, ikatan kepala, leher dan kaki, berdiri diam di tepi tumpukan pasir di bawah bohlam, menghadap gerbang",
+          "at": "tumpukan",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pocong",
+              "x": 620,
+              "y": 1480,
+              "scale": 0.85,
+              "enter": "fade"
+            }
+          ]
+        },
+        {
+          "background": "kandang",
+          "background_variant": "gelap_bohlam",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.4
+          },
+          "visual": "EXTREME CLOSE-UP wajah pucat abu pocong, rongga mata hitam, menoleh samar ke arah tangga",
+          "at": "mematung",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "pocong",
+              "x": 540,
+              "y": 1920,
+              "pose": "wajah"
+            }
+          ],
+          "transition": "flash"
+        }
+      ],
+      "sfx": "stinger",
+      "sfx_at": "pocong",
+      "transition": "cut"
+    },
+    {
+      "id": "s07",
+      "narration": "Besoknya aku baru tahu dari warga sebelah kenapa rumah itu nggak pernah selesai sejak lima tahun lalu. Orang-orang di sana menyebutnya Kandang Bubrah—rumahnya sengaja terus dibongkar supaya penghuninya nggak pernah berhenti kerja.",
+      "vo_style": "tenang, berat",
+      "visual": "WIDE statis fasad rumah setengah jadi di bawah langit malam biru gelap yang sunyi",
+      "background": "kandang",
+      "background_variant": "fasad_sepi",
+      "camera": {
+        "move": "static"
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "kandang",
+          "background_variant": "fasad_sepi",
+          "camera": {
+            "move": "static"
+          },
+          "visual": "WIDE statis fasad rumah setengah jadi di bawah langit malam biru gelap yang sunyi"
+        },
+        {
+          "background": "kandang",
+          "background_variant": "karung",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.2
+          },
+          "visual": "MEDIUM tumpukan karung semen tua dan dinding baru yang tampak dibongkar sebagian",
+          "at": "selesai"
+        }
+      ],
+      "sfx": "jangkrik",
+      "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Gaji malam itu memang nggak pernah aku ambil. Karena waktu aku lihat balik ke lantai dua dari ujung jalan, suara ketukan palu itu malah masih terdengar jelas... padahal nggak ada satu pun orang di dalam sana.",
+      "vo_style": "merendah, berat",
+      "visual": "CLOSE-UP amplop putih berdebu di atas karung semen di teras depan, ujungnya bergetar tertiup angin",
+      "background": "kandang",
+      "background_variant": "amplop",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.2
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "kandang",
+          "background_variant": "amplop",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.2
+          },
+          "visual": "CLOSE-UP amplop putih berdebu di atas karung semen di teras depan, ujungnya bergetar tertiup angin"
+        },
+        {
+          "background": "kandang",
+          "background_variant": "ujung_jalan",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.2
+          },
+          "visual": "DARI ATAS rumah besar gelap dengan halaman berantakan dilihat dari ujung jalan sepi; tukang kecil menoleh ke belakang",
+          "at": "lihat",
+          "elements": [
+            {
+              "kind": "prop",
+              "ref": "tukang",
+              "x": 780,
+              "y": 1820,
+              "scale": 0.3,
+              "pose": "toleh"
+            }
+          ]
+        },
+        {
+          "background": "kandang",
+          "background_variant": "jendela_mata",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.35
+          },
+          "visual": "DARI BALIK jendela lantai dua tanpa kaca: sepasang mata merah menyala samar mengintip ke jalan",
+          "at": "ketukan"
+        }
+      ],
+      "music": "redup",
+      "sfx": "rumble",
+      "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "Kalau kamu sendiri pernah kerja lembur, lewat, atau tinggal di dekat rumah yang nggak pernah selesai dibangun kayak gitu, ada nggak kejadian aneh yang kamu alamin? Ceritain di kolom komentar ya—aku pengin baca pengalaman kalian juga.",
+      "vo_style": "penutup hangat tapi misterius",
+      "visual": "MEDIUM gerbang rumah setengah jadi tertutup rapat, perancah bambu masih menempel di samping",
+      "background": "kandang",
+      "background_variant": "gerbang_tutup",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.25
+      },
+      "elements": [],
+      "shots": [
+        {
+          "background": "kandang",
+          "background_variant": "gerbang_tutup",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.25
+          },
+          "visual": "MEDIUM gerbang rumah setengah jadi tertutup rapat, perancah bambu masih menempel di samping"
+        },
+        {
+          "background": "kandang",
+          "background_variant": "langit_atap",
+          "camera": {
+            "move": "creep",
+            "strength": 0.25
+          },
+          "visual": "WIDE langit malam biru gelap di atas atap yang belum dicor, besi beton mencuat",
+          "at": "lembur"
+        },
+        {
+          "background": "kandang",
+          "background_variant": "bohlam_padam",
+          "camera": {
+            "move": "push_in",
+            "strength": 0.3
+          },
+          "visual": "EXTREME CLOSE-UP bohlam kuning tukang berkedip lalu padam dalam gelap",
+          "at": "kejadian"
+        }
+      ],
+      "music": "hening",
+      "sfx": "ting",
+      "sfx_at": "Ceritain",
+      "transition": "fade"
+    }
+  ]
+}
