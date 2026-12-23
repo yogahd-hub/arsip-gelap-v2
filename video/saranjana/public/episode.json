@@ -1,0 +1,568 @@
+{
+ "id": "saranjana",
+ "title": "Aku Cuma Ikutin Titik Maps di Kotabaru, tapi Malah Berhenti di Depan Kota yang Nggak Ada di Peta",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_style": "pria muda bercerita pengalamannya sendiri, suara rendah dan serak, tegang tertahan, jeda menggantung di kalimat penting, tanpa jeda yang terlalu panjang",
+ "vo_speed": 1.15,
+ "vo_max_pause": 0.35,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "cover": {
+  "title": [
+   "AKU CUMA IKUTIN TITIK MAPS",
+   "DI KOTABARU, TAPI MALAH",
+   "BERHENTI DI DEPAN KOTA",
+   "YANG NGGAK ADA DI PETA"
+  ],
+  "accent": [
+   2,
+   3
+  ],
+  "background": "saranjana",
+  "background_variant": "batu_wajah",
+  "photo_at": 3,
+  "text_y": 90,
+  "size": 60,
+  "elements": [
+   {
+    "kind": "prop",
+    "ref": "kuntilanak",
+    "x": 540,
+    "y": 1920,
+    "pose": "wajah"
+   }
+  ],
+  "circle": {
+   "x": 465,
+   "y": 925,
+   "r": 160
+  }
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Waktu ditugaskan kirim barang ke daerah Kotabaru, Kalimantan Selatan lewat jam sepuluh malam, aku cuma percaya aplikasi peta di HP. Anehnya... titik tujuanku malah berhenti persis di depan bukit karang sepi di dekat Gerbang Saranjana.",
+   "vo_style": "membuka cerita santai lalu merendah",
+   "visual": "WIDE jalan aspal pesisir gelap di pinggir laut, monumen batu besar Gerbang Saranjana berkabut tipis; mobil boks pengiriman melaju dengan lampu sorot",
+   "background": "saranjana",
+   "background_variant": "jalan_wide",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "mobil",
+     "x": 300,
+     "y": 1560,
+     "scale": 0.55,
+     "pose": "melaju"
+    }
+   ],
+   "shots": [
+    {
+     "background": "saranjana",
+     "background_variant": "jalan_wide",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE jalan aspal pesisir gelap di pinggir laut, monumen batu besar Gerbang Saranjana berkabut tipis; mobil boks pengiriman melaju dengan lampu sorot",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "mobil",
+       "x": 300,
+       "y": 1560,
+       "scale": 0.55,
+       "pose": "melaju"
+      }
+     ]
+    },
+    {
+     "background": "saranjana",
+     "background_variant": "dashboard",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM dashboard mobil gelap, HP di dudukan menampilkan titik merah peta di tengah jalan kosong; tangan sopir di setir",
+     "at": "aplikasi"
+    },
+    {
+     "background": "saranjana",
+     "background_variant": "papan",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP papan petunjuk jalan berkarat terkena sorot lampu kuning mobil",
+     "at": "berhenti"
+    }
+   ],
+   "sfx": "rumble+angin",
+   "transition": "cut"
+  },
+  {
+   "id": "s02",
+   "narration": "Awalnya aku pikir sinyal HP-ku cuma meleset. Tapi begitu aku matikan mesin dan buka kaca jendela, suara angin laut yang tadinya keras mendadak berubah jadi dengungan ramai seperti suara kota besar dari balik bukit.",
+   "vo_style": "bercerita, makin berat",
+   "visual": "EXTREME CLOSE-UP indikator sinyal di layar HP turun perlahan lalu jadi tanda silang",
+   "background": "saranjana",
+   "background_variant": "hp_sinyal",
+   "camera": {
+    "move": "push_in",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "saranjana",
+     "background_variant": "hp_sinyal",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "EXTREME CLOSE-UP indikator sinyal di layar HP turun perlahan lalu jadi tanda silang"
+    },
+    {
+     "background": "saranjana",
+     "background_variant": "jendela_mobil",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "OVER-THE-SHOULDER (orang ketiga) sopir menatap keluar kaca jendela terbuka ke bukit karang gelap berpohon tinggi rimbun",
+     "at": "kaca"
+    }
+   ],
+   "sfx": "detak",
+   "transition": "cut"
+  },
+  {
+   "id": "s03",
+   "narration": "Padahal di sekelilingku cuma ada semak, pohon kelapa, dan laut gelap. Nggak ada satu pun bangunan tinggi—tapi entah kenapa di balik kabut tipis sebelah kiri, kelihatan pantulan cahaya lampu gedung berwarna keemasan yang bergerak pelan.",
+   "vo_style": "pelan, curiga",
+   "visual": "MEDIUM siluet barisan pohon kelapa miring di pinggir pantai, cahaya samar keemasan di balik kabut tebal",
+   "background": "saranjana",
+   "background_variant": "kelapa",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "saranjana",
+     "background_variant": "kelapa",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM siluet barisan pohon kelapa miring di pinggir pantai, cahaya samar keemasan di balik kabut tebal"
+    },
+    {
+     "background": "saranjana",
+     "background_variant": "spion",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "CLOSE-UP kaca spion samping mobil memantulkan garis cahaya samar di kejauhan",
+     "at": "bangunan"
+    },
+    {
+     "background": "saranjana",
+     "background_variant": "atas",
+     "camera": {
+      "move": "pull_back",
+      "strength": 0.25
+     },
+     "visual": "DARI ATAS satu mobil berhenti sendirian di tengah jalan aspal kosong diapit hutan dan laut",
+     "at": "pantulan"
+    }
+   ],
+   "sfx": "angin",
+   "transition": "cut",
+   "music": "redup"
+  },
+  {
+   "id": "s04",
+   "narration": "Aku turun sebentar buat ngecek ban sekaligus nyari titik putar balik. Baru melangkah tiga meter dari pintu mobil, bau wangi bunga melati pekat langsung menyapu wajahku dari arah gerbang batu di depan.",
+   "vo_style": "berbisik tegang",
+   "visual": "WIDE jalan aspal lembap di depan gerbang batu, sorot lampu mobil memanjang; sopir turun berjalan ke depan mobil",
+   "background": "saranjana",
+   "background_variant": "depan_gerbang",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "mobil",
+     "x": 260,
+     "y": 1560,
+     "scale": 0.6,
+     "pose": "diam"
+    },
+    {
+     "kind": "prop",
+     "ref": "sopir",
+     "x": 620,
+     "y": 1640,
+     "scale": 0.5,
+     "pose": "jalan"
+    }
+   ],
+   "shots": [
+    {
+     "background": "saranjana",
+     "background_variant": "depan_gerbang",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE jalan aspal lembap di depan gerbang batu, sorot lampu mobil memanjang; sopir turun berjalan ke depan mobil",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "mobil",
+       "x": 260,
+       "y": 1560,
+       "scale": 0.6,
+       "pose": "diam"
+      },
+      {
+       "kind": "prop",
+       "ref": "sopir",
+       "x": 640,
+       "y": 1700,
+       "scale": 0.7,
+       "pose": "jalan"
+      }
+     ]
+    },
+    {
+     "background": "saranjana",
+     "background_variant": "kaki_aspal",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP sepatu menyentuh aspal basah di samping dedaunan kering yang diam tak bergerak",
+     "at": "melangkah"
+    },
+    {
+     "background": "saranjana",
+     "background_variant": "lorong_kabut",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "DARI BALIK tiang monumen: lorong kabut putih pekat seperti jalan raya memanjang ke dalam hutan",
+     "at": "menyapu"
+    }
+   ],
+   "sfx": "angin+rumble",
+   "transition": "cut"
+  },
+  {
+   "id": "s05",
+   "narration": "Napasku langsung berhenti. Tepat di samping tiang gerbang yang terkena ujung sorot lampu mobil, kuntilanak berdiri kaku menghadap lurus ke arahku—rambut hitam panjangnya menutupi sebagian wajah sementara gaun putihnya tampak basah oleh embun.",
+   "vo_style": "tegang, makin pelan",
+   "visual": "DARI BAWAH siluet monumen batu tinggi menjulang di langit malam biru gelap",
+   "background": "saranjana",
+   "background_variant": "monumen_bawah",
+   "camera": {
+    "move": "pan_up",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "saranjana",
+     "background_variant": "monumen_bawah",
+     "camera": {
+      "move": "pan_up",
+      "strength": 0.25
+     },
+     "visual": "DARI BAWAH siluet monumen batu tinggi menjulang di langit malam biru gelap"
+    },
+    {
+     "background": "saranjana",
+     "background_variant": "gerbang_samping",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "DARI BALIK bayangan gerbang: kuntilanak gaun putih panjang kusam basah embun, rambut hitam panjang menutup sebagian wajah, berdiri kaku menghadap mobil",
+     "at": "tiang",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "kuntilanak",
+       "x": 600,
+       "y": 1660,
+       "scale": 0.8,
+       "enter": "fade"
+      },
+      {
+       "kind": "prop",
+       "ref": "tiang_depan",
+       "x": 540,
+       "y": 1920,
+       "z": 3000
+      }
+     ]
+    },
+    {
+     "background": "saranjana",
+     "background_variant": "batu_wajah",
+     "camera": {
+      "move": "snap_zoom",
+      "strength": 0.35
+     },
+     "visual": "EXTREME CLOSE-UP wajah pucat kuntilanak, mata merah menyala, kuku hitam panjang menempel di permukaan batu",
+     "at": "menghadap",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "kuntilanak",
+       "x": 540,
+       "y": 1920,
+       "pose": "wajah"
+      }
+     ],
+     "transition": "flash"
+    }
+   ],
+   "sfx": "bisikan+hit",
+   "transition": "cut",
+   "sfx_at": "kuntilanak"
+  },
+  {
+   "id": "s06",
+   "narration": "Aku buru-buru masuk mobil dan kunci semua pintu. Tapi pas aku mundurkan mobil buat putar arah, genderuwo bertubuh sangat tinggi besar berdiri membungkuk di balik semak pinggir jalan—matanya yang merah menyala menatap lurus ke arah kaca depan.",
+   "vo_style": "panik, terengah",
+   "visual": "CLOSE-UP tangan gemetar menekan kunci pintu lalu memutar setir cepat",
+   "background": "saranjana",
+   "background_variant": "kabin_tangan",
+   "camera": {
+    "move": "shake",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "saranjana",
+     "background_variant": "kabin_tangan",
+     "camera": {
+      "move": "shake",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP tangan gemetar menekan kunci pintu lalu memutar setir cepat"
+    },
+    {
+     "background": "saranjana",
+     "background_variant": "semak",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM genderuwo sangat tinggi besar, kulit gelap berbulu lebat, mata merah menyala, setengah badan di balik semak rimbun tepi aspal; sorot lampu mobil mundur",
+     "at": "mundurkan",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "genderuwo",
+       "x": 560,
+       "y": 1480,
+       "scale": 0.9
+      },
+      {
+       "kind": "prop",
+       "ref": "semak_depan",
+       "x": 540,
+       "y": 1920,
+       "z": 3000
+      }
+     ]
+    },
+    {
+     "background": "saranjana",
+     "background_variant": "kelapa_batang",
+     "camera": {
+      "move": "snap_zoom",
+      "strength": 0.3
+     },
+     "visual": "EXTREME CLOSE-UP tangan besar bercakar panjang mencengkeram batang pohon kelapa hingga berderit",
+     "at": "menatap",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "genderuwo",
+       "x": 540,
+       "y": 1920,
+       "pose": "tangan"
+      }
+     ],
+     "transition": "flash"
+    }
+   ],
+   "sfx": "rumble+stinger",
+   "transition": "cut",
+   "sfx_at": "genderuwo"
+  },
+  {
+   "id": "s07",
+   "narration": "Aku langsung injak gas tanpa berani melirik spion sedikit pun. Sepanjang jalan meninggalkan pesisir Kotabaru, suara ramai dari balik bukit tadi pelan-pelan hilang digantikan deru mesin mobilku sendiri.",
+   "vo_style": "pelan, lega tapi tegang",
+   "visual": "WIDE statis lampu belakang mobil merah menjauh cepat meninggalkan jalan pesisir gelap",
+   "background": "saranjana",
+   "background_variant": "jalan_jauh",
+   "camera": {
+    "move": "static"
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "mobil",
+     "x": 540,
+     "y": 1500,
+     "scale": 0.7,
+     "pose": "belakang"
+    }
+   ],
+   "shots": [
+    {
+     "background": "saranjana",
+     "background_variant": "jalan_jauh",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "WIDE statis lampu belakang mobil merah menjauh cepat meninggalkan jalan pesisir gelap",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "mobil",
+       "x": 540,
+       "y": 1500,
+       "scale": 0.7,
+       "pose": "belakang"
+      }
+     ]
+    },
+    {
+     "background": "saranjana",
+     "background_variant": "jendela_lintas",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM bayangan pepohonan tinggi melintas cepat di sisi jendela mobil yang tertutup rapat",
+     "at": "meninggalkan"
+    }
+   ],
+   "sfx": "rumble",
+   "transition": "cut"
+  },
+  {
+   "id": "s08",
+   "narration": "Yang bikin aku makin merinding, besok paginya waktu aku cek riwayat perjalanan di aplikasi peta, titik terakhir yang terekam malam itu bukan di jalan raya—melainkan di tengah laut lepas, beberapa kilometer dari garis pantai.",
+   "vo_style": "merendah, berat",
+   "visual": "DARI ATAS layar HP di meja kayu menampilkan garis rute merah berhenti di area biru gelap",
+   "background": "saranjana",
+   "background_variant": "hp_meja",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "saranjana",
+     "background_variant": "hp_meja",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "DARI ATAS layar HP di meja kayu menampilkan garis rute merah berhenti di area biru gelap"
+    },
+    {
+     "background": "saranjana",
+     "background_variant": "titik_hp",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP titik lokasi berkedip pelan di tengah hamparan gelap layar ponsel",
+     "at": "riwayat"
+    },
+    {
+     "background": "saranjana",
+     "background_variant": "jendela_kamar",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "DARI BALIK kaca jendela kamar: sepasang mata merah menyala samar mengintip lalu menghilang",
+     "at": "laut"
+    }
+   ],
+   "sfx": "rumble",
+   "transition": "cut",
+   "music": "redup"
+  },
+  {
+   "id": "s09",
+   "narration": "Kalau kamu sendiri pernah nyasar ikutin aplikasi peta pas malam hari, atau punya cerita tentang tempat gaib di daerahmu, tulis di kolom komentar ya—aku pengin baca pengalaman kalian juga.",
+   "vo_style": "penutup hangat tapi misterius",
+   "visual": "MEDIUM monumen gerbang batu sepi di tepi jalan pesisir Kotabaru dalam kabut tipis",
+   "background": "saranjana",
+   "background_variant": "gerbang_sepi",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "saranjana",
+     "background_variant": "gerbang_sepi",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM monumen gerbang batu sepi di tepi jalan pesisir Kotabaru dalam kabut tipis"
+    },
+    {
+     "background": "saranjana",
+     "background_variant": "ombak",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE deburan ombak menghantam pantai gelap di bawah langit biru pekat",
+     "at": "nyasar"
+    },
+    {
+     "background": "saranjana",
+     "background_variant": "hp_padam",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "EXTREME CLOSE-UP layar HP perlahan meredup lalu padam meninggalkan pantulan wajah di kaca hitam",
+     "at": "tempat"
+    }
+   ],
+   "sfx": "ting",
+   "transition": "cut",
+   "sfx_at": "tempat",
+   "music": "hening"
+  }
+ ]
+}
