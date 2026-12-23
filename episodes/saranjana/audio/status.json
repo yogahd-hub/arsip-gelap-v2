@@ -5,7 +5,6 @@
  "scenes": {
   "s01": "sudah ada",
   "s02": "sudah ada",
-  "s03": "baru",
   "s04": "baru",
   "s05": "sudah ada",
   "s06": "sudah ada",
@@ -13,5 +12,5 @@
   "s08": "sudah ada",
   "s09": "sudah ada"
  },
- "selesai": true
+ "selesai": false
 }
