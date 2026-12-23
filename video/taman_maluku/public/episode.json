@@ -1,0 +1,344 @@
+{
+  "id": "taman_maluku",
+  "title": "Kenapa Patung di Taman Maluku Ini Disebut Sering Berpindah?",
+  "mood": "horor",
+  "tts": "gemini",
+  "voice": "Algenib",
+  "vo_style": "narator cerita misteri dokumenter berbahasa Indonesia, suara rendah, serak dan berat, tenang seperti bercerita di taman sepi tengah malam, jeda menggantung di kalimat penting",
+  "vo_speed": 1.15,
+  "vo_max_pause": 0.35,
+  "watermark": "ARSIP GELAP",
+  "characters": {},
+  "cover_options": [
+    {
+      "title": [
+        "KENAPA PATUNG",
+        "DI TAMAN MALUKU",
+        "INI DISEBUT",
+        "SERING BERPINDAH?"
+      ],
+      "accent": [
+        3
+      ],
+      "background": "taman_maluku",
+      "background_variant": "malam",
+      "photo_at": 3,
+      "text_y": 130,
+      "size": 90,
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "patung",
+          "x": 540,
+          "y": 1420,
+          "scale": 1
+        }
+      ],
+      "circle": {
+        "x": 540,
+        "y": 850,
+        "r": 235
+      }
+    },
+    {
+      "title": [
+        "PATUNG INI",
+        "BISA BERPINDAH",
+        "SAAT MALAM?"
+      ],
+      "accent": [
+        1
+      ],
+      "background": "langit_bawah",
+      "photo_at": 3,
+      "text_y": 160,
+      "size": 104,
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "patung",
+          "x": 540,
+          "y": 1920,
+          "pose": "atas"
+        }
+      ],
+      "circle": {
+        "x": 540,
+        "y": 1080,
+        "r": 190
+      }
+    },
+    {
+      "title": [
+        "KAKINYA MASIH",
+        "ADA DI",
+        "TEMPATNYA?"
+      ],
+      "accent": [
+        2
+      ],
+      "background": "kaki_patung",
+      "background_variant": "nyala",
+      "photo_at": 1,
+      "text_y": 160,
+      "size": 110,
+      "circle": {
+        "x": 540,
+        "y": 1080,
+        "r": 200
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01",
+      "narration": "Di tengah pusat Kota Bandung, ada satu taman tua yang punya satu patung perunggu setinggi hampir empat meter—dan banyak warga lokal percaya, posisinya bisa berubah saat malam.",
+      "vo_style": "membuka cerita, rendah dan pelan",
+      "visual": "Taman tua malam hari: pepohonan besar, lampu taman kuning redup, di tengah berdiri patung perunggu tinggi (sosok berjubah panjang) di atas dudukan batu",
+      "background": "taman_maluku",
+      "background_variant": "malam",
+      "camera": {
+        "move": "creep",
+        "strength": 0.45,
+        "focus": {
+          "x": 540,
+          "y": 1000
+        }
+      },
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "patung",
+          "x": 540,
+          "y": 1420,
+          "scale": 1,
+          "enter": "fade",
+          "at": "patung"
+        },
+        {
+          "kind": "fx",
+          "ref": "kabut_bawah"
+        }
+      ],
+      "sfx": "angin",
+      "transition": "fade"
+    },
+    {
+      "id": "s02",
+      "narration": "Namanya Patung Pastor Verbraak. Didirikan sejak tahun seribu sembilan ratus dua puluh dua untuk mengenang seorang rohaniwan Belanda yang gugur dalam tugas kemanusiaan di Aceh.",
+      "vo_style": "seperti membaca arsip, datar dan berat",
+      "visual": "Tekstur perunggu tua menghijau dari dekat, plakat ukiran nama VERBRAAK di kaki patung, tulisan arsip tipis TAMAN MALUKU BANDUNG — 1922",
+      "background": "perunggu_arsip",
+      "camera": {
+        "move": "pan_down",
+        "strength": 0.3
+      },
+      "elements": [],
+      "sfx": "detak",
+      "transition": "cut"
+    },
+    {
+      "id": "s03",
+      "narration": "Di siang hari, taman ini cuma tempat santai yang teduh dan ramai pengunjung. Tapi begitu lewat tengah malam, suasana di sekitar patung ini langsung berubah sepi dan terasa mengawasi.",
+      "vo_style": "ringan di awal, lalu merendah dan berat",
+      "visual": "Taman yang sama: awalnya sore teduh jingga-hijau dengan bangku taman, lalu cepat berubah gelap dan kosong, patung berdiri di tengah",
+      "background": "taman_maluku",
+      "background_variant": "siang_ke_malam",
+      "camera": {
+        "move": "pull_back",
+        "strength": 0.3
+      },
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "patung",
+          "x": 540,
+          "y": 1420,
+          "scale": 0.9
+        }
+      ],
+      "sfx": "whoosh",
+      "sfx_at": "malam",
+      "transition": "flash"
+    },
+    {
+      "id": "s04",
+      "narration": "Urban legend yang bertahan puluhan tahun menyebut kalau patung setinggi hampir empat meter ini kadang terlihat menoleh, melangkah turun, atau bahkan menghilang dari dudukannya saat tidak ada yang memperhatikan.",
+      "vo_style": "berbisik berat, menekan di bagian menghilang dari dudukannya",
+      "visual": "Close-up kepala dan bahu patung perunggu dari bawah (low angle), wajah kaku menatap tajam ke kamera, langit malam di belakang",
+      "background": "langit_bawah",
+      "camera": {
+        "move": "snap_zoom",
+        "strength": 0.4,
+        "at": "menghilang",
+        "focus": {
+          "x": 540,
+          "y": 1050
+        }
+      },
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "patung",
+          "x": 540,
+          "y": 1920,
+          "pose": "atas",
+          "anim": "none"
+        }
+      ],
+      "music": "redup",
+      "sfx": "stinger",
+      "sfx_at": "menghilang",
+      "transition": "cut"
+    },
+    {
+      "id": "s05",
+      "narration": "Banyak pengendara yang melintas di jalanan sekitar Taman Maluku mengaku sempat melihat bayangan tinggi di balik pagar—atau merasa seperti ada sosok yang sedang menatap lurus ke arah spion motor mereka.",
+      "vo_style": "tegang tertahan, pelan di akhir",
+      "visual": "Sudut pandang pengendara motor (stang dan dua spion terlihat) di jalan samping taman, deretan pohon besar gelap dan pagar besi taman, bayangan tinggi samar di balik pagar",
+      "background": "jalan_taman",
+      "camera": {
+        "move": "creep",
+        "strength": 0.5,
+        "focus": {
+          "x": 540,
+          "y": 1000
+        }
+      },
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "stang_motor",
+          "x": 540,
+          "y": 1760,
+          "scale": 1.2,
+          "anim": "tremble",
+          "z": 3000
+        }
+      ],
+      "sfx": "rumble+angin",
+      "transition": "cut"
+    },
+    {
+      "id": "s06",
+      "narration": "Cerita yang paling sering berulang adalah sensasi bulu kuduk merinding mendadak tepat saat melewati persimpangan taman, padahal lampu jalan terang dan kondisi lalu lintas tidak benar-benar kosong.",
+      "vo_style": "semakin menekan, napas tertahan",
+      "visual": "Bayangan dahan pohon jatuh bergoyang di aspal persimpangan, kamera mendekat ke dudukan patung yang gelap",
+      "background": "taman_maluku",
+      "background_variant": "dudukan",
+      "camera": {
+        "move": "snap_zoom",
+        "strength": 0.5,
+        "at": "merinding",
+        "focus": {
+          "x": 540,
+          "y": 1100
+        }
+      },
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "patung",
+          "x": 540,
+          "y": 1300,
+          "scale": 0.75
+        }
+      ],
+      "sfx": "hit+rumble",
+      "sfx_at": "merinding",
+      "transition": "flash"
+    },
+    {
+      "id": "s07",
+      "narration": "Secara logis, ukuran patung yang besar dengan warna perunggu gelap di bawah pencahayaan taman yang redup memang mudah menciptakan ilusi bayangan seolah-olah sedang bergerak saat terkena sorot lampu kendaraan.",
+      "vo_style": "tenang dan rasional, seperti menjelaskan",
+      "visual": "Wide shot statis: sorot lampu mobil menyapu dari kiri ke kanan mengenai patung, bayangan panjang patung bergeser di tanah",
+      "background": "taman_maluku",
+      "background_variant": "sorot",
+      "camera": {
+        "move": "static"
+      },
+      "elements": [
+        {
+          "kind": "prop",
+          "ref": "patung",
+          "x": 540,
+          "y": 1420,
+          "scale": 0.9
+        }
+      ],
+      "sfx": "jangkrik",
+      "transition": "fade"
+    },
+    {
+      "id": "s08",
+      "narration": "Tapi ada satu hal yang membuat cerita ini tidak pernah mati di Bandung: kawasan Taman Maluku sendiri adalah salah satu taman tertua peninggalan masa kolonial yang dikelilingi bangunan tua bersejarah.",
+      "vo_style": "merendah dan berat",
+      "visual": "Peta arsip kuno sepia gelap: blok taman di tengah dilingkari merah, gedung-gedung tua bergaya kolonial digambar di sekelilingnya",
+      "background": "peta_maluku",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.4,
+        "focus": {
+          "x": 540,
+          "y": 1000
+        }
+      },
+      "elements": [],
+      "music": "redup",
+      "sfx": "rumble",
+      "sfx_at": "kolonial",
+      "transition": "fade"
+    },
+    {
+      "id": "s09",
+      "narration": "Jadi kalau suatu malam kamu melintas di dekat Taman Maluku dan melihat bayangan patung itu terlihat sedikit berbeda dari biasanya... jangan terlalu lama menatap balik ke atas. Pastikan saja kakinya masih ada di tempatnya.",
+      "vo_style": "penutup, berbisik berat, sangat pelan di akhir",
+      "visual": "Layar hampir hitam, hanya siluet kaki patung (ujung jubah dan sepatu) di atas dudukan batu, lalu padam total",
+      "background": "kaki_patung",
+      "camera": {
+        "move": "push_in",
+        "strength": 0.25,
+        "focus": {
+          "x": 540,
+          "y": 1050
+        }
+      },
+      "elements": [],
+      "music": "hening",
+      "sfx": "angin",
+      "vo_fx": "bisik",
+      "transition": "fade"
+    }
+  ],
+  "cover": {
+    "title": [
+      "KENAPA PATUNG",
+      "DI TAMAN MALUKU",
+      "INI DISEBUT",
+      "SERING BERPINDAH?"
+    ],
+    "accent": [
+      3
+    ],
+    "background": "taman_maluku",
+    "background_variant": "malam",
+    "photo_at": 3,
+    "text_y": 130,
+    "size": 90,
+    "elements": [
+      {
+        "kind": "prop",
+        "ref": "patung",
+        "x": 540,
+        "y": 1420,
+        "scale": 1
+      }
+    ],
+    "circle": {
+      "x": 540,
+      "y": 850,
+      "r": 235
+    }
+  }
+}
