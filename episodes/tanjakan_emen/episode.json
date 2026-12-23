@@ -1,0 +1,529 @@
+{
+ "id": "tanjakan_emen",
+ "title": "Jangan Pernah Lupa Klakson di Tanjakan Emen Kalau Lampu Depanmu Mulai Redup",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_style": "pria muda bercerita pengalamannya sendiri, suara rendah dan serak, tegang tertahan, jeda menggantung di kalimat penting, tanpa jeda yang terlalu panjang",
+ "vo_speed": 1.15,
+ "vo_max_pause": 0.35,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "cover": {
+  "title": [
+   "JANGAN PERNAH LUPA KLAKSON",
+   "DI TANJAKAN EMEN",
+   "KALAU LAMPU DEPANMU",
+   "MULAI REDUP"
+  ],
+  "accent": [
+   2,
+   3
+  ],
+  "background": "emen",
+  "background_variant": "pocong_wajah",
+  "photo_at": 3,
+  "text_y": 90,
+  "size": 56,
+  "elements": [
+   {
+    "kind": "prop",
+    "ref": "pocong",
+    "x": 540,
+    "y": 1920,
+    "pose": "wajah"
+   }
+  ],
+  "circle": {
+   "x": 540,
+   "y": 840,
+   "r": 240
+  }
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Awalnya aku cuma nyetir pulang dari arah Lembang ke Subang lewat jam sebelas malam. Begitu mobilku mulai naik ke Tanjakan Emen, kabut tebal mendadak turun dan nutupin hampir separuh kaca depan.",
+   "vo_style": "membuka cerita santai lalu merendah",
+   "visual": "WIDE jalan aspal menanjak curam berkelok tajam Tanjakan Emen malam hari berkabut tipis, tebing pinus kiri, jurang kanan",
+   "background": "emen",
+   "background_variant": "tanjakan_wide",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "emen",
+     "background_variant": "tanjakan_wide",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE jalan aspal menanjak curam berkelok tajam Tanjakan Emen malam hari berkabut tipis, tebing pinus kiri, jurang kanan"
+    },
+    {
+     "background": "emen",
+     "background_variant": "mobil_tikung",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM mobil tunggal dengan sorot lampu kuning menembus gelap tikungan pegunungan",
+     "at": "mobilku",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "mobil",
+       "x": 540,
+       "y": 1600,
+       "scale": 0.85,
+       "pose": "naik"
+      }
+     ]
+    },
+    {
+     "background": "emen",
+     "background_variant": "kaca_wiper",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "CLOSE-UP kaca depan mobil berembun, wiper bergerak pelan menyapu kabut",
+     "at": "nutupin"
+    }
+   ],
+   "sfx": "rumble",
+   "transition": "cut"
+  },
+  {
+   "id": "s02",
+   "narration": "Jalanan di depanku sepi banget, nggak ada satu pun motor atau truk lain. Tepat di tikungan tajam sebelum puncak, lampu dasbor mobilku mendadak berkedip dua kali tanpa sebab.",
+   "vo_style": "bercerita, makin berat",
+   "visual": "OVER-THE-SHOULDER (orang ketiga) sopir di balik kemudi menatap tikungan aspal gelap, sorot lampu menembus kabut",
+   "background": "emen",
+   "background_variant": "pov_tikungan",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "emen",
+     "background_variant": "pov_tikungan",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "OVER-THE-SHOULDER (orang ketiga) sopir di balik kemudi menatap tikungan aspal gelap, sorot lampu menembus kabut"
+    },
+    {
+     "background": "emen",
+     "background_variant": "dasbor",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "EXTREME CLOSE-UP indikator lampu dasbor berkedip-kedip redup oranye",
+     "at": "berkedip"
+    }
+   ],
+   "sfx": "detak",
+   "transition": "cut"
+  },
+  {
+   "id": "s03",
+   "narration": "Tiba-tiba aku ingat pesan temanku: kalau lewat sini malam hari, jangan lupa bunyiin klakson pelan dan lempar satu koin sebagai tanda permisi. Masalahnya, aku lupa banget dan cuma terus injak gas.",
+   "vo_style": "pelan, menyesal",
+   "visual": "MEDIUM roda mobil melaju pelan di aspal basah di tepi tebing hutan gelap",
+   "background": "emen",
+   "background_variant": "roda",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "emen",
+     "background_variant": "roda",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM roda mobil melaju pelan di aspal basah di tepi tebing hutan gelap"
+    },
+    {
+     "background": "emen",
+     "background_variant": "setir",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP tangan menggenggam erat setir, lampu indikator menyala samar",
+     "at": "jangan"
+    },
+    {
+     "background": "emen",
+     "background_variant": "atas_mobil",
+     "camera": {
+      "move": "pull_back",
+      "strength": 0.25
+     },
+     "visual": "DARI ATAS satu mobil menanjak sendirian di jalur berkelok dikelilingi pohon rimbun gelap",
+     "at": "Masalahnya"
+    }
+   ],
+   "sfx": "angin",
+   "transition": "cut",
+   "music": "redup"
+  },
+  {
+   "id": "s04",
+   "narration": "Detik itu juga, bau asap rokok campur tanah basah mendadak masuk ke dalam kabin—padahal semua kaca sudah aku tutup rapat. Dan dari arah belakang, terdengar suara ketukan pelan tiga kali di kaca bagasi.",
+   "vo_style": "berbisik tegang",
+   "visual": "WIDE jalan pegunungan gelap di belakang mobil, kosong tanpa lampu kendaraan lain",
+   "background": "emen",
+   "background_variant": "belakang_kosong",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "emen",
+     "background_variant": "belakang_kosong",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE jalan pegunungan gelap di belakang mobil, kosong tanpa lampu kendaraan lain"
+    },
+    {
+     "background": "emen",
+     "background_variant": "tuas_kaca",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP tuas pengunci kaca tertutup rapat, embun dingin mulai menempel di sisi dalam",
+     "at": "bau"
+    },
+    {
+     "background": "emen",
+     "background_variant": "spion_tengah",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "ORANG KETIGA sopir melirik pelan ke spion tengah yang gelap pekat",
+     "at": "ketukan"
+    }
+   ],
+   "sfx": "pop+rumble",
+   "transition": "cut",
+   "sfx_at": "ketukan"
+  },
+  {
+   "id": "s05",
+   "narration": "Napasku langsung berhenti. Saat aku lihat ke spion samping kiri di bawah sorot lampu rem merah, pocong berdiri mematung tepat di tepi tebing—seolah baru saja ikut melompat sejajar dengan kecepatan mobilku.",
+   "vo_style": "tegang, terengah",
+   "visual": "DARI BAWAH siluet tebing hutan pinus tinggi menjulang gelap di sisi kiri jalan",
+   "background": "emen",
+   "background_variant": "tebing_bawah",
+   "camera": {
+    "move": "pan_up",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "emen",
+     "background_variant": "tebing_bawah",
+     "camera": {
+      "move": "pan_up",
+      "strength": 0.25
+     },
+     "visual": "DARI BAWAH siluet tebing hutan pinus tinggi menjulang gelap di sisi kiri jalan"
+    },
+    {
+     "background": "emen",
+     "background_variant": "spion_kiri",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "DARI BALIK kaca spion kiri berembun: pocong kain kafan putih kusam, ikatan kepala, leher, kaki, berdiri diam di tepi aspal di bawah cahaya rem merah",
+     "at": "spion",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pocong",
+       "x": 560,
+       "y": 1500,
+       "scale": 0.62,
+       "enter": "fade"
+      },
+      {
+       "kind": "prop",
+       "ref": "spion_depan",
+       "x": 540,
+       "y": 1920,
+       "z": 3000
+      }
+     ]
+    },
+    {
+     "background": "emen",
+     "background_variant": "pocong_wajah",
+     "camera": {
+      "move": "snap_zoom",
+      "strength": 0.35
+     },
+     "visual": "EXTREME CLOSE-UP wajah pucat abu pocong, rongga mata hitam menatap ke pintu mobil",
+     "at": "mematung",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pocong",
+       "x": 540,
+       "y": 1920,
+       "pose": "wajah"
+      }
+     ],
+     "transition": "flash"
+    }
+   ],
+   "sfx": "angin+hit",
+   "transition": "cut",
+   "sfx_at": "pocong"
+  },
+  {
+   "id": "s06",
+   "narration": "Aku langsung reflek klakson panjang dan injak gas sekuatnya. Tapi tepat di depan tikungan akhir, kuntilanak berdiri kaku di tengah garis putih aspal—rambut hitam panjangnya menutupi sebagian wajah.",
+   "vo_style": "panik, terengah",
+   "visual": "CLOSE-UP tangan menekan keras klakson di tengah setir yang bergetar",
+   "background": "emen",
+   "background_variant": "klakson",
+   "camera": {
+    "move": "shake",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "emen",
+     "background_variant": "klakson",
+     "camera": {
+      "move": "shake",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP tangan menekan keras klakson di tengah setir yang bergetar"
+    },
+    {
+     "background": "emen",
+     "background_variant": "depan_sorot",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM kuntilanak gaun putih panjang kusam, rambut hitam panjang menutup sebagian wajah, berdiri kaku tepat di depan sorot lampu mobil",
+     "at": "tikungan",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "kuntilanak",
+       "x": 540,
+       "y": 1600,
+       "scale": 0.82,
+       "enter": "fade"
+      }
+     ]
+    },
+    {
+     "background": "emen",
+     "background_variant": "kunti_wajah",
+     "camera": {
+      "move": "snap_zoom",
+      "strength": 0.35
+     },
+     "visual": "EXTREME CLOSE-UP wajah pucat kuntilanak, mata merah menyala, diam saat mobil melintas cepat",
+     "at": "garis",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "kuntilanak",
+       "x": 540,
+       "y": 1920,
+       "pose": "wajah"
+      }
+     ],
+     "transition": "flash"
+    }
+   ],
+   "sfx": "bisikan+stinger",
+   "transition": "cut",
+   "sfx_at": "kuntilanak"
+  },
+  {
+   "id": "s07",
+   "narration": "Begitu akhirnya turun ke jalan raya Subang yang ramai dan terang, aku langsung berhenti di depan minimarket buat tarik napas. Tanganku masih gemetar banget waktu matiin mesin.",
+   "vo_style": "pelan, lega tapi tegang",
+   "visual": "WIDE statis lampu belakang mobil merah menjauhi jalur pegunungan gelap menuju lampu kota terang",
+   "background": "emen",
+   "background_variant": "kota_jauh",
+   "camera": {
+    "move": "static"
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "mobil",
+     "x": 540,
+     "y": 1520,
+     "scale": 0.7,
+     "pose": "belakang"
+    }
+   ],
+   "shots": [
+    {
+     "background": "emen",
+     "background_variant": "kota_jauh",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "WIDE statis lampu belakang mobil merah menjauhi jalur pegunungan gelap menuju lampu kota terang",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "mobil",
+       "x": 540,
+       "y": 1520,
+       "scale": 0.7,
+       "pose": "belakang"
+      }
+     ]
+    },
+    {
+     "background": "emen",
+     "background_variant": "minimarket",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM mobil terparkir diam di depan teras terang minimarket yang sepi",
+     "at": "berhenti",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "mobil",
+       "x": 520,
+       "y": 1640,
+       "scale": 0.9,
+       "pose": "parkir"
+      }
+     ]
+    }
+   ],
+   "sfx": "rumble",
+   "transition": "cut"
+  },
+  {
+   "id": "s08",
+   "narration": "Yang bikin aku nggak habis pikir, waktu aku turun ngecek bagasi belakang... di atas kaca yang berembun itu, ada bekas telapak tangan kecil pucat menempel jelas dari sisi luar.",
+   "vo_style": "merendah, berat",
+   "visual": "DARI ATAS bagian belakang mobil terparkir di bawah lampu kuning terang yang sunyi",
+   "background": "emen",
+   "background_variant": "bagasi_atas",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "emen",
+     "background_variant": "bagasi_atas",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "DARI ATAS bagian belakang mobil terparkir di bawah lampu kuning terang yang sunyi"
+    },
+    {
+     "background": "emen",
+     "background_variant": "telapak",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP jejak telapak tangan kecil pucat tercetak jelas di embun kaca bagasi belakang",
+     "at": "ngecek"
+    },
+    {
+     "background": "emen",
+     "background_variant": "pohon_seberang",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "DARI BALIK pepohonan gelap di seberang jalan: sepasang mata merah menyala samar mengintip lalu menghilang",
+     "at": "menempel"
+    }
+   ],
+   "sfx": "rumble",
+   "transition": "cut",
+   "music": "redup"
+  },
+  {
+   "id": "s09",
+   "narration": "Kalau kamu sendiri pernah lewat Tanjakan Emen atau jalur pegunungan angker waktu malam hari, masih suka bunyiin klakson nggak? Ceritain pengalamanmu di kolom komentar ya—aku pengin baca juga.",
+   "vo_style": "penutup hangat tapi misterius",
+   "visual": "MEDIUM tikungan aspal Tanjakan Emen kosong di bawah selimut kabut tipis malam",
+   "background": "emen",
+   "background_variant": "tikungan_kosong",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "emen",
+     "background_variant": "tikungan_kosong",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM tikungan aspal Tanjakan Emen kosong di bawah selimut kabut tipis malam"
+    },
+    {
+     "background": "emen",
+     "background_variant": "jurang",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE bayangan tebing hutan gelap menghadap jurang sunyi di bawah langit biru pekat",
+     "at": "jalur"
+    },
+    {
+     "background": "emen",
+     "background_variant": "rem_padam",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "EXTREME CLOSE-UP lampu rem merah mobil perlahan meredup lalu padam dalam gelap",
+     "at": "klakson"
+    }
+   ],
+   "sfx": "ting",
+   "transition": "cut",
+   "sfx_at": "klakson",
+   "music": "hening"
+  }
+ ]
+}
