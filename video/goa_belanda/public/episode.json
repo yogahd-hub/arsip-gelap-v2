@@ -1,0 +1,576 @@
+{
+ "id": "goa_belanda",
+ "title": "Jangan Pernah Sebut Kata Lada di Dalam Lorong Gelap Goa Belanda",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_style": "pria muda bercerita pengalamannya sendiri, suara rendah dan serak, tegang tertahan, jeda menggantung di kalimat penting, tanpa jeda yang terlalu panjang",
+ "vo_speed": 1.15,
+ "vo_max_pause": 0.35,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "cover": {
+  "title": [
+   "JANGAN PERNAH SEBUT",
+   "KATA \"LADA\"",
+   "DI DALAM LORONG GELAP",
+   "GOA BELANDA"
+  ],
+  "accent": [
+   1
+  ],
+  "background": "goabelanda",
+  "background_variant": "wajah_senter",
+  "photo_at": 3,
+  "text_y": 90,
+  "size": 64,
+  "elements": [
+   {
+    "kind": "prop",
+    "ref": "kuntilanak",
+    "x": 540,
+    "y": 1920,
+    "pose": "wajah"
+   }
+  ],
+  "circle": {
+   "x": 425,
+   "y": 795,
+   "r": 150
+  }
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Awalnya aku cuma ikut teman jalan sore di kawasan Dago Pakar, Bandung. Pas kami sampai di depan mulut Goa Belanda, temanku langsung bisik satu aturan aneh: selama di dalam, jangan pernah nyebut kata lada.",
+   "vo_style": "membuka cerita santai lalu merendah",
+   "visual": "WIDE pintu masuk beton kuno lengkung Goa Belanda di tengah rimbun hutan pinus, sore",
+   "background": "goabelanda",
+   "background_variant": "mulut_wide",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "goabelanda",
+     "background_variant": "mulut_wide",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE pintu masuk beton kuno lengkung Goa Belanda di tengah rimbun hutan pinus, sore"
+    },
+    {
+     "background": "goabelanda",
+     "background_variant": "gerbang",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM dua pemuda berdiri di depan gerbang lorong lembap yang dingin",
+     "at": "sampai",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 420,
+       "y": 1720,
+       "scale": 0.52,
+       "pose": "aku_diam"
+      },
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 660,
+       "y": 1720,
+       "scale": 0.52,
+       "pose": "teman_diam"
+      }
+     ]
+    },
+    {
+     "background": "goabelanda",
+     "background_variant": "papan",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP papan kayu tua peringatan di dekat dinding batu berlumut",
+     "at": "bisik"
+    }
+   ],
+   "sfx": "rumble+angin",
+   "transition": "cut"
+  },
+  {
+   "id": "s02",
+   "narration": "Aku kira itu cuma candaan lokal biar suasana makin seram. Kami tetap melangkah masuk melewati lorong batu yang sempit—dan makin dalam, udara Bandung yang sejuk mendadak berubah pengap dan dingin banget.",
+   "vo_style": "bercerita, makin berat",
+   "visual": "DARI BELAKANG (orang ketiga) dua pemuda melangkah pelan masuk lorong beton gelap, satu sorot senter HP",
+   "background": "goabelanda",
+   "background_variant": "lorong_senter",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "pemuda",
+     "x": 440,
+     "y": 1720,
+     "scale": 0.52,
+     "pose": "aku_belakang"
+    },
+    {
+     "kind": "prop",
+     "ref": "pemuda",
+     "x": 650,
+     "y": 1680,
+     "scale": 0.48,
+     "pose": "teman_belakang"
+    }
+   ],
+   "shots": [
+    {
+     "background": "goabelanda",
+     "background_variant": "lorong_senter",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "DARI BELAKANG (orang ketiga) dua pemuda melangkah pelan masuk lorong beton gelap, satu sorot senter HP",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 440,
+       "y": 1720,
+       "scale": 0.52,
+       "pose": "aku_belakang"
+      },
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 650,
+       "y": 1680,
+       "scale": 0.48,
+       "pose": "teman_belakang"
+      }
+     ]
+    },
+    {
+     "background": "goabelanda",
+     "background_variant": "tetes",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "EXTREME CLOSE-UP tetesan air jatuh dari langit-langit batu hitam ke lantai lembap di depan sepatu",
+     "at": "pengap"
+    }
+   ],
+   "sfx": "detak",
+   "transition": "cut"
+  },
+  {
+   "id": "s03",
+   "narration": "Baru sampai di persimpangan menuju bekas ruang tahanan, aku nggak sengaja keceplosan nyebut kata terlarang itu sambil ketawa kecil. Dalam satu detik, temanku langsung berhenti dan wajahnya berubah pucat.",
+   "vo_style": "pelan, lalu tegang",
+   "visual": "MEDIUM persimpangan lorong batu gelap dengan dua lubang sel kecil di sisi dinding",
+   "background": "goabelanda",
+   "background_variant": "persimpangan",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "goabelanda",
+     "background_variant": "persimpangan",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM persimpangan lorong batu gelap dengan dua lubang sel kecil di sisi dinding"
+    },
+    {
+     "background": "goabelanda",
+     "background_variant": "sudut_retak",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "CLOSE-UP sorot senter berhenti kaku di sudut dinding batu yang retak dan basah",
+     "at": "keceplosan"
+    },
+    {
+     "background": "goabelanda",
+     "background_variant": "atas_dua",
+     "camera": {
+      "move": "pull_back",
+      "strength": 0.25
+     },
+     "visual": "DARI ATAS dua pemuda berdiri diam di tengah persimpangan lorong sempit tanpa cahaya luar",
+     "at": "berhenti"
+    }
+   ],
+   "sfx": "angin",
+   "transition": "cut",
+   "music": "redup"
+  },
+  {
+   "id": "s04",
+   "narration": "Tiba-tiba suara tetesan air di atas kepala kami hilang. Di tengah sepi itu, terdengar bunyi pintu besi tua diseret pelan dari dalam sel paling ujung... padahal lorong itu jelas-jelas nggak ada pintunya.",
+   "vo_style": "berbisik tegang",
+   "visual": "WIDE deretan celah ruang sel batu kosong di bawah cahaya senter redup",
+   "background": "goabelanda",
+   "background_variant": "deret_sel",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "goabelanda",
+     "background_variant": "deret_sel",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE deretan celah ruang sel batu kosong di bawah cahaya senter redup"
+    },
+    {
+     "background": "goabelanda",
+     "background_variant": "genangan",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP genangan air kecil di lantai batu yang tiba-tiba bergetar tipis",
+     "at": "sepi"
+    },
+    {
+     "background": "goabelanda",
+     "background_variant": "sel_ujung",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "ORANG KETIGA aku menyorot pelan senter ke sudut gelap di ujung sel paling dalam",
+     "at": "diseret",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 330,
+       "y": 1760,
+       "scale": 0.62,
+       "pose": "aku_sorot"
+      }
+     ]
+    }
+   ],
+   "sfx": "derit",
+   "transition": "cut",
+   "sfx_at": "diseret"
+  },
+  {
+   "id": "s05",
+   "narration": "Napasku langsung berhenti. Tepat di balik ambang pintu sel gelap itu, kuntilanak berdiri kaku menghadap lurus ke arah senter kami—rambut hitam panjangnya menutupi sebagian wajah sementara gaun putihnya tampak basah.",
+   "vo_style": "tegang, makin pelan",
+   "visual": "DARI BAWAH langit-langit lengkung batu hitam menjulang sempit di atas ambang sel",
+   "background": "goabelanda",
+   "background_variant": "langit_sel",
+   "camera": {
+    "move": "pan_up",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "goabelanda",
+     "background_variant": "langit_sel",
+     "camera": {
+      "move": "pan_up",
+      "strength": 0.25
+     },
+     "visual": "DARI BAWAH langit-langit lengkung batu hitam menjulang sempit di atas ambang sel"
+    },
+    {
+     "background": "goabelanda",
+     "background_variant": "ambang_sel",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "DARI BALIK kegelapan ruang sel: kuntilanak gaun putih panjang kusam basah, rambut hitam panjang menutup sebagian wajah, berdiri kaku menghadap keluar",
+     "at": "ambang",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "kuntilanak",
+       "x": 540,
+       "y": 1640,
+       "scale": 0.8,
+       "enter": "fade"
+      },
+      {
+       "kind": "prop",
+       "ref": "ambang_depan",
+       "x": 540,
+       "y": 1920,
+       "z": 3000
+      }
+     ]
+    },
+    {
+     "background": "goabelanda",
+     "background_variant": "wajah_senter",
+     "camera": {
+      "move": "snap_zoom",
+      "strength": 0.35
+     },
+     "visual": "EXTREME CLOSE-UP wajah pucat kuntilanak, mata merah menyala menatap lurus ke senter",
+     "at": "menutupi",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "kuntilanak",
+       "x": 540,
+       "y": 1920,
+       "pose": "wajah"
+      }
+     ],
+     "transition": "flash"
+    }
+   ],
+   "sfx": "bisikan+hit",
+   "transition": "cut",
+   "sfx_at": "kuntilanak"
+  },
+  {
+   "id": "s06",
+   "narration": "Kami langsung putar balik dan lari ke arah pintu keluar. Tapi pas kami hampir sampai di mulut gua, genderuwo bertubuh sangat tinggi besar berdiri membungkuk di balik tiang beton—matanya yang merah menyala ngikutin setiap langkah kami.",
+   "vo_style": "panik, terengah",
+   "visual": "CLOSE-UP langkah kaki tergesa berlari di lantai batu basah menuju cahaya luar",
+   "background": "goabelanda",
+   "background_variant": "lari",
+   "camera": {
+    "move": "shake",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "goabelanda",
+     "background_variant": "lari",
+     "camera": {
+      "move": "shake",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP langkah kaki tergesa berlari di lantai batu basah menuju cahaya luar"
+    },
+    {
+     "background": "goabelanda",
+     "background_variant": "tiang_beton",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM genderuwo sangat tinggi besar, kulit gelap berbulu lebat, mata merah menyala, setengah badan di balik tiang beton dekat pintu masuk",
+     "at": "hampir",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "genderuwo",
+       "x": 620,
+       "y": 1520,
+       "scale": 0.95
+      },
+      {
+       "kind": "prop",
+       "ref": "tiang_depan",
+       "x": 540,
+       "y": 1920,
+       "z": 3000
+      }
+     ]
+    },
+    {
+     "background": "goabelanda",
+     "background_variant": "dinding_batu",
+     "camera": {
+      "move": "snap_zoom",
+      "strength": 0.3
+     },
+     "visual": "EXTREME CLOSE-UP tangan besar bercakar panjang mencengkeram dinding batu lembap",
+     "at": "membungkuk",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "genderuwo",
+       "x": 540,
+       "y": 1920,
+       "pose": "tangan"
+      }
+     ],
+     "transition": "flash"
+    }
+   ],
+   "sfx": "rumble+stinger",
+   "transition": "cut",
+   "sfx_at": "genderuwo"
+  },
+  {
+   "id": "s07",
+   "narration": "Begitu keluar ke halaman hutan pinus yang terang, kami sama-sama terdiam. Nggak ada satu pun yang berani bahas kenapa ruangan kosong tadi bisa tiba-tiba sedingin itu.",
+   "vo_style": "pelan, lega tapi tegang",
+   "visual": "WIDE statis mulut Goa Belanda sunyi dan gelap dari kejauhan di antara pohon pinus",
+   "background": "goabelanda",
+   "background_variant": "mulut_jauh",
+   "camera": {
+    "move": "static"
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "goabelanda",
+     "background_variant": "mulut_jauh",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "WIDE statis mulut Goa Belanda sunyi dan gelap dari kejauhan di antara pohon pinus"
+    },
+    {
+     "background": "goabelanda",
+     "background_variant": "bangku_kayu",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM dua pemuda duduk diam di bangku kayu di tepi jalan tanah",
+     "at": "bahas",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 380,
+       "y": 1760,
+       "scale": 0.6,
+       "pose": "aku_duduk"
+      },
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 680,
+       "y": 1760,
+       "scale": 0.6,
+       "pose": "teman_duduk"
+      }
+     ]
+    }
+   ],
+   "sfx": "angin",
+   "transition": "cut"
+  },
+  {
+   "id": "s08",
+   "narration": "Yang bikin aku masih merinding, pas malamnya sampai penginapan dan ngecek saku jaket, ada bau karat tua bercampur tanah basah yang kuat banget—persis kayak bau dari dalam sel tadi.",
+   "vo_style": "merendah, berat",
+   "visual": "DARI ATAS jaket gelap di atas meja kayu kamar redup diterangi lampu tidur kuning",
+   "background": "goabelanda",
+   "background_variant": "jaket_meja",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "goabelanda",
+     "background_variant": "jaket_meja",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "DARI ATAS jaket gelap di atas meja kayu kamar redup diterangi lampu tidur kuning"
+    },
+    {
+     "background": "goabelanda",
+     "background_variant": "saku",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP saku jaket terbuka dengan serpihan debu batu abu-abu halus",
+     "at": "ngecek"
+    },
+    {
+     "background": "goabelanda",
+     "background_variant": "jendela",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "DARI BALIK kaca jendela kamar: sepasang mata merah menyala samar mengintip lalu menghilang",
+     "at": "bau"
+    }
+   ],
+   "sfx": "rumble",
+   "transition": "cut",
+   "music": "redup"
+  },
+  {
+   "id": "s09",
+   "narration": "Kalau kamu sendiri pernah masuk ke Goa Belanda atau tempat bersejarah yang punya pantangan ucapan kayak gitu, ada nggak kejadian janggal yang kamu alamin? Ceritain di kolom komentar ya—aku pengin baca pengalaman kalian juga.",
+   "vo_style": "penutup hangat tapi misterius",
+   "visual": "MEDIUM pintu masuk lengkung Goa Belanda kosong di bayangan hutan pinus gelap",
+   "background": "goabelanda",
+   "background_variant": "mulut_kosong",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "goabelanda",
+     "background_variant": "mulut_kosong",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM pintu masuk lengkung Goa Belanda kosong di bayangan hutan pinus gelap"
+    },
+    {
+     "background": "goabelanda",
+     "background_variant": "lorong_lurus",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE lorong batu lurus memanjang gelap gulita ke perut bukit",
+     "at": "pantangan"
+    },
+    {
+     "background": "goabelanda",
+     "background_variant": "senter_padam",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "EXTREME CLOSE-UP sorot lampu senter perlahan meredup lalu padam dalam gelap",
+     "at": "kejadian"
+    }
+   ],
+   "sfx": "pop",
+   "transition": "cut",
+   "sfx_at": "kejadian",
+   "music": "hening"
+  }
+ ]
+}
