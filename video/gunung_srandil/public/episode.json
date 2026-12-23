@@ -1,0 +1,587 @@
+{
+ "id": "gunung_srandil",
+ "title": "Aku Kira Suara Ombak Biasa, tapi di Gunung Srandil Ada yang Nunggu di Depan Petilasan",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_style": "pria muda bercerita pengalamannya sendiri, suara rendah dan serak, tegang tertahan, jeda menggantung di kalimat penting, tanpa jeda yang terlalu panjang",
+ "vo_speed": 1.15,
+ "vo_max_pause": 0.35,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "cover": {
+  "title": [
+   "AKU KIRA SUARA OMBAK BIASA,",
+   "TAPI DI GUNUNG SRANDIL",
+   "ADA YANG NUNGGU",
+   "DI DEPAN PETILASAN"
+  ],
+  "accent": [
+   2,
+   3
+  ],
+  "background": "srandil",
+  "background_variant": "akar_wajah",
+  "photo_at": 3,
+  "text_y": 90,
+  "size": 58,
+  "elements": [
+   {
+    "kind": "prop",
+    "ref": "kuntilanak",
+    "x": 540,
+    "y": 1920,
+    "pose": "wajah"
+   }
+  ],
+  "circle": {
+   "x": 605,
+   "y": 770,
+   "r": 170
+  }
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Waktu diajak teman mampir ke pesisir Adipala, Cilacap lewat jam sebelas malam, aku nggak nyangka suara ombaknya bakal sekeras itu. Begitu kakiku menginjak area bawah Gunung Srandil, angin lautnya langsung terasa beda—dingin dan membawa bau kemenyan basah.",
+   "vo_style": "membuka cerita santai lalu merendah",
+   "visual": "WIDE bukit karang gelap Gunung Srandil di tepi laut selatan, pohon beringin besar, ombak malam, langit biru gelap",
+   "background": "srandil",
+   "background_variant": "bukit_wide",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "srandil",
+     "background_variant": "bukit_wide",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE bukit karang gelap Gunung Srandil di tepi laut selatan, pohon beringin besar, ombak malam, langit biru gelap"
+    },
+    {
+     "background": "srandil",
+     "background_variant": "gerbang",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM gerbang batu berlumut dengan satu bohlam oranye redup bergoyang ditiup angin laut; dua pemuda berjalan masuk",
+     "at": "nyangka",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 320,
+       "y": 1720,
+       "scale": 0.55,
+       "pose": "aku_jalan"
+      },
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 640,
+       "y": 1740,
+       "scale": 0.55,
+       "pose": "teman_jalan"
+      }
+     ]
+    },
+    {
+     "background": "srandil",
+     "background_variant": "tangga_basah",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP anak tangga batu basah kena percikan air laut dan daun kering; kaki bersepatu menginjak",
+     "at": "menginjak"
+    }
+   ],
+   "sfx": "rumble+angin",
+   "transition": "cut"
+  },
+  {
+   "id": "s02",
+   "narration": "Kami jalan menyusuri jalur setapak sempit di antara akar-akar beringin raksasa. Di kiri-kanan berdiri beberapa petilasan tua yang pintunya sebagian tertutup kain putih kusam.",
+   "vo_style": "bercerita, makin berat",
+   "visual": "DARI BELAKANG (orang ketiga) dua pemuda menyusuri jalur setapak batu lembap di antara akar beringin dan dinding karang hitam",
+   "background": "srandil",
+   "background_variant": "setapak",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "pemuda",
+     "x": 430,
+     "y": 1700,
+     "scale": 0.5,
+     "pose": "aku_belakang"
+    },
+    {
+     "kind": "prop",
+     "ref": "pemuda",
+     "x": 650,
+     "y": 1620,
+     "scale": 0.44,
+     "pose": "teman_belakang"
+    }
+   ],
+   "shots": [
+    {
+     "background": "srandil",
+     "background_variant": "setapak",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "DARI BELAKANG (orang ketiga) dua pemuda menyusuri jalur setapak batu lembap di antara akar beringin dan dinding karang hitam",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 430,
+       "y": 1700,
+       "scale": 0.5,
+       "pose": "aku_belakang"
+      },
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 650,
+       "y": 1620,
+       "scale": 0.44,
+       "pose": "teman_belakang"
+      }
+     ]
+    },
+    {
+     "background": "srandil",
+     "background_variant": "bara",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "EXTREME CLOSE-UP bara kemenyan oranye redup di mangkuk tanah liat kecil di depan pintu kayu tua berkain putih kusam",
+     "at": "petilasan"
+    }
+   ],
+   "sfx": "detak",
+   "transition": "cut"
+  },
+  {
+   "id": "s03",
+   "narration": "Temanku berhenti di salah satu sudut untuk menaruh bunga. Aku nunggu beberapa langkah di belakang dekat pagar besi—tapi anehnya, pas aku melirik ke arah laut, buih ombak di bawah sana mendadak kelihatan berhenti bergerak.",
+   "vo_style": "pelan, curiga",
+   "visual": "MEDIUM teman berjongkok menaruh bunga di depan petilasan kecil, cahaya lilin oranye redup",
+   "background": "srandil",
+   "background_variant": "petilasan_lilin",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "pemuda",
+     "x": 560,
+     "y": 1640,
+     "scale": 0.55,
+     "pose": "teman_jongkok"
+    }
+   ],
+   "shots": [
+    {
+     "background": "srandil",
+     "background_variant": "petilasan_lilin",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM teman berjongkok menaruh bunga di depan petilasan kecil, cahaya lilin oranye redup",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 560,
+       "y": 1640,
+       "scale": 0.55,
+       "pose": "teman_jongkok"
+      }
+     ]
+    },
+    {
+     "background": "srandil",
+     "background_variant": "pagar",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "CLOSE-UP tangan memegang pagar besi berkarat basah embun laut",
+     "at": "nunggu"
+    },
+    {
+     "background": "srandil",
+     "background_variant": "laut_atas",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "DARI ATAS laut selatan gelap di bawah tebing karang; buih ombak mendadak berhenti bergerak",
+     "at": "melirik"
+    }
+   ],
+   "sfx": "angin",
+   "transition": "cut",
+   "sfx_at": "melirik",
+   "music": "redup"
+  },
+  {
+   "id": "s04",
+   "narration": "Suara angin yang tadinya kencang langsung hilang dalam satu detik. Di tengah keheningan itu, terdengar bunyi gemerincing kecil seperti gelang kaki melangkah pelan dari arah belakang pohon beringin.",
+   "vo_style": "berbisik tegang",
+   "visual": "WIDE lorong setapak di bawah akar beringin raksasa, gelap, tanpa pengunjung lain",
+   "background": "srandil",
+   "background_variant": "lorong_akar",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "srandil",
+     "background_variant": "lorong_akar",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE lorong setapak di bawah akar beringin raksasa, gelap, tanpa pengunjung lain"
+    },
+    {
+     "background": "srandil",
+     "background_variant": "akar_dekat",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP akar pohon tua berlumut basah di bawah sorot cahaya oranye samar",
+     "at": "hilang"
+    },
+    {
+     "background": "srandil",
+     "background_variant": "celah",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "ORANG KETIGA: aku menoleh perlahan ke arah celah gelap di balik batang pohon besar",
+     "at": "gemerincing",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 330,
+       "y": 1760,
+       "scale": 0.6,
+       "pose": "aku_toleh"
+      }
+     ]
+    }
+   ],
+   "sfx": "ting",
+   "transition": "cut",
+   "sfx_at": "gemerincing"
+  },
+  {
+   "id": "s05",
+   "narration": "Napasku langsung tertahan. Waktu senter HP-ku tak sengaja menyorot ke atas dahan, ada kuntilanak berdiri kaku tepat di antara akar gantung—gaun putih kusamnya diam tak bergerak padahal angin laut kembali bertiup kencang.",
+   "vo_style": "tegang, makin pelan",
+   "visual": "DARI BAWAH tajuk beringin raksasa dan akar gantung panjang menjuntai",
+   "background": "srandil",
+   "background_variant": "tajuk",
+   "camera": {
+    "move": "pan_up",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "srandil",
+     "background_variant": "tajuk",
+     "camera": {
+      "move": "pan_up",
+      "strength": 0.25
+     },
+     "visual": "DARI BAWAH tajuk beringin raksasa dan akar gantung panjang menjuntai"
+    },
+    {
+     "background": "srandil",
+     "background_variant": "akar_tirai",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "DARI BALIK tirai akar gantung: kuntilanak gaun putih kusam, rambut hitam panjang menutup sebagian wajah, berdiri diam menghadap jalur setapak; sorot senter HP",
+     "at": "menyorot",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "kuntilanak",
+       "x": 540,
+       "y": 1700,
+       "scale": 0.8,
+       "enter": "fade"
+      },
+      {
+       "kind": "prop",
+       "ref": "akar_depan",
+       "x": 540,
+       "y": 1920,
+       "z": 3000
+      }
+     ]
+    },
+    {
+     "background": "srandil",
+     "background_variant": "akar_wajah",
+     "camera": {
+      "move": "snap_zoom",
+      "strength": 0.35
+     },
+     "visual": "EXTREME CLOSE-UP wajah pucat kuntilanak, mata merah menyala, kuku hitam panjang menempel di akar pohon",
+     "at": "kaku",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "kuntilanak",
+       "x": 540,
+       "y": 1920,
+       "pose": "wajah"
+      }
+     ],
+     "transition": "flash"
+    }
+   ],
+   "sfx": "bisikan+hit",
+   "transition": "cut",
+   "sfx_at": "kuntilanak"
+  },
+  {
+   "id": "s06",
+   "narration": "Aku langsung narik jaket temanku buat turun secepatnya. Tapi pas kami mau keluar melewati gerbang petilasan bawah, genderuwo bertubuh sangat tinggi besar berdiri membungkuk di balik batu karang—matanya yang merah menyala ngikutin arah langkah kami.",
+   "vo_style": "panik, terengah",
+   "visual": "CLOSE-UP langkah kaki tergesa menuruni anak tangga batu berlumut dalam gelap",
+   "background": "srandil",
+   "background_variant": "tangga_turun",
+   "camera": {
+    "move": "shake",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "srandil",
+     "background_variant": "tangga_turun",
+     "camera": {
+      "move": "shake",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP langkah kaki tergesa menuruni anak tangga batu berlumut dalam gelap"
+    },
+    {
+     "background": "srandil",
+     "background_variant": "karang",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM genderuwo sangat tinggi besar, kulit gelap berbulu lebat, mata merah menyala, setengah badan di balik batu karang besar",
+     "at": "gerbang",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "genderuwo",
+       "x": 540,
+       "y": 1500,
+       "scale": 0.9
+      },
+      {
+       "kind": "prop",
+       "ref": "batu_depan",
+       "x": 540,
+       "y": 1920,
+       "z": 3000
+      }
+     ]
+    },
+    {
+     "background": "srandil",
+     "background_variant": "karang_tepi",
+     "camera": {
+      "move": "snap_zoom",
+      "strength": 0.3
+     },
+     "visual": "EXTREME CLOSE-UP tangan besar bercakar panjang mencengkeram tepi batu karang basah",
+     "at": "membungkuk",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "genderuwo",
+       "x": 540,
+       "y": 1920,
+       "pose": "tangan"
+      }
+     ],
+     "transition": "flash"
+    }
+   ],
+   "sfx": "rumble+stinger",
+   "transition": "cut",
+   "sfx_at": "genderuwo"
+  },
+  {
+   "id": "s07",
+   "narration": "Sepanjang jalan balik ke parkiran, aku nggak berani noleh ke atas bukit sama sekali. Begitu motor kami keluar dari kawasan pantai, baru rasanya napas di dadaku benar-benar bisa plong.",
+   "vo_style": "pelan, lega tapi tegang",
+   "visual": "WIDE statis jalan pesisir gelap menjauhi bukit karang Gunung Srandil di bawah langit malam",
+   "background": "srandil",
+   "background_variant": "jalan_pesisir",
+   "camera": {
+    "move": "static"
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "srandil",
+     "background_variant": "jalan_pesisir",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "WIDE statis jalan pesisir gelap menjauhi bukit karang Gunung Srandil di bawah langit malam"
+    },
+    {
+     "background": "srandil",
+     "background_variant": "jalan_aspal",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM sorot lampu motor membelah jalan aspal sepi menuju arah kota; dua pemuda berboncengan",
+     "at": "noleh",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "motor",
+       "x": 540,
+       "y": 1600,
+       "scale": 0.95
+      }
+     ]
+    }
+   ],
+   "sfx": "rumble",
+   "transition": "cut"
+  },
+  {
+   "id": "s08",
+   "narration": "Tapi yang paling bikin merinding, waktu aku sampai rumah dan buka jok motor buat ambil dompet, ada dua kelopak bunga mawar basah terselip rapi di sana—padahal aku nggak pernah beli bunga apa pun malam itu.",
+   "vo_style": "merendah, berat",
+   "visual": "DARI ATAS jok motor terbuka di bawah lampu teras kuning redup",
+   "background": "srandil",
+   "background_variant": "jok",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "srandil",
+     "background_variant": "jok",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "DARI ATAS jok motor terbuka di bawah lampu teras kuning redup"
+    },
+    {
+     "background": "srandil",
+     "background_variant": "mawar",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP dua kelopak mawar merah tua basah di atas kain jok gelap",
+     "at": "buka"
+    },
+    {
+     "background": "srandil",
+     "background_variant": "jendela",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "DARI BALIK kaca jendela rumah: sepasang mata merah menyala samar mengintip lalu menghilang",
+     "at": "terselip"
+    }
+   ],
+   "sfx": "rumble",
+   "transition": "cut",
+   "music": "redup"
+  },
+  {
+   "id": "s09",
+   "narration": "Kalau kamu sendiri pernah mampir ke petilasan atau bukit pesisir selatan waktu malam hari, ada nggak kejadian janggal yang masih kebayang sampai sekarang? Ceritain di kolom komentar ya—aku pengin baca pengalaman kalian juga.",
+   "vo_style": "penutup hangat tapi misterius",
+   "visual": "MEDIUM jalur setapak batu Gunung Srandil kosong di bawah bayangan beringin gelap",
+   "background": "srandil",
+   "background_variant": "setapak_kosong",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "srandil",
+     "background_variant": "setapak_kosong",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM jalur setapak batu Gunung Srandil kosong di bawah bayangan beringin gelap"
+    },
+    {
+     "background": "srandil",
+     "background_variant": "ombak_bulan",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE ombak laut selatan menghantam karang hitam di bawah bulan pucat",
+     "at": "petilasan"
+    },
+    {
+     "background": "srandil",
+     "background_variant": "bara_padam",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "EXTREME CLOSE-UP bara kemenyan kecil di mangkuk tanah liat perlahan padam meninggalkan asap tipis putih",
+     "at": "kejadian"
+    }
+   ],
+   "sfx": "angin",
+   "transition": "cut",
+   "music": "hening"
+  }
+ ]
+}
