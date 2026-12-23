@@ -1,0 +1,612 @@
+{
+ "id": "wilhelmina",
+ "title": "Jangan Masuk Terowongan Wilhelmina Kalau Suara Langkahmu Tiba-tiba Jadi Dua",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_style": "pria muda bercerita pengalamannya sendiri, suara rendah dan serak, tegang tertahan, jeda menggantung di kalimat penting, tanpa jeda yang terlalu panjang",
+ "vo_speed": 1.15,
+ "vo_max_pause": 0.35,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "cover": {
+  "title": [
+   "JANGAN MASUK",
+   "TEROWONGAN WILHELMINA",
+   "KALAU SUARA LANGKAHMU",
+   "TIBA-TIBA JADI DUA"
+  ],
+  "accent": [
+   2,
+   3
+  ],
+  "background": "wilhelmina",
+  "background_variant": "wajah_senter",
+  "photo_at": 3,
+  "text_y": 90,
+  "size": 62,
+  "elements": [
+   {
+    "kind": "prop",
+    "ref": "kuntilanak",
+    "x": 540,
+    "y": 1920,
+    "pose": "wajah"
+   }
+  ],
+  "circle": {
+   "x": 540,
+   "y": 820,
+   "r": 200
+  }
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Awalnya aku cuma ikut teman ngecek bekas jalur kereta tua di Pangandaran buat cari suasana sepi. Tapi begitu kami berhenti tepat di depan mulut Terowongan Wilhelmina, udara siang yang panas langsung berubah dingin kayak masuk kulkas.",
+   "vo_style": "membuka cerita santai lalu merendah",
+   "visual": "WIDE mulut terowongan kereta tua lengkung batu bata tinggi di tengah tebing hutan rimbun, siang terik",
+   "background": "wilhelmina",
+   "background_variant": "mulut_wide",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "wilhelmina",
+     "background_variant": "mulut_wide",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE mulut terowongan kereta tua lengkung batu bata tinggi di tengah tebing hutan rimbun, siang terik"
+    },
+    {
+     "background": "wilhelmina",
+     "background_variant": "rel_depan",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM dua pemuda berdiri di atas rel tua berkarat tertutup semak liar di depan pintu terowongan",
+     "at": "berhenti",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 420,
+       "y": 1720,
+       "scale": 0.5,
+       "pose": "aku_diam"
+      },
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 660,
+       "y": 1700,
+       "scale": 0.48,
+       "pose": "teman_diam"
+      }
+     ]
+    },
+    {
+     "background": "wilhelmina",
+     "background_variant": "papan",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP papan peringatan tua berkarat setengah tertutup lumut basah",
+     "at": "berubah"
+    }
+   ],
+   "sfx": "rumble",
+   "transition": "cut"
+  },
+  {
+   "id": "s02",
+   "narration": "Kami cuma niat masuk sekitar dua puluh meter buat ambil gambar. Masalahnya... semakin jauh dari pintu masuk, suara kendaraan di luar hilang total dan cuma tersisa bunyi air menetes dari langit-langit batu.",
+   "vo_style": "bercerita, makin berat",
+   "visual": "DARI BELAKANG (orang ketiga) dua pemuda melangkah pelan masuk lorong gelap gulita, satu sorot senter HP",
+   "background": "wilhelmina",
+   "background_variant": "lorong_senter",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "pemuda",
+     "x": 440,
+     "y": 1700,
+     "scale": 0.5,
+     "pose": "aku_belakang"
+    },
+    {
+     "kind": "prop",
+     "ref": "pemuda",
+     "x": 640,
+     "y": 1660,
+     "scale": 0.46,
+     "pose": "teman_belakang"
+    }
+   ],
+   "shots": [
+    {
+     "background": "wilhelmina",
+     "background_variant": "lorong_senter",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "DARI BELAKANG (orang ketiga) dua pemuda melangkah pelan masuk lorong gelap gulita, satu sorot senter HP",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 440,
+       "y": 1700,
+       "scale": 0.5,
+       "pose": "aku_belakang"
+      },
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 640,
+       "y": 1660,
+       "scale": 0.46,
+       "pose": "teman_belakang"
+      }
+     ]
+    },
+    {
+     "background": "wilhelmina",
+     "background_variant": "tetes",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "EXTREME CLOSE-UP tetesan air jatuh dari celah batu hitam ke genangan kecil di antara bantalan rel tua",
+     "at": "menetes"
+    }
+   ],
+   "sfx": "detak",
+   "transition": "cut"
+  },
+  {
+   "id": "s03",
+   "narration": "Tiba-tiba temanku berhenti dan narik lengan jaketku. Katanya, jangan jalan dulu... karena sejak sepuluh langkah tadi, gema langkah kaki kami di atas kerikil terdengar seperti ada orang ketiga yang ikut berjalan di belakang.",
+   "vo_style": "berbisik tegang",
+   "visual": "MEDIUM dua pemuda berhenti kaku di tengah lorong batu basah, teman menarik lengan jaket, senter menyorot lurus ke depan",
+   "background": "wilhelmina",
+   "background_variant": "lorong_tengah",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "pemuda",
+     "x": 430,
+     "y": 1720,
+     "scale": 0.55,
+     "pose": "aku_diam"
+    },
+    {
+     "kind": "prop",
+     "ref": "pemuda",
+     "x": 650,
+     "y": 1720,
+     "scale": 0.55,
+     "pose": "teman_tarik"
+    }
+   ],
+   "shots": [
+    {
+     "background": "wilhelmina",
+     "background_variant": "lorong_tengah",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM dua pemuda berhenti kaku di tengah lorong batu basah, teman menarik lengan jaket, senter menyorot lurus ke depan",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 430,
+       "y": 1720,
+       "scale": 0.55,
+       "pose": "aku_diam"
+      },
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 650,
+       "y": 1720,
+       "scale": 0.55,
+       "pose": "teman_tarik"
+      }
+     ]
+    },
+    {
+     "background": "wilhelmina",
+     "background_variant": "sepatu_kerikil",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP sepatu menginjak kerikil basah lalu berhenti total di samping rel berkarat",
+     "at": "jangan"
+    },
+    {
+     "background": "wilhelmina",
+     "background_variant": "lorong_atas",
+     "camera": {
+      "move": "pull_back",
+      "strength": 0.25
+     },
+     "visual": "DARI ATAS lorong panjang gelap gulita, satu titik cahaya pintu masuk mengecil jauh",
+     "at": "gema"
+    }
+   ],
+   "sfx": "derit",
+   "transition": "cut",
+   "sfx_at": "ketiga",
+   "music": "redup"
+  },
+  {
+   "id": "s04",
+   "narration": "Aku refleks matiin senter sebentar biar mata terbiasa. Anehnya, di tengah gelap pekat itu, bau tanah basah bercampur aroma melati menyengat banget—seolah ada seseorang yang baru saja berdiri tepat di sebelah pundakku.",
+   "vo_style": "berbisik tegang, napas tertahan",
+   "visual": "CLOSE-UP layar HP padam total meninggalkan bayangan samar di dinding batu lembap",
+   "background": "wilhelmina",
+   "background_variant": "hp_mati",
+   "camera": {
+    "move": "push_in",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "wilhelmina",
+     "background_variant": "hp_mati",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP layar HP padam total meninggalkan bayangan samar di dinding batu lembap"
+    },
+    {
+     "background": "wilhelmina",
+     "background_variant": "gelap_wide",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "WIDE dinding lengkung terowongan gelap gulita tanpa cahaya masuk",
+     "at": "Anehnya"
+    },
+    {
+     "background": "wilhelmina",
+     "background_variant": "toleh_kiri",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "ORANG KETIGA: aku menoleh perlahan ke ruang kosong yang pekat di sisi kiri lorong",
+     "at": "berdiri",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 640,
+       "y": 1760,
+       "scale": 0.62,
+       "pose": "aku_toleh"
+      }
+     ]
+    }
+   ],
+   "sfx": "bisikan+rumble",
+   "transition": "cut"
+  },
+  {
+   "id": "s05",
+   "narration": "Begitu aku nyalain senter lagi dan sorot ke arah belakang... napasku langsung berhenti. Sekitar sepuluh meter di belakang kami, kuntilanak berdiri kaku tepat di tengah rel tua—rambut hitam panjangnya menutupi sebagian wajah.",
+   "vo_style": "tegang, makin pelan",
+   "visual": "DARI BAWAH langit-langit lengkung batu hitam basah memantulkan cahaya senter kuning redup",
+   "background": "wilhelmina",
+   "background_variant": "langit_lengkung",
+   "camera": {
+    "move": "pan_up",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "wilhelmina",
+     "background_variant": "langit_lengkung",
+     "camera": {
+      "move": "pan_up",
+      "strength": 0.25
+     },
+     "visual": "DARI BAWAH langit-langit lengkung batu hitam basah memantulkan cahaya senter kuning redup"
+    },
+    {
+     "background": "wilhelmina",
+     "background_variant": "lorong_kabut",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "DARI BALIK kabut lembap dalam lorong: kuntilanak gaun putih panjang kusam, rambut hitam panjang menutup sebagian wajah, berdiri kaku di tengah rel tua",
+     "at": "sorot",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "kuntilanak",
+       "x": 540,
+       "y": 1640,
+       "scale": 0.78,
+       "enter": "fade"
+      },
+      {
+       "kind": "prop",
+       "ref": "kabut_depan",
+       "x": 540,
+       "y": 1920,
+       "z": 3000
+      }
+     ]
+    },
+    {
+     "background": "wilhelmina",
+     "background_variant": "wajah_senter",
+     "camera": {
+      "move": "snap_zoom",
+      "strength": 0.35
+     },
+     "visual": "EXTREME CLOSE-UP wajah pucat kuntilanak, mata merah menyala menatap lurus ke cahaya senter",
+     "at": "rambut",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "kuntilanak",
+       "x": 540,
+       "y": 1920,
+       "pose": "wajah"
+      }
+     ],
+     "transition": "flash"
+    }
+   ],
+   "sfx": "bisikan+hit",
+   "transition": "cut",
+   "sfx_at": "kuntilanak"
+  },
+  {
+   "id": "s06",
+   "narration": "Kami langsung lari ke arah pintu masuk tanpa mikir panjang. Tapi pas aku melirik celah dinding di sebelah kanan, genderuwo bertubuh sangat tinggi besar berdiri membungkuk di balik ceruk batu—matanya yang merah menyala ngikutin langkah kami.",
+   "vo_style": "panik, terengah",
+   "visual": "CLOSE-UP langkah kaki tergesa berlari di atas kerikil rel menuju titik cahaya pintu masuk",
+   "background": "wilhelmina",
+   "background_variant": "lari",
+   "camera": {
+    "move": "shake",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "wilhelmina",
+     "background_variant": "lari",
+     "camera": {
+      "move": "shake",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP langkah kaki tergesa berlari di atas kerikil rel menuju titik cahaya pintu masuk"
+    },
+    {
+     "background": "wilhelmina",
+     "background_variant": "ceruk",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM genderuwo sangat tinggi besar, kulit gelap berbulu lebat, mata merah menyala, setengah badan di dalam ceruk dinding batu",
+     "at": "melirik",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "genderuwo",
+       "x": 540,
+       "y": 1380,
+       "scale": 0.95
+      },
+      {
+       "kind": "prop",
+       "ref": "ceruk_depan",
+       "x": 540,
+       "y": 1920,
+       "z": 3000
+      }
+     ]
+    },
+    {
+     "background": "wilhelmina",
+     "background_variant": "bata_tepi",
+     "camera": {
+      "move": "snap_zoom",
+      "strength": 0.3
+     },
+     "visual": "EXTREME CLOSE-UP tangan besar bercakar panjang mencengkeram tepi batu bata basah",
+     "at": "membungkuk",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "genderuwo",
+       "x": 540,
+       "y": 1920,
+       "pose": "tangan"
+      }
+     ],
+     "transition": "flash"
+    }
+   ],
+   "sfx": "rumble+stinger",
+   "transition": "cut",
+   "sfx_at": "genderuwo"
+  },
+  {
+   "id": "s07",
+   "narration": "Begitu akhirnya keluar ke area semak yang terang, kami berdua langsung duduk diam di tepi jalan. Nggak ada satu pun yang berani bahas kenapa suara langkah kaki di dalam tadi bisa terdengar jelas banget.",
+   "vo_style": "pelan, lega tapi tegang",
+   "visual": "WIDE statis pintu terowongan tua sunyi dan gelap dari kejauhan di tengah hutan",
+   "background": "wilhelmina",
+   "background_variant": "mulut_jauh",
+   "camera": {
+    "move": "static"
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "wilhelmina",
+     "background_variant": "mulut_jauh",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "WIDE statis pintu terowongan tua sunyi dan gelap dari kejauhan di tengah hutan"
+    },
+    {
+     "background": "wilhelmina",
+     "background_variant": "duduk",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM dua pemuda duduk diam di tanah kering menatap mulut terowongan",
+     "at": "bahas",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 360,
+       "y": 1720,
+       "scale": 0.6,
+       "pose": "aku_duduk"
+      },
+      {
+       "kind": "prop",
+       "ref": "pemuda",
+       "x": 640,
+       "y": 1720,
+       "scale": 0.6,
+       "pose": "teman_duduk"
+      }
+     ]
+    }
+   ],
+   "sfx": "jangkrik",
+   "transition": "cut"
+  },
+  {
+   "id": "s08",
+   "narration": "Yang bikin aku masih merinding, pas aku cek rekaman video pendek sebelum senternya mati... di ujung lorong yang kosong tadi, terekam jelas suara perempuan berbisik pelan persis di sebelah mikrofon HP-ku.",
+   "vo_style": "merendah, berat",
+   "visual": "DARI ATAS HP tergeletak di atas batu di bawah cahaya sore yang meredup",
+   "background": "wilhelmina",
+   "background_variant": "hp_batu",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "wilhelmina",
+     "background_variant": "hp_batu",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "DARI ATAS HP tergeletak di atas batu di bawah cahaya sore yang meredup"
+    },
+    {
+     "background": "wilhelmina",
+     "background_variant": "gelombang",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP layar HP menampilkan gelombang suara rekaman dengan satu lonjakan tajam di akhir",
+     "at": "rekaman"
+    },
+    {
+     "background": "wilhelmina",
+     "background_variant": "mulut_gelap",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "DARI BALIK mulut terowongan gelap: sepasang mata merah menyala samar mengintip lalu menghilang",
+     "at": "berbisik"
+    }
+   ],
+   "sfx": "rumble",
+   "transition": "cut",
+   "music": "redup"
+  },
+  {
+   "id": "s09",
+   "narration": "Kalau kamu sendiri pernah masuk ke terowongan tua, gua, atau bangunan bawah tanah yang gelap, ada nggak kejadian janggal yang masih kebayang sampai sekarang? Ceritain di kolom komentar ya—aku pengin baca pengalaman kalian juga.",
+   "vo_style": "penutup hangat tapi misterius",
+   "visual": "MEDIUM mulut Terowongan Wilhelmina kosong di bawah bayangan tebing hutan gelap",
+   "background": "wilhelmina",
+   "background_variant": "mulut_kosong",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "wilhelmina",
+     "background_variant": "mulut_kosong",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM mulut Terowongan Wilhelmina kosong di bawah bayangan tebing hutan gelap"
+    },
+    {
+     "background": "wilhelmina",
+     "background_variant": "rel_semak",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE rel tua berkarat menghilang ke semak liar di depan lorong hitam",
+     "at": "terowongan"
+    },
+    {
+     "background": "wilhelmina",
+     "background_variant": "tetes_padam",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "EXTREME CLOSE-UP satu tetes air jatuh dari langit-langit batu lalu layar padam dalam gelap",
+     "at": "kejadian"
+    }
+   ],
+   "sfx": "pop",
+   "transition": "cut",
+   "sfx_at": "kejadian",
+   "music": "hening"
+  }
+ ]
+}
