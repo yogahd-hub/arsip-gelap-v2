@@ -1,0 +1,574 @@
+{
+ "id": "kaliwungu",
+ "title": "Kereta Terakhir Sudah Lewat, tapi di Peron Stasiun Kaliwungu Ada yang Tetap Nunggu",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_style": "pria muda bercerita pengalamannya sendiri, suara rendah dan serak, tegang tertahan, jeda menggantung di kalimat penting, tanpa jeda yang terlalu panjang",
+ "vo_speed": 1.15,
+ "vo_max_pause": 0.35,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "cover": {
+  "title": [
+   "KERETA TERAKHIR SUDAH LEWAT,",
+   "TAPI DI PERON STASIUN",
+   "KALIWUNGU ADA YANG",
+   "TETAP NUNGGU"
+  ],
+  "accent": [
+   2,
+   3
+  ],
+  "background": "kaliwungu",
+  "background_variant": "pocong_wajah",
+  "photo_at": 3,
+  "text_y": 90,
+  "size": 58,
+  "elements": [
+   {
+    "kind": "prop",
+    "ref": "pocong",
+    "x": 540,
+    "y": 1920,
+    "pose": "wajah"
+   }
+  ],
+  "circle": {
+   "x": 540,
+   "y": 860,
+   "r": 220
+  }
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Awalnya aku cuma turun salah stasiun gara-gara ketiduran di kereta malam jalur Pantura. Begitu pintu gerbong tertutup di Stasiun Kaliwungu dan kereta melaju pergi, aku baru sadar peron panjang ini benar-benar kosong melompong.",
+   "vo_style": "membuka cerita santai lalu merendah",
+   "visual": "WIDE peron panjang beton sempit Stasiun Kaliwungu malam hari, atap seng bertiang besi hijau, dua jalur rel menghilang ke kabut gelap; penumpang berdiri sendirian",
+   "background": "kaliwungu",
+   "background_variant": "peron_wide",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "penumpang",
+     "x": 560,
+     "y": 1640,
+     "scale": 0.42,
+     "pose": "berdiri"
+    }
+   ],
+   "shots": [
+    {
+     "background": "kaliwungu",
+     "background_variant": "peron_wide",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE peron panjang beton sempit Stasiun Kaliwungu malam hari, atap seng bertiang besi hijau, dua jalur rel menghilang ke kabut gelap; penumpang berdiri sendirian",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "penumpang",
+       "x": 560,
+       "y": 1640,
+       "scale": 0.42,
+       "pose": "berdiri"
+      }
+     ]
+    },
+    {
+     "background": "kaliwungu",
+     "background_variant": "kereta_jauh",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "MEDIUM lampu belakang kereta merah mengecil jauh meninggalkan stasiun sunyi",
+     "at": "melaju"
+    },
+    {
+     "background": "kaliwungu",
+     "background_variant": "papan_nama",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP papan nama stasiun biru-putih tua terkena sorot lampu kuning peron yang redup",
+     "at": "sadar"
+    }
+   ],
+   "sfx": "rumble",
+   "transition": "cut"
+  },
+  {
+   "id": "s02",
+   "narration": "Jam HP-ku baru lewat jam satu dini hari, dan kereta berikutnya baru datang sekitar empat puluh menit lagi. Aku duduk di bangku besi paling tengah, ditemani suara jangkrik dan dengung lampu peron yang mulai berkedip pelan.",
+   "vo_style": "bercerita, makin berat",
+   "visual": "ORANG KETIGA penumpang melangkah pelan menyusuri peron beton sepi di bawah atap seng tua bertiang besi hijau kusam",
+   "background": "kaliwungu",
+   "background_variant": "peron_jalan",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "penumpang",
+     "x": 420,
+     "y": 1720,
+     "scale": 0.55,
+     "pose": "jalan"
+    }
+   ],
+   "shots": [
+    {
+     "background": "kaliwungu",
+     "background_variant": "peron_jalan",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "ORANG KETIGA penumpang melangkah pelan menyusuri peron beton sepi di bawah atap seng tua bertiang besi hijau kusam",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "penumpang",
+       "x": 420,
+       "y": 1720,
+       "scale": 0.55,
+       "pose": "jalan"
+      }
+     ]
+    },
+    {
+     "background": "kaliwungu",
+     "background_variant": "neon",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "EXTREME CLOSE-UP lampu neon panjang di atas peron berkedip-kedip pelan, dengung listrik",
+     "at": "duduk"
+    }
+   ],
+   "sfx": "jangkrik",
+   "transition": "cut"
+  },
+  {
+   "id": "s03",
+   "narration": "Anehnya, nggak sampai lima menit aku duduk diam, udara malam yang tadinya biasa mendadak berubah dingin banget. Dari arah ujung peron sebelah barat yang gelap, tiba-tiba tercium bau kemenyan tipis bercampur karat rel basah.",
+   "vo_style": "pelan, curiga",
+   "visual": "MEDIUM bangku besi panjang di tengah peron diterangi satu lampu kuning redup; penumpang duduk sendirian",
+   "background": "kaliwungu",
+   "background_variant": "bangku",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [
+    {
+     "kind": "prop",
+     "ref": "penumpang",
+     "x": 540,
+     "y": 1660,
+     "scale": 0.6,
+     "pose": "duduk"
+    }
+   ],
+   "shots": [
+    {
+     "background": "kaliwungu",
+     "background_variant": "bangku",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM bangku besi panjang di tengah peron diterangi satu lampu kuning redup; penumpang duduk sendirian",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "penumpang",
+       "x": 540,
+       "y": 1660,
+       "scale": 0.6,
+       "pose": "duduk"
+      }
+     ]
+    },
+    {
+     "background": "kaliwungu",
+     "background_variant": "embun",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP embun tipis menempel di permukaan besi dingin penyangga atap peron",
+     "at": "udara"
+    },
+    {
+     "background": "kaliwungu",
+     "background_variant": "rel_atas",
+     "camera": {
+      "move": "pull_back",
+      "strength": 0.25
+     },
+     "visual": "DARI ATAS jalur rel lurus kosong menghilang ke pekatnya kabut malam di ujung barat",
+     "at": "ujung"
+    }
+   ],
+   "sfx": "angin",
+   "transition": "cut",
+   "music": "redup"
+  },
+  {
+   "id": "s04",
+   "narration": "Waktu aku angkat kepala buat lihat jam stasiun, suara jangkrik di belakang pagar mendadak mati total. Di tengah sepi itu, terdengar bunyi gesekan sandal pelan menyeret lantai beton dari arah ujung peron yang nggak ada lampunya.",
+   "vo_style": "berbisik tegang",
+   "visual": "WIDE peron stasiun sepi memanjang di bawah atap seng gelap tanpa satu pun petugas",
+   "background": "kaliwungu",
+   "background_variant": "peron_gelap",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "kaliwungu",
+     "background_variant": "peron_gelap",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE peron stasiun sepi memanjang di bawah atap seng gelap tanpa satu pun petugas"
+    },
+    {
+     "background": "kaliwungu",
+     "background_variant": "jam",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP jam dinding tua stasiun menunjukkan pukul setengah dua dini hari",
+     "at": "lihat"
+    },
+    {
+     "background": "kaliwungu",
+     "background_variant": "ujung_kabut",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "ORANG KETIGA penumpang di bangku menoleh perlahan ke ujung peron gelap berkabut tipis",
+     "at": "gesekan",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "penumpang",
+       "x": 360,
+       "y": 1700,
+       "scale": 0.62,
+       "pose": "toleh"
+      }
+     ]
+    }
+   ],
+   "sfx": "jangkrik",
+   "transition": "cut",
+   "sfx_at": "mati"
+  },
+  {
+   "id": "s05",
+   "narration": "Jantungku langsung berhenti. Tepat di bawah tiang besi paling ujung yang lampunya hampir mati, pocong berdiri mematung menghadap lurus ke arahku—kain kafan putih kusamnya tampak sangat jelas di antara kabut rel yang tipis.",
+   "vo_style": "tegang, makin pelan",
+   "visual": "DARI BAWAH tiang besi hijau tua dan rangka atap seng menjulang gelap di ujung peron",
+   "background": "kaliwungu",
+   "background_variant": "tiang_bawah",
+   "camera": {
+    "move": "pan_up",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "kaliwungu",
+     "background_variant": "tiang_bawah",
+     "camera": {
+      "move": "pan_up",
+      "strength": 0.25
+     },
+     "visual": "DARI BAWAH tiang besi hijau tua dan rangka atap seng menjulang gelap di ujung peron"
+    },
+    {
+     "background": "kaliwungu",
+     "background_variant": "ujung_peron",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "DARI BALIK kabut tipis jalur rel: pocong kain kafan putih kusam, ikatan di kepala, leher, kaki, berdiri diam menghadap bangku tengah",
+     "at": "tiang",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pocong",
+       "x": 600,
+       "y": 1600,
+       "scale": 0.75,
+       "enter": "fade"
+      },
+      {
+       "kind": "prop",
+       "ref": "kabut_depan",
+       "x": 540,
+       "y": 1920,
+       "z": 3000
+      }
+     ]
+    },
+    {
+     "background": "kaliwungu",
+     "background_variant": "pocong_wajah",
+     "camera": {
+      "move": "snap_zoom",
+      "strength": 0.35
+     },
+     "visual": "EXTREME CLOSE-UP wajah pucat abu pocong, rongga mata hitam gelap menatap lurus",
+     "at": "mematung",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "pocong",
+       "x": 540,
+       "y": 1920,
+       "pose": "wajah"
+      }
+     ],
+     "transition": "flash"
+    }
+   ],
+   "sfx": "angin+hit",
+   "transition": "cut",
+   "sfx_at": "pocong"
+  },
+  {
+   "id": "s06",
+   "narration": "Aku langsung berdiri mau jalan cepat ke ruang tunggu petugas yang terang. Tapi pas aku melirik ke balik pagar pembatas jalur sebelah, kuntilanak berdiri kaku tepat di antara rel kosong—rambut hitam panjangnya menutupi sebagian wajah.",
+   "vo_style": "panik, terengah",
+   "visual": "CLOSE-UP langkah kaki tergesa di lantai beton peron menuju pintu ruang tunggu",
+   "background": "kaliwungu",
+   "background_variant": "langkah",
+   "camera": {
+    "move": "shake",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "kaliwungu",
+     "background_variant": "langkah",
+     "camera": {
+      "move": "shake",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP langkah kaki tergesa di lantai beton peron menuju pintu ruang tunggu"
+    },
+    {
+     "background": "kaliwungu",
+     "background_variant": "rel_pagar",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM kuntilanak gaun putih panjang kusam, rambut hitam panjang menutup sebagian wajah, berdiri kaku di tengah jalur rel di balik pagar pembatas",
+     "at": "melirik",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "kuntilanak",
+       "x": 560,
+       "y": 1560,
+       "scale": 0.75,
+       "enter": "fade"
+      },
+      {
+       "kind": "prop",
+       "ref": "pagar_depan",
+       "x": 540,
+       "y": 1920,
+       "z": 3000
+      }
+     ]
+    },
+    {
+     "background": "kaliwungu",
+     "background_variant": "kunti_wajah",
+     "camera": {
+      "move": "snap_zoom",
+      "strength": 0.35
+     },
+     "visual": "EXTREME CLOSE-UP wajah pucat kuntilanak, mata merah menyala menoleh pelan mengikuti langkah",
+     "at": "kosong",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "kuntilanak",
+       "x": 540,
+       "y": 1920,
+       "pose": "wajah"
+      }
+     ],
+     "transition": "flash"
+    }
+   ],
+   "sfx": "bisikan+stinger",
+   "transition": "cut",
+   "sfx_at": "kuntilanak"
+  },
+  {
+   "id": "s07",
+   "narration": "Aku langsung diam di depan ruang kaca petugas sampai akhirnya lampu sorot kereta berikutnya muncul dari kejauhan. Begitu pintu gerbong terbuka, aku langsung masuk tanpa berani noleh sedikit pun ke arah peron belakang.",
+   "vo_style": "pelan, lega tapi tegang",
+   "visual": "WIDE statis sorot lampu depan kereta malam membelah kabut menuju peron yang sunyi",
+   "background": "kaliwungu",
+   "background_variant": "kereta_datang",
+   "camera": {
+    "move": "static"
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "kaliwungu",
+     "background_variant": "kereta_datang",
+     "camera": {
+      "move": "static"
+     },
+     "visual": "WIDE statis sorot lampu depan kereta malam membelah kabut menuju peron yang sunyi"
+    },
+    {
+     "background": "kaliwungu",
+     "background_variant": "pintu_gerbong",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM penumpang melangkah cepat naik ke gerbong kereta yang terang benderang",
+     "at": "masuk",
+     "elements": [
+      {
+       "kind": "prop",
+       "ref": "penumpang",
+       "x": 540,
+       "y": 1760,
+       "scale": 0.62,
+       "pose": "naik"
+      }
+     ]
+    }
+   ],
+   "sfx": "rumble",
+   "transition": "cut"
+  },
+  {
+   "id": "s08",
+   "narration": "Yang bikin aku makin nggak habis pikir, waktu kereta sudah jalan beberapa menit dan aku lihat keluar jendela... di kaca jendela yang hitam itu, bayangan putih di bangku tengah tadi masih tampak duduk diam di belakang pantulan wajahku.",
+   "vo_style": "merendah, berat",
+   "visual": "DARI ATAS lorong gerbong kereta malam yang sepi dan redup di bawah lampu kuning",
+   "background": "kaliwungu",
+   "background_variant": "gerbong",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "kaliwungu",
+     "background_variant": "gerbong",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "DARI ATAS lorong gerbong kereta malam yang sepi dan redup di bawah lampu kuning"
+    },
+    {
+     "background": "kaliwungu",
+     "background_variant": "pantulan",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "CLOSE-UP pantulan wajah di kaca jendela hitam dengan siluet putih samar di sudut belakang",
+     "at": "jendela"
+    },
+    {
+     "background": "kaliwungu",
+     "background_variant": "kaca_luar",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "DARI BALIK kaca gelap di luar gerbong: sepasang mata merah menyala samar lalu menghilang ditelan malam",
+     "at": "duduk"
+    }
+   ],
+   "sfx": "rumble",
+   "transition": "cut",
+   "music": "redup"
+  },
+  {
+   "id": "s09",
+   "narration": "Kalau kamu sendiri pernah nunggu kereta malam sendirian di stasiun kecil yang sepi, ada nggak kejadian janggal yang masih kebayang sampai sekarang? Ceritain di kolom komentar ya—aku pengin baca pengalaman kalian juga.",
+   "vo_style": "penutup hangat tapi misterius",
+   "visual": "MEDIUM bangku besi kosong di peron Stasiun Kaliwungu di bawah lampu kuning redup",
+   "background": "kaliwungu",
+   "background_variant": "bangku_kosong",
+   "camera": {
+    "move": "creep",
+    "strength": 0.25
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "kaliwungu",
+     "background_variant": "bangku_kosong",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "MEDIUM bangku besi kosong di peron Stasiun Kaliwungu di bawah lampu kuning redup"
+    },
+    {
+     "background": "kaliwungu",
+     "background_variant": "rel_kabut",
+     "camera": {
+      "move": "creep",
+      "strength": 0.25
+     },
+     "visual": "WIDE dua jalur rel lurus memanjang ke kabut malam biru gelap",
+     "at": "kereta"
+    },
+    {
+     "background": "kaliwungu",
+     "background_variant": "neon_padam",
+     "camera": {
+      "move": "push_in",
+      "strength": 0.25
+     },
+     "visual": "EXTREME CLOSE-UP lampu neon panjang di atas peron berkedip lalu padam dalam gelap",
+     "at": "kejadian"
+    }
+   ],
+   "sfx": "ting",
+   "transition": "cut",
+   "sfx_at": "kejadian",
+   "music": "hening"
+  }
+ ]
+}
