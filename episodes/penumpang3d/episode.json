@@ -1,0 +1,488 @@
+{
+ "id": "penumpang3d",
+ "title": "Penumpang Terakhir",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_style": "narator cerita misteri berbahasa Indonesia, suara rendah, serak dan berat, tenang seperti bercerita di jalan desa sepi tengah malam, jeda menggantung di kalimat penting",
+ "vo_speed": 1.1,
+ "vo_max_pause": 0.55,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "cover": {
+  "title": [
+   "KENAPA MOTORNYA",
+   "MAKIN BERAT",
+   "TIAP TENGAH",
+   "MALAM?"
+  ],
+  "accent": [
+   1
+  ],
+  "background": "b3d",
+  "background_variant": "s11b",
+  "photo_at": 2,
+  "text_y": 90,
+  "size": 84,
+  "elements": [],
+  "circle": {
+   "x": 690,
+   "y": 750,
+   "r": 115
+  }
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Kalau malam-malam motormu tiba-tiba terasa berat, <short pause> jangan pernah melihat ke spion.",
+   "vo_style": "dingin, mengancam pelan",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s01a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "rumble",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "terasa",
+     "background": "b3d",
+     "background_variant": "s01b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ],
+   "sfx_at": "berat"
+  },
+  {
+   "id": "s02",
+   "narration": "Konon, ada seorang tukang ojek yang masih menunggu penumpang, padahal jam sudah lewat tengah malam.",
+   "vo_style": "pelan, mulai bercerita",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s02a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "jangkrik",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "penumpang",
+     "background": "b3d",
+     "background_variant": "s02b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Jalanan sudah kosong. Lampu di atasnya berkedip sekali, dan di seberang sana, berdiri seorang perempuan.",
+   "vo_style": "pelan, makin waspada",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s03a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "ting",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "sekali",
+     "background": "b3d",
+     "background_variant": "s03b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ],
+   "sfx_at": "berkedip"
+  },
+  {
+   "id": "s04",
+   "narration": "Gaunnya putih, rambutnya menutupi wajah. Ia cuma menunjuk ke ujung jalan, tanpa bicara sepatah kata pun.",
+   "vo_style": "tertahan, dingin",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s04a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "angin",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "menunjuk",
+     "background": "b3d",
+     "background_variant": "s04b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Tukang ojek itu mengangguk. Perempuan itu duduk menyamping, dan anehnya, motornya sama sekali tidak bergoyang.",
+   "vo_style": "heran, pelan",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s05a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "derit",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "anehnya",
+     "background": "b3d",
+     "background_variant": "s05b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ],
+   "sfx_at": "duduk"
+  },
+  {
+   "id": "s06",
+   "narration": "Baru beberapa ratus meter, motornya mulai berat. Gas sudah ditarik penuh, tapi jarum kecepatan terus turun.",
+   "vo_style": "tegang, sedikit lebih cepat",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s06a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "rumble",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "Gas",
+     "background": "b3d",
+     "background_variant": "s06b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ],
+   "sfx_at": "berat"
+  },
+  {
+   "id": "s07",
+   "narration": "\"Rumahnya di mana, Mbak?\" tanyanya. <long pause> Tidak ada jawaban. Cuma napas dingin di tengkuknya.",
+   "vo_style": "gugup, lalu berbisik",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s07a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "detak",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "Cuma",
+     "background": "b3d",
+     "background_variant": "s07b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Lalu tercium bunga melati. Sehelai rambut panjang jatuh di pundaknya, padahal malam itu tidak ada angin.",
+   "vo_style": "tegang, tertahan",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s08a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "bisikan",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "rambut",
+     "background": "b3d",
+     "background_variant": "s08b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ],
+   "sfx_at": "rambut"
+  },
+  {
+   "id": "s09",
+   "narration": "Tangannya gemetar. Pelan-pelan, ia melirik spion. <gasp> Jok belakangnya kosong.",
+   "vo_style": "nyaris berbisik, gemetar",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s09a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "detak",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "melirik",
+     "background": "b3d",
+     "background_variant": "s09b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Ia hampir bernapas lega. <short pause> Sampai ia sadar, dua tangan dingin masih memeluk pinggangnya.",
+   "vo_style": "lega sebentar, lalu ngeri",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s10a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "stinger",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "dua",
+     "background": "b3d",
+     "background_variant": "s10b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     },
+     "transition": "flash"
+    }
+   ],
+   "sfx_at": "dua"
+  },
+  {
+   "id": "s11",
+   "narration": "Motornya mati sendiri, tepat di depan gerbang makam. <whispers> Sebuah suara berbisik di telinganya. Sudah sampai, Bang.",
+   "vo_style": "berbisik sangat dekat, dingin",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s11a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "hit",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "berbisik",
+     "background": "b3d",
+     "background_variant": "s11b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     },
+     "transition": "flash"
+    }
+   ],
+   "sfx_at": "berbisik"
+  },
+  {
+   "id": "s12",
+   "narration": "Paginya, warga menemukan ia duduk diam di atas motor. Uang di sakunya sudah berubah jadi daun kering.",
+   "vo_style": "datar, dingin",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s12a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "angin",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "Uang",
+     "background": "b3d",
+     "background_variant": "s12b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Sampai sekarang, katanya perempuan itu masih berdiri di sana. Malam ini, <whispers> kamu berani pulang lewat tengah malam?",
+   "vo_style": "pelan, menggantung, berbisik di akhir",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s13a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "bisikan",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "Malam",
+     "background": "b3d",
+     "background_variant": "s13b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ],
+   "sfx_at": "Malam"
+  }
+ ]
+}
