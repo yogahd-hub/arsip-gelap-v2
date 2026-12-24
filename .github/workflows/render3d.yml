@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: render-3d
@@ -20,8 +21,35 @@ env:
   SET: casablanca
   SUARA: terowongan_casablanca
 
+# blender3d/render3d.json:
+#   {"pakai_run": "", "shot": []}                  -> render semua shot
+#   {"pakai_run": "<id run>", "shot": ["s05d"]}    -> hanya shot itu, sisanya dari run lama (maks 14 hari)
+#   {"pakai_run": "<id run>", "shot": []}          -> tanpa render 3D, hanya gabung ulang (subtitle/suara/sampul)
 jobs:
+  rencana:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.p.outputs.run }}
+      shot: ${{ steps.p.outputs.shot }}
+      frame: ${{ steps.p.outputs.frame }}
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+          K = json.load(open('blender3d/render3d.json')); V = f"video/{os.environ['ID']}/public/"
+          ep = json.load(open(V + 'episode.json')); cover = round(ep.get('cover_seconds', 0.8) * 30) if ep.get('cover') else 0
+          total = json.load(open(V + 'timeline.json'))['total_frames'] + cover; n = 18; k = -(-total // n)
+          print('run=' + K['pakai_run']); print('shot=' + ','.join(K['shot']))
+          print('frame=' + ('tidak' if K['pakai_run'] and not K['shot'] else 'ya'))
+          print('matrix=' + json.dumps({'include': [{'i': i, 'a': i * k, 'b': min(total, (i + 1) * k) - 1} for i in range(n) if i * k < total]}))
+          EOF
+
   frame:
+    needs: rencana
+    if: needs.rencana.outputs.frame == 'ya'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -39,18 +67,55 @@ jobs:
           sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libxfixes3 libxxf86vm1 > /dev/null
           pip install -q bpy==5.3.1 numpy
       - name: Render frame bagian ${{ matrix.i }}
-        run: python blender3d/$SET/render.py --out frames --w 720 --samples 6 --part ${{ matrix.i }} --parts 18
+        run: python blender3d/$SET/render.py --out frames --w 720 --samples 6 --part ${{ matrix.i }} --parts 18 --only "${{ needs.rencana.outputs.shot }}"
       - uses: actions/upload-artifact@v4
         with:
           name: frame-${{ matrix.i }}
           path: frames
-          retention-days: 3
+          retention-days: 14
 
-  gabung:
-    needs: frame
+  kumpul:
+    needs: [rencana, frame]
+    if: ${{ !cancelled() && needs.rencana.result == 'success' && needs.frame.result != 'failure' }}
     runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: needs.rencana.outputs.run != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: "*frame*"
+          path: b3d
+          merge-multiple: true
+          run-id: ${{ needs.rencana.outputs.run }}
+          github-token: ${{ github.token }}
+      - if: needs.rencana.outputs.frame == 'ya'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frame-*
+          path: b3d
+          merge-multiple: true
+      - name: Pastikan semua frame ada
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          R = json.load(open(f"blender3d/{os.environ['SET']}/rencana.json"))
+          hilang = [f"{s['id']}/{f:04d}" for s in R['shots'] for f in range(s['n']) if not os.path.exists(f"b3d/{s['id']}/{f:04d}.jpg")]
+          assert not hilang, hilang[:10]
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: semua-frame
+          path: b3d
+          compression-level: 0
+          retention-days: 14
+
+  potong:
+    needs: [rencana, kumpul]
+    if: ${{ !cancelled() && needs.kumpul.result == 'success' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJson(needs.rencana.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -58,28 +123,45 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: mesin/package-lock.json
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: frame-*
-          path: b3d
-          merge-multiple: true
       - name: Siapkan proyek
         run: |
           cp -r mesin kerja && cp -r video/$ID/. kerja/
-          for f in s02.mp3 s05.mp3 s06.mp3 bgm.wav; do cp video/$SUARA/public/audio/$f kerja/public/audio/; done
-          for f in video/$SUARA/public/audio/sfx_*.wav; do cp "$f" kerja/public/audio/; done
-          mv b3d kerja/public/b3d
-          python3 - <<'EOF'
-          import json, os
-          R = json.load(open('blender3d/casablanca/rencana.json'))
-          hilang = [f"{s['id']}/{f:04d}" for s in R['shots'] for f in range(s['n']) if not os.path.exists(f"kerja/public/b3d/{s['id']}/{f:04d}.jpg")]
-          assert not hilang, hilang[:10]
-          EOF
+          cp -n video/$SUARA/public/audio/*.{mp3,wav} kerja/public/audio/ || true
+          rm -f kerja/public/audio/*_gemini.wav
           cd kerja && npm ci --no-audit --no-fund --loglevel=error
-      - name: Gabung gambar 3D, suara, subtitle
+      - uses: actions/download-artifact@v4
+        with:
+          name: semua-frame
+          path: kerja/public/b3d
+      - name: Gabung gambar, suara, subtitle ${{ matrix.a }}-${{ matrix.b }}
         working-directory: kerja
-        run: npx remotion render Episode "$ID.mp4" --concurrency=4 --log=error
+        run: npx remotion render Episode out/part_${{ matrix.i }}.mkv --frames=${{ matrix.a }}-${{ matrix.b }} --codec=h264-mkv --audio-codec=pcm-16 --concurrency=4 --log=error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.i }}
+          path: kerja/out/part_${{ matrix.i }}.mkv
+          retention-days: 3
+
+  gabung:
+    needs: potong
+    if: ${{ !cancelled() && needs.potong.result == 'success' }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: hasil
+          merge-multiple: true
+      - name: Sambung potongan
+        run: |
+          command -v ffmpeg || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null; }
+          for f in $(ls hasil/part_*.mkv | sort -V); do echo "file '$PWD/$f'" >> list.txt; done
+          ffmpeg -v error -f concat -safe 0 -i list.txt -map 0:v -map 0:a -c:v copy -c:a aac -b:a 320k -movflags +faststart "$ID.mp4"
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames:format=duration -of default=nw=1 "$ID.mp4"
       - name: Unggah ke Releases
         run: |
-          gh release create "uji-3d-$ID-${{ github.run_number }}" "kerja/$ID.mp4" --prerelease --target "${{ github.sha }}" \
+          gh release create "uji-3d-$ID-${{ github.run_number }}" "$ID.mp4" --prerelease --target "${{ github.sha }}" \
             --title "UJI 3D · $ID (#${{ github.run_number }})" --notes "Uji coba Blender 3D. Bukan konten produksi."

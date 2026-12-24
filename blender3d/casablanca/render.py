@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scenes, kit, bpy
 ap = argparse.ArgumentParser(); A = ap.add_argument
 A('--rencana', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rencana.json')); A('--out', required=True); A('--w', type=int, default=720); A('--samples', type=int, default=20)
-A('--frames'); A('--stills', nargs='?', const='all'); A('--at', type=float, default=.6); A('--part', type=int, default=0); A('--parts', type=int, default=1)
+A('--frames'); A('--only', default=''); A('--stills', nargs='?', const='all'); A('--at', type=float, default=.6); A('--part', type=int, default=0); A('--parts', type=int, default=1)
 a = ap.parse_args(); R = json.load(open(a.rencana)); fps = R['fps']
 def setup():
     S = bpy.context.scene; r = S.render; r.engine = 'CYCLES'; r.resolution_x = a.w; r.resolution_y = a.w * 16 // 9; r.resolution_percentage = 100
@@ -26,5 +26,6 @@ elif a.frames:   # contoh: s02a:10-13
 else:   # bagi frame selang-seling supaya beban tiap mesin rata
     i = 0
     for sh in R['shots']:
+        if a.only and sh['id'] not in a.only.split(','): continue
         fr = [f for f in range(sh['n']) if (i + f) % a.parts == a.part]; i += sh['n']
         if fr: go(sh, fr)
