@@ -1,0 +1,4 @@
+{"bapak":{"gender":1,"age":0.78,"weight":0.55,"height":0.4,"muscle":0.4,"seed":3,"pakai":["baju","sarung","peci","rambut_pendek"]},
+ "ibu":{"gender":0,"age":0.66,"weight":0.6,"height":0.4,"muscle":0.4,"seed":5,"pakai":["gamis","kerudung"]},
+ "pemuda":{"gender":1,"age":0.5,"weight":0.4,"height":0.55,"muscle":0.5,"seed":9,"pakai":["baju_pendek","celana","rambut_pendek"]},
+ "gadis":{"gender":0,"age":0.42,"weight":0.4,"height":0.45,"muscle":0.4,"seed":12,"pakai":["gamis","rambut_panjang"]}}
