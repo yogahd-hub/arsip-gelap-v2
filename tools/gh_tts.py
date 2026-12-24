@@ -9,7 +9,7 @@ Failover kunci (primary -> fallback -> fallback_2 -> fallback_3):
 Hanya adegan yang narasi/gaya/suaranya berubah yang di-generate ulang (hemat kuota).
 Hasil: episodes/<id>/audio/<scene>_gemini.wav + <scene>.hash + status.json.
 """
-import base64, glob, hashlib, json, os, sys, time, urllib.error, urllib.request
+import base64, glob, hashlib, json, os, re, sys, time, urllib.error, urllib.request
 
 MODEL = os.environ.get("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts")
 KEYS = [k for k in (
@@ -100,6 +100,29 @@ def gemini(text, style, voice):
     return None, last or "gagal"
 
 
+def simpan(status, d):
+    status["selesai"] = not any(v.startswith("GAGAL") for v in status["scenes"].values())
+    json.dump(status, open(f"{d}/audio/status.json", "w"), ensure_ascii=False, indent=1)
+
+
+def utuh(ep, d, voice, gstyle, status, stop):
+    """vo_mode "utuh": seluruh naskah direkam dalam SATU panggilan dengan satu gaya, supaya nadanya tidak
+    berubah antar adegan. Hasil audio/utuh_<n>.wav (beberapa take), dipilih dan dipotong oleh vo_utuh.py."""
+    teks = "\n\n".join(re.sub(r"<[^>]+>", " ", sc["narration"]).strip() for sc in ep["scenes"])
+    gaya = (gstyle + ". Ini satu rekaman utuh oleh satu narator: nada dasar, volume, dan tempo tetap sama dari kalimat pertama "
+            "sampai kalimat terakhir. Jangan berbisik, jangan berteriak, jangan menirukan suara tokoh. Beri jeda satu detik di setiap pergantian paragraf")
+    for n in range(1, int(ep.get("vo_take", 2)) + 1):
+        k = f"utuh_{n}"; h = hashlib.sha1(json.dumps([MODEL, voice, gaya, teks, n], ensure_ascii=False).encode()).hexdigest()
+        wav, hf = f"{d}/audio/{k}.wav", f"{d}/audio/{k}.hash"
+        if os.path.exists(wav) and os.path.exists(hf) and open(hf).read().strip() == h: status["scenes"][k] = "sudah ada"; continue
+        if stop: status["scenes"][k] = "GAGAL: semua kuota harian Gemini habis (429)"; continue
+        try: pcm, err = gemini(teks, gaya, voice)
+        except QuotaExhausted as q: stop = True; pcm, err = None, str(q)
+        if err: status["scenes"][k] = "GAGAL: " + err; print(k, err); continue
+        open(wav, "wb").write(pcm); open(hf, "w").write(h); status["scenes"][k] = "baru"; print(k, "ok"); time.sleep(8)
+    return stop
+
+
 def main():
     if not KEYS:
         sys.exit("Secret GEMINI_API_KEY_PRIMARY (atau GEMINI_API_KEY) belum diisi.")
@@ -109,6 +132,8 @@ def main():
         voice = ep.get("voice", "Algenib"); gstyle = ep.get("vo_style", "")
         os.makedirs(f"{d}/audio", exist_ok=True)
         status = {"episode": ep["id"], "model": MODEL, "voice": voice, "scenes": {}}
+        if ep.get("vo_mode") == "utuh":
+            stop = utuh(ep, d, voice, gstyle, status, stop); simpan(status, d); continue
         for sc in ep["scenes"]:
             style = ", ".join(x for x in (gstyle, sc.get("vo_style", "")) if x)
             h = hashlib.sha1(json.dumps([MODEL, voice, style, sc["narration"]], ensure_ascii=False).encode()).hexdigest()
@@ -125,8 +150,7 @@ def main():
                 status["scenes"][sc["id"]] = "GAGAL: " + err; print(sc["id"], err); continue
             open(wav, "wb").write(pcm); open(hf, "w").write(h)
             status["scenes"][sc["id"]] = "baru"; print(sc["id"], "ok"); time.sleep(8)
-        status["selesai"] = not any(v.startswith("GAGAL") for v in status["scenes"].values())
-        json.dump(status, open(f"{d}/audio/status.json", "w"), ensure_ascii=False, indent=1)
+        simpan(status, d)
 
 
 if __name__ == "__main__":

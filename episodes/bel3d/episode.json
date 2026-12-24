@@ -1,0 +1,345 @@
+{
+ "id": "bel3d",
+ "title": "Bel Kamar Tujuh",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_mode": "utuh",
+ "vo_take": 2,
+ "vo_style": "narator cerita misteri berbahasa Indonesia, suara rendah dan berat, bercerita mengalir seperti satu cerita yang bersambung, tempo sedang, tegang tapi tenang",
+ "vo_speed": 1.15,
+ "vo_max_pause": 0.35,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "cover": {
+  "title": [
+   "KENAPA BEL",
+   "KAMAR KOSONG",
+   "JANGAN",
+   "DIJAWAB?"
+  ],
+  "accent": [
+   1
+  ],
+  "background": "b3d",
+  "background_variant": "s08b",
+  "photo_at": 1.5,
+  "text_y": 90,
+  "size": 84,
+  "elements": [],
+  "circle": {
+   "x": 540,
+   "y": 1000,
+   "r": 200
+  }
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Kalau bel dari kamar kosong berbunyi tengah malam, jangan langsung masuk. Lihat dulu, siapa yang menekannya.",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s01a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "rumble",
+   "sfx_at": "masuk",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "Lihat",
+     "background": "b3d",
+     "background_variant": "s01b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Konon, seorang perawat jaga sendirian di bangsal lama. Lewat jam dua, lampu kamar tujuh menyala.",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s02a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "hit",
+   "sfx_at": "menyala",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "Lewat",
+     "background": "b3d",
+     "background_variant": "s02b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Padahal, kamar itu sudah kosong sejak sore. Ia tetap ke sana, menyusuri lorong yang lampunya berkedip.",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s03a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "rumble",
+   "sfx_at": "menyusuri",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "tetap",
+     "background": "b3d",
+     "background_variant": "s03b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Di dalam, cuma ada ranjang yang rapi. Tapi kabel belnya, masih bergoyang.",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s04a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "derit",
+   "sfx_at": "dalam",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "Tapi",
+     "background": "b3d",
+     "background_variant": "s04b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Ia mematikan bel itu, lalu berbalik pergi. Baru tiga langkah, belnya berbunyi lagi.",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s05a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "hit",
+   "sfx_at": "lagi",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "Baru",
+     "background": "b3d",
+     "background_variant": "s05b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Kali ini, ada seorang nenek duduk di tepi ranjang. Tangannya pelan-pelan menunjuk ke bawah.",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s06a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "stinger",
+   "sfx_at": "nenek",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "Tangannya",
+     "background": "b3d",
+     "background_variant": "s06b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Katanya, jangan berisik, Sus. Yang di kolong ranjang, baru saja tidur.",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s07a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "bisikan",
+   "sfx_at": "kolong",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "kolong",
+     "background": "b3d",
+     "background_variant": "s07b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Perawat itu menunduk. Dari dalam gelap, sepasang mata terbuka.",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s08a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "hit",
+   "sfx_at": "mata",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "gelap",
+     "background": "b3d",
+     "background_variant": "s08b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     },
+     "transition": "flash"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Paginya, cuma sepatunya yang ditemukan. Kalau malam ini ada bel berbunyi, yakin kamu mau menjawabnya?",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s09a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "rumble",
+   "sfx_at": "sepatunya",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "Kalau",
+     "background": "b3d",
+     "background_variant": "s09b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ]
+  }
+ ]
+}
