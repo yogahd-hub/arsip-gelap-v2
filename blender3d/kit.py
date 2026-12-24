@@ -27,7 +27,7 @@ def _fog_wrap(m, shader):
     L.new(mx.outputs[0], out.inputs[0])
 
 def mat(name, color=(.5, .5, .5), rough=.5, metal=0, emit=None, power=0, bump=0, bscale=40, sss=0,
-        color2=None, nscale=3, stretch=(1, 1, 1), attr=False, fog=True, coat=0, wet=False, moss=False, alpha=1):
+        color2=None, nscale=3, stretch=(1, 1, 1), attr=False, fog=True, coat=0, wet=False, moss=False, alpha=1, orco=None, pola=None):
     if name in bpy.data.materials: return bpy.data.materials[name]
     m = bpy.data.materials.new(name); nt = m.node_tree; N = nt.nodes; L = nt.links
     p = next((n for n in N if n.type == 'BSDF_PRINCIPLED'), None) or N.new('ShaderNodeBsdfPrincipled')
@@ -40,7 +40,8 @@ def mat(name, color=(.5, .5, .5), rough=.5, metal=0, emit=None, power=0, bump=0,
         p.inputs['Subsurface Weight'].default_value = sss; p.inputs['Subsurface Radius'].default_value = (.02, .008, .005)
         p.inputs['Subsurface Scale'].default_value = .5
     geo = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = stretch
-    L.new(geo.outputs['Object'], mp.inputs[0])
+    L.new(geo.outputs['Generated' if orco else 'Object'], mp.inputs[0])     # orco=(x,y,z) ukuran benda: tekstur ikut badan saat bergerak
+    if orco: mp.inputs['Scale'].default_value = tuple(a * b for a, b in zip(orco, stretch))
     def noise(sc, det=3.5, r=.6):
         n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = sc; n.inputs['Detail'].default_value = det
         n.inputs['Roughness'].default_value = r; L.new(mp.outputs[0], n.inputs['Vector']); return n
@@ -50,6 +51,17 @@ def mat(name, color=(.5, .5, .5), rough=.5, metal=0, emit=None, power=0, bump=0,
     col = None
     if color2:
         col = ramp(noise(nscale).outputs[0], .35, .68, (*color, 1), (*color2, 1)).outputs[0]
+    if pola:   # ('kotak'|'garis'|'loreng'|'titik', warna, ukuran meter)
+        jn, c2, uk = pola; sx = N.new('ShaderNodeSeparateXYZ'); L.new(mp.outputs[0], sx.inputs[0])
+        def pita(o, duty=.5):
+            a = N.new('ShaderNodeMath'); a.operation = 'MULTIPLY'; a.inputs[1].default_value = 1 / uk; f = N.new('ShaderNodeMath'); f.operation = 'FRACT'; g = N.new('ShaderNodeMath'); g.operation = 'LESS_THAN'; g.inputs[1].default_value = duty; L.new(o, a.inputs[0]); L.new(a.outputs[0], f.inputs[0]); L.new(f.outputs[0], g.inputs[0]); return g.outputs[0]
+        if jn == 'garis': fk = pita(sx.outputs[2], .42)
+        elif jn == 'kotak':
+            q = N.new('ShaderNodeMath'); q.operation = 'MULTIPLY_ADD'; q.inputs[1].default_value = .42; L.new(pita(sx.outputs[2], .4), q.inputs[0]); w = N.new('ShaderNodeMath'); w.operation = 'MULTIPLY'; w.inputs[1].default_value = .42; L.new(pita(sx.outputs[0], .4), w.inputs[0]); L.new(w.outputs[0], q.inputs[2]); fk = q.outputs[0]
+        else: v = noise(1 / uk if jn == 'loreng' else 2 / uk, 1); fk = ramp(v.outputs[0], .50, .54).outputs[0]
+        mm = N.new('ShaderNodeMix'); mm.data_type = 'RGBA'; L.new(fk, mm.inputs[0]); mm.inputs[6].default_value = (*color, 1); mm.inputs[7].default_value = (*c2, 1)
+        if col: L.new(col, mm.inputs[6])
+        col = mm.outputs[2]
     if attr:
         at = N.new('ShaderNodeAttribute'); at.attribute_name = 'col'
         if col:
@@ -304,8 +316,10 @@ class Kunti:
         over = ((s.clump % 23 == 0) | ((s.clump % 5 == 0) & (D[:, 0] < -.05)))[:, None] & (fr > .25)
         x = np.where(over, base[:, :1] * (1 - dd) + (cr[:, 2:3] * .016 - .034) * dd + s.rj[:, :1] * .006 * u, x); y = np.where(over, np.minimum(y, -.104 * dd - .01 * u), y)
         x += .006 * np.sin(u * 16 + cr[:, 3:4] * 3) * u; w = s.wind * u ** 1.6
-        x += w * (.055 * np.sin(t * 1.5 + cr[:, :1] * .8 + u * 2) + .02 * np.sin(t * 3.7 + cr[:, 1:2] * 2)); y += w * .035 * np.sin(t * 1.2 + cr[:, 1:2] + u * 2.4)
+        x = x + w * (.055 * np.sin(t * 1.5 + cr[:, :1] * .8 + u * 2) + .02 * np.sin(t * 3.7 + cr[:, 1:2] * 2)); y += w * .035 * np.sin(t * 1.2 + cr[:, 1:2] + u * 2.4)
         P = np.stack(np.broadcast_arrays(x, y, z), -1).reshape(-1, 3) @ M.T + np.array(s.hd.location)
+        S = (1.40 - P[:, 2]) / 1.36; q = S > .012; Q = P[q]; S = S[q]; xs = [0, .035, .08, .30, .45, .75, 1]; rx = np.interp(S, xs, [.052, .135, .178, .150, .160, .235, .315]); ry = np.interp(S, xs, [.050, .075, .100, .098, .118, .190, .265]); T = np.arctan2(Q[:, 1] / ry, Q[:, 0] / rx)
+        G = s._gown(S, T, t); k = np.linalg.norm(G[:, :2], axis=1) + .012; d = np.linalg.norm(Q[:, :2], axis=1); f = np.where(d < k, k / np.maximum(d, 1e-6), 1); Q[:, :2] *= f[:, None]; P[q] = Q
         at = s.hair.data.attributes['position']; at.data.foreach_set('vector', P.astype(np.float32).ravel()); s.hair.data.update_tag()
 
 class Pocong:
