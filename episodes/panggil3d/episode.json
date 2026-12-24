@@ -4,9 +4,9 @@
  "mood": "horor",
  "tts": "gemini",
  "voice": "Algenib",
- "vo_style": "narator cerita misteri berbahasa Indonesia, suara rendah dan berat, bercerita mengalir dengan tempo sedang, tegang, tidak lambat",
- "vo_speed": 1.2,
- "vo_max_pause": 0.3,
+ "vo_style": "narator cerita misteri berbahasa Indonesia, suara rendah dan berat, bercerita mengalir seperti satu cerita yang bersambung, tempo sedang, tegang tapi tenang",
+ "vo_speed": 1.15,
+ "vo_max_pause": 0.35,
  "watermark": "ARSIP GELAP",
  "characters": {},
  "cover": {
@@ -35,7 +35,6 @@
   {
    "id": "s01",
    "narration": "Kalau namamu dipanggil di jalan malam, jangan langsung menoleh. Hitung dulu, berapa kali suaranya terdengar.",
-   "vo_style": "dingin, memperingatkan, tempo sedang tanpa jeda panjang",
    "visual": "3D Blender",
    "background": "b3d",
    "background_variant": "s01a",
@@ -70,7 +69,6 @@
   {
    "id": "s02",
    "narration": "Konon, seorang bapak pulang jalan kaki dari tahlilan. Senter di tangannya mulai meredup.",
-   "vo_style": "bercerita, mengalir, tempo sedang tanpa jeda panjang",
    "visual": "3D Blender",
    "background": "b3d",
    "background_variant": "s02a",
@@ -104,7 +102,6 @@
   {
    "id": "s03",
    "narration": "Lalu dari belakang, ada yang memanggil namanya. Pelan. Suaranya persis suara istrinya.",
-   "vo_style": "makin pelan, waspada, tempo sedang tanpa jeda panjang",
    "visual": "3D Blender",
    "background": "b3d",
    "background_variant": "s03a",
@@ -139,7 +136,6 @@
   {
    "id": "s04",
    "narration": "Ia menoleh. Jalanan kosong. Cuma ada sesuatu yang putih, berdiri di bawah lampu jalan.",
-   "vo_style": "tertahan, dingin, tempo sedang tanpa jeda panjang",
    "visual": "3D Blender",
    "background": "b3d",
    "background_variant": "s04a",
@@ -174,7 +170,6 @@
   {
    "id": "s05",
    "narration": "Ia mempercepat langkah. Dari belakang, terdengar lompatan pelan di aspal basah. Makin lama, makin dekat.",
-   "vo_style": "tegang, cepat, tempo sedang tanpa jeda panjang",
    "visual": "3D Blender",
    "background": "b3d",
    "background_variant": "s05a",
@@ -209,7 +204,6 @@
   {
    "id": "s06",
    "narration": "Di panggilan ketiga, napasnya sudah terasa di telinga. Ia lari, tanpa berani melihat lagi.",
-   "vo_style": "tegang, terburu-buru, tempo sedang tanpa jeda panjang",
    "visual": "3D Blender",
    "background": "b3d",
    "background_variant": "s06a",
@@ -244,7 +238,6 @@
   {
    "id": "s07",
    "narration": "Sampai di rumah, ia menggedor pintu. Istrinya membuka, lalu wajahnya pucat.",
-   "vo_style": "terengah, lalu pelan, tempo sedang tanpa jeda panjang",
    "visual": "3D Blender",
    "background": "b3d",
    "background_variant": "s07a",
@@ -278,8 +271,7 @@
   },
   {
    "id": "s08",
-   "narration": "Katanya, lho, Pak? Bapak kan sudah pulang dari tadi. <short pause> Itu, lagi duduk di dalam.",
-   "vo_style": "heran, lalu berbisik ngeri, tempo sedang tanpa jeda panjang",
+   "narration": "Katanya, lho, Pak? Bapak kan sudah pulang dari tadi. Itu, lagi duduk di dalam.",
    "visual": "3D Blender",
    "background": "b3d",
    "background_variant": "s08a",
@@ -314,8 +306,7 @@
   },
   {
    "id": "s09",
-   "narration": "Kalau malam ini namamu dipanggil, <whispers> yakin itu suara orang rumah?",
-   "vo_style": "menggantung, berbisik di akhir, tempo sedang tanpa jeda panjang",
+   "narration": "Kalau malam ini namamu dipanggil, yakin itu suara orang rumah?",
    "visual": "3D Blender",
    "background": "b3d",
    "background_variant": "s09a",
@@ -338,5 +329,7 @@
    ],
    "sfx_at": "dipanggil"
   }
- ]
+ ],
+ "vo_mode": "utuh",
+ "vo_take": 2
 }
