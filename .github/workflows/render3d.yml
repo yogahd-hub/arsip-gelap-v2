@@ -5,7 +5,7 @@ name: Render 3D Blender (uji)
 on:
   push:
     branches: [uji-blender-3d]
-    paths: ["blender3d/**", "video/penumpang3d/**", ".github/workflows/render3d.yml"]
+    paths: ["blender3d/**", "video/panggil3d/**", ".github/workflows/render3d.yml"]
   workflow_dispatch:
 
 permissions:
@@ -17,9 +17,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  ID: penumpang3d
-  SET: penumpang
-  SUARA: penumpang3d
+  ID: panggil3d
+  SET: panggil
+  SUARA: panggil3d
 
 # blender3d/render3d.json:
 #   {"pakai_run": "", "shot": []}                  -> render semua shot
@@ -41,7 +41,7 @@ jobs:
           import json, os
           K = json.load(open('blender3d/render3d.json')); V = f"video/{os.environ['ID']}/public/"
           ep = json.load(open(V + 'episode.json')); cover = round(ep.get('cover_seconds', 0.8) * 30) if ep.get('cover') else 0
-          total = json.load(open(V + 'timeline.json'))['total_frames'] + cover; n = 18; k = -(-total // n)
+          total = json.load(open(V + 'timeline.json'))['total_frames'] + cover; n = 20; k = -(-total // n)
           print('run=' + K['pakai_run']); print('shot=' + ','.join(K['shot']))
           print('frame=' + ('tidak' if K['pakai_run'] and not K['shot'] else 'ya'))
           print('matrix=' + json.dumps({'include': [{'i': i, 'a': i * k, 'b': min(total, (i + 1) * k) - 1} for i in range(n) if i * k < total]}))
@@ -55,7 +55,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -66,8 +66,10 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libxfixes3 libxxf86vm1 > /dev/null
           pip install -q bpy==5.3.1 numpy
-      - name: Render frame bagian ${{ matrix.i }}
-        run: python blender3d/$SET/render.py --out frames --w 720 --samples 6 --part ${{ matrix.i }} --parts 18 --only "${{ needs.rencana.outputs.shot }}"
+      - name: Render frame (antrean bersama) ${{ matrix.i }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python blender3d/$SET/render.py --out frames --w 612 --samples 6 --antre --part ${{ matrix.i }} --parts 20 --only "${{ needs.rencana.outputs.shot }}"
       - uses: actions/upload-artifact@v4
         with:
           name: frame-${{ matrix.i }}
@@ -165,3 +167,6 @@ jobs:
         run: |
           gh release create "uji-3d-$ID-${{ github.run_number }}" "$ID.mp4" --prerelease --target "${{ github.sha }}" \
             --title "UJI 3D · $ID (#${{ github.run_number }})" --notes "Uji coba Blender 3D. Bukan konten produksi."
+      - name: Bersihkan antrean
+        if: always()
+        run: git push -q origin --delete $(git ls-remote origin "refs/klaim/${{ github.run_id }}/*" | cut -f2) || true

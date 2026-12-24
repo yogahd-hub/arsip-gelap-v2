@@ -1,0 +1,342 @@
+{
+ "id": "panggil3d",
+ "title": "Jangan Menoleh",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_style": "narator cerita misteri berbahasa Indonesia, suara rendah dan berat, bercerita mengalir dengan tempo sedang, tegang, tidak lambat",
+ "vo_speed": 1.2,
+ "vo_max_pause": 0.3,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "cover": {
+  "title": [
+   "KENAPA JANGAN",
+   "MENOLEH",
+   "SAAT DIPANGGIL",
+   "TENGAH MALAM?"
+  ],
+  "accent": [
+   1
+  ],
+  "background": "b3d",
+  "background_variant": "s09a",
+  "photo_at": 5.38,
+  "text_y": 90,
+  "size": 84,
+  "elements": [],
+  "circle": {
+   "x": 545,
+   "y": 960,
+   "r": 200
+  }
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Kalau namamu dipanggil di jalan malam, jangan langsung menoleh. Hitung dulu, berapa kali suaranya terdengar.",
+   "vo_style": "dingin, memperingatkan, tempo sedang tanpa jeda panjang",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s01a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "rumble",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "Hitung",
+     "background": "b3d",
+     "background_variant": "s01b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ],
+   "sfx_at": "menoleh"
+  },
+  {
+   "id": "s02",
+   "narration": "Konon, seorang bapak pulang jalan kaki dari tahlilan. Senter di tangannya mulai meredup.",
+   "vo_style": "bercerita, mengalir, tempo sedang tanpa jeda panjang",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s02a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "jangkrik",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "Senter",
+     "background": "b3d",
+     "background_variant": "s02b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Lalu dari belakang, ada yang memanggil namanya. Pelan. Suaranya persis suara istrinya.",
+   "vo_style": "makin pelan, waspada, tempo sedang tanpa jeda panjang",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s03a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "bisikan",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "Pelan",
+     "background": "b3d",
+     "background_variant": "s03b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ],
+   "sfx_at": "memanggil"
+  },
+  {
+   "id": "s04",
+   "narration": "Ia menoleh. Jalanan kosong. Cuma ada sesuatu yang putih, berdiri di bawah lampu jalan.",
+   "vo_style": "tertahan, dingin, tempo sedang tanpa jeda panjang",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s04a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "hit",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "putih",
+     "background": "b3d",
+     "background_variant": "s04b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ],
+   "sfx_at": "putih"
+  },
+  {
+   "id": "s05",
+   "narration": "Ia mempercepat langkah. Dari belakang, terdengar lompatan pelan di aspal basah. Makin lama, makin dekat.",
+   "vo_style": "tegang, cepat, tempo sedang tanpa jeda panjang",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s05a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "rumble",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "lompatan",
+     "background": "b3d",
+     "background_variant": "s05b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ],
+   "sfx_at": "lompatan"
+  },
+  {
+   "id": "s06",
+   "narration": "Di panggilan ketiga, napasnya sudah terasa di telinga. Ia lari, tanpa berani melihat lagi.",
+   "vo_style": "tegang, terburu-buru, tempo sedang tanpa jeda panjang",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s06a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "stinger",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "lari",
+     "background": "b3d",
+     "background_variant": "s06b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ],
+   "sfx_at": "ketiga"
+  },
+  {
+   "id": "s07",
+   "narration": "Sampai di rumah, ia menggedor pintu. Istrinya membuka, lalu wajahnya pucat.",
+   "vo_style": "terengah, lalu pelan, tempo sedang tanpa jeda panjang",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s07a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "derit",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "Istrinya",
+     "background": "b3d",
+     "background_variant": "s07b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ],
+   "sfx_at": "membuka"
+  },
+  {
+   "id": "s08",
+   "narration": "Katanya, lho, Pak? Bapak kan sudah pulang dari tadi. <short pause> Itu, lagi duduk di dalam.",
+   "vo_style": "heran, lalu berbisik ngeri, tempo sedang tanpa jeda panjang",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s08a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "hit",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "Itu",
+     "background": "b3d",
+     "background_variant": "s08b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     },
+     "transition": "flash"
+    }
+   ],
+   "sfx_at": "Itu"
+  },
+  {
+   "id": "s09",
+   "narration": "Kalau malam ini namamu dipanggil, <whispers> yakin itu suara orang rumah?",
+   "vo_style": "menggantung, berbisik di akhir, tempo sedang tanpa jeda panjang",
+   "visual": "3D Blender",
+   "background": "b3d",
+   "background_variant": "s09a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "sfx": "bisikan",
+   "transition": "cut",
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ],
+   "sfx_at": "dipanggil"
+  }
+ ]
+}
