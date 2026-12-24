@@ -1,0 +1,21 @@
+{
+ "episode": "penumpang3d",
+ "model": "gemini-2.5-flash-preview-tts",
+ "voice": "Algenib",
+ "scenes": {
+  "s01": "baru",
+  "s02": "baru",
+  "s03": "baru",
+  "s04": "baru",
+  "s05": "baru",
+  "s06": "baru",
+  "s07": "baru",
+  "s08": "baru",
+  "s09": "baru",
+  "s10": "baru",
+  "s11": "baru",
+  "s12": "baru",
+  "s13": "baru"
+ },
+ "selesai": true
+}
