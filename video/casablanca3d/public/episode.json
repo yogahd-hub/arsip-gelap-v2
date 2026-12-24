@@ -1,0 +1,198 @@
+{
+ "id": "casablanca3d",
+ "title": "Terowongan Casablanca (uji 3D Blender)",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_style": "narator cerita misteri dokumenter berbahasa Indonesia, suara rendah, serak dan berat, tenang seperti bercerita di terowongan sepi tengah malam, jeda menggantung di kalimat penting",
+ "vo_speed": 1.15,
+ "vo_max_pause": 0.35,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "cover": {
+  "title": [
+   "KENAPA PENGENDARA",
+   "SELALU KLAKSON",
+   "TIGA KALI DI",
+   "CASABLANCA?"
+  ],
+  "accent": [
+   1,
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s05d",
+  "photo_at": 2,
+  "text_y": 90,
+  "size": 84,
+  "elements": [],
+  "circle": {
+   "x": 690,
+   "y": 750,
+   "r": 115
+  }
+ },
+ "scenes": [
+  {
+   "id": "s02",
+   "narration": "Namanya Terowongan Casablanca. Banyak orang percaya, setiap kali melintas sendirian di malam hari, kamu wajib membunyikan klakson tiga kali sebagai tanda permisi.",
+   "vo_style": "bercerita, penekanan pada klakson tiga kali",
+   "visual": "MEDIUM dinding beton dalam terowongan, garis marka kuning memanjang",
+   "background": "b3d",
+   "background_variant": "s02a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "melintas",
+     "background": "b3d",
+     "background_variant": "s02b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "wajib",
+     "background": "b3d",
+     "background_variant": "s02c",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "sebagai",
+     "background": "b3d",
+     "background_variant": "s02d",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ],
+   "sfx": "klakson",
+   "sfx_at": "klakson",
+   "transition": "cut"
+  },
+  {
+   "id": "s05",
+   "narration": "Banyak saksi mengaku pernah melihat sosok kuntilanak berdiri kaku di tepi trotoar sempit dalam terowongan, tepat saat mereka lupa membunyikan klakson.",
+   "vo_style": "tegang, menekan di kata kuntilanak",
+   "visual": "POV lurus ke depan melewati aspal basah menuju sudut gelap terowongan",
+   "background": "b3d",
+   "background_variant": "s05a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "sosok",
+     "background": "b3d",
+     "background_variant": "s05b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "tepi",
+     "background": "b3d",
+     "background_variant": "s05c",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "lupa",
+     "background": "b3d",
+     "background_variant": "s05d",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     },
+     "transition": "flash"
+    }
+   ],
+   "sfx": "rumble+hit",
+   "sfx_at": "lupa",
+   "transition": "cut"
+  },
+  {
+   "id": "s06",
+   "narration": "Beberapa pengendara mobil bahkan menceritakan momen lebih janggal: kaca spion tengah mereka tiba-tiba menampakkan pocong berdiri di kursi belakang saat keluar terowongan.",
+   "vo_style": "berbisik berat, pelan",
+   "visual": "WIDE dari dalam kabin mobil: jalan terowongan gelap terlihat lewat kaca depan",
+   "background": "b3d",
+   "background_variant": "s06a",
+   "camera": {
+    "move": "static",
+    "strength": 0
+   },
+   "elements": [],
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "spion",
+     "background": "b3d",
+     "background_variant": "s06b",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    },
+    {
+     "at": "pocong",
+     "background": "b3d",
+     "background_variant": "s06c",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     },
+     "transition": "flash"
+    },
+    {
+     "at": "saat",
+     "background": "b3d",
+     "background_variant": "s06d",
+     "camera": {
+      "move": "static",
+      "strength": 0
+     }
+    }
+   ],
+   "sfx": "rumble+stinger",
+   "sfx_at": "pocong",
+   "transition": "cut"
+  }
+ ]
+}

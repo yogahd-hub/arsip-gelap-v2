@@ -1,0 +1,85 @@
+name: Render 3D Blender (uji)
+
+# UJI COBA di branch uji-blender-3d. Tidak menyentuh alur produksi di main.
+# Blender (bpy) merender frame di banyak mesin, lalu mesin v2 menambah suara, subtitle, sampul.
+on:
+  push:
+    branches: [uji-blender-3d]
+    paths: ["blender3d/**", "video/casablanca3d/**", ".github/workflows/render3d.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-3d
+  cancel-in-progress: true
+
+env:
+  ID: casablanca3d
+  SET: casablanca
+  SUARA: terowongan_casablanca
+
+jobs:
+  frame:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Pasang Blender (modul bpy)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libxfixes3 libxxf86vm1 > /dev/null
+          pip install -q bpy==5.3.1 numpy
+      - name: Render frame bagian ${{ matrix.i }}
+        run: python blender3d/$SET/render.py --out frames --w 720 --samples 6 --part ${{ matrix.i }} --parts 18
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frame-${{ matrix.i }}
+          path: frames
+          retention-days: 3
+
+  gabung:
+    needs: frame
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mesin/package-lock.json
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frame-*
+          path: b3d
+          merge-multiple: true
+      - name: Siapkan proyek
+        run: |
+          cp -r mesin kerja && cp -r video/$ID/. kerja/
+          for f in s02.mp3 s05.mp3 s06.mp3 bgm.wav; do cp video/$SUARA/public/audio/$f kerja/public/audio/; done
+          for f in video/$SUARA/public/audio/sfx_*.wav; do cp "$f" kerja/public/audio/; done
+          mv b3d kerja/public/b3d
+          python3 - <<'EOF'
+          import json, os
+          R = json.load(open('blender3d/casablanca/rencana.json'))
+          hilang = [f"{s['id']}/{f:04d}" for s in R['shots'] for f in range(s['n']) if not os.path.exists(f"kerja/public/b3d/{s['id']}/{f:04d}.jpg")]
+          assert not hilang, hilang[:10]
+          EOF
+          cd kerja && npm ci --no-audit --no-fund --loglevel=error
+      - name: Gabung gambar 3D, suara, subtitle
+        working-directory: kerja
+        run: npx remotion render Episode "$ID.mp4" --concurrency=4 --log=error
+      - name: Unggah ke Releases
+        run: |
+          gh release create "uji-3d-$ID-${{ github.run_number }}" "kerja/$ID.mp4" --prerelease --target "${{ github.sha }}" \
+            --title "UJI 3D · $ID (#${{ github.run_number }})" --notes "Uji coba Blender 3D. Bukan konten produksi."
