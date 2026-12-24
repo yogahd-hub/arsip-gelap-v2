@@ -226,7 +226,7 @@ def lathe(name, fn, U, W, m, parent, thick=.004, keep=None):
 
 class Kunti:
     """Kuntilanak: kepala, rambut (hair curves), gaun robek, lengan & kuku. Menghadap -Y, tinggi ±1,65 m."""
-    def __init__(s, loc, rotz=0, hair=9000, mouth=.5, eye=6, reach=0, seed=1, wind=1.0):
+    def __init__(s, loc, rotz=0, hair=9000, mouth=.5, eye=6, reach=0, seed=1, wind=1.0, tunjuk=False):
         s.root = empty('kunti', loc); s.root.rotation_euler.z = rotz; s.wind = wind; s.reach = reach
         skin = mat('kulit', (1, 1, 1), .48, sss=.12, attr=True, bump=.18, bscale=160, coat=.12)
         kain = mat('gaun', (.52, .52, .47), .85, color2=(.20, .17, .12), nscale=5, stretch=(1, 1, .35), bump=.25, bscale=90)
@@ -253,8 +253,10 @@ class Kunti:
             for k in range(4):
                 bx = (k - 1.5) * .0165; l = [.052, .062, .058, .045][k]
                 p0 = np.array([bx, -.016, -.675]); p1 = p0 + [bx * .35, -.010, -l * .62]; p2 = p1 + [bx * .1, .002, -l * .55]; p3 = p2 + [0, .010, -l * .36]
+                lipat = tunjuk and sx == 1 and k != 1
+                if lipat: p1 = p0 + [0, -.016, -.030]; p2 = p1 + [0, .034, -.010]; p3 = p2 + [0, .012, .022]
                 hand += [('c', p0, p1, .0085, .0070), ('c', p1, p2, .0076, .0060), ('c', p2, p3, .0062, .0048)]
-                nails.append((p3 + [0, -.002, .006], p3 + [0, .006, -.020], p3 + [0, .018, -.046]))
+                if not lipat: nails.append((p3 + [0, -.002, .006], p3 + [0, .006, -.020], p3 + [0, .018, -.046]))
             t0 = np.array([-.024 * sx, -.02, -.63]); t1 = t0 + [-.026 * sx, -.016, -.036]; t2 = t1 + [-.008 * sx, -.004, -.034]
             hand += [('c', t0, t1, .0105, .0080), ('c', t1, t2, .0080, .0056)]; nails.append((t2, t2 + [0, .002, -.018], t2 + [.004 * sx, .008, -.036]))
             h = organic(hand, .0028, mat('kulit_tangan', (.44, .46, .41), .5, color2=(.16, .13, .12), nscale=14, sss=.1, bump=.25, bscale=120), piv, 3)
@@ -346,3 +348,14 @@ class Pocong:
         for sx in (-1, 1): tube([(0, -.034, 1.735), (.03 * sx, -.055, 1.72), (.05 * sx, -.07, 1.66), (.045 * sx, -.075, 1.60)], .006, tali, s.root)
     def update(s, t, tilt=0):
         s.root.rotation_euler.y = tilt + .02 * math.sin(t * 1.3); s.hd.rotation_euler = (.06, .03 * math.sin(t), 0)
+
+class KuntiDuduk(Kunti):
+    """Kuntilanak duduk menyamping: gaun ditekuk di pinggul dan lutut."""
+    HIP, PAHA = .84, .40
+    def _gown(s, S, T, t):
+        P = Kunti._gown(s, S, T, t); a = np.linspace(-.05, .95, 300); sm = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
+        ph = 1.42 * (sm((a + .02) / .14) - sm((a - s.PAHA + .06) / .14)); da = a[1] - a[0]
+        cy = -np.cumsum(np.sin(ph)) * da; cz = s.HIP + .05 - np.cumsum(np.cos(ph)) * da
+        q = s.HIP - P[:, 2]; m = q > -.05; k = np.interp(q[m], a, ph); f = np.interp(q[m], [0, .4, .86], [.85, .62, .75]); o = P[m, 1] * f
+        P[m, 0] *= f; P[m, 1] = np.interp(q[m], a, cy) + o * np.cos(k); P[m, 2] = np.interp(q[m], a, cz) - o * np.sin(k)
+        return P

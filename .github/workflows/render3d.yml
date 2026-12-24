@@ -5,7 +5,7 @@ name: Render 3D Blender (uji)
 on:
   push:
     branches: [uji-blender-3d]
-    paths: ["blender3d/**", "video/casablanca3d/**", ".github/workflows/render3d.yml"]
+    paths: ["blender3d/**", "video/penumpang3d/**", ".github/workflows/render3d.yml"]
   workflow_dispatch:
 
 permissions:
@@ -17,9 +17,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  ID: casablanca3d
-  SET: casablanca
-  SUARA: terowongan_casablanca
+  ID: penumpang3d
+  SET: penumpang
+  SUARA: penumpang3d
 
 # blender3d/render3d.json:
 #   {"pakai_run": "", "shot": []}                  -> render semua shot
@@ -126,8 +126,8 @@ jobs:
       - name: Siapkan proyek
         run: |
           cp -r mesin kerja && cp -r video/$ID/. kerja/
-          cp -n video/$SUARA/public/audio/*.{mp3,wav} kerja/public/audio/ || true
-          rm -f kerja/public/audio/*_gemini.wav
+          if [ "$SUARA" != "$ID" ]; then cp -n video/$SUARA/public/audio/*.{mp3,wav} kerja/public/audio/ || true; fi
+          rm -f kerja/public/audio/*_gemini.wav kerja/public/audio/*_raw.wav
           cd kerja && npm ci --no-audit --no-fund --loglevel=error
       - uses: actions/download-artifact@v4
         with:
