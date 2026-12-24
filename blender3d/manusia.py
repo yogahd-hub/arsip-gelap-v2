@@ -32,7 +32,7 @@ class Manusia:
             o.data.materials.append(M)
         s.r.hide_render = True; s.r.location = (loc[0], loc[1], loc[2] + s.m['sol']); s.r.rotation_euler.z = rz; s.r.parent = parent; s.z = loc[2] + s.m['sol']; s.B = {}; s.S = s.m['S']
         for p in s.r.pose.bones: p.rotation_mode = 'QUATERNION'; s.B[p.name] = p.bone.matrix_local.to_quaternion()
-        up = s.r.data.bones['upperarm_l'].head_local; s.ln = math.degrees(math.asin(max(-.3, min(.5, (s.m['pinggul'] + .055 * s.S - up.x) / (.50 * s.S))))); s.ln = 41 - max(3, s.ln); s.diam(); s._siap_rambut(rambut)
+        up = s.r.data.bones['upperarm_l'].head_local; s.ln = math.degrees(math.asin(max(-.3, min(.5, (s.m['pinggul'] + .080 * s.S - up.x) / (.50 * s.S))))); s.ln = 41 - max(3, s.ln); s.diam(); s._siap_rambut(rambut)
     # ---------- pose
     def putar(s, tulang, x=0, y=0, z=0):
         """Derajat terhadap sumbu badan: x- = ayun ke depan, z = menoleh."""
@@ -50,7 +50,14 @@ class Manusia:
         for i, k in enumerate('lr'):
             q = f + i * math.pi; sg = 1 if k == 'l' else -1; t = math.sin(q); fl = max(0, math.cos(q)); lt = 8 + 38 * fl ** 1.2 * (1 + .9 * lari); s.putar('thigh_' + k, -A * t - 6 - 10 * lari - 6 * fl, 4 * sg); s.putar('calf_' + k, lt); s.putar('foot_' + k, A * t * .35 - lt * .30 + 4, -3 * sg)
             s.putar('upperarm_' + k, 4 + ayun * (16 + 26 * lari) * t, (s.ln - 3 - 5 * lari) * sg); s.putar('lowerarm_' + k, -8 - 55 * lari - ayun * 6 * t, 6 * sg); s.jari(k, 20 + 25 * lari)
-        s.putar('spine_01', -3 - 9 * lari, 0, 4 * math.sin(f)); s.putar('spine_03', 0, 0, -8 * math.sin(f) * ayun); s.r.location.z = s.z - .012 + .020 * abs(math.cos(f)) * (1 + 1.5 * lari)
+        s.putar('spine_01', -3 - 9 * lari, 0, 4 * math.sin(f)); s.putar('spine_03', 0, 0, -8 * math.sin(f) * ayun); s.r.location.z = s.z - .012 + .020 * abs(math.cos(f)) * (1 + 1.5 * lari); s.napak()
+    def napak(s):
+        """Naikkan badan kalau ada telapak yang masuk lantai (lantai z=0)."""
+        bpy.context.view_layer.update(); lo = 0; B = s.r.data.bones; sol = s.m['sol']
+        for k in 'lr':
+            a, b = B['foot_' + k], B['ball_' + k]
+            for n, y in (('foot_' + k, a.head_local.y + .065 * s.S), ('ball_' + k, b.tail_local.y - .02 * s.S), ('ball_' + k, b.head_local.y)): p = s.r.pose.bones[n]; lo = min(lo, (p.matrix @ B[n].matrix_local.inverted() @ Vector((a.head_local.x, y, -sol))).z)
+        s.r.location.z = max(s.r.location.z, -lo)
     def ekspresi(s, **k):
         """m.ekspresi(kaget=1) | teriak takut marah sedih senyum tertawa kedip bicara jijik, boleh dicampur 0..1"""
         for n in ('kulit', 'gigi', 'bulumata'):

@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Rekaman utuh (vo_mode "utuh") -> narasi per adegan yang nadanya sama dari awal sampai akhir.
+Pakai: python3 tools/vo_utuh.py episodes/<id> <folder public>
+1. Potong tiap take di pergantian adegan (jeda dicocokkan dengan tanda baca naskah).
+2. Ukur nada + keras tiap adegan, pilih take paling rata. Keras disamakan; nada hanya dikoreksi kalau melenceng > 2,5 semiton
+   (di bawah itu cuma derau pengukuran, koreksi malah membuat nada berubah).
+3. Efek suara (nada berat, gema) dipasang SEKALI di seluruh rekaman, bukan per adegan.
+Menulis public/audio/sNN.wav + public/timeline.json (waktu kata untuk subtitle)."""
+import glob, json, os, re, subprocess, sys, tempfile
+import numpy as np
+SR = 24000; FPS = 30; LEAD, PAD, PAD_LAST = .10, .22, 1.4
+syl = lambda w: max(1, len(re.findall(r'[aiueo]+', w.lower()))) + .35
+def baca(p):
+    b = open(p, 'rb').read(); b = b[44:] if b[:4] == b'RIFF' else b
+    return np.frombuffer(b[:len(b) // 2 * 2], np.int16).astype(np.float32) / 32768
+def ff(y, af, sr=SR):
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-af', af, '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-'], input=y.astype(np.float32).tobytes(), capture_output=True, check=True); return np.frombuffer(r.stdout, np.float32).copy()
+def segmen(y, gap=.10):
+    h = SR // 100; n = len(y) // h; db = 20 * np.log10(np.sqrt((y[:n * h].reshape(n, h) ** 2).mean(1)) + 1e-6); db = np.convolve(db, np.ones(5) / 5, 'same'); on = db > max(-54, np.percentile(db, 97) - 36); S = []; st = None
+    for i, v in enumerate(np.append(on, False)):
+        if v and st is None: st = i
+        if not v and st is not None: S.append([st / 100, i / 100]); st = None
+    o = []
+    for s in S:
+        if o and s[0] - o[-1][1] < gap: o[-1][1] = s[1]
+        else: o.append(s)
+    return [s for s in o if s[1] - s[0] > .05]
+def cocok(kata, S, akhir):
+    """kata: daftar kata; akhir: indeks kata terakhir tiap adegan. DP frasa <-> jeda; ganti adegan harus jatuh di jeda panjang. Kembalikan waktu tiap kata."""
+    F, c = [], []
+    for i, w in enumerate(kata):
+        c.append(i)
+        if re.search(r'[,.;:?!…]+["\')]*$', w) or i in akhir: F.append(c); c = []
+    W = [0.]; [W.append(W[-1] + sum(syl(kata[i]) for i in f)) for f in F]; V = [0.]; [V.append(V[-1] + e - s) for s, e in S]; G = len(S); P = len(F); r = V[-1] / W[-1]; J = [0.] + [S[j][0] - S[j - 1][1] for j in range(1, G)] + [9.]; med = np.median(J[1:-1]); CJ = np.cumsum([0.] + J); dp = np.full((P + 1, G + 1), 1e18); dp[0, 0] = 0; bk = {}
+    for a in range(1, P + 1):
+        tk = F[a - 1][-1] in akhir; kuat = tk or not kata[F[a - 1][-1]].endswith(',')
+        for b in range(1, G + 1):
+            if (a == P) != (b == G): continue
+            q = 6 * max(0, .45 - J[b]) if tk else 3 * max(0, .3 - J[b]) if kuat else 0
+            for a2 in range(max(0, a - 3), a):
+                if any(F[k][-1] in akhir for k in range(a2, a - 1)): continue
+                for b2 in range(max(0, b - 9), b):
+                    if dp[a2, b2] > 1e17: continue
+                    x = (W[a] - W[a2]) * r; v = dp[a2, b2] + (V[b] - V[b2] - x) ** 2 / max(.4, x) * 2 + (a - a2 - 1) * .6 + 3 * (CJ[b] - CJ[b2 + 1]) + q
+                    if v < dp[a, b]: dp[a, b] = v; bk[a, b] = (a2, b2)
+    T = [None] * len(kata); a, b = P, G
+    while a:
+        a2, b2 = bk[a, b]; I = [i for f in F[a2:a] for i in f]; s = S[b2:b]; tot = sum(e - q for q, e in s); w = [syl(kata[i]) for i in I]; w = np.cumsum([0] + w) / sum(w) * tot
+        def di(x, awal):
+            for q, e in s:
+                if x < e - q - (1e-6 if awal else -1e-6): return q + x
+                x -= e - q
+            return s[-1][1]
+        for k, i in enumerate(I): T[i] = [di(w[k], True), di(w[k + 1], False)]
+        a, b = a2, b2
+    return T, dp[P, G]
+def nada(y):
+    import librosa
+    z = librosa.resample(y, orig_sr=SR, target_sr=16000); f, *_ = librosa.pyin(z, fmin=55, fmax=300, sr=16000, frame_length=1024); r = librosa.feature.rms(y=y)[0]; k = r > r.max() * .1; return float(np.nanmedian(f)), float(20 * np.log10(np.sqrt((r[k] ** 2).mean())))
+def main(ed, pub):
+    ep = json.load(open(ed + '/episode.json')); N = [re.sub(r'<[^>]+>', ' ', s['narration']).split() for s in ep['scenes']]; kata = [w for n in N for w in n]; akhir = set((np.cumsum([len(n) for n in N]) - 1).tolist()); awal = np.cumsum([0] + [len(n) for n in N]); H = []
+    for p in sorted(glob.glob(ed + '/audio/utuh_*.wav')):
+        y = baca(p); S = segmen(y); T, c = cocok(kata, S, akhir); Y = [y[max(0, int((T[awal[i]][0] - .06) * SR)):int((T[awal[i + 1] - 1][1] + .10) * SR)] for i in range(len(N))]; U = np.array([nada(q) for q in Y]); st = 12 * np.log2(U[:, 0] / np.median(U[:, 0])); laju = np.array([sum(map(syl, n)) / sum(e - s for s, e in segmen(q)) for n, q in zip(N, Y)])
+        n = np.ptp(st) + .4 * np.ptp(U[:, 1]) + 6 * laju.std() / laju.mean(); H.append((n, p, Y, st, U)); print(os.path.basename(p), 'beda nada %.1f semiton, keras %.1f dB, tempo ±%.0f%%, kecocokan %.1f -> nilai %.1f' % (np.ptp(st), np.ptp(U[:, 1]), 100 * laju.std() / laju.mean(), c, n)); print('   nada', np.round(st, 1).tolist())
+    _, p, Y, st, U = min(H, key=lambda h: h[0]); print('dipakai:', os.path.basename(p)); vo = float(ep.get('vo_speed', 1)); mp = float(ep.get('vo_max_pause', .35)); gb, tl, t = [], [], 0
+    for i, y in enumerate(Y):
+        g = float(np.clip(-st[i], -1.5, 1.5)) if abs(st[i]) > 2.5 else 0.; k = 2 ** (g / 12); y = y * 10 ** ((np.median(U[:, 1]) - U[i, 1]) / 20)
+        y = ff(y, (f'asetrate={int(SR * k)},aresample={SR},atempo={1 / k:.5f},' if abs(g) > .25 else '') + f'atempo={vo}') if abs(g) > .25 or abs(vo - 1) > .01 else y; S = segmen(y, .06); B = [np.zeros(int(LEAD * SR), np.float32)]
+        for j, (s, e) in enumerate(S):
+            jd = S[j + 1][0] - e if j < len(S) - 1 else 0; h = min(jd, mp) / 2 if jd else .08; h0 = min(S[j][0] - S[j - 1][1], mp) / 2 if j else .05; q = y[max(0, int((s - h0) * SR)):int((e + h) * SR)].copy(); m = min(len(q) // 2, 120); q[:m] *= np.linspace(0, 1, m); q[-m:] *= np.linspace(1, 0, m); B.append(q)
+        z = np.concatenate(B); f = int(np.ceil((len(z) / SR + PAD + (PAD_LAST if i == len(Y) - 1 else 0)) * FPS)); z = np.concatenate([z, np.zeros(f * SR // FPS - len(z), np.float32)]); W, _ = cocok(N[i], segmen(z), {len(N[i]) - 1}); gb.append(z); tl.append(dict(id=ep['scenes'][i]['id'], audio=f"audio/{ep['scenes'][i]['id']}.wav", start=round(t / FPS, 3), frames=f, speech=round(W[-1][1], 3), words=[dict(w=w, s=round(a, 3), e=round(b, 3)) for w, (a, b) in zip(N[i], W)])); t += f
+    x = np.concatenate(gb); r = .917
+    if ep.get('mood') in ('horor', 'tegang'): x = ff(x, f'asetrate={int(SR * r)},aresample={SR},atempo={1 / r:.4f},bass=g=5:f=140,treble=g=-2:f=6000,aecho=0.8:0.55:55|110:0.22|0.12')
+    n = sum(map(len, gb)); x = np.pad(x, (0, max(0, n - len(x))))[:n]; k = np.abs(x) > .02; x *= .32 / np.sqrt((x[k] ** 2).mean()); x = np.tanh(x * 1.0 / .9) * .9; x = ff(x, 'acompressor=threshold=0.12:ratio=2:attack=15:release=250:makeup=1.2,alimiter=limit=0.84:level=false'); x = np.pad(x, (0, max(0, n - len(x))))[:n]; os.makedirs(pub + '/audio', exist_ok=True); a = 0; A = []
+    import wave
+    for z, s in zip(gb, tl):
+        q = x[a:a + len(z)]; a += len(z); A.append(nada(z)); w = wave.open(f"{pub}/{s['audio']}", 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(q, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
+    json.dump(dict(fps=FPS, total_frames=t, scenes=tl), open(pub + '/timeline.json', 'w'), ensure_ascii=False, indent=1); A = np.array(A); print('HASIL %.1f detik | beda nada %.1f semiton | beda keras %.1f dB' % (t / FPS, 12 * np.log2(A[:, 0].max() / A[:, 0].min()), np.ptp(A[:, 1])))
+if __name__ == '__main__': main(*sys.argv[1:3])

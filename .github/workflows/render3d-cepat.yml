@@ -17,8 +17,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  ID: panggil3d
-  SET: panggil
+  ID: bel3d
+  SET: bel
 
 jobs:
   render:
@@ -35,8 +35,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /blender3d/
-            /video/panggil3d/public/*.json
-            /video/panggil3d/public/audio.m4a
+            /video/bel3d/public/*.json
+            /video/bel3d/public/audio.m4a
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
