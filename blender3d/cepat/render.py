@@ -51,17 +51,24 @@ def api(met, path, body=None):
             time.sleep(2 + 4 * k)
         except OSError: time.sleep(2)
     raise SystemExit('API GitHub tidak menjawab')
-P = ([('sampul', 0, 0)] if K.cover else []) + [(s['id'], f, min(s['n'], f + a.uk)) for s in R['shots'] for f in range(0, s['n'], a.uk)]
+# potongan besar dikerjakan dulu, potongan kecil di akhir supaya semua mesin selesai hampir bersamaan
+BS, KC = [], [('sampul', 0, 0)] if K.cover else []
+for s in R['shots']:
+    b = int(s['n'] * .72) // a.uk * a.uk; BS += [(s['id'], f, f + a.uk) for f in range(0, b, a.uk)]; KC += [(s['id'], f, min(s['n'], f + 8)) for f in range(b, s['n'], 8)]
+P = BS + KC
 def kerja(p): sampul() if p[0] == 'sampul' else potong(*p)
 if a.lokal:
     if a.lokal == 'sampul': sampul()
     else: i, r = a.lokal.split(':'); x, y = map(int, r.split('-')); potong(i, x, y)
 else:
-    ns = f"klaim/{os.environ['GITHUB_RUN_ID']}"; pos = a.part * len(P) // a.parts; n = 0
+    ns = f"klaim/{os.environ['GITHUB_RUN_ID']}"; n = 0; import random; acak = random.Random(a.part)
     while True:
-        ada = {int(x['ref'].rsplit('/', 1)[1]) for g in range(1, len(P) // 100 + 2) for x in (api('GET', f'git/matching-refs/{ns}/?per_page=100&page={g}') or [])} if n else set(); sisa = [(pos + k) % len(P) for k in range(len(P)) if (pos + k) % len(P) not in ada]
+        ada = {int(x['ref'].rsplit('/', 1)[1]) for g in range(1, len(P) // 100 + 2) for x in (api('GET', f'git/matching-refs/{ns}/?per_page=100&page={g}') or [])} if n else set(); sisa = [k for k in range(len(P)) if k not in ada]
         if not sisa: break
+        if n == 0 and a.part < len(BS): sisa = [a.part * len(BS) // a.parts] + sisa
+        else:
+            g = [k for k in sisa if k < len(BS)] or sisa; sm = [k for k in g if P[k][0] == kini[0]]; acak.shuffle(g); acak.shuffle(sm); sisa = sm[:2] + g
         for k in sisa[:4]:
-            if api('POST', 'git/refs', {'ref': f'refs/{ns}/{k}', 'sha': os.environ['GITHUB_SHA']}): kerja(P[k]); pos = k + 1; break
+            if api('POST', 'git/refs', {'ref': f'refs/{ns}/{k}', 'sha': os.environ['GITHUB_SHA']}): kerja(P[k]); break
         n += 1
 print('SELESAI total %.0f dtk |' % (time.time() - T0), ' '.join(f'{k} {v:.1f}' for k, v in stat.items()), flush=True)

@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: render-3d
@@ -35,6 +36,7 @@ jobs:
           sparse-checkout: |
             /blender3d/
             /video/panggil3d/public/*.json
+            /video/panggil3d/public/audio.m4a
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -47,45 +49,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python blender3d/cepat/render.py --set $SET --video video/$ID/public --out hasil --part ${{ matrix.i }} --parts 20
-      - uses: actions/upload-artifact@v4
+      - if: matrix.i != 0
+        uses: actions/upload-artifact@v4
         with:
           name: bagian-${{ matrix.i }}
           path: hasil
           compression-level: 0
           retention-days: 3
-
-  gabung:
-    needs: render
-    runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          filter: blob:none
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /video/panggil3d/public/*.json
-            /video/panggil3d/public/audio.m4a
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: bagian-*
-          path: hasil
-          merge-multiple: true
-      - name: Sambung + audio
+      - name: Sambung + unggah ke Releases (mesin 0)
+        if: matrix.i == 0
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          pip install -q --break-system-packages imageio-ffmpeg; FF=$(python3 -c "import imageio_ffmpeg as i;print(i.get_ffmpeg_exe())")
-          for f in $(ls hasil/*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
-          $FF -y -v error -f concat -safe 0 -i list.txt -i video/$ID/public/audio.m4a -map 0:v -map 1:a -c copy -movflags +faststart "$ID.mp4"
-          python3 - "$FF" <<'EOF'
-          import json, os, re, subprocess, sys
-          V = f"video/{os.environ['ID']}/public/"; e = json.load(open(V + 'episode.json')); n = json.load(open(V + 'timeline.json'))['total_frames'] + (round(e.get('cover_seconds', .8) * 30) if e.get('cover') else 0)
-          r = subprocess.run([sys.argv[1], '-i', os.environ['ID'] + '.mp4', '-map', '0:v', '-c', 'copy', '-f', 'null', '-'], capture_output=True, text=True).stderr; k = int(re.findall(r'frame=\s*(\d+)', r)[-1]); print('frame', k, 'dari', n); assert k == n
-          EOF
-      - name: Unggah ke Releases
-        run: |
-          gh release create "uji-3d-$ID-c${{ github.run_number }}" "$ID.mp4" -R "${{ github.repository }}" --prerelease --target "${{ github.sha }}" \
-            --title "UJI 3D CEPAT · $ID (#${{ github.run_number }})" --notes "Uji coba Blender 3D jalur cepat. Bukan konten produksi."
-      - name: Bersihkan antrean
-        if: always()
-        run: git push -q origin --delete $(git ls-remote origin "refs/klaim/${{ github.run_id }}/*" | cut -f2) || true
+          python blender3d/cepat/sambung.py video/$ID/public 20
+          git push -q origin --delete $(git ls-remote origin "refs/klaim/${{ github.run_id }}/*" | cut -f2) || true
