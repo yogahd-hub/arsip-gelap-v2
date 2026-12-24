@@ -3,8 +3,8 @@
  "model": "gemini-2.5-flash-preview-tts",
  "voice": "Algenib",
  "scenes": {
-  "utuh_1": "baru",
-  "utuh_2": "baru"
+  "utuh_1": "sudah ada",
+  "utuh_2": "sudah ada"
  },
  "selesai": true
 }
