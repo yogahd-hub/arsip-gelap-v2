@@ -1,0 +1,91 @@
+name: Render 3D CEPAT
+
+# Satu tahap: tiap mesin merender 3D + menempel subtitle, warna, grain; lalu satu mesin menyambung + audio.
+# Yang diganti tiap episode: ID (folder video/) dan SET (folder blender3d/).
+on:
+  push:
+    branches: [uji-blender-3d]
+    paths: ["blender3d/**", "video/**", ".github/workflows/render3d-cepat.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-3d
+  cancel-in-progress: true
+
+env:
+  ID: panggil3d
+  SET: panggil
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: true
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /blender3d/
+            /video/panggil3d/public/*.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Pasang Blender
+        run: |
+          (sudo apt-get install -y -qq --no-install-recommends libxrender1 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libxfixes3 libxxf86vm1 > /dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libxrender1 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libxfixes3 libxxf86vm1 > /dev/null)) &
+          pip install -q uv && uv pip install --system -q bpy==5.3.1 numpy pillow opencv-python-headless imageio-ffmpeg
+          wait
+      - name: Render + susun
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python blender3d/cepat/render.py --set $SET --video video/$ID/public --out hasil --part ${{ matrix.i }} --parts 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bagian-${{ matrix.i }}
+          path: hasil
+          compression-level: 0
+          retention-days: 3
+
+  gabung:
+    needs: render
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /video/panggil3d/public/*.json
+            /video/panggil3d/public/audio.m4a
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bagian-*
+          path: hasil
+          merge-multiple: true
+      - name: Sambung + audio
+        run: |
+          pip install -q --break-system-packages imageio-ffmpeg; FF=$(python3 -c "import imageio_ffmpeg as i;print(i.get_ffmpeg_exe())")
+          for f in $(ls hasil/*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
+          $FF -y -v error -f concat -safe 0 -i list.txt -i video/$ID/public/audio.m4a -map 0:v -map 1:a -c copy -movflags +faststart "$ID.mp4"
+          python3 - "$FF" <<'EOF'
+          import json, os, re, subprocess, sys
+          V = f"video/{os.environ['ID']}/public/"; e = json.load(open(V + 'episode.json')); n = json.load(open(V + 'timeline.json'))['total_frames'] + (round(e.get('cover_seconds', .8) * 30) if e.get('cover') else 0)
+          r = subprocess.run([sys.argv[1], '-i', os.environ['ID'] + '.mp4', '-map', '0:v', '-c', 'copy', '-f', 'null', '-'], capture_output=True, text=True).stderr; k = int(re.findall(r'frame=\s*(\d+)', r)[-1]); print('frame', k, 'dari', n); assert k == n
+          EOF
+      - name: Unggah ke Releases
+        run: |
+          gh release create "uji-3d-$ID-c${{ github.run_number }}" "$ID.mp4" -R "${{ github.repository }}" --prerelease --target "${{ github.sha }}" \
+            --title "UJI 3D CEPAT · $ID (#${{ github.run_number }})" --notes "Uji coba Blender 3D jalur cepat. Bukan konten produksi."
+      - name: Bersihkan antrean
+        if: always()
+        run: git push -q origin --delete $(git ls-remote origin "refs/klaim/${{ github.run_id }}/*" | cut -f2) || true

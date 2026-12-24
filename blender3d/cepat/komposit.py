@@ -1,0 +1,95 @@
+"""Warna, vignette, grain, subtitle, sampul: pengganti Remotion yang jauh lebih cepat (cv2). Tampilan mengikuti mesin v2."""
+import cv2, numpy as np, json, math, os, random, re, subprocess
+from PIL import Image, ImageDraw, ImageFont
+D = os.path.dirname(os.path.abspath(__file__)); W, H = 1080, 1920; FPS = 30
+def font(n, s): return ImageFont.truetype(f'{D}/fonts/Poppins-{n}.ttf', s)
+def teks(t, f, warna, garis, bayang, by, sp=0):
+    """RGBA (premultiplied float32) teks dengan garis tepi + bayangan."""
+    w = int(f.getlength(t)) + 2 * garis + 12 + sp * len(t); h = int(f.size * 1.5) + 2 * garis + by; o = Image.new('RGBA', (w, h), (0, 0, 0, 0)); x, y = garis + 4, garis
+    def tulis(d, xy, **k):
+        if not sp: d.text(xy, t, font=f, **k); return
+        cx = xy[0]
+        for c in t: d.text((cx, xy[1]), c, font=f, **k); cx += f.getlength(c) + sp
+    s = Image.new('RGBA', (w, h), (0, 0, 0, 0)); tulis(ImageDraw.Draw(s), (x, y + by), fill=(0, 0, 0, int(255 * bayang)), stroke_width=garis, stroke_fill=(0, 0, 0, int(255 * bayang))); o = Image.alpha_composite(o, s); l = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(l)
+    if garis: tulis(d, (x, y), fill=(17, 17, 17), stroke_width=garis, stroke_fill=(17, 17, 17))
+    tulis(d, (x, y), fill=warna); return Image.alpha_composite(o, l)
+def pre(im): a = np.asarray(im).astype(np.float32); al = a[..., 3:] / 255; return (a[..., 2::-1] * al, 1 - al)     # BGR premultiplied
+def tempel(img, p, x, y, op=1.0):
+    c, k = p; h, w = c.shape[:2]; x, y = int(round(x)), int(round(y)); x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+    if x1 <= x0 or y1 <= y0: return
+    s = (slice(y0 - y, y1 - y), slice(x0 - x, x1 - x)); r = img[y0:y1, x0:x1]; cc, kk = c[s], k[s]
+    if op < 1: cc = cc * op; kk = 1 - (1 - kk) * op
+    img[y0:y1, x0:x1] = np.clip(r * kk + cc, 0, 255).astype(np.uint8)
+class Komposit:
+    def __init__(s, V, terang=1.55, fx=None):
+        s.ep = json.load(open(V + '/episode.json')); s.tl = json.load(open(V + '/timeline.json'))['scenes']; s.gelap = s.ep.get('mood') in ('horor', 'tegang'); s.c = {}
+        s.cover = round(s.ep.get('cover_seconds', .8) * FPS) if s.ep.get('cover') else 0; s.awal = {}; a = s.cover
+        for t in s.tl: s.awal[t['id']] = a; a += t['frames']
+        s.total = a; s.lut = np.clip(np.arange(256) * terang, 0, 255).astype(np.uint8)
+        if s.gelap:
+            L = np.array([.213, .715, .072]); I = np.eye(3); sat = .62 * I + .38 * np.ones((3, 1)) * L; h = math.radians(-10); hue = np.ones((3, 1)) * L + math.cos(h) * (I - np.ones((3, 1)) * L) + math.sin(h) * np.array([[-.213, -.715, .928], [.143, .140, -.283], [-.787, .715, .072]]); mul = np.diag(1 - .3 + .3 * np.array([0x16, 0x32, 0x4a]) / 255); s.M = {}
+            for d in (1, .78, .55): A = mul @ hue @ (np.eye(3) * .93 * d) * 1.18 @ sat; b = mul @ hue @ np.full(3, (.5 - .5 * 1.18) * 255 * .93 * d); m = np.hstack([A, b[:, None]]); s.M[d] = np.vstack([np.append(m[2 - i, 2::-1], m[2 - i, 3]) for i in range(3)])
+            y = np.linspace(0, 1, H)[:, None]; g = 1 - np.maximum(np.interp(y, [0, .34], [.45, 0]), np.interp(y, [.70, 1], [0, .5])); xx, yy = np.meshgrid((np.arange(W) - W * .5) / (W * .75), (np.arange(H) - H * .48) / (H * .60)); r = np.clip((np.sqrt(xx * xx + yy * yy) - .45) / .55, 0, 1); s.vig = [cv2.merge([(255 * g * (1 - r * b)).astype(np.uint8)] * 3) for b in np.linspace(.74, .90, 9)]
+            F = fx or os.path.join(V, 'fx'); s.grain = []
+            for i in range(4):
+                q = cv2.imread(f'{F}/grain_{i}.png', -1); al = q[..., 3:] / 255 if q.ndim == 3 and q.shape[2] == 4 else 1; q = (q if q.ndim == 3 else q[..., None])[..., :3] * al * .16; q = cv2.resize(np.broadcast_to(q, q.shape[:2] + (3,)).astype(np.float32), (1280, 2120)); s.grain.append((np.round(255 - q).astype(np.uint8), np.round(q).astype(np.uint8)))
+        w = s.ep.get('watermark'); s.wm = pre(teks(w, font('Bold', 30), (255, 255, 255), 0, .5, 2, 6)) if w else None; s.f82 = font('ExtraBold', 82); s.pot = {}
+        for t in s.tl:
+            C, cur = [], []
+            for x in t['words']:
+                cur.append(x)
+                if len(cur) == 3 or re.search(r'[.,!?;:]$', x['w']) or len(' '.join(['[object Object]'] * len(cur))) > 16 and len(cur) >= 2: C.append(cur); cur = []
+            if cur:
+                if len(cur) == 1 and C and len(C[-1]) < 3: C[-1] += cur
+                else: C.append(cur)
+            s.pot[t['id']] = C
+    def warna(s, im, f, seed, atmos=None):
+        """im BGR ukuran bebas -> 1080x1920 dengan gaya akhir."""
+        im = cv2.resize(cv2.LUT(im, s.lut), (W, H), interpolation=cv2.INTER_CUBIC)
+        if not s.gelap: return im
+        r = random.Random(f'{seed}-fl-{f // 2}').random(); im = cv2.transform(im, s.M[.55 if r < .035 else .78 if r < .07 else 1]); f = f if atmos is None else atmos
+        b = .82 + .08 * math.sin(f / 38); im = cv2.multiply(im, s.vig[int(round((b - .74) / .02))], scale=1 / 255); g = random.Random(f'{seed}-g-{f}'); inv, q = s.grain[g.randrange(4)]; x, y = g.randrange(200), g.randrange(200); return cv2.add(cv2.multiply(im, inv[y:y + H, x:x + W], scale=1 / 255), q[y:y + H, x:x + W])
+    def kata(s, t, w, on):
+        k = (w, on)
+        if k not in s.c:
+            f = font('ExtraBold', 87) if on else s.f82; s.c[k] = (pre(teks(w, f, ((255, 58, 58) if s.gelap else (255, 225, 77)) if on else ((241, 237, 230) if s.gelap else (255, 255, 255)), 7, .35, 8)), s.f82.getlength(w), f.getlength(w))
+        return s.c[k]
+    def subtitle(s, im, idx, t):
+        C = s.pot[idx]; i = next((k for k, c in enumerate(C) if c[0]['s'] - .05 <= t < (C[k + 1][0]['s'] if k + 1 < len(C) else c[-1]['e'] + .4) - .05), -1)
+        if i < 0: return
+        K = [(re.sub(r'[.,;:]$', '', w['w']).upper(), w['s'] <= t < w['e'] + .08) for w in C[i]]; baris, lb = [[]], [0]
+        for w, on in K:
+            n = s.f82.getlength(w)
+            if baris[-1] and lb[-1] + 22 + n > 960: baris.append([]); lb.append(0)
+            lb[-1] += n + (22 if baris[-1] else 0); baris[-1].append((w, on, n))
+        lh = 92; y0 = H - 300 - lh * len(baris)
+        for j, b in enumerate(baris):
+            x = (W - lb[j]) / 2
+            for ps in (False, True):
+                q = x
+                for w, on, n in b:
+                    if on == ps:
+                        p, _, n2 = s.kata(t, w, on); dx, dy = (math.sin(t * 60) * 2, math.cos(t * 47) * 2) if on and s.gelap else (0, 0); tempel(im, p, q - (n2 - n) / 2 - 11 + dx, y0 + j * lh - 7 - 16 - (3 if on else 0) + dy)
+                    q += n + 22
+    def frame(s, im, idx, f, kilat=0):
+        """f = frame di dalam adegan idx."""
+        o = s.warna(im, f, idx)
+        if kilat > 0: o = cv2.addWeighted(o, 1 - kilat, np.full_like(o, 255), kilat, 0)
+        s.subtitle(o, idx, f / FPS)
+        if s.wm: tempel(o, s.wm, W - 60 - s.wm[0].shape[1] + 10, 58, .32)
+        return o
+    def sampul(s, im, fr):
+        c = s.ep['cover']; o = s.warna(im, 1, 'cover', 2); L = c['title']; top = c.get('text_y', 260); sz = c.get('size', 118); y = np.arange(H); a = np.interp(y, [max(0, top - 120), top + 60, top + 120 * len(L) + 60, top + 120 * len(L) + 240], [0, .62, .62, 0]); o = (o * (1 - a)[:, None, None]).astype(np.uint8); k = min(1, .85 + fr * .03); f = font('ExtraBold', max(10, int(sz * k)))
+        for i, l in enumerate(L): p = teks(l.upper(), f, (255, 43, 43) if i in c.get('accent', []) else (255, 255, 255), 8, .55, 10); tempel(o, pre(p), W / 2 - f.getlength(l.upper()) / 2 - 12, top + i * sz * 1.02 * k - 8 - sz * .24 * k)
+        e = c.get('circle')
+        if e:
+            for w, q in ((26, (10, 10, 10)), (14, (43, 43, 255))): cv2.ellipse(o, (e['x'], e['y']), (e['r'], int(e['r'] * .9)), 0, 0, 360, q, w, cv2.LINE_AA)
+        return o
+def ffmpeg():
+    import shutil
+    if shutil.which('ffmpeg'): return 'ffmpeg'
+    import imageio_ffmpeg; return imageio_ffmpeg.get_ffmpeg_exe()
+class Tulis:
+    def __init__(s, p): s.p = subprocess.Popen([ffmpeg(), '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-pix_fmt', 'yuv420p', '-g', '30', '-bf', '0', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', p], stdin=subprocess.PIPE)
+    def __call__(s, im): s.p.stdin.write(im.tobytes())
+    def tutup(s): s.p.stdin.close(); assert s.p.wait() == 0

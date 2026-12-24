@@ -3,10 +3,7 @@ name: Render 3D Blender (uji)
 # UJI COBA di branch uji-blender-3d. Tidak menyentuh alur produksi di main.
 # Blender (bpy) merender frame di banyak mesin, lalu mesin v2 menambah suara, subtitle, sampul.
 on:
-  push:
-    branches: [uji-blender-3d]
-    paths: ["blender3d/**", "video/panggil3d/**", ".github/workflows/render3d.yml"]
-  workflow_dispatch:
+  workflow_dispatch:   # jalur lama (lambat); yang dipakai: render3d-cepat.yml
 
 permissions:
   contents: write
