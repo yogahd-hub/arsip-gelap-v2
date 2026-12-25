@@ -3,16 +3,18 @@
  "model": "gemini-2.5-flash-preview-tts",
  "voice": "Algenib",
  "scenes": {
-  "babak1_1": "baru",
-  "babak2_1": "baru",
+  "babak1_1": "sudah ada",
+  "babak2_1": "sudah ada",
   "babak3_1": "baru",
   "babak4_1": "baru",
-  "babak5_1": "baru",
-  "babak1_2": "baru",
-  "babak2_2": "baru",
+  "babak5_1": "sudah ada",
+  "babak6_1": "sudah ada",
+  "babak1_2": "sudah ada",
+  "babak2_2": "sudah ada",
   "babak3_2": "baru",
   "babak4_2": "baru",
-  "babak5_2": "baru"
+  "babak5_2": "sudah ada",
+  "babak6_2": "sudah ada"
  },
  "selesai": true
 }
