@@ -17,8 +17,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  ID: tikungan3d
-  SET: tikungan
+  ID: lampor3d
+  SET: lampor
 
 jobs:
   render:
@@ -37,8 +37,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /blender3d/
-            /video/tikungan3d/public/*.json
-            /video/tikungan3d/public/audio.m4a
+            /video/lampor3d/public/*.json
+            /video/lampor3d/public/audio.m4a
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
