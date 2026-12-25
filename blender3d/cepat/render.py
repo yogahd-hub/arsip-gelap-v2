@@ -41,6 +41,13 @@ def potong(sid, x, y):
     W.tutup(); stat['susun'] += time.time() - t
 def sampul():
     c = K.ep['cover']; sid = c['background_variant']; kini[:] = [sid, Shot(sid)]; bpy.context.scene.cycles.samples = 4 if a.lokal else 16; im = kini[1](min(SID[sid]['n'] - 1, round(c.get('photo_at', 3) * 30))); W = Tulis(f'{a.out}/000000.mp4'); [W(K.sampul(im, f)) for f in range(K.cover)]; W.tutup(); bpy.context.scene.cycles.samples = a.samples
+def pilihan(x, y):
+    """Layar A/B + kartu ajakan: dua gambar diam (frame akhir kedua shot), sisanya disusun tanpa render."""
+    if not hasattr(pilihan, 'g'):
+        pilihan.g = []
+        for k in 'ab': sid = K.pil[k]['shot']; kini[:] = [sid, Shot(sid)]; bpy.context.scene.cycles.samples = 4 if a.lokal else 16; pilihan.g.append(kini[1](round((SID[sid]['n'] - 1) * K.pil[k].get('saat', .8))))
+        kini[:] = [None, None]
+    t = time.time(); W = Tulis(f"{a.out}/{K.awal[K.idpil] + x:06d}.mp4"); [W(K.layar_pilihan(*pilihan.g, f)) for f in range(x, y)]; W.tutup(); stat['susun'] += time.time() - t
 def api(met, path, body=None):
     import urllib.request, urllib.error
     q = urllib.request.Request(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{path}", method=met, data=json.dumps(body).encode() if body else None, headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'})
@@ -53,13 +60,14 @@ def api(met, path, body=None):
     raise SystemExit('API GitHub tidak menjawab')
 # potongan besar dikerjakan dulu, potongan kecil di akhir supaya semua mesin selesai hampir bersamaan
 BS, KC = [('sampul', 0, 0)] if K.cover else [], []
-for s in R['shots']:
+for s in [s for s in R['shots'] if s['scene'] != K.idpil]:
     b = int(s['n'] * .72) // a.uk * a.uk; BS += [(s['id'], f, f + a.uk) for f in range(0, b, a.uk)]; KC += [(s['id'], f, min(s['n'], f + 8)) for f in range(b, s['n'], 8)]
+if K.pil: q = K.nakhir + K.ekor; BS += [('pilihan', f, min(q, f + 240)) for f in range(0, q, 240)]
 P = BS + KC
-def kerja(p): sampul() if p[0] == 'sampul' else potong(*p)
+def kerja(p): sampul() if p[0] == 'sampul' else pilihan(*p[1:]) if p[0] == 'pilihan' else potong(*p)
 if a.lokal:
     if a.lokal == 'sampul': sampul()
-    else: i, r = a.lokal.split(':'); x, y = map(int, r.split('-')); potong(i, x, y)
+    else: i, r = a.lokal.split(':'); x, y = map(int, r.split('-')); pilihan(x, y) if i == 'pilihan' else potong(i, x, y)
 else:
     ns = f"klaim/{os.environ['GITHUB_RUN_ID']}"; n = 0; import random; acak = random.Random(a.part)
     while True:

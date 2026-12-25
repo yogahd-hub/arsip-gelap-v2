@@ -135,7 +135,7 @@ def main(ed, pub):
     else: _, p, Y, st, U = min(H, key=lambda h: h[0]); print('dipakai:', os.path.basename(p))
     vo = float(ep.get('vo_speed', 1)); lj = ep.get('_laju') or [1] * len(Y); mp = float(ep.get('vo_max_pause', .35)); gb, tl, t = [], [], 0; ke = {q[:2]: i for i, q in enumerate(G)}; tegang = ep.get('mood') in ('horor', 'tegang')
     for i, sc in enumerate(ep['scenes']):
-        z, W, N = np.zeros(0, np.float32), [], []
+        z, W, N, siapa = np.zeros(0, np.float32), [], [], []
         for j, (_, _, teks) in enumerate(pecah(sc['narration'])):
             n = teks.split(); ini = np.zeros(int((SELA if j else LEAD) * SR), np.float32)
             if (i, j) in D:
@@ -143,7 +143,7 @@ def main(ed, pub):
             else:
                 u = ke[i, j]; y = Y[u]; ef = None; g = float(np.clip(-st[u], -1.5, 1.5)) if abs(st[u]) > 2.5 else (ep.get('_geser') or [0.] * len(Y))[u]; k = 2 ** (g / 12); q = vo * lj[u]; y = y * 10 ** ((np.median(U[:, 1]) - U[u, 1]) / 20)
             y = ff(y, (f'asetrate={int(SR * k)},aresample={SR},atempo={1 / k:.5f},' if abs(g) > .25 else '') + f'atempo={q}') if abs(g) > .25 or abs(q - 1) > .01 else y
-            y = potong(y, mp, ini); w, _ = cocok(n, segmen(y), {len(n) - 1}) if D else (None, 0)
+            y = potong(y, mp, ini); w, _ = cocok(n, segmen(y), {len(n) - 1}) if D else (None, 0); siapa += [D[i, j][1] if (i, j) in D else None] * len(n)
             if ef:
                 if ef not in EFEK: sys.exit(f'Efek suara "{ef}" tidak dikenal, pilih: ' + ', '.join(EFEK))
                 kr = keras(y); y = ff(np.concatenate([y, np.zeros(int(.25 * SR), np.float32)]), EFEK[ef]); y = y * 10 ** ((kr - keras(y) - (6 if ef == 'jauh' else 1)) / 20); y = np.tanh(y / .95) * .95   # filter membuang tenaga: kembalikan kerasnya supaya terdengar di HP
@@ -151,7 +151,7 @@ def main(ed, pub):
             z = np.concatenate([z, y]); N += n
         f = int(np.ceil((len(z) / SR + PAD + (PAD_LAST if i == len(ep['scenes']) - 1 else 0)) * FPS)); z = np.concatenate([z, np.zeros(f * SR // FPS - len(z), np.float32)])
         if not D: W, _ = cocok(N, segmen(z), {len(N) - 1})
-        z, W, f = beri_jeda(z, W, N, sc, f); gb.append(z); tl.append(dict(id=sc['id'], audio=f"audio/{sc['id']}.wav", start=round(t / FPS, 3), frames=f, speech=round(W[-1][1], 3), words=[dict(w=w, s=round(a, 3), e=round(b, 3)) for w, (a, b) in zip(N, W)])); t += f
+        z, W, f = beri_jeda(z, W, N, sc, f); gb.append(z); tl.append(dict(id=sc['id'], audio=f"audio/{sc['id']}.wav", start=round(t / FPS, 3), frames=f, speech=round(W[-1][1], 3), words=[dict(w=w, s=round(a, 3), e=round(b, 3), **({'tokoh': k} if k else {})) for w, (a, b), k in zip(N, W, siapa)])); t += f
     x = np.concatenate(gb); r = .917
     if ep.get('mood') in ('horor', 'tegang'): x = ff(x, f'asetrate={int(SR * r)},aresample={SR},atempo={1 / r:.4f},bass=g=5:f=140,treble=g=-2:f=6000,aecho=0.8:0.55:55|110:0.22|0.12')
     n = sum(map(len, gb)); x = np.pad(x, (0, max(0, n - len(x))))[:n]; k = np.abs(x) > .02; x *= .32 / np.sqrt((x[k] ** 2).mean()); x = np.tanh(x * 1.0 / .9) * .9; x = ff(x, 'acompressor=threshold=0.12:ratio=2:attack=15:release=250:makeup=1.2,alimiter=limit=0.84:level=false'); x = np.pad(x, (0, max(0, n - len(x))))[:n]; os.makedirs(pub + '/audio', exist_ok=True); a = 0; A = []
