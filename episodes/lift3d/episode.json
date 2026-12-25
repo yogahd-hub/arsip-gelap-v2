@@ -1,0 +1,361 @@
+{
+ "id": "lift3d",
+ "title": "Lantai Empat",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_mode": "utuh",
+ "vo_take": 2,
+ "vo_style": "narator cerita misteri berbahasa Indonesia, suara rendah dan berat, bercerita mengalir seperti satu cerita yang bersambung, tempo sedang, tegang tapi tenang",
+ "vo_speed": 1.07,
+ "vo_max_pause": 0.45,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "cover": {
+  "title": [
+   "KENAPA LIFTNYA",
+   "BERHENTI DI",
+   "LANTAI EMPAT?"
+  ],
+  "accent": [
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s06b",
+  "photo_at": 2.5,
+  "text_y": 90,
+  "size": 80,
+  "elements": []
+ },
+ "vo_bagian": [
+  "s03",
+  "s05",
+  "s07",
+  "s09"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Jam sebelas malam, aku cuma mau turun dari lantai enam kantor lama. Tapi waktu lift berhenti, angka di atas pintu malah menunjukkan lantai empat... lantai yang nggak ada di tombol.",
+   "music": "normal",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "mesinlift",
+     "jam",
+     0.35
+    ],
+    [
+     "ding",
+     "berhenti",
+     0.45
+    ]
+   ],
+   "jeda": {
+    "lama": 0.8,
+    "empat": 0.8
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    },
+    {
+     "at": "angka",
+     "background": "b3d",
+     "background_variant": "s01b"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Awalnya aku pikir layar indikatornya cuma error. Jadi aku tekan tombol tutup pintu berkali-kali, tapi pintu besinya tetap terbuka pelan menghadap lorong gelap.",
+   "music": "normal",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "klik3",
+     "tekan",
+     0.7
+    ],
+    [
+     "pintulift",
+     "tetap",
+     0.5
+    ]
+   ],
+   "jeda": {
+    "error": 0.7,
+    "berkali-kali": 0.5
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "at": "tetap",
+     "background": "b3d",
+     "background_variant": "s02b"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Nggak ada satu pun lampu menyala di sana. Cuma ada bau cat basah bercampur udara dingin yang langsung menyapu masuk ke dalam lift.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "angin",
+     "dingin",
+     0.5
+    ]
+   ],
+   "jeda": {
+    "sana": 0.6
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "at": "bau",
+     "background": "b3d",
+     "background_variant": "s03b"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Karena penasaran, aku condongkan kepala sedikit ke luar buat lihat papan ruangan. Tepat di detik itu, suara langkah kaki pelan terdengar dari ujung lorong yang hitam pekat.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "langkahkaki",
+     "suara",
+     0.7
+    ]
+   ],
+   "jeda": {
+    "ruangan": 0.6,
+    "itu": 0.8
+   },
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "at": "suara",
+     "background": "b3d",
+     "background_variant": "s04b"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Aku langsung tarik badanku balik ke dalam. Tapi sebelum pintu sempat menutup, satu bayangan tinggi sudah berdiri kaku di balik dinding pembatas tepat sebelah kanan.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "pintulift",
+     "menutup",
+     0.45
+    ],
+    [
+     "rumble",
+     "bayangan",
+     0.6
+    ]
+   ],
+   "jeda": {
+    "dalam": 0.7,
+    "kaku": 0.6
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "at": "bayangan",
+     "background": "b3d",
+     "background_variant": "s05b"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Lampu neon di atas kepalaku mendadak berkedip dua kali. Dan pas nyala lagi... suara napas berat itu sudah nggak ada di luar, melainkan persis di belakang punggungku.",
+   "music": "hening",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "neon",
+     "berkedip",
+     0.6
+    ],
+    [
+     "napas",
+     "napas",
+     0.8
+    ]
+   ],
+   "jeda": {
+    "kali": 0.8,
+    "lagi": 1.0
+   },
+   "jeda_akhir": 1.3,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "at": "napas",
+     "background": "b3d",
+     "background_variant": "s06b"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Aku nggak berani noleh sedikit pun. Tanganku gemetar menekan semua tombol yang ada, sampai akhirnya lift bergetar keras dan mulai turun cepat.",
+   "music": "normal",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "klik3",
+     "menekan",
+     0.8
+    ],
+    [
+     "guncang",
+     "bergetar",
+     0.7
+    ]
+   ],
+   "jeda": {
+    "pun": 0.7,
+    "ada": 0.5
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    },
+    {
+     "at": "sampai",
+     "background": "b3d",
+     "background_variant": "s07b"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Begitu pintu terbuka di lobi yang terang, aku langsung lari keluar tanpa menoleh. Satpam yang jaga di depan cuma bengong melihat wajahku pucat.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "ding",
+     "terbuka",
+     0.5
+    ]
+   ],
+   "jeda": {
+    "menoleh": 0.8
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "at": "Satpam",
+     "background": "b3d",
+     "background_variant": "s08b"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Katanya, lantai empat gedung ini memang sudah disegel semen permanen sejak sepuluh tahun lalu... dan liftnya tidak pernah diprogram untuk berhenti di sana.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "rumble",
+     "disegel",
+     0.5
+    ],
+    [
+     "retak",
+     "liftnya",
+     0.5
+    ]
+   ],
+   "jeda": {
+    "katanya": 0.4,
+    "lalu": 0.8
+   },
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    },
+    {
+     "at": "liftnya",
+     "background": "b3d",
+     "background_variant": "s09b"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Malam ini aku pulang naik tangga darurat. Karena waktu aku melirik ke atas sebelum keluar lobi, angka di panel lift itu masih menyala merah di lantai empat, seolah ada yang sedang menungguku naik lagi.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "ding",
+     "menyala",
+     0.45
+    ],
+    [
+     "neon",
+     "menungguku",
+     0.4
+    ]
+   ],
+   "jeda": {
+    "darurat": 0.8,
+    "empat": 0.9
+   },
+   "jeda_akhir": 1.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    },
+    {
+     "at": "angka",
+     "background": "b3d",
+     "background_variant": "s10b"
+    }
+   ]
+  }
+ ]
+}
