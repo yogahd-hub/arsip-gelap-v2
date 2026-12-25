@@ -85,7 +85,7 @@ def babak(ed, ep, N):
         if not c: sys.exit(f'Babak {b + 1} tidak punya take yang layak: hapus babak{b + 1}_* di episodes lalu push ulang, atau pecah lebih pendek lewat vo_bagian.')
         C.append(c)
     nl = lambda K: sum(np.linalg.norm(a[2] - b[2]) for a, b in itertools.combinations(K, 2)) / max(1, len(K) - 1) + 60 * np.ptp([np.log(k[3]) for k in K]) + 9 * np.ptp([12 * np.log2(k[5]) for k in K]) + 2 * sum(k[4] for k in K); K = min(itertools.product(*C), key=nl); r = np.mean([k[3] for k in K]); print('dipakai:', [os.path.basename(k[0]) for k in K]); Y = [y for k in K for y in k[1]]; ep['_laju'] = [float(np.clip(r / k[3], .92, 1.08)) for k in K for _ in k[1]]
-    md = np.exp(np.mean([np.log(k[5]) for k in K])); ep['_geser'] = [float(np.clip(-12 * np.log2(k[5] / md), -2, 2)) for k in K for _ in k[1]]; print('geser nada per babak:', [round(-12 * np.log2(k[5] / md), 1) for k in K])
+    md = np.exp(np.mean([np.log(k[5]) for k in K])); ep['_geser'] = [float(np.clip(-12 * np.log2(k[5] / md) - np.clip(.6 * 12 * np.log2(f0(z_) / k[5]), -1.3, 1.3), -2.3, 2.3)) for k in K for z_ in k[1]]; print('geser nada per babak:', [round(-12 * np.log2(k[5] / md), 1) for k in K])
     return Y, np.zeros(len(Y)), np.array([nada(y) for y in Y])
 def main(ed, pub):
     ep = json.load(open(ed + '/episode.json')); N = [re.sub(r'<[^>]+>', ' ', s['narration']).split() for s in ep['scenes']]; kata = [w for n in N for w in n]; akhir = set((np.cumsum([len(n) for n in N]) - 1).tolist()); awal = np.cumsum([0] + [len(n) for n in N]); H = []
