@@ -17,8 +17,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  ID: sandal_terbalik1
-  SET: sandal
+  ID: satu_menit1
+  SET: menit
 
 jobs:
   render:
@@ -37,8 +37,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /blender3d/
-            /video/sandal_terbalik1/public/*.json
-            /video/sandal_terbalik1/public/audio.m4a
+            /video/satu_menit1/public/*.json
+            /video/satu_menit1/public/audio.m4a
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"

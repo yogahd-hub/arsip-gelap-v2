@@ -9,10 +9,10 @@ def git(*a, **k): return subprocess.run(['git', '-C', G, *a], capture_output=Tru
 repo = git('remote', 'get-url', 'origin').removesuffix('.git').split('github.com/')[-1]; e = dict(os.environ, GIT_INDEX_FILE=tempfile.mktemp())
 git('add', 'blender3d', '.github/workflows/cek3d.yml', env=e); git('add', '-f', 'blender3d/cek.json', env=e); sha = git('commit-tree', git('write-tree', env=e), '-m', f'cek {st} {time.time():.0f}'); git('push', '-q', '-f', 'origin', f'{sha}:refs/heads/cek-3d')
 def api(u): r = subprocess.run(['gh', 'api', u], capture_output=True); return r.stdout if r.returncode == 0 else b'{}'
-run = None; A = {}; txt, img = {}, {}
+run = None; gagal = 0; A = {}; txt, img = {}, {}
 while time.time() - T < 560:
-    if not run: run = next((r['id'] for r in json.loads(api(f'repos/{repo}/actions/runs?head_sha={sha}')).get('workflow_runs', [])), None); time.sleep(2); continue
-    r = json.loads(api(f'repos/{repo}/actions/runs/{run}')); L = [q.split('\t') for q in git('ls-remote', 'origin', f'refs/cek/{sha}/*').splitlines()]; B = [x for x in L if x[1] not in A]
+    if not run and gagal < 3: run = next((r['id'] for r in json.loads(api(f'repos/{repo}/actions/runs?head_sha={sha}')).get('workflow_runs', [])), None); gagal += not run; time.sleep(2); continue   # tanpa akses API: cukup tunggu ref hasil
+    r = json.loads(api(f'repos/{repo}/actions/runs/{run}')) if run else {}; L = [q.split('\t') for q in git('ls-remote', 'origin', f'refs/cek/{sha}/*').splitlines()]; B = [x for x in L if x[1] not in A]
     if B:
         git('fetch', '-q', '--no-tags', 'origin', *[x[1] for x in B])
         for h, n in B:
