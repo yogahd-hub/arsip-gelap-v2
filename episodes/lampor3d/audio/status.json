@@ -1,0 +1,12 @@
+{
+ "episode": "lampor3d",
+ "model": "gemini-2.5-flash-preview-tts",
+ "voice": "Algenib",
+ "scenes": {
+  "babak1_1": "baru",
+  "babak2_1": "baru",
+  "babak1_2": "baru",
+  "babak2_2": "baru"
+ },
+ "selesai": true
+}
