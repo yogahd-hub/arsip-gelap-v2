@@ -81,6 +81,22 @@ def buat(nama, s):
         if not us: return None
         V = P[us] + N[us] * (off(P[us])[:, None] if callable(off) else off)
         if extra is not None: V = extra(V)
+        if n in ('baju', 'celana', 'bawahan'):   # rapikan tepi kain: ujung lengan, leher, dan celana jadi garis rata, bukan bergerigi
+            te = {}
+            for q in f:
+                for a_, b_ in zip(q, q[1:] + q[:1]) if isinstance(q, tuple) else zip(q, list(q[1:]) + [q[0]]): k = tuple(sorted((ix[a_], ix[b_]))); te[k] = te.get(k, 0) + 1
+            nb = {}
+            for (a_, b_), c_ in te.items():
+                if c_ == 1: nb.setdefault(a_, []).append(b_); nb.setdefault(b_, []).append(a_)
+            V = np.array(V, float); L = dict(nb)
+            while L:
+                lp, st = [], [next(iter(L))]
+                while st:
+                    x = st.pop()
+                    if x in L: lp.append(x); st += L.pop(x)
+                if len(lp) < 8: continue
+                Q = V[lp]; c_ = Q.mean(0); nn = np.linalg.svd(Q - c_)[2][2]; V[lp] = Q - ((Q - c_) @ nn)[:, None] * nn * .92
+                for _ in range(3): V[lp] = [V[x] * .5 + .5 * np.mean([V[y_] for y_ in nb[x]], 0) for x in lp]
         ob = baru(n, V, [tuple(ix[i] for i in q) for q in f]); w = ob.data; g = {}
         for b, a in enumerate(us):
             for k, x in W[a].items(): (g.get(k) or g.setdefault(k, ob.vertex_groups.new(name=k))).add([b], x, 'REPLACE')
