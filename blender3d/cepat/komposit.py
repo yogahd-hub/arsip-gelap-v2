@@ -25,13 +25,26 @@ def tempel(img, p, x, y, op=1.0):
     img[y0:y1, x0:x1] = np.clip(r * kk + cc, 0, 255).astype(np.uint8)
 def ekor(ep):
     """Frame tambahan setelah narasi habis: hitung mundur + kartu ajakan (hanya kalau episode punya "pilihan")."""
-    p = ep.get('pilihan'); return round((p.get('hitung', 5) + p.get('kartu', 5)) * FPS) if p else 0
+    p = ep.get('pilihan'); return round((p.get('hitung', 5) + p.get('kartu', 4)) * FPS) if p else 0
+def judul_part(ep):
+    """Judul + nomor part untuk watermark. Part dari "part", atau dari ujung judul ("Sandal Terbalik — Part 1"). "judul_pendek" dipakai kalau judulnya panjang."""
+    j = ep.get('title', ''); m = re.search(r'\W*\bpart\s*(\w+)\)?\s*$', j, re.I); return ep.get('judul_pendek') or (j[:m.start()] if m else j).strip(), ep.get('part') or (m[1] if m else None)
+def tanda(w, judul, part):
+    f, g, h = font('Bold', 28), font('ExtraBold', 28), font('Bold', 34); L = ['']
+    for k in judul.split():
+        if L[-1] and h.getlength(L[-1] + ' ' + k) > 640: L.append(k)
+        else: L[-1] = (L[-1] + ' ' + k).strip()
+    if len(L) > 2: L = [L[0], L[1] + '…']
+    o = Image.new('RGBA', (760, 52 + 44 * len(L) + 12), (0, 0, 0, 0)); a = teks(w, f, (255, 255, 255), 0, .8, 2, 5); o.alpha_composite(a, (4, 0)); x = 4 + a.size[0] + 4
+    if part: t = f'PART {part}'; n = int(g.getlength(t)); d = ImageDraw.Draw(o); d.rounded_rectangle((x, 3, x + n + 28, 43), 10, fill=(190, 24, 24, 255)); d.text((x + 14 + n / 2, 23), t, font=g, fill=(255, 255, 255), anchor='mm')
+    for i, l in enumerate(L): o.alpha_composite(teks(l, h, (255, 255, 255), 0, .8, 3), (4, 46 + 44 * i))
+    return o
 class Komposit:
     def __init__(s, V, terang=1.55, fx=None):
         s.ep = json.load(open(V + '/episode.json')); s.tl = json.load(open(V + '/timeline.json'))['scenes']; s.gelap = s.ep.get('mood') in ('horor', 'tegang'); s.c = {}
         s.cover = round(s.ep.get('cover_seconds', .8) * FPS) if s.ep.get('cover') else 0; s.awal = {}; a = s.cover
         for t in s.tl: s.awal[t['id']] = a; a += t['frames']
-        s.pil = s.ep.get('pilihan'); s.ekor = ekor(s.ep); s.idpil = s.tl[-1]['id'] if s.pil else None; s.nakhir = s.tl[-1]['frames']; s.total = a + s.ekor; s.lut = np.clip(np.arange(256) * terang, 0, 255).astype(np.uint8)
+        s.pil = s.ep.get('pilihan'); s.ekor = ekor(s.ep); s.belah = bool(s.pil) and isinstance(s.pil['a'], dict); s.idpil = s.tl[-1]['id'] if s.pil else None; assert not s.pil or s.pil.get('adegan', s.idpil) == s.idpil, 'adegan pilihan harus adegan terakhir'; s.nakhir = s.tl[-1]['frames']; s.total = a + s.ekor; s.lut = np.clip(np.arange(256) * terang, 0, 255).astype(np.uint8)
         if s.gelap:
             L = np.array([.213, .715, .072]); I = np.eye(3); sat = .62 * I + .38 * np.ones((3, 1)) * L; h = math.radians(-10); hue = np.ones((3, 1)) * L + math.cos(h) * (I - np.ones((3, 1)) * L) + math.sin(h) * np.array([[-.213, -.715, .928], [.143, .140, -.283], [-.787, .715, .072]]); mul = np.diag(1 - .3 + .3 * np.array([0x16, 0x32, 0x4a]) / 255); s.M = {}
             for d in (1, .78, .55): A = mul @ hue @ (np.eye(3) * .93 * d) * 1.18 @ sat; b = mul @ hue @ np.full(3, (.5 - .5 * 1.18) * 255 * .93 * d); m = np.hstack([A, b[:, None]]); s.M[d] = np.vstack([np.append(m[2 - i, 2::-1], m[2 - i, 3]) for i in range(3)])
@@ -39,7 +52,7 @@ class Komposit:
             F = fx or os.path.join(V, 'fx'); s.grain = []
             for i in range(4):
                 q = cv2.imread(f'{F}/grain_{i}.png', -1); al = q[..., 3:] / 255 if q.ndim == 3 and q.shape[2] == 4 else 1; q = (q if q.ndim == 3 else q[..., None])[..., :3] * al * .16; q = cv2.resize(np.broadcast_to(q, q.shape[:2] + (3,)).astype(np.float32), (1280, 2120)); s.grain.append((np.round(255 - q).astype(np.uint8), np.round(q).astype(np.uint8)))
-        w = s.ep.get('watermark'); s.wm = pre(teks(w, font('Bold', 30), (255, 255, 255), 0, .5, 2, 6)) if w else None; s.f82 = font('ExtraBold', 82); s.pot = {}
+        s.judul, s.part = judul_part(s.ep); s.wm = pre(tanda(s.ep['watermark'], s.judul, s.part)) if s.ep.get('watermark') else None; s.tenang = next(f for f in range(2, 400, 2) if random.Random(f'pilihan-fl-{f // 2}').random() > .07); s.f82 = font('ExtraBold', 82); s.pot = {}
         for t in s.tl:
             C, cur = [], []
             for x in t['words']:
@@ -81,11 +94,10 @@ class Komposit:
         """f = frame di dalam adegan idx."""
         o = s.warna(im, f, idx)
         if kilat > 0: o = cv2.addWeighted(o, 1 - kilat, np.full_like(o, 255), kilat, 0)
-        if (s.ep.get('pilihan') or {}).get('adegan') == idx: s.pilihan(o, idx, f / FPS)
         s.subtitle(o, idx, f / FPS)
-        if s.wm: tempel(o, s.wm, W - 60 - s.wm[0].shape[1] + 10, 58, .32)
+        s.cap(o)
         e = s.ep.get('hasil')   # hasil vote part sebelumnya, tampil di awal: "hasil": {"teks": "PILIHAN KALIAN: A", "detik": 3}
-        if e and idx == s.tl[0]['id'] and f < e.get('detik', 3) * FPS: fo = font('ExtraBold', 58); tempel(o, pre(teks(e['teks'], fo, (255, 74, 74), 7, .5, 5)), W / 2 - fo.getlength(e['teks']) / 2 - 11, 230, min(1, (f + 2) / 8))
+        if e and idx == s.tl[0]['id'] and f < e.get('detik', 3) * FPS: fo = font('ExtraBold', 58); tempel(o, pre(teks(e['teks'], fo, (255, 74, 74), 7, .5, 5)), W / 2 - fo.getlength(e['teks']) / 2 - 11, 330, min(1, (f + 2) / 8))
         return o
     def label(s, huruf, L):
         """Kotak huruf + nama pilihan."""
@@ -96,23 +108,30 @@ class Komposit:
             for i, t in enumerate(L): d.text((172, h / 2 + (i - (len(L) - 1) / 2) * 68), t.upper(), font=g, fill=(241, 237, 230), anchor='lm', stroke_width=6, stroke_fill=(17, 17, 17))
             s.c[k] = pre(o)
         return s.c[k]
-    def layar_pilihan(s, ia, ib, f):
-        """Adegan terakhir jadi layar terbelah A/B dari dua gambar diam, lalu hitung mundur, lalu kartu ajakan. f = frame sejak adegan itu mulai."""
+    def layar_pilihan(s, G, f):
+        """Adegan pilihan: gambar DIAM (freeze) selama A/B dibacakan dan hitung mundur, lalu kartu ajakan. G = [(gambar, frame mulai)], f = frame sejak adegan itu mulai.
+        Dua bentuk: kartu A/B di atas gambar ("a": ["BARIS", ..]) atau layar terbelah ("a": {"shot": .., "teks": [..]})."""
         p = s.pil; nh = round(p.get('hitung', 5) * FPS); q = f - s.nakhir
         if q >= nh:   # kartu ajakan
-            o = np.full((H, W, 3), 9, np.uint8); u = q - nh
-            for i, (t, z, c, y) in enumerate((('TULIS A ATAU B', 96, (241, 237, 230), 740), ('DI KOMENTAR', 96, (241, 237, 230), 850), (f"Suara terbanyak jadi {p.get('lanjut', 'part berikutnya')}", 48, (255, 74, 74), 1020), ('Cerita fiksi', 32, (120, 120, 120), 1480))): fo = font('ExtraBold' if z > 60 else 'Bold', z); tempel(o, pre(teks(t, fo, c, 0, .5, 3)), W / 2 - fo.getlength(t) / 2 - 4, y, min(1, max(0, (u - 4 - (0, 0, 12, 12)[i]) / 8)))
-            return o
-        b_ = lambda x: re.sub(r'\W', '', x.lower()); on = [next((round(w['s'] * FPS) for w in s.tl[-1]['words'] if b_(w['w']) == b_(p[k].get('kata', ''))), 0) for k in 'ab']; h, w = ia.shape[:2]; bag = []; z = 1 + .05 * min(1, f / (s.nakhir + nh))
-        for k, im, m in (('a', ia, on[0]), ('b', ib, on[1])):
-            c = h * p[k].get('fokus', .5); im = cv2.warpAffine(im, np.float32([[z, 0, w / 2 * (1 - z)], [0, z, c * (1 - z)]]), (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); y = int(np.clip(c - h / 4, 0, h - h // 2)); bag.append(cv2.convertScaleAbs(im[y:y + h // 2], alpha=.35 + .65 * min(1, max(0, (f - m) / 8))))
-        o = s.warna(np.vstack(bag), f, 'pilihan')
-        for k, y, m in (('a', 250, on[0]), ('b', H // 2 + 130, on[1])): tempel(o, s.label(k.upper(), p[k]['teks']), 60, y, min(1, max(0, (f - m) / 8)))
-        if q < 0: cv2.rectangle(o, (0, H // 2 - 4), (W, H // 2 + 4), (24, 24, 198), -1); s.subtitle(o, s.idpil, f / FPS)
-        else:
-            cv2.rectangle(o, (0, H // 2 - 44), (W, H // 2 + 44), (12, 12, 12), -1); cv2.rectangle(o, (0, H // 2 - 44), (int(W * (1 - q / nh)), H // 2 + 44), (24, 24, 150), -1); t = str(max(1, int(math.ceil(p.get('hitung', 5) - q / FPS)))); fo = font('ExtraBold', 74); tempel(o, pre(teks(t, fo, (255, 255, 255), 5, .4, 4)), W / 2 - fo.getlength(t) / 2 - 9, H // 2 - 62)
-        if s.wm: tempel(o, s.wm, W - 60 - s.wm[0].shape[1] + 10, 58, .32)
-        return o
+            o = np.full((H, W, 3), 9, np.uint8); u = q - nh; L = p.get('lanjut') or (f'Part {int(s.part) + 1}' if str(s.part).isdigit() else 'part berikutnya')
+            for i, (t, z, c, y) in enumerate((('TULIS A ATAU B', 96, (241, 237, 230), 740), ('DI KOMENTAR', 96, (241, 237, 230), 850), (f'Suara terbanyak jadi {L}', 48, (255, 74, 74), 1020))): fo = font('ExtraBold' if z > 60 else 'Bold', z); tempel(o, pre(teks(t, fo, c, 0, .5, 3)), W / 2 - fo.getlength(t) / 2 - 4, y, min(1, max(0, (u - 4 - (0, 0, 12)[i]) / 8)))
+            s.cap(o); return o
+        beku = lambda k, im: s.c.setdefault(('beku', k), s.warna(im, s.tenang, 'pilihan'))
+        if s.belah:
+            b_ = lambda x: re.sub(r'\W', '', x.lower()); on = [next((round(w['s'] * FPS) for w in s.tl[-1]['words'] if b_(w['w']) == b_(p[k].get('kata', ''))), 0) for k in 'ab']; o = np.empty((H, W, 3), np.uint8)
+            for i, k in enumerate('ab'):
+                y = int(np.clip(H * p[k].get('fokus', .5) - H / 4, 0, H // 2)); o[i * H // 2:(i + 1) * H // 2] = cv2.convertScaleAbs(beku(k, G[i][0])[y:y + H // 2], alpha=.35 + .65 * min(1, max(0, (f - on[i]) / 8)))
+            for i, k in enumerate('ab'): tempel(o, s.label(k.upper(), p[k]['teks']), 60, (330, H // 2 + 150)[i], min(1, max(0, (f - on[i]) / 8)))
+            cv2.rectangle(o, (0, H // 2 - 4), (W, H // 2 + 4), (24, 24, 198), -1); cy = H // 2
+        else: k = max(i for i, g in enumerate(G) if g[1] <= f); o = beku(k, G[k][0]).copy(); s.pilihan(o, s.idpil, f / FPS); cy = 790
+        if q < 0: s.subtitle(o, s.idpil, f / FPS)
+        else:   # jam hitung mundur: cincin habis dalam 1 putaran, angka berdenyut tiap detik
+            d = q / FPS; r = 118; n = max(1, math.ceil(p.get('hitung', 5) - d - 1e-6)); l = o.copy(); cv2.circle(l, (W // 2, cy), r + 26, (10, 10, 10), -1, cv2.LINE_AA); o = cv2.addWeighted(l, .82, o, .18, 0); cv2.circle(o, (W // 2, cy), r, (60, 60, 60), 14, cv2.LINE_AA); cv2.ellipse(o, (W // 2, cy), (r, r), -90, 0, 360 * (1 - q / nh), (40, 40, 225), 14, cv2.LINE_AA)
+            fo = font('ExtraBold', int(126 * (1 + .22 * max(0, 1 - d % 1 / .25)))); im = Image.new('RGBA', (240, 240), (0, 0, 0, 0)); ImageDraw.Draw(im).text((120, 120), str(n), font=fo, fill=(255, 255, 255), anchor='mm'); tempel(o, pre(im), W / 2 - 120, cy - 120)
+        s.cap(o); return o
+    def cap(s, o):
+        """Watermark kiri atas sepanjang video: ARSIP GELAP · PART n, lalu judul."""
+        if s.wm: tempel(o, s.wm, 52, 128, .62)
     def pilihan(s, o, idx, t):
         """Layar pilihan A/B di atas gambar; kartu menyala di katanya, dua-duanya menyala di akhir. episode.json: "pilihan": {adegan, a:[baris], a_at, b:[baris], b_at}"""
         c = s.ep['pilihan']; b = lambda q: re.sub(r'\W', '', q.lower()); d = next(q for q in s.tl if q['id'] == idx); at = {k: next(q['s'] for q in d['words'] if b(c[k + '_at']) in b(q['w'])) for k in 'ab'}; hb = d['words'][-1]['e'] + .15; w, h, y0 = 462, 262, 318; masuk = min(1, t / .25)

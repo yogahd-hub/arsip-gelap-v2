@@ -1,18 +1,24 @@
-# Layar pilihan A/B (seri bersambung)
+# Watermark, layar pilihan A/B, dan hitung mundur
 
-Di `episode.json`:
+## Watermark (2D dan 3D)
+Kiri atas sepanjang video (kecuali sampul): `watermark` + PART + judul. Diambil otomatis dari `title` ("Sandal Terbalik — Part 1").
+Bisa ditulis sendiri: `"part": 1`, `"judul_pendek": "Tanjakan Emen"` (pakai kalau judulnya lebih dari ±60 huruf, supaya tidak terpotong).
+
+## Layar pilihan (3D)
+Adegan **terakhir** menjadi adegan pilihan. Tiap shot-nya dirender satu gambar dan **diam (freeze)** selama A/B dibacakan. Setelah narasi habis: jam hitung mundur + suara detik, lalu kartu "Tulis A atau B di komentar".
+
+Bentuk 1, kartu di atas gambar (bawaan):
 ```json
-"pilihan": {
-  "a": {"shot": "s15a", "teks": ["Buka", "lantainya"], "kata": "kubuka", "fokus": 0.5},
-  "b": {"shot": "s15b", "teks": ["Gandeng", "Tia"], "kata": "atau", "fokus": 0.4},
-  "hitung": 5, "kartu": 5, "lanjut": "Part 2"
-},
-"hasil": {"teks": "PILIHAN KALIAN: A", "detik": 3}
+"pilihan": {"adegan": "s15", "a": ["BALIK", "SANDALNYA"], "a_at": "Kubalik", "b": ["BANGUNKAN", "IBU DULU"], "b_at": "kubangunkan"}
 ```
-- **Adegan terakhir** otomatis menjadi layar terbelah: atas = A, bawah = B. Tiap sisi menyala saat `kata` diucapkan.
-- Gambarnya diambil dari frame ke-80% (`saat`: 0.8) shot yang disebut, jadi cukup dua gambar yang dirender. `fokus` = pusat potongan dari atas (0) ke bawah (1).
-- Setelah narasi habis: hitung mundur `hitung` detik (dengan detak), lalu kartu "Tulis A atau B di komentar" `kartu` detik. Video bertambah `hitung + kartu` detik di luar `timeline.json`.
-- `hasil` (opsional, Part 2 dst.): pemenang vote sebelumnya, tampil di adegan pertama.
-- Tiap sisi hanya terlihat setengah layar: taruh wajah/tangan penting di tengah shot, bukan di tepi.
+Bentuk 2, layar terbelah atas/bawah:
+```json
+"pilihan": {"a": {"shot": "s15a", "teks": ["Buka", "lantainya"], "kata": "kubuka", "fokus": 0.5}, "b": {"shot": "s15b", "teks": ["Gandeng", "Tia"], "kata": "atau", "fokus": 0.4}}
+```
+Opsional: `hitung` (5 detik), `kartu` (4 detik), `lanjut` ("Part 2", bawaan = part + 1), `saat` (0-1, bagian shot yang dibekukan).
+
+- Video bertambah `hitung + kartu` detik di luar `timeline.json`. Jangan menambah jeda panjang sendiri.
+- Suara detik ditempel otomatis di akhir `cepat/audio.py` dan `cepat/sfx.py`. Manual: `python3 blender3d/cepat/detik.py video/<id>/public`.
+- Hasil vote di awal Part 2 dst.: `"hasil": {"teks": "PILIHAN KALIAN: A", "detik": 3}`
 - Tes: `python3 blender3d/cepat/render.py --set <set> --video video/<id>/public --out /tmp/h --lokal pilihan:0-300`
 - Subtitle dialog tokoh berlabel otomatis kuning, narator putih.

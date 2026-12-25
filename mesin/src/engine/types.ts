@@ -69,7 +69,9 @@ export type EpisodeData = {
   id: string;
   title: string;
   mood: string;
-  watermark?: string; // teks kecil di sudut atas sepanjang video (bukan di sampul)
+  watermark?: string; // nama kanal di kiri atas sepanjang video, diikuti part + judul (bukan di sampul)
+  part?: number | string; // nomor part; kalau kosong diambil dari ujung title ("... Part 1")
+  judul_pendek?: string; // judul untuk watermark kalau title terlalu panjang
   voice?: string;
   rate?: string;
   tts?: 'edge' | 'gemini';

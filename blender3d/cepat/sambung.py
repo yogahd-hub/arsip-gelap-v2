@@ -1,7 +1,7 @@
 """Dijalankan mesin 0 setelah rendernya habis: menunggu bagian mesin lain, menyambung, menempel audio, mengunggah ke Releases."""
 import json, os, re, subprocess, sys, time, glob, io, zipfile, urllib.request
 import imageio_ffmpeg; FF = imageio_ffmpeg.get_ffmpeg_exe(); ID, RUN, REPO, V, n = os.environ['ID'], os.environ['GITHUB_RUN_ID'], os.environ['GITHUB_REPOSITORY'], sys.argv[1], int(sys.argv[2]); T = time.time(); dapat = set(); os.makedirs('hasil', exist_ok=True)
-e = json.load(open(V + '/episode.json')); total = json.load(open(V + '/timeline.json'))['total_frames'] + (round(e.get('cover_seconds', .8) * 30) if e.get('cover') else 0); p = e.get('pilihan'); total += round((p.get('hitung', 5) + p.get('kartu', 5)) * 30) if p else 0
+e = json.load(open(V + '/episode.json')); total = json.load(open(V + '/timeline.json'))['total_frames'] + (round(e.get('cover_seconds', .8) * 30) if e.get('cover') else 0); p = e.get('pilihan'); total += round((p.get('hitung', 5) + p.get('kartu', 4)) * 30) if p else 0
 while len(dapat) < n - 1:
     r = subprocess.run(['gh', 'api', f'repos/{REPO}/actions/runs/{RUN}/artifacts?per_page=100'], capture_output=True, text=True); A = [x for x in json.loads(r.stdout or '{}').get('artifacts', []) if x['name'].startswith('bagian-') and x['name'] not in dapat]
     for x in A:
