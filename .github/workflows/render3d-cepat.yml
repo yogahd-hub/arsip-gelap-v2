@@ -17,8 +17,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  ID: sumur3d
-  SET: sumur
+  ID: lift3d
+  SET: lift
 
 jobs:
   render:
@@ -35,8 +35,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /blender3d/
-            /video/sumur3d/public/*.json
-            /video/sumur3d/public/audio.m4a
+            /video/lift3d/public/*.json
+            /video/lift3d/public/audio.m4a
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"

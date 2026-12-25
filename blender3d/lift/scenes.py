@@ -19,7 +19,7 @@ class Angka:
     """Layar penunjuk lantai: angka merah. rz=0 menghadap -Y, pi menghadap +Y."""
     def __init__(s, loc, rz, daftar='6541', uk=.105):
         m = bahan(); e = empty('angka', loc); e.rotation_euler.z = rz; box((0, .012, 0), (.26, .024, .165), m['ht'], e, .008); box((0, -.001, 0), (.225, .004, .13), mat('kaca_a', (.020, .004, .004), .08, coat=1), e, .002); s.m = mat('digit', (.2, .01, .01), .4, emit=RD, power=9); s.d = {k: teks(k, uk, s.m, e, (0, -.006, 0)) for k in daftar}; s.l = light('AREA', (loc[0], loc[1] - .10 * cos(rz), loc[2]), .8, RD, .12, target=(loc[0], loc[1] - 1.5 * cos(rz), loc[2] - .4), gl=False)
-    def tampil(s, a, k=1): [setattr(o, 'hide_render', q != a) for q, o in s.d.items()]; terang(s.m, 9 * k); s.l.data.energy = .8 * k
+    def tampil(s, a, k=1): [setattr(o, 'hide_render', q != a) for q, o in s.d.items()]; terang(s.m, 9 * k); s.l.data.energy = .30 * k
 class Lift:
     def __init__(s, buka=0, angka='6541', neon=1):
         m = bahan(); y0, y1 = .05, DP; box((0, DP / 2, -.03), (2 * W2, DP + .10, .06), m['kt'], bevel=0); box((0, -.055, -.012), (.96, .10, .03), m['kr'], bevel=.003)
@@ -70,7 +70,7 @@ class Penghuni:
 def telunjuk(m, k): m.jari(k, 0); [m.putar(f'{j}_{n}_{k}', a) for j in ('middle', 'ring', 'pinky') for n, a in (('01', 52), ('02', 66), ('03', 40))]; [m.putar(f'thumb_{n}_{k}', 14, 0, 16 if k == 'l' else -16) for n in ('02', '03')]
 def penekan(m, L, tb, awal=(-55, 0, -40, 0)):
     """Pose menekan & siap menekan (6 cm di depan tombol)."""
-    telunjuk(m, 'r'); T = L.t[tb][0]; a = raih(m, 'r', T + Vector((0, .006, 0)), awal=awal); return a, raih(m, 'r', T + Vector((.004, .065, .012)), awal=a)
+    telunjuk(m, 'r'); T = L.t[tb][0]; a = raih(m, 'r', T + Vector((0, .044 if tb in '35' else .040 if tb in '12' else .018, 0)), awal=awal); return a, raih(m, 'r', T + Vector((.004, .065, .012)), awal=a)
 def kedip2(t, t0): return .04 if 0 < t - t0 < .13 or .30 < t - t0 < .62 else 1
 # ---------- shot
 def s01a():
@@ -84,7 +84,7 @@ def s01b():
 def s02a():
     suasana(); L = Lift(); n = dimas((-.24, .60, 0)); n.diam(); bpy.context.view_layer.update(); A, Z = penekan(n, L, 'tutup'); L.a.tampil('4'); light('AREA', (.25, .75, 1.7), 3.2, NE, .3, target=(-.6, .05, 1.05), gl=False); c = Cam(42)
     def u(t, d):
-        t0 = J('tekan') or 2; f = (t - t0) * 2.6; k = (.5 - .5 * cos(2 * pi * f)) if t > t0 else 0; n.diam(t); pasang(n, 'r', campur([4, -n.ln, 14, -6], campur(Z, A, k), ease((t - t0 + 1.2) / .8))); telunjuk(n, 'r'); L.tekan('tutup', k > .7); n.kepala(x=16, z=-14); n.ekspresi(marah=.25); n.rambut(t, 0); a, b = shake(t, .004); q = ease(t / d); c.at((.36 - .08 * q + a, .20, 1.33 - .05 * q + b), (-.53, .17, 1.12))
+        t0 = J('tekan') or 2; f = (t - t0) * 2.6; k = (.5 - .5 * cos(2 * pi * f)) if t > t0 else 0; n.diam(t); pasang(n, 'r', campur([4, -n.ln, 14, -6], campur(Z, A, k), ease((t - t0 + 1.2) / .8))); telunjuk(n, 'r'); L.tekan('tutup', k > .7); n.kepala(x=16, z=-14); n.ekspresi(marah=.25); n.rambut(t, 0); a, b = shake(t, .004); q = ease(t / d); c.at((.12 - .04 * q + a, .33, 1.38 - .05 * q + b), (-.54, .15, 1.12))
     return u
 def s02b():
     suasana(); L = Lift(); G = Lorong(); n = dimas((.20, .66, 0)); n.diam(); L.a.tampil('4'); c = Cam(27); light('SPOT', (0, .5, 2.0), 80, NE, .15, target=(0, -2.8, .4), angle=64, blend=.8, gl=False); light('AREA', (0, -11, 2.4), 40, BL, 1.2, target=(0, -8, 0), gl=False)
@@ -127,11 +127,11 @@ def s06a():
     def u(t, d): t0 = J('berkedip') or 2; k = kedip2(t, t0); k = kedip2(t, t0 + 1.25) if t > t0 + 1 else k; L.nyala(k); n.diam(t); n.kepala(x=-24 * ease((t - t0 + .2) / .4), z=5 * sin(t)); n.ekspresi(takut=.5 + .3 * ease((t - t0) / .3), kaget=.35 * ease((t - t0) / .2)); n.rambut(t, 0); a, b = shake(t, .005); q = ease(t / d); c.at((.60 + a, .10, 2.12 - .06 * q + b), (-.10, .72, 1.42))
     return u
 def s06b():
-    suasana(); L = Lift(); n = dimas((.13, .56, 0)); n.diam(); p = Penghuni((-.17, 1.13, 0), 0, 1.1); m = p.m; L.a.tampil('4'); light('AREA', (.45, .10, 1.2), .22, RD, .2, target=(0, .7, 1.6), gl=False); c = Cam(33); H = [(ball((0, 0, 0), .02, uap(), None, 3), i / 9) for i in range(9)]; [o.__setitem__('tempel', 1) for o, _ in H]; bpy.context.view_layer.update(); lo = dict(m.B)
+    suasana(); L = Lift(); n = dimas((.13, .56, 0)); n.diam(); p = Penghuni((-.27, 1.13, 0), 0, 1.3); m = p.m; L.a.tampil('4'); light('AREA', (-.30, .12, 1.9), 0.35, NE, .2, target=(-.3, 1.0, 1.9), gl=False); c = Cam(33); H = [(ball((0, 0, 0), .02, uap(), None, 3), i / 9) for i in range(9)]; [o.__setitem__('tempel', 1) for o, _ in H]; bpy.context.view_layer.update(); lo = dict(m.B)
     def u(t, d):
-        L.nyala(.42 + .16 * kedip(t, 3, .25)); n.diam(t); q = ease((t - 1.2) / 1.4); n.kepala(z=-9 * q + 1.2 * sin(t * 15), x=-2); n.ekspresi(takut=.95, kaget=.2 + .1 * sin(t * 4), kedip=1 if 1.0 < t < 1.1 else 0); n.rambut(t, 0); m.diam(t * .7); m.putar('spine_01', 8 + 3 * q); m.putar('spine_03', 14 + 4 * q + 2.5 * sin(t * 1.9)); m.kepala(x=14 + 4 * q, z=14 * q, y=-12 * q); m.ekspresi(teriak=.18 + .22 * q); bpy.context.view_layer.update(); h = titik(m, 'head', False)
+        L.nyala(.42 + .16 * kedip(t, 3, .25)); n.diam(t); q = ease((t - 1.2) / 1.4); n.kepala(z=-9 * q + 1.2 * sin(t * 15), x=-2); n.ekspresi(takut=.95, kaget=.2 + .1 * sin(t * 4), kedip=1 if 1.0 < t < 1.1 else 0); n.rambut(t, 0); m.diam(t * .7); m.putar('spine_01', 6 + 3 * q); m.putar('spine_03', 10 + 4 * q + 2.5 * sin(t * 1.9)); m.kepala(x=8 + 4 * q, z=6 + 10 * q, y=-8 * q); m.ekspresi(teriak=.18 + .22 * q); bpy.context.view_layer.update(); h = titik(m, 'head', False)
         for o, f in H: v = (t * .42 + f) % 1; o.location = h + Vector((.05 + .10 * v, -.13 - .16 * v, .05 - .03 * v)); w = (.012 + .06 * v) * max(.02, sin(t * 1.9 + .6)) + 1e-4; o.scale = (w, w, w * .7)
-        a, b = shake(t, .006); e = ease(t / d); z1, z2 = titik(n, 'head', False).z + .09, h.z + .10; c.at((.25 + a, .085, (z1 + z2) / 2 - .06 + b), (.0, .85, (z1 + z2) / 2 + .01))
+        a, b = shake(t, .006); e = ease(t / d); z1, z2 = titik(n, 'head', False).z + .09, h.z + .10; c.at((.27 + a, .085, (z1 + z2) / 2 - .05 + b), (-.09, .85, (z1 + z2) / 2 + .0))
     return u
 def uap():
     if 'uap_l' in bpy.data.materials: return bpy.data.materials['uap_l']
@@ -141,7 +141,7 @@ def uap():
 def s07a():
     suasana(); L = Lift(); n = dimas((-.24, .60, 0)); n.diam(); bpy.context.view_layer.update(); P = {k: penekan(n, L, k) for k in '1352'}; L.a.tampil('4'); light('AREA', (.25, .75, 1.7), 2.2, NE, .3, target=(-.6, .05, 1.2), gl=False); c = Cam(46); U = '1325113521'
     def u(t, d):
-        t0 = max(.2, (J('gemetar') or 2) - .2); f = max(0, (t - t0) * 2.7); i = int(f); x = f - i; T, T1 = U[i % 10], U[(i + 1) % 10]; k = max(0, sin(pi * min(1, x / .6))); A, Z = P[T]; v = campur(Z, A, k); v = campur(v, P[T1][1], ease((x - .6) / .4)); v = [v[0] + 1.3 * noise1(t * 13, 1), v[1] + 1.1 * noise1(t * 12, 2), v[2], v[3]]; v = v if k < .5 else campur(Z, A, k); n.diam(t); pasang(n, 'r', campur([4, -n.ln, 14, -6], v, ease((t + .6 - t0) / .5) if t0 > .3 else 1)); telunjuk(n, 'r'); [L.tekan(q, 1 if q in U[:i + 1] and t > t0 else 0) for q in '1352']; L.nyala(kedip(t, 8, .22)); n.kepala(x=10, z=-10); n.ekspresi(takut=.9); n.rambut(t, 0); a, b = shake(t, .010); c.at((.32 + a, .22, 1.50 + b), (-.52, .20, 1.27))
+        t0 = max(.2, (J('gemetar') or 2) - .2); f = max(0, (t - t0) * 2.7); i = int(f); x = f - i; T, T1 = U[i % 10], U[(i + 1) % 10]; k = max(0, sin(pi * min(1, x / .6))); A, Z = P[T]; v = campur(Z, A, k); v = campur(v, P[T1][1], ease((x - .6) / .4)); v = [v[0] + 1.3 * noise1(t * 13, 1), v[1] + 1.1 * noise1(t * 12, 2), v[2], v[3]]; v = v if k < .5 else campur(Z, A, k); n.diam(t); pasang(n, 'r', campur([4, -n.ln, 14, -6], v, ease((t + .6 - t0) / .5) if t0 > .3 else 1)); telunjuk(n, 'r'); [L.tekan(q, 1 if q in U[:i + 1] and t > t0 else 0) for q in '1352']; L.nyala(kedip(t, 8, .22)); n.kepala(x=10, z=-10); n.ekspresi(takut=.9); n.rambut(t, 0); a, b = shake(t, .010); c.at((.14 + a, .33, 1.52 + b), (-.53, .17, 1.26))
     return u
 def s07b():
     suasana(); L = Lift(); n = dimas((-.12, .62, 0)); n.diam(); p = Penghuni((-.36, 1.16, 0), 0, 1); p.m.putar('spine_03', 14); L.a.tampil('4'); c = Cam(27); light('AREA', (.45, .10, 1.2), .25, RD, .2, target=(0, .7, 1.6), gl=False)
@@ -151,15 +151,15 @@ def s07b():
 def s08a():
     suasana(.012, (.05, .042, .032)); L = Lift(angka='1'); R = Lobi(); n = dimas((0, .55, 0)); n.diam(); o = Angka((0, -.195, 2.42), 0, '1', .12); o.tampil('1'); c = Cam(33)
     def u(t, d):
-        tb = max(.3, J('terbuka') - .1); L.pintu(ease((t - tb) / .8)); t1 = tb + .55; s = max(0, t - t1); j = 1.75 * s; y = .55 - j; x = -.50 * ease((j - 1.0) / 2.4); n.r.location = (x, y, n.z)
+        tb = max(.3, J('terbuka') - .1); L.pintu(ease((t - tb) / .8) * (1 - ease((t - tb - 3.2) / 1.6))); t1 = tb + .55; s = max(0, t - t1); j = 1.75 * s; y = .55 - j; x = -.50 * ease((j - 1.0) / 2.4); n.r.location = (x, y, n.z)
         if s > 0: n.langkah(j, .9); [(n.putar('upperarm_' + k, 4 + 34 * sin(j / (2.14 * n.S) * 2 * pi + i * pi), (n.ln + 8) * g), n.putar('lowerarm_' + k, -62, 2 * g)) for i, (k, g) in enumerate((('l', 1), ('r', -1)))]
         else: n.diam(t)
-        n.r.location.x, n.r.location.y = x, y; n.kepala(x=2); n.ekspresi(takut=.9, teriak=.35); n.rambut(t, .5); a, b = shake(t, .008); c.at((1.15 + a, -5.3 - .5 * ease(t / d), 1.40 + b), (x * .8, min(-.8, y * .7), 1.16))
+        n.r.location.x, n.r.location.y = x, y; n.kepala(x=2); n.ekspresi(takut=.9, teriak=.35); n.rambut(t, .5); a, b = shake(t, .008); c.at((1.15 + a, -5.3 - .5 * ease(t / d), 1.40 + b), (x * .75, max(-1.9, min(-.8, y * .6)), 1.16))
     return u
 def s08b():
     suasana(.012, (.05, .042, .032)); L = Lift(angka='1', buka=0); R = Lobi(); m = Manusia(TB, 'satpam', (2.30, -.86, 0), 0, warna=WS); m.diam(); n = dimas((1.0, -3.0, 0), pi / 2); bpy.context.view_layer.update(); V = {k: raih(m, k, (2.30 + g * .20, -1.30, 1.145), 'middle_02', awal=(-40, 0, -50, 0)) for k, g in (('l', 1), ('r', -1))}; light('AREA', (1.4, -3.0, 2.1), 11, WR, .6, target=(2.3, -.9, 1.5), gl=False); c = Cam(42)
     def u(t, d):
-        j = 2.0 * t; x = min(4.2, .35 + j); [setattr(q, 'hide_render', bool(x >= 4.2)) for q in list(n.o.values()) + [h['ob'] for h in n.hr]]; n.r.location = (x, -2.45, n.z); n.langkah(j, .85); n.r.location.x, n.r.location.y = x, -2.45; n.ekspresi(takut=.9); n.kepala(x=4); n.rambut(t, .5); m.diam(t); [pasang(m, k, V[k]) for k in 'lr']; [m.jari(k, 6) for k in 'lr']; m.kepala(z=max(-50, min(55, 26 * (x - 2.3))) * .9, x=2); m.ekspresi(kaget=.45 + .15 * ease(t - .8), kedip=1 if 2.2 < t % 3 < 2.32 else 0); m.rambut(t, 0); a, b = shake(t, .005); q = ease(t / d); c.at((1.75 + a, -4.05 + .55 * q, 1.52 + b), (2.24, -1.1, 1.36))
+        j = 2.0 * t; x = min(4.2, .35 + j); [setattr(q, 'hide_render', bool(x >= 4.2)) for q in list(n.o.values()) + [h['ob'] for h in n.hr]]; x = x if x < 4.2 else -30; n.r.location = (x, -2.45, n.z); n.langkah(j, .85); n.r.location.x, n.r.location.y = x, -2.45; n.ekspresi(takut=.9); n.kepala(x=4); n.rambut(t, .5); m.diam(t); [pasang(m, k, V[k]) for k in 'lr']; [m.jari(k, 6) for k in 'lr']; m.kepala(z=max(-50, min(55, 26 * (x - 2.3))) * .9, x=2); m.ekspresi(kaget=.45 + .15 * ease(t - .8), kedip=1 if 2.2 < t % 3 < 2.32 else 0); m.rambut(t, 0); a, b = shake(t, .005); q = ease(t / d); c.at((1.75 + a, -4.05 + .55 * q, 1.52 + b), (2.24, -1.1, 1.36))
     return u
 def segel():
     m = bahan(); G = Lorong(muka=False); [box((q * .885, -.13, 1.4), (.79, .06, 2.8), m['bt'], bevel=0) for q in (-1, 1)]; box((0, -.13, 2.45), (.98, .06, .70), m['bt'], bevel=0); [box((q * .53, -.165, 1.05), (.10, .05, 2.14), m['pn'], bevel=.004) for q in (-1, 1)]; box((0, -.165, 2.13), (1.16, .05, .08), m['pn'], bevel=.004); g = random.Random(2)
