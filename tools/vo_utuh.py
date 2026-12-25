@@ -80,7 +80,7 @@ def babak(ed, ep, N):
         n = N[A[b]:A[b + 1]]; kt = [w for q in n for w in q]; ak = set((np.cumsum([len(q) for q in n]) - 1).tolist()); aw = np.cumsum([0] + [len(q) for q in n]); c = []
         for p in sorted(glob.glob(f'{ed}/audio/babak{b + 1}_*.wav')):
             y = baca(p); S = segmen(y); w, lantai = warna_suara(y); q = [20 * np.log10(np.sqrt((y[i:i + 5 * SR] ** 2).mean()) + 1e-6) for i in range(0, max(1, len(y) - 5 * SR), 5 * SR)]; laju = sum(map(syl, kt)) / sum(e - s for s, e in S); info = '%s %.1f dtk, derau %.0f dB, naik-turun %.1f dB, laju %.1f' % (os.path.basename(p), len(y) / SR, lantai, np.ptp(q), laju)
-            if lantai > -32 or np.ptp(q) > 7 or not len(ak) * 1.5 < len(S) < len(kt): print(info, 'RUSAK, dilewati'); continue
+            if lantai > -32 or np.ptp(q) > 7 or not 3.2 < laju < 7.6 or not len(ak) * 1.5 < len(S) < len(kt): print(info, 'RUSAK, dilewati'); continue
             T, ck = cocok(kt, S, ak); print(info, 'kecocokan %.1f' % ck); c.append((p, [y[max(0, int((T[aw[i]][0] - .06) * SR)):int((T[aw[i + 1] - 1][1] + .10) * SR)] for i in range(len(n))], w, laju, ck, f0(y))); print('     nada %.0f Hz' % c[-1][5])
         if not c: sys.exit(f'Babak {b + 1} tidak punya take yang layak: hapus babak{b + 1}_* di episodes lalu push ulang, atau pecah lebih pendek lewat vo_bagian.')
         C.append(c)
