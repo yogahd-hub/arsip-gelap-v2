@@ -48,7 +48,7 @@ def call(key, body):
     return base64.b64decode(data)
 
 
-def gemini(text, style, voice):
+def gemini(text, style, voice, maks=None):
     prompt = f"Bacakan dengan gaya: {style}.\n\n{text}" if style else text
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -61,6 +61,7 @@ def gemini(text, style, voice):
             },
         },
     }
+    if maks: body["generationConfig"]["maxOutputTokens"] = maks   # 25 token = 1 detik; rekaman macet tidak berjalan bermenit-menit
     last = None
     all_429 = True
     for ki, key in enumerate(KEYS):
@@ -115,15 +116,22 @@ def utuh(ep, d, voice, gstyle, status, stop):
         B[-1].append(re.sub(r"<[^>]+>", " ", sc["narration"]).strip())
     gaya = (gstyle + ". Ini satu rekaman utuh oleh satu narator: nada dasar, volume, dan tempo tetap sama dari kalimat pertama "
             "sampai kalimat terakhir. Jangan berbisik, jangan berteriak, jangan menirukan suara tokoh. Beri jeda satu detik di setiap pergantian paragraf")
+    from concurrent.futures import ThreadPoolExecutor
+    kerja = []
     for n, p in [(n, p) for n in range(1, int(ep.get("vo_take", 2)) + 1) for p in range(len(B))]:
         k = f"utuh_{n}" if len(B) == 1 else f"babak{p + 1}_{n}"; teks = "\n\n".join(B[p]); h = hashlib.sha1(json.dumps([MODEL, voice, gaya, teks, n], ensure_ascii=False).encode()).hexdigest()
         wav, hf = f"{d}/audio/{k}.wav", f"{d}/audio/{k}.hash"
         if os.path.exists(wav) and os.path.exists(hf) and open(hf).read().strip() == h: status["scenes"][k] = "sudah ada"; continue
         if stop: status["scenes"][k] = "GAGAL: semua kuota harian Gemini habis (429)"; continue
-        try: pcm, err = gemini(teks, gaya, voice)
-        except QuotaExhausted as q: stop = True; pcm, err = None, str(q)
-        if err: status["scenes"][k] = "GAGAL: " + err; print(k, err); continue
-        open(wav, "wb").write(pcm); open(hf, "w").write(h); status["scenes"][k] = "baru"; print(k, "ok"); time.sleep(8)
+        kerja.append((k, teks, wav, hf, h))
+    def satu(a):
+        i, (k, teks, wav, hf, h) = a; time.sleep(3 * (i % 5)); t = time.time()
+        try: pcm, err = gemini(teks, gaya, voice, 700 + 22 * len(teks.split()))
+        except QuotaExhausted as q: return k, "GAGAL: " + str(q), True
+        if err: print(k, err, flush=True); return k, "GAGAL: " + err, False
+        open(wav, "wb").write(pcm); open(hf, "w").write(h); print(k, "ok %.0f dtk" % (time.time() - t), flush=True); return k, "baru", False
+    with ThreadPoolExecutor(5) as ex:
+        for k, st, q in ex.map(satu, enumerate(kerja)): status["scenes"][k] = st; stop = stop or q
     return stop
 
 
