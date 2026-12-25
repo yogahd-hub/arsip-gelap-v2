@@ -107,10 +107,26 @@ const SceneView: React.FC<{s: Scene; t: SceneTime; mood: string}> = ({s, t, mood
 };
 
 // Komposisi untuk memotret satu opsi sampul (thumbnail) sebagai gambar diam.
-const Watermark: React.FC<{text: string}> = ({text}) => (
-  <div style={{position: 'absolute', top: 70, right: 60, fontFamily: 'Poppins, sans-serif', fontWeight: 700, fontSize: 30,
-    letterSpacing: 6, color: '#fff', opacity: 0.32, textShadow: '0 2px 6px rgba(0,0,0,0.8)'}}>{text}</div>
-);
+// Judul + nomor part. Part dari `part`, atau dari ujung judul ("Sandal Terbalik — Part 1").
+const judulPart = (ep: EpisodeData): [string, string] => {
+  const j = ep.title ?? '';
+  const m = j.match(/\W*\bpart\s*(\w+)\)?\s*$/i);
+  return [ep.judul_pendek || (m ? j.slice(0, m.index) : j).trim(), String(ep.part ?? m?.[1] ?? '')];
+};
+
+// Watermark kiri atas sepanjang video: ARSIP GELAP · PART n, lalu judul (maksimal 2 baris).
+const Watermark: React.FC<{ep: EpisodeData}> = ({ep}) => {
+  const [judul, part] = judulPart(ep);
+  return (
+    <div style={{position: 'absolute', top: 130, left: 56, width: 660, fontFamily: 'Poppins, sans-serif', fontWeight: 700, color: '#fff', opacity: 0.62, textShadow: '0 3px 6px rgba(0,0,0,0.9)'}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 12, fontSize: 28, letterSpacing: 5, lineHeight: '40px'}}>
+        <span>{ep.watermark}</span>
+        {part && <span style={{background: '#be1818', borderRadius: 10, padding: '0 14px', letterSpacing: 0, fontWeight: 800, textShadow: 'none'}}>PART {part}</span>}
+      </div>
+      <div style={{fontSize: 34, lineHeight: '44px', marginTop: 4, display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2, overflow: 'hidden'}}>{judul}</div>
+    </div>
+  );
+};
 
 export const CoverStill: React.FC<{ep: EpisodeData | null; i: number}> = ({ep, i}) => {
   const c = i < 0 ? ep?.cover : ep?.cover_options?.[i];
@@ -148,7 +164,7 @@ export const Episode: React.FC<{ep: EpisodeData | null; tl: Timeline | null}> = 
         from += t.frames;
         return <Sequence key={s.id} from={at} durationInFrames={t.frames}><SceneView s={s} t={t} mood={ep.mood} /></Sequence>;
       })}
-      {ep.watermark && <Sequence from={coverF} layout="none"><Watermark text={ep.watermark} /></Sequence>}
+      {ep.watermark && <Sequence from={coverF} layout="none"><Watermark ep={ep} /></Sequence>}
     </AbsoluteFill>
   );
 };
