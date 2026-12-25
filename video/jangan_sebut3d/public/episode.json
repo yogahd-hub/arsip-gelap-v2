@@ -1,0 +1,509 @@
+{
+ "id": "jangan_sebut3d",
+ "title": "Jangan Sebut Namanya",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_mode": "utuh",
+ "vo_take": 2,
+ "vo_style": "seorang ayah menceritakan malam ia kehilangan anaknya, suara rendah, pelan dan dekat ke telinga, menahan sesal, bercerita mengalir seperti satu cerita yang bersambung, tegang tapi tidak berteriak",
+ "voices": {
+  "BIMA": {
+   "voice": "Puck",
+   "style": "remaja laki-laki Jawa delapan belas tahun, suara ringan, pelan dan datar, sedikit lelah, bicara dekat ke ayahnya, tidak ceria"
+  }
+ },
+ "vo_speed": 1.05,
+ "vo_max_pause": 0.45,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "vo_bagian": [
+  "s05",
+  "s09",
+  "s13"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Kalau listrik padam, jangan sebut nama ke arah menara.",
+   "music": "normal",
+   "sfx": "angin",
+   "jeda": {
+    "padam": 0.7
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    }
+   ],
+   "sfx_at": "listrik",
+   "sfx2": [
+    [
+     "klik",
+     "padam",
+     0.4
+    ],
+    [
+     "serangga",
+     "kalau",
+     0.12
+    ]
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Itu pesan penjaga balai desa, waktu aku baru pindah bersama Bima, anakku.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "desa": 0.5
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "pindah"
+    }
+   ],
+   "sfx2": [
+    [
+     "sore",
+     "itu",
+     0.12
+    ]
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Di halamannya ada menara tua, dengan corong pengeras suara yang lama mati.",
+   "music": "normal",
+   "sfx": "jangkrik",
+   "jeda": {
+    "tua": 0.6
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "corong"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Malam itu listrik padam. Bima belum pulang. Lalu corongnya berbunyi, [BIMA, corong] \"Yah, tolong.\"",
+   "music": "redup",
+   "sfx": "bisikan",
+   "jeda": {
+    "padam": 0.8,
+    "pulang": 0.8
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "Lalu"
+    }
+   ],
+   "sfx_at": "berbunyi",
+   "sfx2": [
+    [
+     "serangga",
+     "malam",
+     0.12
+    ],
+    [
+     "klik",
+     "padam",
+     0.45
+    ],
+    [
+     "desis",
+     "lalu",
+     0.18
+    ]
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Suaranya persis Bima. Kutelepon dia, tapi tidak ada sinyal sama sekali.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Bima": 0.7
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "tapi"
+    }
+   ],
+   "sfx2": [
+    [
+     "serangga",
+     "suaranya",
+     0.1
+    ],
+    [
+     "nada",
+     "tapi",
+     0.22
+    ]
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Aku ambil senter, lalu berlari ke balai desa secepat mungkin.",
+   "music": "redup",
+   "sfx": "whoosh",
+   "jeda": {
+    "senter": 0.5
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    }
+   ],
+   "sfx_at": "berlari",
+   "sfx2": [
+    [
+     "lari",
+     "lalu",
+     0.35
+    ]
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Pintu menara digembok dari luar. Tapi di atas sana, ada yang mengetuk.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "luar": 0.8
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "Tapi"
+    }
+   ],
+   "sfx2": [
+    [
+     "gembok",
+     "pintu",
+     0.22
+    ],
+    [
+     "ketuk",
+     "mengetuk",
+     0.5
+    ],
+    [
+     "anginp",
+     "pintu",
+     0.16
+    ]
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "\"Siapa di atas?\" Tidak ada jawaban. Cuma suara itu lagi, [BIMA, corong] \"Yah, ini aku.\"",
+   "music": "redup",
+   "sfx": "bisikan",
+   "jeda": {
+    "atas": 0.9,
+    "jawaban": 0.8
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "Cuma"
+    }
+   ],
+   "sfx_at": "lagi",
+   "sfx2": [
+    [
+     "anginp",
+     "siapa",
+     0.16
+    ],
+    [
+     "desis",
+     "cuma",
+     0.18
+    ]
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Aku ingat pesan itu. Tapi kalau benar anakku, masa kubiarkan?",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "itu": 0.9
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    }
+   ],
+   "sfx2": [
+    [
+     "anginp",
+     "aku",
+     0.18
+    ],
+    [
+     "ketuk",
+     "kalau",
+     0.22
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Jadi aku berteriak sekencang mungkin. \"Bima! Ayah di bawah!\"",
+   "music": "redup",
+   "sfx": "hit",
+   "jeda": {
+    "mungkin": 0.5
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    }
+   ],
+   "sfx_at": "Bima",
+   "sfx2": [
+    [
+     "anginp",
+     "jadi",
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Ketukannya berhenti. Dari belakang, ada yang memegang bahuku. [BIMA] \"Yah? Aku baru pulang.\"",
+   "music": "hening",
+   "sfx": "stinger",
+   "jeda": {
+    "berhenti": 1.2,
+    "bahuku": 0.8
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "memegang"
+    }
+   ],
+   "sfx_at": "memegang",
+   "sfx2": [
+    [
+     "ketuk",
+     "ketukannya",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "Ia berdiri di sana, masih membawa tas. Lalu dari atas, corongnya memanggil pelan.",
+   "music": "hening",
+   "sfx": "derit",
+   "jeda": {
+    "tas": 0.8
+   },
+   "jeda_akhir": 1.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "Lalu"
+    }
+   ],
+   "sfx_at": "Lalu"
+  },
+  {
+   "id": "s13",
+   "narration": "[BIMA, corong] \"Bima. Naik.\" Dan anakku berjalan, tanpa menoleh.",
+   "music": "hening",
+   "sfx": "rumble",
+   "jeda": {
+    "Naik": 1.2
+   },
+   "jeda_akhir": 2.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    }
+   ],
+   "sfx_at": "berjalan",
+   "sfx2": [
+    [
+     "desis",
+     "bima",
+     0.2
+    ],
+    [
+     "langkah",
+     "berjalan",
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "Gemboknya jatuh sendiri. Pintu tertutup sebelum tanganku sampai. Sejak itu, Bima tidak pernah turun.",
+   "music": "hening",
+   "sfx": "hit",
+   "jeda": {
+    "sendiri": 0.6,
+    "sampai": 1.0
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "Pintu"
+    }
+   ],
+   "sfx_at": "tertutup",
+   "sfx2": [
+    [
+     "gembokjatuh",
+     "gemboknya",
+     0.5
+    ],
+    [
+     "pintubesi",
+     "jatuh",
+     0.25
+    ],
+    [
+     "pintubanting",
+     "tertutup",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Malam ini listrik padam lagi. Suara Bima bertanya, [BIMA, corong] \"Yah, nama Ayah siapa?\"",
+   "music": "hening",
+   "sfx": "bisikan",
+   "jeda": {
+    "lagi": 1.0,
+    "bertanya": 0.6
+   },
+   "jeda_akhir": 1.3,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "Suara"
+    }
+   ],
+   "sfx_at": "bertanya",
+   "sfx2": [
+    [
+     "serangga",
+     "malam",
+     0.1
+    ],
+    [
+     "klik",
+     "padam",
+     0.35
+    ],
+    [
+     "desis",
+     "suara",
+     0.18
+    ],
+    [
+     "deritp",
+     "suara",
+     0.16
+    ]
+   ]
+  }
+ ],
+ "cover": {
+  "title": [
+   "KALAU LISTRIK PADAM",
+   "KENAPA TIDAK BOLEH",
+   "SEBUT NAMA?"
+  ],
+  "accent": [
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s11b",
+  "photo_at": 2.6,
+  "text_y": 90,
+  "size": 96,
+  "elements": []
+ }
+}
