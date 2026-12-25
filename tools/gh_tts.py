@@ -154,7 +154,7 @@ def utuh(ep, d, voice, gstyle, status, stop):
     gaya = (gstyle + ". Ini satu rekaman utuh oleh satu narator: nada dasar, volume, dan tempo tetap sama dari kalimat pertama "
             "sampai kalimat terakhir. Jangan berbisik, jangan berteriak, jangan menirukan suara tokoh. Beri jeda satu detik di setiap pergantian paragraf")
     from concurrent.futures import ThreadPoolExecutor
-    kerja = []; T = range(1, int(ep.get("vo_take", 2)) + 1); R = [(f"utuh_{n}" if len(B) == 1 else f"babak{p + 1}_{n}", n, "\n\n".join(B[p]), gaya, voice) for n in T for p in range(len(B))]
+    kerja = []; T = range(1, int(ep.get("vo_take", 2)) + 1); R = [(f"utuh_{n}" if len(B) == 1 else f"babak{p + 1}_{n}", n, "\n\n".join(B[p]), gaya, voice) for p in range(len(B)) for n in range(1, int((ep.get("vo_take_babak") or {}).get(str(p + 1), T[-1])) + 1)]   # "vo_take_babak": {"5": 5} = babak 5 direkam 5 kali
     for t, L in dialog(ep).items():
         v = ep["voices"][t]; gt = (v.get("style", "") + ". Ini kumpulan kalimat satu tokoh untuk film, bukan dibacakan narator: ucapkan seperti orang sungguhan sedang bicara, "
                                    "suara dan volume tokohnya tetap sama. Beri jeda dua detik di setiap pergantian paragraf")

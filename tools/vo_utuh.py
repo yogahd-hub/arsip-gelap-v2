@@ -120,6 +120,7 @@ def babak(ed, ep, N, X, ada):
                 rusak = lantai > -32 or (np.ptp(q) > 7 and not teriak(y, S, n)) or not 3.2 < laju < 7.6 or not len(ak) * (.95 if ada else 1.5) < len(S) < len(kt)
                 if not rusak: break
             if rusak: print(info, 'RUSAK, dilewati'); continue
+            if not np.isfinite(f0(y)): print(info, 'RUSAK (tidak ada nada suara), dilewati'); continue
             T, ck = cocok(kt, S, ak); print(info, 'kecocokan %.1f' % ck); c.append((p, [y[max(0, int((T[aw[i]][0] - .06) * SR)):int((T[aw[i + 1] - 1][1] + .10) * SR)] for i in range(len(n))], w, laju, ck, f0(y))); print('     nada %.0f Hz' % c[-1][5])
         if not c: sys.exit(f'Babak {b + 1} tidak punya take yang layak: hapus babak{b + 1}_* di episodes lalu push ulang, atau pecah lebih pendek lewat vo_bagian.')
         C.append(c)
