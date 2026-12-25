@@ -1,0 +1,303 @@
+{
+ "id": "begu3d",
+ "title": "Begu Ganjang",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_mode": "utuh",
+ "vo_take": 2,
+ "vo_style": "seorang pemuda desa mengakui kesalahan terbesar dalam hidupnya, suara rendah, pelan dan berat, penuh penyesalan, bercerita mengalir seperti satu cerita yang bersambung, tegang tapi tidak berteriak",
+ "vo_speed": 1.05,
+ "vo_max_pause": 0.45,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "cover": {
+  "title": [
+   "DEMI BIAYA RUMAH SAKIT IBU,",
+   "AKU NEKAT MINTA TOLONG",
+   "KE BEGU GANJANG"
+  ],
+  "accent": [
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s07a",
+  "photo_at": 10.2,
+  "text_y": 90,
+  "size": 64,
+  "elements": []
+ },
+ "vo_bagian": [
+  "s03",
+  "s05",
+  "s07",
+  "s09"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Kalau ada yang tanya kapan hidupku benar-benar berubah, jawabannya bukan waktu ibu sakit parah—tapi malam saat aku akhirnya menyerah dan jalan ke belakang rumah.",
+   "music": "normal",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "gerimis",
+     "malam",
+     0.16
+    ]
+   ],
+   "jeda": {
+    "menyerah": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Sebulan penuh aku coba semuanya. Jual motor, pinjam sana-sini, kerja lembur sampai pagi. Tapi tagihan rumah sakit ibu justru makin tinggi dari hari ke hari.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "kertas",
+     "tagihan",
+     0.3
+    ]
+   ],
+   "jeda": {
+    "semuanya": 0.4,
+    "pagi": 0.5,
+    "tinggi": 0.4
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Di kampung, semua orang tahu cerita tentang Begu Ganjang—sosok tinggi yang katanya bisa kasih kekayaan cepat, asal kamu berani menanggung tumbalnya.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "angin",
+     "kampung",
+     0.22
+    ],
+    [
+     "rumble",
+     "sosok",
+     0.35
+    ]
+   ],
+   "jeda": {
+    "cepat": 0.5
+   },
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Jujur, malam itu aku takut banget. Logikaku terus nyuruh aku balik masuk dan tidur. Tapi bayangan ibu di ruang rawat bikin kakiku tetap melangkah keluar.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "langkahbasah",
+     "jujur",
+     0.28
+    ],
+    [
+     "gerimis",
+     "jujur",
+     0.14
+    ]
+   ],
+   "jeda": {
+    "banget": 0.6,
+    "tidur": 0.4
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Begitu aku taruh satu mangkuk kecil di bawah pohon dan berbisik minta tolong, udara gerimis di sekelilingku mendadak berhenti.",
+   "music": "hening",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "gerimishabis",
+     "begitu",
+     0.18
+    ],
+    [
+     "rumble",
+     "berhenti",
+     0.4
+    ]
+   ],
+   "jeda": {
+    "tolong": 0.5
+   },
+   "jeda_akhir": 1.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Awalnya nggak ada apa-apa. Sampai aku mendongak pelan... dan melihat satu bayangan hitam berdiri diam di balik dahan paling atas.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "rumble",
+     "bayangan",
+     0.5
+    ]
+   ],
+   "jeda": {
+    "apa-apa": 0.5,
+    "pelan": 0.7
+   },
+   "jeda_akhir": 1.3,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Anehnya, setiap kali mataku terus menatap ke atas, sosok itu ikut memanjang makin tinggi—sampai kepalanya seperti hilang menembus gelapnya langit.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "memanjang",
+     "memanjang",
+     0.4
+    ],
+    [
+     "boom",
+     "langit",
+     0.45
+    ]
+   ],
+   "jeda": {
+    "atas": 0.3
+   },
+   "jeda_akhir": 1.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Di detik itu aku sadar, aku masih bisa lari dan membatalkan semuanya. Tapi tepat saat aku mau mundur, ponsel di sakuku bergetar—ada kabar dari rumah sakit bahwa kondisi ibu memburuk.",
+   "music": "hening",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "getarhp",
+     "bergetar",
+     0.3
+    ]
+   ],
+   "jeda": {
+    "semuanya": 0.6
+   },
+   "jeda_akhir": 1.3,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Aku cuma bisa diam menatap bayangan itu tanpa berkedip. Besok paginya, masalah uangku memang mendadak selesai dengan cara yang nggak masuk akal... dan ibu akhirnya pulih.",
+   "music": "normal",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "burungpagi",
+     "besok",
+     0.14
+    ]
+   ],
+   "jeda": {
+    "berkedip": 0.9,
+    "akal": 0.6
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "besok"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Tapi sejak malam itu, setiap kali aku pulang kerja lewat tengah malam, bayangan di bawah lampu jalan belakang rumahku selalu terlihat jauh lebih tinggi dari tubuhku sendiri.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "langkahbasah",
+     "sejak",
+     0.2
+    ],
+    [
+     "rumble",
+     "selalu",
+     0.45
+    ]
+   ],
+   "jeda": {
+    "itu": 0.4
+   },
+   "jeda_akhir": 2.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    }
+   ]
+  }
+ ]
+}
