@@ -1,0 +1,48 @@
+name: Cek 3D
+
+# Pratinjau + cek tembus sebelum render penuh. Dipicu oleh: python3 blender3d/cek_github.py <set> [shot,shot]
+# (skrip itu mengisi cabang cek-3d; cabang lain tidak tersentuh dan tidak ada Release yang dibuat)
+on:
+  push:
+    branches: [cek-3d]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cek-3d
+  cancel-in-progress: true
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Pasang Blender
+        run: |
+          (sudo apt-get install -y -qq --no-install-recommends libxrender1 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libxfixes3 libxxf86vm1 > /dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libxrender1 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libxfixes3 libxxf86vm1 > /dev/null)) &
+          pip install -q uv && uv pip install --system -q bpy==5.3.1 numpy pillow opencv-python-headless
+          wait
+      - name: Cek
+        run: python blender3d/cek_bagian.py ${{ matrix.i }} 20
+      - name: Kirim hasil lewat ref sementara (dihapus oleh cek berikutnya)
+        run: |
+          [ -n "$(ls hasil 2>/dev/null)" ] || exit 0
+          export GIT_INDEX_FILE=$(mktemp -u)
+          git config user.name cek3d; git config user.email cek3d@users.noreply.github.com
+          git add -f hasil
+          c=$(git commit-tree $(git write-tree) -m "hasil cek")
+          for k in 1 2 3; do git push -q origin $c:refs/cek/${{ github.sha }}/${{ matrix.i }} && break; sleep 2; done
+      - name: Hapus hasil cek lama (mesin 0)
+        if: matrix.i == 0
+        run: |
+          lama=$(git ls-remote origin 'refs/cek/*' | cut -f2 | grep -v "${{ github.sha }}" || true)
+          [ -z "$lama" ] || git push -q origin --delete $lama || true
