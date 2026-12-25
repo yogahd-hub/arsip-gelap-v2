@@ -1,0 +1,172 @@
+{
+ "id": "sandal_terbalik1",
+ "title": "Sandal Terbalik — Part 1",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_mode": "utuh",
+ "vo_take": 2,
+ "vo_style": "narator pria menceritakan kejadian ganjil di rumah seorang ibu, suara rendah, pelan dan dekat ke telinga, bercerita mengalir seperti satu cerita yang bersambung, tegang tapi tidak berteriak",
+ "voices": {
+  "IBU": {
+   "voice": "Gacrux",
+   "style": "ibu-ibu Jawa lima puluh tahun, suara pelan dan hangat kepada anaknya, sedikit menahan cemas"
+  }
+ },
+ "vo_speed": 1.05,
+ "vo_max_pause": 0.45,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "vo_bagian": [
+  "s06",
+  "s11"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Sebelum magrib, semua sandal wajib dibalik keluar.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "magrib": 0.7
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s02",
+   "narration": "Bima baru sampai. Ia menginap di rumah ibunya.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "sampai": 0.5
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s03",
+   "narration": "Ibu langsung membalik sandal Bima ke arah pagar.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s04",
+   "narration": "[IBU] \"Biar kamu nggak pulang terlalu malam, Bim.\"",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s05",
+   "narration": "Sebelum makan, Ibu memeriksa sandal satu per satu.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "makan": 0.5
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s06",
+   "narration": "Semua rapi. Satu sandal kecil tertutup debu di kolong.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "rapi": 0.8
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s07",
+   "narration": "Bima mengira itu mainan lama. Ia tidak bertanya.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "lama": 0.6
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s08",
+   "narration": "Jam sepuluh malam. Bima keluar mengunci pagar depan.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "malam": 0.6
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s09",
+   "narration": "Sandal biru itu berputar. Ujungnya menghadap lurus ke pintu.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "berputar": 0.7
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s10",
+   "narration": "\"Bu, ini sandal siapa?\" Ibu langsung menarik pintu.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "siapa": 0.7
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s11",
+   "narration": "Jam dua pagi. Dari teras terdengar suara seretan.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pagi": 0.8
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s12",
+   "narration": "Berhenti tepat di pintu. Lantai kayu berderit pelan.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pintu": 0.8
+   },
+   "jeda_akhir": 1.1
+  },
+  {
+   "id": "s13",
+   "narration": "Ada jejak kaki basah. Masuk lewat bawah pintu.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "basah": 1.2
+   },
+   "jeda_akhir": 1.5
+  },
+  {
+   "id": "s14",
+   "narration": "Di belakangnya, sandal biru itu basah.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "belakangnya": 1.0
+   },
+   "jeda_akhir": 2.0
+  },
+  {
+   "id": "s15",
+   "narration": "Kubalik sandalnya sekarang, atau kubangunkan Ibu dulu?",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "sekarang": 0.6
+   },
+   "jeda_akhir": 1.0
+  }
+ ]
+}
