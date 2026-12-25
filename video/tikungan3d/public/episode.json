@@ -1,0 +1,242 @@
+{
+ "id": "tikungan3d",
+ "title": "Tikungan Baturraden",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_mode": "utuh",
+ "vo_take": 2,
+ "vo_style": "narator cerita misteri berbahasa Indonesia, suara rendah dan berat, bercerita mengalir seperti satu cerita yang bersambung, tempo sedang, tegang tapi tenang",
+ "vo_speed": 1.05,
+ "vo_max_pause": 0.45,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "cover": {
+  "title": [
+   "JANGAN BERHENTI DI",
+   "TIKUNGAN BATURRADEN",
+   "LEWAT JAM 11 MALAM"
+  ],
+  "accent": [
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s06a",
+  "photo_at": 4.5,
+  "text_y": 90,
+  "size": 76,
+  "elements": []
+ },
+ "vo_bagian": [
+  "s05"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Lewat jam sebelas malam di jalan naik Baturraden, kabut mendadak turun tebal.",
+   "music": "normal",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "motorjalan",
+     "lewat",
+     0.22
+    ],
+    [
+     "angin",
+     "kabut",
+     0.25
+    ]
+   ],
+   "jeda": {
+    "baturraden": 0.6
+   },
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Suara motorku tiba-tiba melambat tepat di depan pos kayu yang kosong.",
+   "music": "normal",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "motorpelan",
+     "suara",
+     0.4
+    ]
+   ],
+   "jeda": {},
+   "jeda_akhir": 1.3,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Anehnya, suara jangkrik di balik pohon pinus mendadak hilang total.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "jangkrikhabis",
+     "anehnya",
+     0.22
+    ],
+    [
+     "rumble",
+     "total",
+     0.45
+    ]
+   ],
+   "jeda": {
+    "anehnya": 0.5
+   },
+   "jeda_akhir": 1.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Bau melati basah langsung menusuk hidung dari balik kaca helmku.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "angin",
+     "melati",
+     0.22
+    ],
+    [
+     "napashelm",
+     "bau",
+     0.3
+    ]
+   ],
+   "jeda": {
+    "hidung": 0.35
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Pas aku melirik spion kiri, ada kuntilanak berdiri kaku di tepi aspal.",
+   "music": "hening",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "stinger",
+     "kuntilanak",
+     0.5
+    ]
+   ],
+   "jeda": {
+    "kiri": 0.9
+   },
+   "jeda_akhir": 1.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Matanya yang merah samar menatap lurus tanpa sedikit pun berkedip.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "rumble",
+     "merah",
+     0.5
+    ],
+    [
+     "bisikan",
+     "menatap",
+     0.35
+    ]
+   ],
+   "jeda": {
+    "lurus": 0.5
+   },
+   "jeda_akhir": 1.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Aku langsung tarik gas sekuatnya sampai akhirnya masuk ke kota Purwokerto.",
+   "music": "normal",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "gas",
+     "tarik",
+     0.5
+    ]
+   ],
+   "jeda": {
+    "sekuatnya": 0.4
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Kalau lewat Baturraden malam-malam, pernah nggak kamu ngalamin hal yang sama?",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "angin",
+     "lewat",
+     0.2
+    ],
+    [
+     "neonklik",
+     "kamu",
+     0.35
+    ]
+   ],
+   "jeda": {
+    "malam-malam": 0.6
+   },
+   "jeda_akhir": 2.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    }
+   ]
+  }
+ ]
+}
