@@ -1,0 +1,247 @@
+{
+ "id": "lampor3d",
+ "title": "Lampor di Atas Genteng",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_mode": "utuh",
+ "vo_take": 2,
+ "vo_style": "pemuda desa menceritakan pengalamannya sendiri, suara rendah dan berat, sedikit terengah dan menahan bisikan, bercerita mengalir seperti satu cerita yang bersambung, tegang tapi tidak berteriak",
+ "vo_speed": 1.05,
+ "vo_max_pause": 0.45,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "cover": {
+  "title": [
+   "JANGAN BUKA PINTU",
+   "KALAU SUARA DERAP ITU",
+   "LEWAT DI ATAS GENTENG"
+  ],
+  "accent": [
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s06a",
+  "photo_at": 3.5,
+  "text_y": 90,
+  "size": 72,
+  "elements": []
+ },
+ "vo_bagian": [
+  "s05"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Malam itu kampung mendadak sepi sebelum jam sembilan. Semua tetangga mengunci pintu rapat.",
+   "music": "normal",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "angin",
+     "kampung",
+     0.25
+    ]
+   ],
+   "jeda": {
+    "sembilan": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Nenek cuma pesan satu hal: kalau dengar suara kuda di atas genteng, jangan pernah menengok.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "deritkayu",
+     "pesan",
+     0.3
+    ]
+   ],
+   "jeda": {
+    "hal": 0.5,
+    "genteng": 0.45
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Awalnya aku kira cuma angin ribut biasa. Sampai genteng dapur mulai bergetar hebat.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "genteng",
+     "bergetar",
+     0.35
+    ],
+    [
+     "rumble",
+     "mulai",
+     0.35
+    ]
+   ],
+   "jeda": {
+    "biasa": 0.7
+   },
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Bukan suara hujan. Di atas sana terdengar derap kaki kuda berpadu bunyi kayu berderit berat.",
+   "music": "hening",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "derapkuda",
+     "derap",
+     0.42
+    ]
+   ],
+   "jeda": {
+    "hujan": 0.8
+   },
+   "jeda_akhir": 1.3,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Dari celah jendela kayu, kelihatan keranda tua melayang rendah persis setinggi tiang listrik.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "angin",
+     "dari",
+     0.22
+    ],
+    [
+     "rumble",
+     "melayang",
+     0.5
+    ]
+   ],
+   "jeda": {
+    "kayu": 0.6,
+    "rendah": 0.35
+   },
+   "jeda_akhir": 1.3,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "keranda"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Rombongan itu lewat pelan tanpa menyentuh tanah, membawa bau asap kayu terbakar.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "apidesis",
+     "rombongan",
+     0.25
+    ],
+    [
+     "bisikan",
+     "membawa",
+     0.25
+    ]
+   ],
+   "jeda": {
+    "tanah": 0.5
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Tiba-tiba ketukan keras menghantam pintu depan kami tiga kali, lalu semuanya berhenti total.",
+   "music": "hening",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "ketukan",
+     "ketukan",
+     0.6
+    ],
+    [
+     "boom",
+     "berhenti",
+     0.45
+    ]
+   ],
+   "jeda": {
+    "kali": 1.0
+   },
+   "jeda_akhir": 1.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Besok paginya satu kampung ribut. Di depan teras tetangga sebelah, pintunya sudah terbuka lebar.",
+   "music": "normal",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "burungpagi",
+     "besok",
+     0.2
+    ]
+   ],
+   "jeda": {
+    "ribut": 0.7,
+    "sebelah": 0.4
+   },
+   "jeda_akhir": 2.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    }
+   ]
+  }
+ ]
+}
