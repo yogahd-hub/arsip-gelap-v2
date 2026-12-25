@@ -108,11 +108,15 @@ def simpan(status, d):
 def utuh(ep, d, voice, gstyle, status, stop):
     """vo_mode "utuh": seluruh naskah direkam dalam SATU panggilan dengan satu gaya, supaya nadanya tidak
     berubah antar adegan. Hasil audio/utuh_<n>.wav (beberapa take), dipilih dan dipotong oleh vo_utuh.py."""
-    teks = "\n\n".join(re.sub(r"<[^>]+>", " ", sc["narration"]).strip() for sc in ep["scenes"])
+    # "vo_bagian": ["s05", "s08"] = naskah panjang (>120 kata) direkam per babak mulai dari adegan itu; di atas ±120 kata suara Gemini rusak
+    B, S = [[]], set(ep.get("vo_bagian") or [])
+    for sc in ep["scenes"]:
+        if sc["id"] in S and B[-1]: B.append([])
+        B[-1].append(re.sub(r"<[^>]+>", " ", sc["narration"]).strip())
     gaya = (gstyle + ". Ini satu rekaman utuh oleh satu narator: nada dasar, volume, dan tempo tetap sama dari kalimat pertama "
             "sampai kalimat terakhir. Jangan berbisik, jangan berteriak, jangan menirukan suara tokoh. Beri jeda satu detik di setiap pergantian paragraf")
-    for n in range(1, int(ep.get("vo_take", 2)) + 1):
-        k = f"utuh_{n}"; h = hashlib.sha1(json.dumps([MODEL, voice, gaya, teks, n], ensure_ascii=False).encode()).hexdigest()
+    for n, p in [(n, p) for n in range(1, int(ep.get("vo_take", 2)) + 1) for p in range(len(B))]:
+        k = f"utuh_{n}" if len(B) == 1 else f"babak{p + 1}_{n}"; teks = "\n\n".join(B[p]); h = hashlib.sha1(json.dumps([MODEL, voice, gaya, teks, n], ensure_ascii=False).encode()).hexdigest()
         wav, hf = f"{d}/audio/{k}.wav", f"{d}/audio/{k}.hash"
         if os.path.exists(wav) and os.path.exists(hf) and open(hf).read().strip() == h: status["scenes"][k] = "sudah ada"; continue
         if stop: status["scenes"][k] = "GAGAL: semua kuota harian Gemini habis (429)"; continue

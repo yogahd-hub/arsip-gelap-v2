@@ -6,7 +6,7 @@
  "voice": "Algenib",
  "vo_mode": "utuh",
  "vo_take": 2,
- "vo_style": "pria muda menceritakan pengalaman seramnya sendiri, suara rendah dan dekat ke telinga, pelan, tegang tapi tertahan, nada sama dari awal sampai akhir",
+ "vo_style": "narator cerita misteri berbahasa Indonesia, suara rendah dan berat, bercerita mengalir seperti satu cerita yang bersambung, tempo sedang, tegang tapi tenang",
  "vo_speed": 1.05,
  "vo_max_pause": 0.45,
  "watermark": "ARSIP GELAP",
@@ -226,6 +226,11 @@
      "at": "mengunci",
      "background": "b3d",
      "background_variant": "s09b"
+    },
+    {
+     "at": "menahan",
+     "background": "b3d",
+     "background_variant": "s09c"
     }
    ]
   },
@@ -251,5 +256,9 @@
     }
    ]
   }
+ ],
+ "vo_bagian": [
+  "s04",
+  "s07"
  ]
 }
