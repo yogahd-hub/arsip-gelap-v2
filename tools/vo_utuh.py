@@ -12,6 +12,7 @@ import numpy as np
 from gh_tts import bagi, dialog, nama_file, pecah
 EFEK = dict(telepon='highpass=f=380,highpass=f=380,lowpass=f=3000,acrusher=bits=10:mix=0.25', corong='highpass=f=480,lowpass=f=2600,lowpass=f=3200,acrusher=bits=9:mix=0.3,aecho=0.8:0.6:90|180:0.35|0.2', jauh='highpass=f=250,lowpass=f=2400,aecho=0.8:0.7:120|240:0.4|0.25')
 SELA = .35   # hening antara narator dan tokoh (tambah lewat "jeda" di kata terakhir sebelum dialog)
+WANITA = False   # episode.json "vo_wanita": true = narator wanita, batas ukur nada dinaikkan
 SR = 24000; FPS = 30; LEAD, PAD, PAD_LAST = .10, .22, 1.4
 syl = lambda w: max(1, len(re.findall(r'[aiueo]+', w.lower()))) + .35
 def baca(p):
@@ -60,7 +61,7 @@ def cocok(kata, S, akhir):
     return T, dp[P, G]
 def nada(y):
     import librosa
-    z = librosa.resample(y, orig_sr=SR, target_sr=16000); f, *_ = librosa.pyin(z, fmin=55, fmax=300, sr=16000, frame_length=1024); r = librosa.feature.rms(y=y)[0]; k = r > r.max() * .1; return float(np.nanmedian(f)), float(20 * np.log10(np.sqrt((r[k] ** 2).mean())))
+    z = librosa.resample(y, orig_sr=SR, target_sr=16000); f, *_ = librosa.pyin(z, fmin=120 if WANITA else 55, fmax=420 if WANITA else 300, sr=16000, frame_length=1024); r = librosa.feature.rms(y=y)[0]; k = r > r.max() * .1; return float(np.nanmedian(f)), float(20 * np.log10(np.sqrt((r[k] ** 2).mean())))
 def beri_jeda(z, W, kata, sc, f):
     """Jeda dramatis: "jeda": {"gelap": 1.2} = hening (detik) setelah kata itu; "jeda_akhir": 1.5 = hening sebelum adegan berikutnya."""
     b = lambda q: re.sub(r'\W', '', q.lower()); W = [list(w) for w in W]
@@ -75,7 +76,7 @@ def warna_suara(y):
 def f0(y):
     """Nada dasar satu take panjang (hanya bagian yang bersuara jelas)."""
     import librosa
-    z = librosa.resample(y, orig_sr=SR, target_sr=16000); f, *_ = librosa.pyin(z, fmin=55, fmax=220, sr=16000, frame_length=2048); r = librosa.feature.rms(y=z, frame_length=2048, hop_length=512)[0][:len(f)]; f = f[:len(r)]; return float(np.median(f[~np.isnan(f) & (r > r.max() * .25)]))
+    z = librosa.resample(y, orig_sr=SR, target_sr=16000); f, *_ = librosa.pyin(z, fmin=120 if WANITA else 55, fmax=420 if WANITA else 220, sr=16000, frame_length=2048); r = librosa.feature.rms(y=z, frame_length=2048, hop_length=512)[0][:len(f)]; f = f[:len(r)]; return float(np.median(f[~np.isnan(f) & (r > r.max() * .25)]))
 def keras(y):
     import librosa
     r = librosa.feature.rms(y=y)[0]; k = r > r.max() * .1; return float(20 * np.log10(np.sqrt((r[k] ** 2).mean()) + 1e-6))
@@ -126,7 +127,7 @@ def babak(ed, ep, N, X, ada):
     md = np.exp(np.mean([np.log(k[5]) for k in K])); ep['_geser'] = [float(np.clip(-12 * np.log2(k[5] / md) - np.clip(.6 * 12 * np.log2(f0(z_) / k[5]), -1.3, 1.3), -2.3, 2.3)) for k in K for z_ in k[1]]; print('geser nada per babak:', [round(-12 * np.log2(k[5] / md), 1) for k in K])
     return Y, np.zeros(len(Y)), np.array([nada(y) for y in Y])
 def main(ed, pub):
-    ep = json.load(open(ed + '/episode.json')); X = bagi(ep); G = [q for b in X for q in b]; D = suara_tokoh(ed, ep); M = [q[2].split() for q in G]; kata = [w for n in M for w in n]; akhir = set((np.cumsum([len(n) for n in M]) - 1).tolist()); awal = np.cumsum([0] + [len(n) for n in M]); H = []
+    global WANITA; ep = json.load(open(ed + '/episode.json')); WANITA = bool(ep.get('vo_wanita')); X = bagi(ep); G = [q for b in X for q in b]; D = suara_tokoh(ed, ep); M = [q[2].split() for q in G]; kata = [w for n in M for w in n]; akhir = set((np.cumsum([len(n) for n in M]) - 1).tolist()); awal = np.cumsum([0] + [len(n) for n in M]); H = []
     if len(X) > 1: return_babak = babak(ed, ep, M, X, bool(D))
     for p in sorted(glob.glob(ed + '/audio/utuh_*.wav')) if len(X) == 1 else []:
         y = baca(p); S = segmen(y); T, c = cocok(kata, S, akhir); Y = [y[max(0, int((T[awal[i]][0] - .06) * SR)):int((T[awal[i + 1] - 1][1] + .10) * SR)] for i in range(len(M))]; U = np.array([nada(q) for q in Y]); st = 12 * np.log2(U[:, 0] / np.nanmedian(U[:, 0])); laju = np.array([sum(map(syl, n)) / sum(e - s for s, e in segmen(q)) for n, q in zip(M, Y)])
@@ -153,7 +154,7 @@ def main(ed, pub):
         if not D: W, _ = cocok(N, segmen(z), {len(N) - 1})
         z, W, f = beri_jeda(z, W, N, sc, f); gb.append(z); tl.append(dict(id=sc['id'], audio=f"audio/{sc['id']}.wav", start=round(t / FPS, 3), frames=f, speech=round(W[-1][1], 3), words=[dict(w=w, s=round(a, 3), e=round(b, 3), **({'tokoh': k} if k else {})) for w, (a, b), k in zip(N, W, siapa)])); t += f
     x = np.concatenate(gb); r = .917
-    if ep.get('mood') in ('horor', 'tegang'): x = ff(x, f'asetrate={int(SR * r)},aresample={SR},atempo={1 / r:.4f},bass=g=5:f=140,treble=g=-2:f=6000,aecho=0.8:0.55:55|110:0.22|0.12')
+    if ep.get('mood') in ('horor', 'tegang') and ep.get('vo_efek', True): x = ff(x, f'asetrate={int(SR * r)},aresample={SR},atempo={1 / r:.4f},bass=g=5:f=140,treble=g=-2:f=6000,aecho=0.8:0.55:55|110:0.22|0.12')
     n = sum(map(len, gb)); x = np.pad(x, (0, max(0, n - len(x))))[:n]; k = np.abs(x) > .02; x *= .32 / np.sqrt((x[k] ** 2).mean()); x = np.tanh(x * 1.0 / .9) * .9; x = ff(x, 'acompressor=threshold=0.12:ratio=2:attack=15:release=250:makeup=1.2,alimiter=limit=0.84:level=false'); x = np.pad(x, (0, max(0, n - len(x))))[:n]; os.makedirs(pub + '/audio', exist_ok=True); a = 0; A = []
     import wave; bicara_tokoh = {ep['scenes'][i]['id'] for i, _ in D}   # beda nada hanya diukur di adegan narator
     for z, s in zip(gb, tl):
