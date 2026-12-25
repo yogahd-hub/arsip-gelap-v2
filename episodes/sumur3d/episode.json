@@ -22,7 +22,7 @@
   ],
   "background": "b3d",
   "background_variant": "s08b",
-  "photo_at": 2,
+  "photo_at": 3,
   "text_y": 90,
   "size": 84,
   "elements": []
@@ -36,7 +36,7 @@
    "sfx_at": "jatuh",
    "jeda": {
     "baru": 0.7,
-    "sumur": 0.6
+    "tua": 0.6
    },
    "jeda_akhir": 1.2,
    "shots": [
@@ -45,7 +45,7 @@
      "background_variant": "s01a"
     },
     {
-     "at": "jatuh",
+     "at": "tua",
      "background": "b3d",
      "background_variant": "s01b"
     }
@@ -259,6 +259,7 @@
  ],
  "vo_bagian": [
   "s04",
-  "s07"
+  "s07",
+  "s09"
  ]
 }
