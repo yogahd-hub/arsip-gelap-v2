@@ -17,11 +17,13 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  ID: lift3d
-  SET: lift
+  ID: pantai3d
+  SET: pantai
 
 jobs:
   render:
+    # hanya commit yang diawali "uji 3D" yang dirender; kirim suara / simpan sementara tidak memakai mesin render
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'uji 3D')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -35,8 +37,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /blender3d/
-            /video/lift3d/public/*.json
-            /video/lift3d/public/audio.m4a
+            /video/pantai3d/public/*.json
+            /video/pantai3d/public/audio.m4a
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"

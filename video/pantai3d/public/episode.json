@@ -22,7 +22,7 @@
   ],
   "background": "b3d",
   "background_variant": "s06b",
-  "photo_at": 2.5,
+  "photo_at": 2.9,
   "text_y": 90,
   "size": 78,
   "elements": []
@@ -30,6 +30,7 @@
  "vo_bagian": [
   "s03",
   "s05",
+  "s06",
   "s07",
   "s09"
  ],
@@ -369,5 +370,5 @@
    ]
   }
  ],
- "vo_ulang": 1
+ "vo_ulang": 2
 }
