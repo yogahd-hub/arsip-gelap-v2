@@ -5,7 +5,7 @@ R = json.load(open(f'{D}/{st}/rencana.json')); pl = sys.argv[3].split(',') if le
 for s in R['shots']:
     if pl and s['id'] not in pl: continue
     try:
-        kit.reset(); u = scenes.SHOTS[s['id']](); S = bpy.context.scene; r = S.render; c = S.cycles; r.engine = 'CYCLES'; r.resolution_x = W; r.resolution_y = W * 16 // 9; c.samples = 6; c.use_denoising = True; c.max_bounces = 3; c.diffuse_bounces = 1; c.transparent_max_bounces = 64; c.sample_clamp_indirect = 2; c.sample_clamp_direct = 8; S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.view_settings.exposure = 1.6; r.image_settings.file_format = 'JPEG'; r.use_persistent_data = True; r.filepath = '/dev/shm/pv.jpg'; I = []
+        kit.reset(); u = scenes.SHOTS[s['id']](); S = bpy.context.scene; r = S.render; c = S.cycles; r.engine = 'CYCLES'; r.resolution_x = W; r.resolution_y = W * 16 // 9; c.samples = 4; c.use_denoising = True; c.denoising_input_passes = 'RGB_ALBEDO'; c.denoising_prefilter = 'NONE'; c.denoising_quality = 'FAST'; c.min_transparent_bounces = 64; c.max_bounces = 3; c.diffuse_bounces = 1; c.transparent_max_bounces = 64; c.sample_clamp_indirect = 2; c.sample_clamp_direct = 8; S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.view_settings.exposure = 1.6; r.image_settings.file_format = 'JPEG'; r.use_persistent_data = True; r.filepath = '/dev/shm/pv.jpg'; I = []
         for k in ks: u((s['n'] - 1) * k / 30, s['n'] / 30); bpy.ops.render.render(write_still=True); I.append(cv2.imread(r.filepath))
         q = np.hstack(I); cv2.putText(q, s['id'], (4, 16), 0, .5, (80, 255, 255), 1, 16); T.append(q)
     except Exception: print('GAGAL', s['id']); traceback.print_exc(limit=-2)

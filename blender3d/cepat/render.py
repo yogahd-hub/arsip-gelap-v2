@@ -40,7 +40,7 @@ def potong(sid, x, y):
     for f in range(x, y): W(K.frame(B[f], idx, off[sid] + f, max(0, 1 - f / 5) if kilat.get(sid) else 0))
     W.tutup(); stat['susun'] += time.time() - t
 def sampul():
-    c = K.ep['cover']; sid = c['background_variant']; kini[:] = [sid, Shot(sid)]; bpy.context.scene.cycles.samples = 16; im = kini[1](min(SID[sid]['n'] - 1, round(c.get('photo_at', 3) * 30))); W = Tulis(f'{a.out}/000000.mp4'); [W(K.sampul(im, f)) for f in range(K.cover)]; W.tutup(); bpy.context.scene.cycles.samples = a.samples
+    c = K.ep['cover']; sid = c['background_variant']; kini[:] = [sid, Shot(sid)]; bpy.context.scene.cycles.samples = 4 if a.lokal else 16; im = kini[1](min(SID[sid]['n'] - 1, round(c.get('photo_at', 3) * 30))); W = Tulis(f'{a.out}/000000.mp4'); [W(K.sampul(im, f)) for f in range(K.cover)]; W.tutup(); bpy.context.scene.cycles.samples = a.samples
 def api(met, path, body=None):
     import urllib.request, urllib.error
     q = urllib.request.Request(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{path}", method=met, data=json.dumps(body).encode() if body else None, headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'})
