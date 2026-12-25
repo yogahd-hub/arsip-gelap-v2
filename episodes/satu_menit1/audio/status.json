@@ -1,0 +1,20 @@
+{
+ "episode": "satu_menit1",
+ "model": "gemini-2.5-flash-preview-tts",
+ "voice": "Achernar",
+ "scenes": {
+  "babak1_1": "baru",
+  "babak2_1": "baru",
+  "babak3_1": "baru",
+  "babak4_1": "baru",
+  "babak5_1": "baru",
+  "babak1_2": "baru",
+  "babak2_2": "baru",
+  "babak3_2": "baru",
+  "babak4_2": "baru",
+  "babak5_2": "baru",
+  "dialog_pak_surya_1": "baru",
+  "dialog_pak_surya_2": "baru"
+ },
+ "selesai": true
+}
