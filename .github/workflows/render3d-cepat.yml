@@ -17,8 +17,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  ID: pantai3d
-  SET: pantai
+  ID: tikungan3d
+  SET: tikungan
 
 jobs:
   render:
@@ -37,8 +37,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /blender3d/
-            /video/pantai3d/public/*.json
-            /video/pantai3d/public/audio.m4a
+            /video/tikungan3d/public/*.json
+            /video/tikungan3d/public/audio.m4a
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"

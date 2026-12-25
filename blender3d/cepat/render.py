@@ -3,7 +3,7 @@ python render.py --set panggil --video video/panggil3d/public --out hasil [--par
 Tes lokal: --lokal s05a:0-32"""
 import argparse, json, os, sys, time, glob
 D = os.path.dirname(os.path.abspath(__file__)); ap = argparse.ArgumentParser(); A = ap.add_argument
-A('--set', required=True); A('--video', required=True); A('--out', default='hasil'); A('--part', type=int, default=0); A('--parts', type=int, default=1); A('--w', type=int, default=576); A('--samples', type=int, default=2); A('--uk', type=int, default=24); A('--lokal'); A('--penuh', action='store_true', help='tanpa frame antara'); a = ap.parse_args(); T0 = time.time()
+A('--set', required=True); A('--video', required=True); A('--out', default='hasil'); A('--part', type=int, default=0); A('--parts', type=int, default=1); A('--w', type=int, default=576); A('--samples', type=int, default=3); A('--uk', type=int, default=24); A('--lokal'); A('--penuh', action='store_true', help='tanpa frame antara'); a = ap.parse_args(); T0 = time.time()
 sys.path[:0] = [os.path.join(os.path.dirname(D), a.set), os.path.dirname(D), D]
 import cv2, numpy as np, bpy, kit, scenes; from komposit import Komposit, Tulis
 R = json.load(open(os.path.join(os.path.dirname(D), a.set, 'rencana.json'))); K = Komposit(a.video, fx=os.path.join(D, 'fx') if os.path.isdir(D + '/fx') else None); os.makedirs(a.out, exist_ok=True); TMP = '/dev/shm/f' + str(os.getpid()) + '.jpg'; SID = {s['id']: s for s in R['shots']}; off = {}; st = {}
@@ -11,8 +11,8 @@ for s in R['shots']: off[s['id']] = st.get(s['scene'], 0); st[s['scene']] = off[
 kilat = {h['background_variant']: h.get('transition') == 'flash' and i > 0 for q in K.ep['scenes'] for i, h in enumerate(q['shots'])}; stat = dict(asli=0, antara=0, render=0.0, susun=0.0, siap=0.0)
 class Shot:
     def __init__(s, sid):
-        t = time.time(); kit.reset(); s.sh = SID[sid]; s.u = scenes.SHOTS[sid](); s.d = s.sh['n'] / R['fps']; S = bpy.context.scene; r = S.render; c = S.cycles; r.engine = 'CYCLES'; r.resolution_x = a.w; r.resolution_y = a.w * 16 // 9; r.resolution_percentage = 100; c.device = 'CPU'; c.samples = a.samples; c.use_adaptive_sampling = False; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'NONE'; c.denoising_quality = 'FAST'
-        c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 3; c.transparent_max_bounces = 64; c.sample_clamp_indirect = 2; c.sample_clamp_direct = 8; c.caustics_reflective = c.caustics_refractive = False; c.use_light_tree = True; S.world.cycles.sampling_method = 'NONE'; S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.view_settings.exposure = 1.0; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 96; r.use_persistent_data = True; r.filepath = TMP; stat['siap'] += time.time() - t
+        t = time.time(); kit.reset(); s.sh = SID[sid]; s.u = scenes.SHOTS[sid](); s.d = s.sh['n'] / R['fps']; S = bpy.context.scene; r = S.render; c = S.cycles; r.engine = 'CYCLES'; r.resolution_x = a.w; r.resolution_y = a.w * 16 // 9; r.resolution_percentage = 100; c.device = 'CPU'; c.samples = a.samples; c.use_adaptive_sampling = False; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO'; c.denoising_prefilter = 'NONE'; c.denoising_quality = 'FAST'
+        c.max_bounces = 3; c.diffuse_bounces = 1; c.glossy_bounces = 3; c.transparent_max_bounces = 64; c.min_transparent_bounces = 64; c.sample_clamp_indirect = 2; c.sample_clamp_direct = 8; c.caustics_reflective = c.caustics_refractive = False; c.use_light_tree = True; S.world.cycles.sampling_method = 'NONE'; S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.view_settings.exposure = 1.0; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 96; r.use_persistent_data = True; r.filepath = TMP; stat['siap'] += time.time() - t
     def __call__(s, f):
         t = time.time(); s.u(f / R['fps'], s.d); bpy.context.view_layer.update(); bpy.context.scene.cycles.seed = f % 7; bpy.ops.render.render(write_still=True); im = cv2.imread(TMP); stat['asli'] += 1; stat['render'] += time.time() - t; return im
 dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST); XY = None
@@ -40,7 +40,7 @@ def potong(sid, x, y):
     for f in range(x, y): W(K.frame(B[f], idx, off[sid] + f, max(0, 1 - f / 5) if kilat.get(sid) else 0))
     W.tutup(); stat['susun'] += time.time() - t
 def sampul():
-    c = K.ep['cover']; sid = c['background_variant']; kini[:] = [sid, Shot(sid)]; im = kini[1](min(SID[sid]['n'] - 1, round(c.get('photo_at', 3) * 30))); W = Tulis(f'{a.out}/000000.mp4'); [W(K.sampul(im, f)) for f in range(K.cover)]; W.tutup()
+    c = K.ep['cover']; sid = c['background_variant']; kini[:] = [sid, Shot(sid)]; bpy.context.scene.cycles.samples = 16; im = kini[1](min(SID[sid]['n'] - 1, round(c.get('photo_at', 3) * 30))); W = Tulis(f'{a.out}/000000.mp4'); [W(K.sampul(im, f)) for f in range(K.cover)]; W.tutup(); bpy.context.scene.cycles.samples = a.samples
 def api(met, path, body=None):
     import urllib.request, urllib.error
     q = urllib.request.Request(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{path}", method=met, data=json.dumps(body).encode() if body else None, headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'})
@@ -52,7 +52,7 @@ def api(met, path, body=None):
         except OSError: time.sleep(2)
     raise SystemExit('API GitHub tidak menjawab')
 # potongan besar dikerjakan dulu, potongan kecil di akhir supaya semua mesin selesai hampir bersamaan
-BS, KC = [], [('sampul', 0, 0)] if K.cover else []
+BS, KC = [('sampul', 0, 0)] if K.cover else [], []
 for s in R['shots']:
     b = int(s['n'] * .72) // a.uk * a.uk; BS += [(s['id'], f, f + a.uk) for f in range(0, b, a.uk)]; KC += [(s['id'], f, min(s['n'], f + 8)) for f in range(b, s['n'], 8)]
 P = BS + KC
