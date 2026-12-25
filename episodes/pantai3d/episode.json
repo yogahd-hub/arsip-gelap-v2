@@ -1,0 +1,372 @@
+{
+ "id": "pantai3d",
+ "title": "Jembatan Gunung Kumbang",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_mode": "utuh",
+ "vo_take": 2,
+ "vo_style": "narator cerita misteri berbahasa Indonesia, suara rendah dan berat, bercerita mengalir seperti satu cerita yang bersambung, tempo sedang, tegang tapi tenang",
+ "vo_speed": 1.07,
+ "vo_max_pause": 0.45,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "cover": {
+  "title": [
+   "APA YANG BERDIRI",
+   "DI GUNUNG KUMBANG",
+   "TENGAH MALAM?"
+  ],
+  "accent": [
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s06b",
+  "photo_at": 2.5,
+  "text_y": 90,
+  "size": 78,
+  "elements": []
+ },
+ "vo_bagian": [
+  "s03",
+  "s05",
+  "s07",
+  "s09"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Waktu ikut teman kemah di Pantai Ngliyep, Malang, aku nggak pernah nyangka jembatan menuju Gunung Kumbang bakal sesunyi ini lewat jam sebelas malam.",
+   "music": "normal",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "ombak",
+     "waktu",
+     0.55
+    ]
+   ],
+   "jeda": {
+    "ngliyep": 0.35,
+    "malang": 0.7
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    },
+    {
+     "at": "jembatan",
+     "background": "b3d",
+     "background_variant": "s01b"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Awalnya kami cuma mau duduk sebentar di ujung jembatan kayu buat cari angin. Tapi begitu kakiku menginjak papan pertama, bau melati basah langsung menusuk hidung.",
+   "music": "normal",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "ombak",
+     "awalnya",
+     0.35
+    ],
+    [
+     "derit",
+     "menginjak",
+     0.4
+    ]
+   ],
+   "jeda": {
+    "angin": 0.8,
+    "pertama": 0.5
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "at": "kakiku",
+     "background": "b3d",
+     "background_variant": "s02b"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Temanku langsung bisik supaya aku jangan pernah noleh ke arah gua karang di bawah tebing. Katanya, tempat itu bukan buat kita lihat pas malam.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "ombak",
+     "temanku",
+     0.3
+    ],
+    [
+     "bisikan",
+     "bisik",
+     0.3
+    ],
+    [
+     "rumble",
+     "gua",
+     0.6
+    ]
+   ],
+   "jeda": {
+    "tebing": 0.8,
+    "katanya": 0.4
+   },
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "at": "gua",
+     "background": "b3d",
+     "background_variant": "s03b"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Masalahnya, pas kami baru mau balik badan, suara deburan ombak di bawah jembatan mendadak mengecil jauh... kayak ketelan kabut tebal.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "ombakhabis",
+     "masalahnya",
+     0.6
+    ],
+    [
+     "rumble",
+     "ketelan",
+     0.5
+    ]
+   ],
+   "jeda": {
+    "badan": 0.5,
+    "jauh": 1.0
+   },
+   "jeda_akhir": 1.3,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "at": "mendadak",
+     "background": "b3d",
+     "background_variant": "s04b"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Di tengah hening itu, terdengar bunyi gemerincing kecil seperti gelang kaki melangkah pelan di atas papan kayu tepat di belakang kami.",
+   "music": "hening",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "gemerincing",
+     "gemerincing",
+     0.6
+    ]
+   ],
+   "jeda": {
+    "itu": 0.6,
+    "kecil": 0.8
+   },
+   "jeda_akhir": 1.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "at": "gelang",
+     "background": "b3d",
+     "background_variant": "s05b"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Waktu senter HP-ku tak sengaja menyorot ke balik pohon tua di pintu masuk Gunung Kumbang... kuntilanak berdiri kaku menatap lurus ke arah kami.",
+   "music": "normal",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "angin",
+     "menyorot",
+     0.35
+    ],
+    [
+     "stinger",
+     "kuntilanak",
+     0.55
+    ],
+    [
+     "bisikan",
+     "menatap",
+     0.4
+    ]
+   ],
+   "jeda": {
+    "kumbang": 1.2,
+    "kaku": 0.6
+   },
+   "jeda_akhir": 1.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "at": "kuntilanak",
+     "background": "b3d",
+     "background_variant": "s06b"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Kami langsung lari balik ke arah tenda tanpa berani berkedip. Tapi pas aku melirik celah tebing sebelah kiri, genderuwo bertubuh sangat tinggi besar berdiri membungkuk di balik batu karang.",
+   "music": "normal",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "laripasir",
+     "kami",
+     0.55
+    ],
+    [
+     "geram",
+     "celah",
+     0.6
+    ],
+    [
+     "stinger",
+     "genderuwo",
+     0.5
+    ]
+   ],
+   "jeda": {
+    "berkedip": 0.7,
+    "kiri": 0.7
+   },
+   "jeda_akhir": 1.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    },
+    {
+     "at": "genderuwo",
+     "background": "b3d",
+     "background_variant": "s07b"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Malam itu kami langsung bongkar tenda dan pindah tidur di parkiran atas yang terang. Nggak ada satu pun yang berani balik lagi ke bibir pantai sampai pagi.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "jangkrik2",
+     "malam",
+     0.35
+    ]
+   ],
+   "jeda": {
+    "terang": 0.8
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "at": "Nggak",
+     "background": "b3d",
+     "background_variant": "s08b"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Yang bikin aku masih merinding, pas besok paginya aku cek tas ransel... ada dua lembar daun waru basah dan pasir hitam lembap terselip rapi di dalam kantong luar.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "rumble",
+     "ransel",
+     0.4
+    ]
+   ],
+   "jeda": {
+    "merinding": 0.6,
+    "ransel": 0.9
+   },
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    },
+    {
+     "at": "ada",
+     "background": "b3d",
+     "background_variant": "s09b"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Kalau kamu sendiri pernah kemah di pantai selatan malam-malam, ada nggak kejadian janggal yang masih kebayang sampai sekarang? Ceritain di kolom komentar ya.",
+   "music": "redup",
+   "sfx": "none",
+   "sfx2": [
+    [
+     "ombak",
+     "kalau",
+     0.4
+    ],
+    [
+     "rumble",
+     "kebayang",
+     0.35
+    ]
+   ],
+   "jeda": {
+    "malam-malam": 0.5,
+    "sekarang": 0.8
+   },
+   "jeda_akhir": 1.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    },
+    {
+     "at": "kebayang",
+     "background": "b3d",
+     "background_variant": "s10b"
+    }
+   ]
+  }
+ ]
+}
