@@ -16,6 +16,8 @@ for s, t in zip(ep['scenes'], tl):
         q = baca(f'{V}/audio/sfx_{x}.wav')
         if x == 'jangkrik': e = max(6, k or t['frames']); f = np.arange(e * SR // 30) * 30 / SR; taruh(q, a, VOL[x] * np.minimum(1, np.minimum(f / 8, (e - f) / 2)).astype(np.float32), e)
         else: taruh(q, a + k, VOL.get(x, .55), t['frames'] - k)
+    for x, kt, v in s.get('sfx2') or []:   # efek tambahan: [nama, kata pemicu, keras]
+        w = next(w for w in t['words'] if bersih(kt) in bersih(w['w'])); k = max(0, round(w['s'] * 30)); taruh(baca(f'{V}/audio/sfx_{x}.wav'), a + k, v, t['frames'] - k)
     a += t['frames']
 m = baca(V + '/audio/bgm.wav'); i = cv * SR // 30; m = m[:N - i]; out[i:i + len(m)] += m * g[i:i + len(m), None]; pk = np.abs(out).max(); out = np.clip(out, -.99, .99)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-c:a', 'aac', '-b:a', '256k', V + '/audio.m4a'], input=out.astype(np.float32).tobytes(), check=True); print('AUDIO', round(N / SR, 2), 'detik, puncak', round(float(pk), 2))

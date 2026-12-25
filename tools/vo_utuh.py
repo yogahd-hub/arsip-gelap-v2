@@ -68,6 +68,10 @@ def warna_suara(y):
     """Ciri warna suara (MFCC) di bagian bersuara: dua take terdengar sama kalau jaraknya kecil."""
     import librosa
     k = librosa.feature.rms(y=y, hop_length=512)[0]; m = librosa.feature.mfcc(y=y / np.sqrt((y ** 2).mean()), sr=SR, n_mfcc=13, hop_length=512)[1:]; return m[:, k > np.percentile(k, 97) * .15].mean(1), 20 * np.log10(np.percentile(k, 5) / np.percentile(k, 95) + 1e-6)
+def f0(y):
+    """Nada dasar satu take panjang (hanya bagian yang bersuara jelas)."""
+    import librosa
+    z = librosa.resample(y, orig_sr=SR, target_sr=16000); f, *_ = librosa.pyin(z, fmin=55, fmax=220, sr=16000, frame_length=2048); r = librosa.feature.rms(y=z, frame_length=2048, hop_length=512)[0][:len(f)]; f = f[:len(r)]; return float(np.median(f[~np.isnan(f) & (r > r.max() * .25)]))
 def babak(ed, ep, N):
     """Naskah panjang direkam per babak: buang take rusak (berdengung, berderau, makin keras), lalu pilih gabungan take yang warna suara dan temponya paling mirip."""
     import itertools
@@ -77,10 +81,11 @@ def babak(ed, ep, N):
         for p in sorted(glob.glob(f'{ed}/audio/babak{b + 1}_*.wav')):
             y = baca(p); S = segmen(y); w, lantai = warna_suara(y); q = [20 * np.log10(np.sqrt((y[i:i + 5 * SR] ** 2).mean()) + 1e-6) for i in range(0, max(1, len(y) - 5 * SR), 5 * SR)]; laju = sum(map(syl, kt)) / sum(e - s for s, e in S); info = '%s %.1f dtk, derau %.0f dB, naik-turun %.1f dB, laju %.1f' % (os.path.basename(p), len(y) / SR, lantai, np.ptp(q), laju)
             if lantai > -32 or np.ptp(q) > 7 or not len(ak) * 1.5 < len(S) < len(kt): print(info, 'RUSAK, dilewati'); continue
-            T, ck = cocok(kt, S, ak); print(info, 'kecocokan %.1f' % ck); c.append((p, [y[max(0, int((T[aw[i]][0] - .06) * SR)):int((T[aw[i + 1] - 1][1] + .10) * SR)] for i in range(len(n))], w, laju, ck))
+            T, ck = cocok(kt, S, ak); print(info, 'kecocokan %.1f' % ck); c.append((p, [y[max(0, int((T[aw[i]][0] - .06) * SR)):int((T[aw[i + 1] - 1][1] + .10) * SR)] for i in range(len(n))], w, laju, ck, f0(y))); print('     nada %.0f Hz' % c[-1][5])
         if not c: sys.exit(f'Babak {b + 1} tidak punya take yang layak: hapus babak{b + 1}_* di episodes lalu push ulang, atau pecah lebih pendek lewat vo_bagian.')
         C.append(c)
-    nl = lambda K: sum(np.linalg.norm(a[2] - b[2]) for a, b in itertools.combinations(K, 2)) / max(1, len(K) - 1) + 60 * np.ptp([np.log(k[3]) for k in K]) + 2 * sum(k[4] for k in K); K = min(itertools.product(*C), key=nl); r = np.mean([k[3] for k in K]); print('dipakai:', [os.path.basename(k[0]) for k in K]); Y = [y for k in K for y in k[1]]; ep['_laju'] = [float(np.clip(r / k[3], .92, 1.08)) for k in K for _ in k[1]]
+    nl = lambda K: sum(np.linalg.norm(a[2] - b[2]) for a, b in itertools.combinations(K, 2)) / max(1, len(K) - 1) + 60 * np.ptp([np.log(k[3]) for k in K]) + 9 * np.ptp([12 * np.log2(k[5]) for k in K]) + 2 * sum(k[4] for k in K); K = min(itertools.product(*C), key=nl); r = np.mean([k[3] for k in K]); print('dipakai:', [os.path.basename(k[0]) for k in K]); Y = [y for k in K for y in k[1]]; ep['_laju'] = [float(np.clip(r / k[3], .92, 1.08)) for k in K for _ in k[1]]
+    md = np.exp(np.mean([np.log(k[5]) for k in K])); ep['_geser'] = [float(np.clip(-12 * np.log2(k[5] / md), -2, 2)) for k in K for _ in k[1]]; print('geser nada per babak:', [round(-12 * np.log2(k[5] / md), 1) for k in K])
     return Y, np.zeros(len(Y)), np.array([nada(y) for y in Y])
 def main(ed, pub):
     ep = json.load(open(ed + '/episode.json')); N = [re.sub(r'<[^>]+>', ' ', s['narration']).split() for s in ep['scenes']]; kata = [w for n in N for w in n]; akhir = set((np.cumsum([len(n) for n in N]) - 1).tolist()); awal = np.cumsum([0] + [len(n) for n in N]); H = []
@@ -92,7 +97,7 @@ def main(ed, pub):
     else: _, p, Y, st, U = min(H, key=lambda h: h[0]); print('dipakai:', os.path.basename(p))
     vo = float(ep.get('vo_speed', 1)); lj = ep.get('_laju') or [1] * len(Y); mp = float(ep.get('vo_max_pause', .35)); gb, tl, t = [], [], 0
     for i, y in enumerate(Y):
-        g = float(np.clip(-st[i], -1.5, 1.5)) if abs(st[i]) > 2.5 else 0.; k = 2 ** (g / 12); y = y * 10 ** ((np.median(U[:, 1]) - U[i, 1]) / 20)
+        g = float(np.clip(-st[i], -1.5, 1.5)) if abs(st[i]) > 2.5 else (ep.get('_geser') or [0.] * len(Y))[i]; k = 2 ** (g / 12); y = y * 10 ** ((np.median(U[:, 1]) - U[i, 1]) / 20)
         y = ff(y, (f'asetrate={int(SR * k)},aresample={SR},atempo={1 / k:.5f},' if abs(g) > .25 else '') + f'atempo={vo * lj[i]}') if abs(g) > .25 or abs(vo * lj[i] - 1) > .01 else y; S = segmen(y, .06); B = [np.zeros(int(LEAD * SR), np.float32)]
         for j, (s, e) in enumerate(S):
             jd = S[j + 1][0] - e if j < len(S) - 1 else 0; h = min(jd, mp) / 2 if jd else .08; h0 = min(S[j][0] - S[j - 1][1], mp) / 2 if j else .05; q = y[max(0, int((s - h0) * SR)):int((e + h) * SR)].copy(); m = min(len(q) // 2, 120); q[:m] *= np.linspace(0, 1, m); q[-m:] *= np.linspace(1, 0, m); B.append(q)

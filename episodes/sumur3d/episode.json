@@ -22,7 +22,7 @@
   ],
   "background": "b3d",
   "background_variant": "s08b",
-  "photo_at": 3,
+  "photo_at": 4.0,
   "text_y": 90,
   "size": 84,
   "elements": []
@@ -32,8 +32,7 @@
    "id": "s01",
    "narration": "Malam pertama di kontrakan baru, aku dengar suara timba jatuh ke dalam sumur tua di belakang dapur.",
    "music": "normal",
-   "sfx": "timba",
-   "sfx_at": "jatuh",
+   "sfx": "none",
    "jeda": {
     "baru": 0.7,
     "tua": 0.6
@@ -49,14 +48,20 @@
      "background": "b3d",
      "background_variant": "s01b"
     }
+   ],
+   "sfx2": [
+    [
+     "timba",
+     "jatuh",
+     0.8
+    ]
    ]
   },
   {
    "id": "s02",
    "narration": "Awalnya aku kira cuma suara tikus atau kucing liar. Tapi bunyi cipratan airnya terlalu berat... seperti ada benda besar yang baru saja menyentuh dasar.",
    "music": "normal",
-   "sfx": "cebur",
-   "sfx_at": "cipratan",
+   "sfx": "none",
    "jeda": {
     "liar": 0.8,
     "berat": 0.9
@@ -72,14 +77,20 @@
      "background": "b3d",
      "background_variant": "s02b"
     }
+   ],
+   "sfx2": [
+    [
+     "cebur",
+     "cipratan",
+     0.7
+    ]
    ]
   },
   {
    "id": "s03",
    "narration": "Padahal kata pemilik rumah, sumur itu sudah ditutup papan kayu dan tidak pernah dipakai sejak sepuluh tahun lalu.",
    "music": "normal",
-   "sfx": "derit",
-   "sfx_at": "kayu",
+   "sfx": "none",
    "jeda": {
     "kayu": 0.5
    },
@@ -94,14 +105,20 @@
      "background": "b3d",
      "background_variant": "s03b"
     }
+   ],
+   "sfx2": [
+    [
+     "derit",
+     "papan",
+     0.3
+    ]
    ]
   },
   {
    "id": "s04",
    "narration": "Karena penasaran, aku buka pintu belakang sambil bawa senter HP. Begitu kakiku melangkah ke rumput basah, hawa panas dapur langsung berubah dingin seperti masuk ruang bawah tanah.",
    "music": "normal",
-   "sfx": "derit+angin",
-   "sfx_at": "buka",
+   "sfx": "none",
    "jeda": {
     "dingin": 0.7
    },
@@ -116,14 +133,25 @@
      "background": "b3d",
      "background_variant": "s04b"
     }
+   ],
+   "sfx2": [
+    [
+     "derit",
+     "buka",
+     0.4
+    ],
+    [
+     "angin",
+     "dingin",
+     0.4
+    ]
    ]
   },
   {
    "id": "s05",
    "narration": "Waktu aku berhenti tepat di tepi sumur dan menyorot lurus ke dalam, suara air di bawah sana mendadak berhenti total.",
    "music": "redup",
-   "sfx": "tetes",
-   "sfx_at": "menyorot",
+   "sfx": "none",
    "jeda": {
     "sana": 0.8
    },
@@ -138,14 +166,20 @@
      "background": "b3d",
      "background_variant": "s05b"
     }
+   ],
+   "sfx2": [
+    [
+     "tetes",
+     "menyorot",
+     0.5
+    ]
    ]
   },
   {
    "id": "s06",
    "narration": "Belum sempat aku mundur, tiba-tiba ada suara lirih memanggil namaku... persis keluar dari pantulan gelap di dasar sumur.",
    "music": "hening",
-   "sfx": "bisikan",
-   "sfx_at": "namaku",
+   "sfx": "none",
    "jeda": {
     "namaku": 1.0
    },
@@ -160,14 +194,25 @@
      "background": "b3d",
      "background_variant": "s06b"
     }
+   ],
+   "sfx2": [
+    [
+     "bisikan",
+     "namaku",
+     0.5
+    ],
+    [
+     "rumble",
+     "dasar",
+     0.5
+    ]
    ]
   },
   {
    "id": "s07",
    "narration": "Aku refleks geser papan kayunya lebih lebar buat mastiin nggak ada orang yang iseng. Tapi di bawah sana, tali ember kayu itu justru menegang kencang... seolah sedang ditarik dari bawah.",
    "music": "redup",
-   "sfx": "derit",
-   "sfx_at": "menegang",
+   "sfx": "none",
    "jeda": {
     "kencang": 0.8
    },
@@ -182,14 +227,25 @@
      "background": "b3d",
      "background_variant": "s07b"
     }
+   ],
+   "sfx2": [
+    [
+     "derit",
+     "geser",
+     0.4
+    ],
+    [
+     "katrol",
+     "menegang",
+     0.5
+    ]
    ]
   },
   {
    "id": "s08",
    "narration": "Detik berikutnya, sorot senterku menangkap sepasang tangan pucat berlumut mencengkeram dinding batu bagian dalam, dan jari-jarinya mulai merayap naik ke arahku.",
    "music": "normal",
-   "sfx": "stinger",
-   "sfx_at": "pucat",
+   "sfx": "none",
    "jeda": {
     "naik": 0.8
    },
@@ -200,18 +256,29 @@
      "background_variant": "s08a"
     },
     {
-     "at": "merayap",
+     "at": "jari-jarinya",
      "background": "b3d",
      "background_variant": "s08b"
     }
+   ],
+   "sfx2": [
+    [
+     "stinger",
+     "pucat",
+     0.5
+    ],
+    [
+     "geram",
+     "merayap",
+     0.5
+    ]
    ]
   },
   {
    "id": "s09",
    "narration": "Senter HP-ku langsung jatuh. Aku lari masuk, membanting pintu dapur, dan mengunci grendelnya sekuat tenaga sambil menahan napas di balik dinding.",
    "music": "normal",
-   "sfx": "banting",
-   "sfx_at": "membanting",
+   "sfx": "none",
    "jeda": {
     "jatuh": 0.6,
     "dapur": 0.6
@@ -232,14 +299,25 @@
      "background": "b3d",
      "background_variant": "s09c"
     }
+   ],
+   "sfx2": [
+    [
+     "banting",
+     "membanting",
+     0.8
+    ],
+    [
+     "klik",
+     "mengunci",
+     0.8
+    ]
    ]
   },
   {
    "id": "s10",
    "narration": "Malam itu aku nggak berani tidur sampai subuh. Karena setiap sepuluh menit... suara katrol sumur di belakang dapur masih terus berputar sendiri sampai pagi.",
    "music": "redup",
-   "sfx": "katrol",
-   "sfx_at": "katrol",
+   "sfx": "none",
    "jeda": {
     "menit": 0.9
    },
@@ -254,6 +332,13 @@
      "background": "b3d",
      "background_variant": "s10b"
     }
+   ],
+   "sfx2": [
+    [
+     "katrol",
+     "katrol",
+     0.5
+    ]
    ]
   }
  ],
