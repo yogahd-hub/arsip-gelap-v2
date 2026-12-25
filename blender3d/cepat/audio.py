@@ -1,6 +1,6 @@
 """Campur narasi + musik + efek jadi satu file (jalankan di chat sebelum push): python3 audio.py video/<id>/public [folder sfx cadangan]"""
 import sys, os, json, re, subprocess, numpy as np
-V = sys.argv[1]; SR = 48000; VOL = dict(stinger=.5, hit=.55, detak=.6, derit=.32, bisikan=.4, angin=.35, rumble=.45, whoosh=.45, pop=.5, ting=.4, jangkrik=.42)
+V = sys.argv[1]; SR = 48000; VOL = dict(stinger=.5, hit=.55, detak=.6, derit=.32, bisikan=.4, angin=.35, rumble=.45, whoosh=.45, pop=.5, ting=.4, jangkrik=.42, bel=.5)
 ep = json.load(open(V + '/episode.json')); tl = json.load(open(V + '/timeline.json'))['scenes']; cv = round(ep.get('cover_seconds', .8) * 30) if ep.get('cover') else 0; N = (cv + sum(t['frames'] for t in tl)) * SR // 30; out = np.zeros((N, 2), np.float32)
 def baca(p): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
 def taruh(x, f, v=1, maks=None):

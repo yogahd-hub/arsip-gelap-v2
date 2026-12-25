@@ -155,7 +155,7 @@ def s05a():
 def s05b():
     suasana(); K = Kamar(); n = perawat((.05, 2.1, 0), 0); I = isi((.05, 2.1, 0), .6); c = Cam(42); light('AREA', (-.8, 2.0, 2.6), 5, BL, .5, target=(.3, 3.2, .5), gl=False)
     def u(t, d):
-        tb = 1.25; j = .85 * min(t, tb); n.r.location.y = 2.1 - j; I.location.y = 2.1 - j; q = ease((t - tb - .05) / .30); n.langkah(j, 0, .8) if t < tb else n.diam(t); n.ekspresi(kaget=.75 * q, takut=.4 * q); n.kepala(z=4 * sin(t * 1.3) - 26 * ease((t - tb - .7) / .6), x=2); k = (t > tb) * (1 if ((t - tb) * 1.9) % 1 < .6 else .1); K.bel(k); K.merah.data.energy = 16 * k; K.goyang(max(0, t - tb), .22 * (t > tb)); rias(n, t); a, b = shake(t, .008); y = 2.1 - j; c.at((-.20 + a, y - 2.05, 1.40 + b), (.10, y + .1, 1.33))
+        tb = 1.45; j = .85 * min(t, tb); n.r.location.y = 2.1 - j; I.location.y = 2.1 - j; q = ease((t - tb - .05) / .30); n.langkah(j, 0, .8) if t < tb else n.diam(t); n.ekspresi(kaget=.75 * q, takut=.4 * q); n.kepala(z=4 * sin(t * 1.3) - 26 * ease((t - tb - .7) / .6), x=2); k = (t > tb) * (1 if ((t - tb) * 1.9) % 1 < .6 else .1); K.bel(k); K.merah.data.energy = 16 * k; K.goyang(max(0, t - tb), .22 * (t > tb)); rias(n, t); a, b = shake(t, .008); y = 2.1 - j; c.at((-.20 + a, y - 2.05, 1.40 + b), (.10, y + .1, 1.33))
     return u
 class Nenek:
     def __init__(s, tunjuk=False):
@@ -192,7 +192,8 @@ def s08a():
     return u
 def s08b():
     suasana(); K = Kamar(); p = Kolong((.10, 3.02, 0)); c = Cam(52, fstop=5.6); A1 = light('AREA', (-.32, 2.15, .30), .55, TL, .15, target=(.1, 2.9, .13), gl=False); A2 = light('AREA', (.62, 2.45, .24), .40, BL, .12, target=(.1, 2.9, .14), gl=False)
-    def u(t, d): b_ = ease((t - .30) / .16); mj = .16 * ease((t - .8) / .9) + .05 * ease((t - 1.9) / .25); p.update(t, b_ * (.85 + .25 * ease((t - .8) / .3)), mj, .22 * ease((t - .9) / 1.2)); k = .25 + .75 * ease((t - .1) / .5); A1.data.energy = .55 * k; A2.data.energy = .40 * k; a, b = shake(t, .003); c.at((.06 + a, 2.02 + .03 * t / d, .175 + b), (.10, 2.95 - mj, .165), .88 - mj)
+    def u(t, d):   # mata terbuka tepat di kata "terbuka"; 0,65 detik terakhir gelap total
+        mati = t > d - .65; t0 = t; t = t - 2.05; b_ = 0 if mati else ease((t - .30) / .16); mj = .16 * ease((t - .8) / .9) + .05 * ease((t - 1.9) / .25); p.update(t, b_ * (.85 + .25 * ease((t - .8) / .3)), mj, .22 * ease((t - .9) / 1.2)); k = 0 if mati else (.18 * ease(t0 / .4) + .82 * ease((t - .1) / .5)); A1.data.energy = .55 * k; A2.data.energy = .40 * k; a, b = shake(t, .003); c.at((.06 + a, 2.02 + .03 * t0 / d, .175 + b), (.10, 2.95 - mj, .165), .88 - mj)
     return u
 def s09a():
     suasana(True); K = Kamar(True); n = perawat((.02, 2.36, 0), .25); n.diam()

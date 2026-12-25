@@ -23,7 +23,7 @@
   ],
   "background": "b3d",
   "background_variant": "s08b",
-  "photo_at": 1.5,
+  "photo_at": 3.55,
   "text_y": 90,
   "size": 84,
   "elements": [],
@@ -181,8 +181,8 @@
     "strength": 0
    },
    "elements": [],
-   "sfx": "hit",
-   "sfx_at": "lagi",
+   "sfx": "hit+bel",
+   "sfx_at": "belnya",
    "transition": "cut",
    "shots": [
     {
@@ -202,7 +202,8 @@
       "strength": 0
      }
     }
-   ]
+   ],
+   "jeda_akhir": 1.2
   },
   {
    "id": "s06",
@@ -236,7 +237,11 @@
       "strength": 0
      }
     }
-   ]
+   ],
+   "jeda": {
+    "ranjang": 0.6
+   },
+   "jeda_akhir": 0.6
   },
   {
    "id": "s07",
@@ -270,7 +275,12 @@
       "strength": 0
      }
     }
-   ]
+   ],
+   "jeda": {
+    "Sus": 0.6
+   },
+   "jeda_akhir": 1.5,
+   "music": "redup"
   },
   {
    "id": "s08",
@@ -284,7 +294,7 @@
    },
    "elements": [],
    "sfx": "hit",
-   "sfx_at": "mata",
+   "sfx_at": "terbuka",
    "transition": "cut",
    "shots": [
     {
@@ -305,7 +315,13 @@
      },
      "transition": "flash"
     }
-   ]
+   ],
+   "jeda": {
+    "menunduk": 0.7,
+    "gelap": 1.2
+   },
+   "jeda_akhir": 2.0,
+   "music": "redup"
   },
   {
    "id": "s09",

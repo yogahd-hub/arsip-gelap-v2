@@ -57,6 +57,13 @@ def cocok(kata, S, akhir):
 def nada(y):
     import librosa
     z = librosa.resample(y, orig_sr=SR, target_sr=16000); f, *_ = librosa.pyin(z, fmin=55, fmax=300, sr=16000, frame_length=1024); r = librosa.feature.rms(y=y)[0]; k = r > r.max() * .1; return float(np.nanmedian(f)), float(20 * np.log10(np.sqrt((r[k] ** 2).mean())))
+def beri_jeda(z, W, kata, sc, f):
+    """Jeda dramatis: "jeda": {"gelap": 1.2} = hening (detik) setelah kata itu; "jeda_akhir": 1.5 = hening sebelum adegan berikutnya."""
+    b = lambda q: re.sub(r'\W', '', q.lower()); W = [list(w) for w in W]
+    for k, d in (sc.get('jeda') or {}).items():
+        i = next(i for i, w in enumerate(kata[:-1]) if b(w) == b(k)); n = d - (W[i + 1][0] - W[i][1])
+        if n > 0: c = int((W[i][1] + W[i + 1][0]) / 2 * SR); z = np.concatenate([z[:c], np.zeros(int(n * SR), np.float32), z[c:]]); W[i + 1:] = [[x + n, y + n] for x, y in W[i + 1:]]
+    f = max(int(np.ceil(len(z) / SR * FPS - 1e-6)), int(np.ceil((W[-1][1] + sc.get('jeda_akhir', 0)) * FPS))); return np.concatenate([z, np.zeros(max(0, f * SR // FPS - len(z)), np.float32)])[:f * SR // FPS], W, f
 def main(ed, pub):
     ep = json.load(open(ed + '/episode.json')); N = [re.sub(r'<[^>]+>', ' ', s['narration']).split() for s in ep['scenes']]; kata = [w for n in N for w in n]; akhir = set((np.cumsum([len(n) for n in N]) - 1).tolist()); awal = np.cumsum([0] + [len(n) for n in N]); H = []
     for p in sorted(glob.glob(ed + '/audio/utuh_*.wav')):
@@ -68,7 +75,7 @@ def main(ed, pub):
         y = ff(y, (f'asetrate={int(SR * k)},aresample={SR},atempo={1 / k:.5f},' if abs(g) > .25 else '') + f'atempo={vo}') if abs(g) > .25 or abs(vo - 1) > .01 else y; S = segmen(y, .06); B = [np.zeros(int(LEAD * SR), np.float32)]
         for j, (s, e) in enumerate(S):
             jd = S[j + 1][0] - e if j < len(S) - 1 else 0; h = min(jd, mp) / 2 if jd else .08; h0 = min(S[j][0] - S[j - 1][1], mp) / 2 if j else .05; q = y[max(0, int((s - h0) * SR)):int((e + h) * SR)].copy(); m = min(len(q) // 2, 120); q[:m] *= np.linspace(0, 1, m); q[-m:] *= np.linspace(1, 0, m); B.append(q)
-        z = np.concatenate(B); f = int(np.ceil((len(z) / SR + PAD + (PAD_LAST if i == len(Y) - 1 else 0)) * FPS)); z = np.concatenate([z, np.zeros(f * SR // FPS - len(z), np.float32)]); W, _ = cocok(N[i], segmen(z), {len(N[i]) - 1}); gb.append(z); tl.append(dict(id=ep['scenes'][i]['id'], audio=f"audio/{ep['scenes'][i]['id']}.wav", start=round(t / FPS, 3), frames=f, speech=round(W[-1][1], 3), words=[dict(w=w, s=round(a, 3), e=round(b, 3)) for w, (a, b) in zip(N[i], W)])); t += f
+        z = np.concatenate(B); f = int(np.ceil((len(z) / SR + PAD + (PAD_LAST if i == len(Y) - 1 else 0)) * FPS)); z = np.concatenate([z, np.zeros(f * SR // FPS - len(z), np.float32)]); W, _ = cocok(N[i], segmen(z), {len(N[i]) - 1}); z, W, f = beri_jeda(z, W, N[i], ep['scenes'][i], f); gb.append(z); tl.append(dict(id=ep['scenes'][i]['id'], audio=f"audio/{ep['scenes'][i]['id']}.wav", start=round(t / FPS, 3), frames=f, speech=round(W[-1][1], 3), words=[dict(w=w, s=round(a, 3), e=round(b, 3)) for w, (a, b) in zip(N[i], W)])); t += f
     x = np.concatenate(gb); r = .917
     if ep.get('mood') in ('horor', 'tegang'): x = ff(x, f'asetrate={int(SR * r)},aresample={SR},atempo={1 / r:.4f},bass=g=5:f=140,treble=g=-2:f=6000,aecho=0.8:0.55:55|110:0.22|0.12')
     n = sum(map(len, gb)); x = np.pad(x, (0, max(0, n - len(x))))[:n]; k = np.abs(x) > .02; x *= .32 / np.sqrt((x[k] ** 2).mean()); x = np.tanh(x * 1.0 / .9) * .9; x = ff(x, 'acompressor=threshold=0.12:ratio=2:attack=15:release=250:makeup=1.2,alimiter=limit=0.84:level=false'); x = np.pad(x, (0, max(0, n - len(x))))[:n]; os.makedirs(pub + '/audio', exist_ok=True); a = 0; A = []
