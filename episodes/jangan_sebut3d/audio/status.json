@@ -1,0 +1,18 @@
+{
+ "episode": "jangan_sebut3d",
+ "model": "gemini-2.5-flash-preview-tts",
+ "voice": "Algenib",
+ "scenes": {
+  "babak1_1": "baru",
+  "babak2_1": "baru",
+  "babak3_1": "baru",
+  "babak4_1": "baru",
+  "babak1_2": "baru",
+  "babak2_2": "baru",
+  "babak3_2": "baru",
+  "babak4_2": "baru",
+  "dialog_bima_1": "baru",
+  "dialog_bima_2": "baru"
+ },
+ "selesai": true
+}
