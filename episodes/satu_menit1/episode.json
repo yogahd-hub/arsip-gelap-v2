@@ -1,0 +1,380 @@
+{
+ "id": "satu_menit1",
+ "title": "Satu Menit — Part 1",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_take": 2,
+ "vo_wanita": true,
+ "vo_efek": false,
+ "vo_style": "perempuan muda dua puluh tiga tahun menceritakan pengalamannya sendiri kepada teman dekat, bahasa sehari-hari yang santai dan natural, suara dekat ke telinga, pelan dan agak tertahan, tegang tapi tidak berlebihan",
+ "voices": {
+  "PAK SURYA": {
+   "voice": "Charon",
+   "nada": 0,
+   "style": "bapak-bapak Jawa lima puluh lima tahun sedang menelepon, suara halus, ramah, sopan, dan tenang sekali, tidak terdengar mengancam"
+  }
+ },
+ "vo_speed": 1.05,
+ "vo_max_pause": 0.45,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "vo_bagian": [
+  "s05",
+  "s10",
+  "s14",
+  "s17"
+ ],
+ "cover": {
+  "title": [
+   "KENAPA CCTV",
+   "DI VILA INI",
+   "NGGAK BOLEH MATI?"
+  ],
+  "accent": [
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s19a",
+  "photo_at": 1.5,
+  "text_y": 250,
+  "size": 96,
+  "elements": []
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Kerja jaga vila. Syaratnya satu. CCTV jangan pernah dimatikan.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "satu": 0.5
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Rani. Yang nawarin kerjaan ini Sari, temanku. Dia penjaga sebelum aku.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Tumben dia ngetik panjang, biasanya voice note. Katanya lagi serak.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Vilanya di atas bukit. Tetangga paling dekat, dua kilo. Pemiliknya, Pak Surya, cuma nelepon.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "kilo": 0.5
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "[PAK SURYA, telepon] \"Jahenya diminum, Mbak. Nanti dingin.\" Orangnya perhatian. Jahe di dapur itu dari dia.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "dingin": 0.6
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Di kamar jaga ada empat layar. Teras, ruang tengah, kamarku sendiri. Yang keempat gelap.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "sendiri": 0.6
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "sendiri"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Kutanya soal layar itu. [PAK SURYA, telepon] \"Yang itu rusak, Mbak. Biarin saja.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Jam sembilan, di layar, kucing vila lompat dari sofa. Kutengok. Dia masih tidur.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "sofa": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "Kutengok"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Nggak lama, dia bangun. Terus lompat. Kukira aku salah lihat.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "lompat": 0.6
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Jam sepuluh, lampu teras mati di layar. Baru habis itu mati beneran. Kukira korslet.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "layar": 0.6
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Aku hampir ketiduran. Terus, di layar kedua, pintu depan kebuka.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "ketiduran": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "layar"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "Masuk orang tinggi, pakai jas hujan. Padahal di luar nggak hujan.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tinggi": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Aku ngintip ke ruang tengah. Kosong. Pintunya masih kukunci. Kutelepon Pak Surya. Nggak diangkat.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Kosong": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s13b",
+     "at": "Kutelepon"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "Di layar, jam dua belas lewat lima. Di dinding, jam dua belas lewat empat.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "lima": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "dinding"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Kamera itu lebih cepat satu menit. Berarti dia belum datang. Tapi pasti datang.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "menit": 0.8
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "Klek. Dari luar, ada yang muter kunci.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Klek": 1.0
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Aku balik ke layar. Dia sudah di depan kamarku. Berarti satu menit lagi.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kamarku": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "Di layar, dia masuk. Jalannya pelan. Dia jongkok, nengok ke kolong meja.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pelan": 0.6
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "jongkok"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "Di kolong meja itu, ada aku. Padahal sekarang, aku masih berdiri di sini.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "itu": 0.6
+   },
+   "jeda_akhir": 2.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "sekarang"
+    }
+   ]
+  }
+ ]
+}
