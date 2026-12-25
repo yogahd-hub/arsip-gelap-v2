@@ -106,26 +106,67 @@ def simpan(status, d):
     json.dump(status, open(f"{d}/audio/status.json", "w"), ensure_ascii=False, indent=1)
 
 
+LABEL = re.compile(r'\[([^\],]+)(?:,\s*(\w+))?\]\s*(["\u201c][^"\u201d]*["\u201d])')
+
+
+def pecah(narasi):
+    """Narasi -> [(tokoh, efek, teks)]; tokoh None = narator.
+    Dialog bersuara sendiri ditulis: [BIMA] "Yah, tolong."  atau dengan efek: [BIMA, corong] "Yah, tolong."
+    Label hanya berlaku untuk satu kutipan tepat sesudahnya; setelah itu kembali ke narator."""
+    s = re.sub(r"<[^>]+>", " ", narasi); o = []; a = 0
+    for m in LABEL.finditer(s):
+        o += [(None, None, s[a:m.start()].strip()), (m[1].strip().upper(), m[2] and m[2].lower(), m[3].strip())]; a = m.end()
+    o.append((None, None, s[a:].strip())); o = [q for q in o if re.search(r"\w", q[2])]
+    sisa = [q[2] for q in o if re.search(r"[\[\]]", q[2])]
+    if sisa: raise SystemExit('Label dialog salah tulis (harus [NAMA] "kalimat"): ' + sisa[0])
+    return o
+
+
+def bagi(ep):
+    """Bagian narator per babak: [[(nomor adegan, nomor potongan, teks)]]. Dipakai juga oleh vo_utuh.py supaya pembagiannya selalu sama."""
+    B, S = [[]], set(ep.get("vo_bagian") or [])
+    for i, sc in enumerate(ep["scenes"]):
+        if sc["id"] in S and B[-1]: B.append([])
+        B[-1] += [(i, j, t) for j, (k, _, t) in enumerate(pecah(sc["narration"])) if k is None]
+    return [b for b in B if b]
+
+
+def dialog(ep):
+    """Kalimat tiap tokoh: {tokoh: [(nomor adegan, nomor potongan, efek, teks)]}. Suaranya wajib ada di "voices"."""
+    D = {}
+    for i, sc in enumerate(ep["scenes"]):
+        for j, (k, e, t) in enumerate(pecah(sc["narration"])):
+            if k: D.setdefault(k, []).append((i, j, e, t))
+    for k in D:
+        if k not in (ep.get("voices") or {}): raise SystemExit(f'Tokoh {k} belum punya suara: isi "voices": {{"{k}": {{"voice": "Puck", "style": "..."}}}}')
+    return D
+
+
+def nama_file(k): return "dialog_" + re.sub(r"\W+", "_", k.lower())
+
+
 def utuh(ep, d, voice, gstyle, status, stop):
     """vo_mode "utuh": seluruh naskah direkam dalam SATU panggilan dengan satu gaya, supaya nadanya tidak
     berubah antar adegan. Hasil audio/utuh_<n>.wav (beberapa take), dipilih dan dipotong oleh vo_utuh.py."""
     # "vo_bagian": ["s05", "s08"] = naskah panjang (>120 kata) direkam per babak mulai dari adegan itu; di atas ±120 kata suara Gemini rusak
-    B, S = [[]], set(ep.get("vo_bagian") or [])
-    for sc in ep["scenes"]:
-        if sc["id"] in S and B[-1]: B.append([])
-        B[-1].append(re.sub(r"<[^>]+>", " ", sc["narration"]).strip())
+    # Dialog berlabel [TOKOH] direkam terpisah dengan suara tokoh itu (audio/dialog_<tokoh>_<n>.wav), satu paragraf per kalimat.
+    B = [[t for _, _, t in b] for b in bagi(ep)]
     gaya = (gstyle + ". Ini satu rekaman utuh oleh satu narator: nada dasar, volume, dan tempo tetap sama dari kalimat pertama "
             "sampai kalimat terakhir. Jangan berbisik, jangan berteriak, jangan menirukan suara tokoh. Beri jeda satu detik di setiap pergantian paragraf")
     from concurrent.futures import ThreadPoolExecutor
-    kerja = []
-    for n, p in [(n, p) for n in range(1, int(ep.get("vo_take", 2)) + 1) for p in range(len(B))]:
-        k = f"utuh_{n}" if len(B) == 1 else f"babak{p + 1}_{n}"; teks = "\n\n".join(B[p]); h = hashlib.sha1(json.dumps([MODEL, voice, gaya, teks, n], ensure_ascii=False).encode()).hexdigest()
+    kerja = []; T = range(1, int(ep.get("vo_take", 2)) + 1); R = [(f"utuh_{n}" if len(B) == 1 else f"babak{p + 1}_{n}", n, "\n\n".join(B[p]), gaya, voice) for n in T for p in range(len(B))]
+    for t, L in dialog(ep).items():
+        v = ep["voices"][t]; gt = (v.get("style", "") + ". Ini kumpulan kalimat satu tokoh untuk film, bukan dibacakan narator: ucapkan seperti orang sungguhan sedang bicara, "
+                                   "suara dan volume tokohnya tetap sama. Beri jeda dua detik di setiap pergantian paragraf")
+        R += [(f"{nama_file(t)}_{n}", n, "\n\n".join(q[3] for q in L), gt, v["voice"]) for n in T]
+    for k, n, teks, gaya, voice in R:
+        h = hashlib.sha1(json.dumps([MODEL, voice, gaya, teks, n], ensure_ascii=False).encode()).hexdigest()
         wav, hf = f"{d}/audio/{k}.wav", f"{d}/audio/{k}.hash"
         if os.path.exists(wav) and os.path.exists(hf) and open(hf).read().strip() == h: status["scenes"][k] = "sudah ada"; continue
         if stop: status["scenes"][k] = "GAGAL: semua kuota harian Gemini habis (429)"; continue
-        kerja.append((k, teks, wav, hf, h))
+        kerja.append((k, teks, gaya, voice, wav, hf, h))
     def satu(a):
-        i, (k, teks, wav, hf, h) = a; time.sleep(3 * (i % 5)); t = time.time()
+        i, (k, teks, gaya, voice, wav, hf, h) = a; time.sleep(3 * (i % 5)); t = time.time()
         try: pcm, err = gemini(teks, gaya, voice, 700 + 22 * len(teks.split()))
         except QuotaExhausted as q: return k, "GAGAL: " + str(q), True
         if err: print(k, err, flush=True); return k, "GAGAL: " + err, False
@@ -147,6 +188,7 @@ def main():
         if ep.get("vo_mode") == "utuh":
             stop = utuh(ep, d, voice, gstyle, status, stop); simpan(status, d); continue
         for sc in ep["scenes"]:
+            sc["narration"] = LABEL.sub(lambda m: m[3], sc["narration"])   # mode per adegan: satu suara, label tidak ikut terbaca
             style = ", ".join(x for x in (gstyle, sc.get("vo_style", "")) if x)
             h = hashlib.sha1(json.dumps([MODEL, voice, style, sc["narration"]], ensure_ascii=False).encode()).hexdigest()
             wav, hf = f"{d}/audio/{sc['id']}_gemini.wav", f"{d}/audio/{sc['id']}.hash"

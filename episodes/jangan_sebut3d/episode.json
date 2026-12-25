@@ -1,0 +1,182 @@
+{
+ "id": "jangan_sebut3d",
+ "title": "Jangan Sebut Namanya",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Algenib",
+ "vo_mode": "utuh",
+ "vo_take": 2,
+ "vo_style": "seorang ayah menceritakan malam ia kehilangan anaknya, suara rendah, pelan dan dekat ke telinga, menahan sesal, bercerita mengalir seperti satu cerita yang bersambung, tegang tapi tidak berteriak",
+ "voices": {
+  "BIMA": {
+   "voice": "Puck",
+   "style": "remaja laki-laki Jawa delapan belas tahun, suara ringan, pelan dan datar, sedikit lelah, bicara dekat ke ayahnya, tidak ceria"
+  }
+ },
+ "vo_speed": 1.05,
+ "vo_max_pause": 0.45,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "vo_bagian": [
+  "s05",
+  "s09",
+  "s13"
+ ],
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Kalau listrik padam, jangan sebut nama ke arah menara.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "padam": 0.7
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s02",
+   "narration": "Itu pesan penjaga balai desa, waktu aku baru pindah bersama Bima, anakku.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "desa": 0.5
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s03",
+   "narration": "Di halamannya ada menara tua, dengan corong pengeras suara yang lama mati.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "tua": 0.6
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s04",
+   "narration": "Malam itu listrik padam. Bima belum pulang. Lalu corongnya berbunyi, [BIMA, corong] \"Yah, tolong.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "padam": 0.8,
+    "pulang": 0.8
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s05",
+   "narration": "Suaranya persis Bima. Kutelepon dia, tapi tidak ada sinyal sama sekali.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Bima": 0.7
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s06",
+   "narration": "Aku ambil senter, lalu berlari ke balai desa secepat mungkin.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "senter": 0.5
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s07",
+   "narration": "Pintu menara digembok dari luar. Tapi di atas sana, ada yang mengetuk.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "luar": 0.8
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s08",
+   "narration": "\"Siapa di atas?\" Tidak ada jawaban. Cuma suara itu lagi, [BIMA, corong] \"Yah, ini aku.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "atas": 0.9,
+    "jawaban": 0.8
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s09",
+   "narration": "Aku ingat pesan itu. Tapi kalau benar anakku, masa kubiarkan?",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "itu": 0.9
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s10",
+   "narration": "Jadi aku berteriak sekencang mungkin. \"Bima! Ayah di bawah!\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "mungkin": 0.5
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s11",
+   "narration": "Ketukannya berhenti. Dari belakang, ada yang memegang bahuku. [BIMA] \"Yah? Aku baru pulang.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "berhenti": 1.2,
+    "bahuku": 0.8
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s12",
+   "narration": "Ia berdiri di sana, masih membawa tas. Lalu dari atas, corongnya memanggil pelan.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tas": 0.8
+   },
+   "jeda_akhir": 1.5
+  },
+  {
+   "id": "s13",
+   "narration": "[BIMA, corong] \"Bima. Naik.\" Dan anakku berjalan, tanpa menoleh.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Naik": 1.2
+   },
+   "jeda_akhir": 2.0
+  },
+  {
+   "id": "s14",
+   "narration": "Gemboknya jatuh sendiri. Pintu tertutup sebelum tanganku sampai. Sejak itu, Bima tidak pernah turun.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "sendiri": 0.6,
+    "sampai": 1.0
+   },
+   "jeda_akhir": 1.2
+  },
+  {
+   "id": "s15",
+   "narration": "Malam ini listrik padam lagi. Suara Bima bertanya, [BIMA, corong] \"Yah, nama Ayah siapa?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "lagi": 1.0,
+    "bertanya": 0.6
+   },
+   "jeda_akhir": 1.3
+  }
+ ]
+}
