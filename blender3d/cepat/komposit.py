@@ -75,9 +75,22 @@ class Komposit:
         """f = frame di dalam adegan idx."""
         o = s.warna(im, f, idx)
         if kilat > 0: o = cv2.addWeighted(o, 1 - kilat, np.full_like(o, 255), kilat, 0)
+        if (s.ep.get('pilihan') or {}).get('adegan') == idx: s.pilihan(o, idx, f / FPS)
         s.subtitle(o, idx, f / FPS)
         if s.wm: tempel(o, s.wm, W - 60 - s.wm[0].shape[1] + 10, 58, .32)
         return o
+    def pilihan(s, o, idx, t):
+        """Layar pilihan A/B di atas gambar; kartu menyala di katanya, dua-duanya menyala di akhir. episode.json: "pilihan": {adegan, a:[baris], a_at, b:[baris], b_at}"""
+        c = s.ep['pilihan']; b = lambda q: re.sub(r'\W', '', q.lower()); d = next(q for q in s.tl if q['id'] == idx); at = {k: next(q['s'] for q in d['words'] if b(c[k + '_at']) in b(q['w'])) for k in 'ab'}; hb = d['words'][-1]['e'] + .15; w, h, y0 = 462, 262, 318; masuk = min(1, t / .25)
+        for i, k in enumerate('ab'):
+            on = at[k] - .05 <= t < (at['b'] - .05 if k == 'a' else 99) or t >= hb; q = on, k
+            if ('pil', q) not in s.c:
+                S = 2; im = Image.new('RGBA', (w * S, h * S), (0, 0, 0, 0)); r = ImageDraw.Draw(im); r.rounded_rectangle((8, 8, w * S - 8, h * S - 8), 44, fill=(150, 18, 18, 238) if on else (10, 14, 22, 200), outline=(255, 226, 190, 255) if on else (150, 140, 120, 150), width=10 if on else 5); r.ellipse((w * S / 2 - 48, 26, w * S / 2 + 48, 122), fill=(255, 236, 208, 255) if on else (120, 112, 98, 220)); f = font('ExtraBold', 70); r.text((w * S / 2, 74), k.upper(), font=f, fill=(120, 10, 10) if on else (14, 16, 22), anchor='mm'); u = min(98, *[98 * (w * S - 70) / font('ExtraBold', 98).getlength(l) for l in c[k]]); f = font('ExtraBold', int(u))
+                for j, l in enumerate(c[k]): r.text((w * S / 2, 222 + j * 122), l, font=f, fill=(255, 255, 255) if on else (190, 182, 166), anchor='mm')
+                s.c['pil', q] = im
+            z = 1 + (.035 * math.sin(t * 9 + i * 1.5) if on else 0) + .10 * (1 - masuk); kz = ('pil', q, round(z, 2))
+            if kz not in s.c: s.c[kz] = pre(s.c['pil', q].resize((int(w * z), int(h * z)), Image.LANCZOS))
+            tempel(o, s.c[kz], 70 + i * (W - 140 - w) + w / 2 - w * z / 2, y0 + h / 2 - h * z / 2, masuk)
     def sampul(s, im, fr):
         c = s.ep['cover']; o = s.warna(im, 1, 'cover', 2); L = c['title']; top = c.get('text_y', 260); sz = c.get('size', 118); y = np.arange(H); a = np.interp(y, [max(0, top - 120), top + 60, top + 120 * len(L) + 60, top + 120 * len(L) + 240], [0, .62, .62, 0]); o = (o * (1 - a)[:, None, None]).astype(np.uint8); k = min(1, .85 + fr * .03); f = font('ExtraBold', max(10, int(sz * k)))
         for i, l in enumerate(L): p = teks(l.upper(), f, (255, 43, 43) if i in c.get('accent', []) else (255, 255, 255), 8, .55, 10); tempel(o, pre(p), W / 2 - f.getlength(l.upper()) / 2 - 12, top + i * sz * 1.02 * k - 8 - sz * .24 * k)
