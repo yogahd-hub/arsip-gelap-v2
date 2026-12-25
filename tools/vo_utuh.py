@@ -10,7 +10,7 @@ Menulis public/audio/sNN.wav + public/timeline.json (waktu kata untuk subtitle).
 import glob, json, os, re, subprocess, sys, tempfile
 import numpy as np
 from gh_tts import bagi, dialog, nama_file, pecah
-EFEK = dict(telepon='highpass=f=380,highpass=f=380,lowpass=f=3000,acrusher=bits=10:mix=0.25,volume=1.5', corong='highpass=f=480,lowpass=f=2600,lowpass=f=3200,acrusher=bits=9:mix=0.3,aecho=0.8:0.6:90|180:0.35|0.2,volume=1.6', jauh='highpass=f=250,lowpass=f=2400,aecho=0.8:0.7:120|240:0.4|0.25,volume=0.7')
+EFEK = dict(telepon='highpass=f=380,highpass=f=380,lowpass=f=3000,acrusher=bits=10:mix=0.25', corong='highpass=f=480,lowpass=f=2600,lowpass=f=3200,acrusher=bits=9:mix=0.3,aecho=0.8:0.6:90|180:0.35|0.2', jauh='highpass=f=250,lowpass=f=2400,aecho=0.8:0.7:120|240:0.4|0.25')
 SELA = .35   # hening antara narator dan tokoh (tambah lewat "jeda" di kata terakhir sebelum dialog)
 SR = 24000; FPS = 30; LEAD, PAD, PAD_LAST = .10, .22, 1.4
 syl = lambda w: max(1, len(re.findall(r'[aiueo]+', w.lower()))) + .35
@@ -85,7 +85,7 @@ def suara_tokoh(ed, ep):
     for t, L in dialog(ep).items():
         n = [q[3].split() for q in L]; kt = [w for q in n for w in q]; ak = set((np.cumsum([len(q) for q in n]) - 1).tolist()); aw = np.cumsum([0] + [len(q) for q in n]); c = []
         for p in sorted(glob.glob(f'{ed}/audio/{nama_file(t)}_[0-9]*.wav')):
-            y = baca(p); S = segmen(y); laju = sum(map(syl, kt)) / sum(e - s for s, e in S); info = '%s %.1f dtk, laju %.1f' % (os.path.basename(p), len(y) / SR, laju)
+            y = baca(p); S = bicara(y); laju = sum(map(syl, kt)) / sum(e - s for s, e in S); info = '%s %.1f dtk, laju %.1f' % (os.path.basename(p), len(y) / SR, laju)
             if len(S) < len(L) or not 2 < laju < 9: print(info, 'RUSAK, dilewati'); continue
             T, ck = cocok(kt, S, ak); print(info, 'kecocokan %.1f' % ck); c.append((ck, p, [y[max(0, int((T[aw[i]][0] - .05) * SR)):int((T[aw[i + 1] - 1][1] + .10) * SR)] for i in range(len(n))]))
         if not c: sys.exit(f'Dialog {t} tidak punya take yang layak: hapus {nama_file(t)}_* di episodes lalu push ulang.')
@@ -97,6 +97,15 @@ def potong(y, mp, awal):
     for j, (s, e) in enumerate(S):
         jd = S[j + 1][0] - e if j < len(S) - 1 else 0; h = min(jd, mp) / 2 if jd else .08; h0 = min(S[j][0] - S[j - 1][1], mp) / 2 if j else .05; q = y[max(0, int((s - h0) * SR)):int((e + h) * SR)].copy(); m = min(len(q) // 2, 120); q[:m] *= np.linspace(0, 1, m); q[-m:] *= np.linspace(1, 0, m); B.append(q)
     return np.concatenate(B)
+def bicara(y):
+    """segmen() tanpa derau halus: potongan yang 20 dB lebih pelan dari ucapan biasa bukan kata."""
+    S = segmen(y); k = np.array([20 * np.log10(np.sqrt((y[int(s * SR):int(e * SR)] ** 2).mean()) + 1e-6) for s, e in S])
+    if not len(S): return S
+    d = np.array([e - s for s, e in S]); o = np.argsort(k); c = np.cumsum(d[o]); m = k[o][np.searchsorted(c, c[-1] / 2)]; return [s for s, x in zip(S, k) if x > m - 20]
+def teriak(y, S, n):
+    """Keras sesaat itu wajar kalau naskahnya memang ada tanda seru; yang rusak adalah rekaman yang makin lama makin keras/pelan."""
+    if not any('!' in w for q in n for w in q): return False
+    k = [20 * np.log10(np.sqrt((y[int(s * SR):int(e * SR)] ** 2).mean()) + 1e-6) for s, e in S if e - s > .3]; m = max(1, len(k) // 3); return abs(np.median(k[:m]) - np.median(k[-m:])) <= 5
 def babak(ed, ep, N, X, ada):
     """Naskah panjang direkam per babak: buang take rusak (berdengung, berderau, makin keras), lalu pilih gabungan take yang warna suara dan temponya paling mirip."""
     import itertools
@@ -104,8 +113,12 @@ def babak(ed, ep, N, X, ada):
     for b in range(len(A) - 1):
         n = N[A[b]:A[b + 1]]; kt = [w for q in n for w in q]; ak = set((np.cumsum([len(q) for q in n]) - 1).tolist()); aw = np.cumsum([0] + [len(q) for q in n]); c = []
         for p in sorted(glob.glob(f'{ed}/audio/babak{b + 1}_*.wav')):
-            y = baca(p); S = segmen(y); w, lantai = warna_suara(y); q = [20 * np.log10(np.sqrt((y[i:i + 5 * SR] ** 2).mean()) + 1e-6) for i in range(0, max(1, len(y) - 5 * SR), 5 * SR)]; laju = sum(map(syl, kt)) / sum(e - s for s, e in S); info = '%s %.1f dtk, derau %.0f dB, naik-turun %.1f dB, laju %.1f' % (os.path.basename(p), len(y) / SR, lantai, np.ptp(q), laju)
-            if lantai > -32 or np.ptp(q) > 7 or not 3.2 < laju < 7.6 or not len(ak) * (.95 if ada else 1.5) < len(S) < len(kt): print(info, 'RUSAK, dilewati'); continue
+            y = baca(p); w, lantai = warna_suara(y)
+            for halus in ((True,) if ada else (False, True)):   # ditolak karena hening panjang / derau halus? ukur ulang hanya bagian yang berbicara
+                S = bicara(y) if halus else segmen(y); v = np.concatenate([y[int(s * SR):int(e * SR)] for s, e in S]) if halus else y; q = [20 * np.log10(np.sqrt((v[i:i + 5 * SR] ** 2).mean()) + 1e-6) for i in range(0, max(1, len(v) - 5 * SR), 5 * SR)]; laju = sum(map(syl, kt)) / sum(e - s for s, e in S); info = '%s %.1f dtk, derau %.0f dB, naik-turun %.1f dB, laju %.1f' % (os.path.basename(p), len(y) / SR, lantai, np.ptp(q), laju)
+                rusak = lantai > -32 or (np.ptp(q) > 7 and not teriak(y, S, n)) or not 3.2 < laju < 7.6 or not len(ak) * (.95 if ada else 1.5) < len(S) < len(kt)
+                if not rusak: break
+            if rusak: print(info, 'RUSAK, dilewati'); continue
             T, ck = cocok(kt, S, ak); print(info, 'kecocokan %.1f' % ck); c.append((p, [y[max(0, int((T[aw[i]][0] - .06) * SR)):int((T[aw[i + 1] - 1][1] + .10) * SR)] for i in range(len(n))], w, laju, ck, f0(y))); print('     nada %.0f Hz' % c[-1][5])
         if not c: sys.exit(f'Babak {b + 1} tidak punya take yang layak: hapus babak{b + 1}_* di episodes lalu push ulang, atau pecah lebih pendek lewat vo_bagian.')
         C.append(c)
@@ -133,7 +146,7 @@ def main(ed, pub):
             y = potong(y, mp, ini); w, _ = cocok(n, segmen(y), {len(n) - 1}) if D else (None, 0)
             if ef:
                 if ef not in EFEK: sys.exit(f'Efek suara "{ef}" tidak dikenal, pilih: ' + ', '.join(EFEK))
-                y = ff(np.concatenate([y, np.zeros(int(.25 * SR), np.float32)]), EFEK[ef])
+                kr = keras(y); y = ff(np.concatenate([y, np.zeros(int(.25 * SR), np.float32)]), EFEK[ef]); y = y * 10 ** ((kr - keras(y) - (6 if ef == 'jauh' else 1)) / 20); y = np.tanh(y / .95) * .95   # filter membuang tenaga: kembalikan kerasnya supaya terdengar di HP
             if D: W += [[a + len(z) / SR, b + len(z) / SR] for a, b in w]
             z = np.concatenate([z, y]); N += n
         f = int(np.ceil((len(z) / SR + PAD + (PAD_LAST if i == len(ep['scenes']) - 1 else 0)) * FPS)); z = np.concatenate([z, np.zeros(f * SR // FPS - len(z), np.float32)])
@@ -142,8 +155,8 @@ def main(ed, pub):
     x = np.concatenate(gb); r = .917
     if ep.get('mood') in ('horor', 'tegang'): x = ff(x, f'asetrate={int(SR * r)},aresample={SR},atempo={1 / r:.4f},bass=g=5:f=140,treble=g=-2:f=6000,aecho=0.8:0.55:55|110:0.22|0.12')
     n = sum(map(len, gb)); x = np.pad(x, (0, max(0, n - len(x))))[:n]; k = np.abs(x) > .02; x *= .32 / np.sqrt((x[k] ** 2).mean()); x = np.tanh(x * 1.0 / .9) * .9; x = ff(x, 'acompressor=threshold=0.12:ratio=2:attack=15:release=250:makeup=1.2,alimiter=limit=0.84:level=false'); x = np.pad(x, (0, max(0, n - len(x))))[:n]; os.makedirs(pub + '/audio', exist_ok=True); a = 0; A = []
-    import wave
+    import wave; bicara_tokoh = {ep['scenes'][i]['id'] for i, _ in D}   # beda nada hanya diukur di adegan narator
     for z, s in zip(gb, tl):
-        q = x[a:a + len(z)]; a += len(z); A.append(nada(z)); w = wave.open(f"{pub}/{s['audio']}", 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(q, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
+        q = x[a:a + len(z)]; a += len(z); A.append(nada(z)) if not any(k == s['id'] for k in bicara_tokoh) else None; w = wave.open(f"{pub}/{s['audio']}", 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(q, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
     json.dump(dict(fps=FPS, total_frames=t, scenes=tl), open(pub + '/timeline.json', 'w'), ensure_ascii=False, indent=1); A = np.array(A); print('HASIL %.1f detik | beda nada %.1f semiton | beda keras %.1f dB' % (t / FPS, 12 * np.log2(np.nanmax(A[:, 0]) / np.nanmin(A[:, 0])), np.ptp(A[:, 1])))
 if __name__ == '__main__': main(*sys.argv[1:3])
