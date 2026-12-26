@@ -1,0 +1,202 @@
+{
+ "id": "satu_menit3_v2",
+ "title": "Satu Menit — Part 3",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh tiga tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "RANI BISIK": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "keras": -3,
+   "style": "perempuan muda dua puluh tiga tahun berbisik panik dan sangat pendek supaya tidak ketahuan, setiap kata tetap terdengar jelas, dekat ke mikrofon"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 8
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Pintu depan terkunci. Kuncinya sudah nggak ada.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "terkunci": 0.3
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Rani. Aku lagi dikejar orang berjas hujan, di vila yang CCTV-nya lebih cepat satu menit.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s03",
+   "narration": "Kunci pintu itu tadi kutinggal nempel di lubangnya. Berarti dia yang ngambil.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s04",
+   "narration": "Di belakangku, pintu kamar jaga kebuka. Orang itu keluar, jalannya pelan, nggak buru-buru.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kebuka": 0.5
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s05",
+   "narration": "Aku sembunyi di balik sofa. Kucingnya malah ngelihatin aku. [RANI BISIK] \"Jangan ngeong, ya.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "aku": 0.3
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s06",
+   "narration": "Kubuka CCTV di HP. Di layar, satu menit lagi, dia berdiri di depan sofa.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s07",
+   "narration": "Jadi aku pindah, pelan-pelan, ke bawah tangga.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s08",
+   "narration": "Kulihat lagi layarnya. Gambarnya berubah. Sekarang dia jongkok di bawah tangga.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "berubah": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s09",
+   "narration": "Aneh. Aku pindah ke mana pun, dia selalu datang ke situ.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Aneh": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s10",
+   "narration": "Padahal aku nggak bersuara. Lampunya juga remang. Kok dia bisa tahu?",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s11",
+   "narration": "Aku ngintip dari sela anak tangga. Dia nggak nyari aku. Dia malah lihat HP.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tangga": 0.4
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s12",
+   "narration": "Di HP-nya ada gambar hijau. Gambar yang sama persis kayak di HP-ku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "hijau": 0.4
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s13",
+   "narration": "Dia juga nonton CCTV itu. Jadi dia sudah lihat aku bakal sembunyi di mana.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "itu": 0.5
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s14",
+   "narration": "Belum sempat aku lari, ada gambar baru di HP-ku. Kamera empat. Ruangannya sempit, kayak gudang bawah tanah.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s15",
+   "narration": "Ada perempuan duduk di lantai, meluk lutut. Kaus kuning, rambut pendek. Itu Sari.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s16",
+   "narration": "Sari ngangkat kertas ke kamera. Tulisannya, bukan aku yang chat.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kamera": 0.4
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s17",
+   "narration": "Berarti yang nanya aku sembunyi di mana tadi, bukan Sari.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s18",
+   "narration": "Sepatu orang itu mulai jalan ke arahku. Kalian yang nonton, tolong bantu aku pilih.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "arahku": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s19",
+   "narration": "Cari Sari, padahal aku nggak tahu gudangnya di mana? Atau pecahin jendela, lari cari bantuan?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.0
+  }
+ ]
+}

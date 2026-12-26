@@ -1,0 +1,209 @@
+{
+ "id": "satu_menit2_v2",
+ "title": "Satu Menit — Part 2",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh tiga tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "PAK SURYA": {
+   "voice": "Charon",
+   "nada": 0,
+   "style": "bapak-bapak Jawa lima puluh lima tahun sedang menelepon, suara halus, ramah, sopan, dan tenang sekali, tidak terdengar mengancam"
+  },
+  "RANI BISIK": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "keras": -3,
+   "style": "perempuan muda dua puluh tiga tahun berbisik panik dan sangat pendek supaya tidak ketahuan, setiap kata tetap terdengar jelas, dekat ke mikrofon"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 8
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Di CCTV, aku ketahuan di kolong meja.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s02",
+   "narration": "Padahal itu belum kejadian. CCTV di vila ini lebih cepat satu menit.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "kejadian": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s03",
+   "narration": "Namaku Rani, aku jaga vila ini sendirian. Dan barusan, ada orang berjas hujan masuk lewat pintu depan.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s04",
+   "narration": "Karena sudah tahu bakal ketahuan di kolong meja, aku sembunyi di belakang pintu.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s05",
+   "narration": "Terus aku lihat layarnya lagi. Gambarnya berubah. Sekarang kolong mejanya kosong.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "berubah": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s06",
+   "narration": "Berarti yang di layar bisa diubah, asal aku ngelakuin hal lain.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s07",
+   "narration": "Nggak lama, pintunya kebuka. Padahal tadi kukunci. Orang itu punya kuncinya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kebuka": 0.6
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s08",
+   "narration": "Dia jongkok, nengok ke kolong meja. Kosong. Terus dia berdiri, ngeluarin HP.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Kosong": 0.5
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s09",
+   "narration": "Pas itu juga, HP-ku geter. Ada chat dari Sari. Isinya, kamu sembunyi di mana?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "geter": 0.4
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s10",
+   "narration": "Kututup layarnya pakai tangan. [RANI BISIK] \"Jangan sekarang, Sar.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tangan": 0.3
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s11",
+   "narration": "Tapi orang itu sudah dengar. Kepalanya nengok pelan-pelan ke pintu, ke tempat aku sembunyi.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "dengar": 0.6
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s12",
+   "narration": "Aku langsung lari keluar, kubanting pintunya, terus kukunci dari luar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s13",
+   "narration": "Anehnya, dia nggak gedor pintu. Nggak teriak juga. Diam saja di dalam.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "juga": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s14",
+   "narration": "Terus HP-ku bunyi. [PAK SURYA, telepon] \"Mbak Rani, naik saja ke loteng. Aman.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "bunyi": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s15",
+   "narration": "Suaranya kayak bergema. Kukira sinyalnya jelek.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s16",
+   "narration": "Pak Surya juga ngirim link, biar aku bisa lihat CCTV dari HP.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s17",
+   "narration": "Kubuka. Di layar, pintu kamar jaga sudah kebuka. Berarti satu menit lagi dia keluar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "layar": 0.3
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s18",
+   "narration": "Jadi waktuku cuma satu menit. Kalian yang nonton, tolong bantu aku pilih.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "menit": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s19",
+   "narration": "Lari ke pintu depan, padahal di luar gelap banget? Atau naik ke loteng, kayak kata Pak Surya?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.0
+  }
+ ]
+}
