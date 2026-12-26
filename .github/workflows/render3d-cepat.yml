@@ -50,7 +50,9 @@ jobs:
       - name: Render + susun
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python blender3d/cepat/render.py --set $SET --video video/$ID/public --out hasil --part ${{ matrix.i }} --parts 20
+        run: |
+          mkdir -p hasil && echo ada > hasil/tanda-${{ matrix.i }}.txt   # mesin yang tidak kebagian potongan tetap mengunggah sesuatu, supaya penyambung tidak menunggunya
+          python blender3d/cepat/render.py --set $SET --video video/$ID/public --out hasil --part ${{ matrix.i }} --parts 20
       - if: matrix.i != 0
         uses: actions/upload-artifact@v4
         with:
