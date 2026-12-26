@@ -94,7 +94,7 @@ class Komposit:
     def subtitle(s, im, idx, t):
         C = s.pot[idx]; i = next((k for k, c in enumerate(C) if c[0]['s'] - .05 <= t < (C[k + 1][0]['s'] if k + 1 < len(C) else c[-1]['e'] + .4) - .05), -1)
         if i < 0: return
-        K = [(re.sub(r'[.,;:]$', '', w['w']).upper(), w['s'] <= t < w['e'] + .08, bool(w.get('tokoh'))) for w in C[i]]; baris, lb = [[]], [0]
+        K = [(re.sub(r'[.,;:]$', '', w['w']).upper(), w['s'] <= t < min(w['e'] + .08, C[i][k + 1]['s'] if k + 1 < len(C[i]) else 1e9), bool(w.get('tokoh'))) for k, w in enumerate(C[i])]; baris, lb = [[]], [0]
         for w, on, tk in K:
             n = s.f82.getlength(w)
             if baris[-1] and lb[-1] + 22 + n > 960: baris.append([]); lb.append(0)
