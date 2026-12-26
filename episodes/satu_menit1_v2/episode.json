@@ -19,7 +19,8 @@
  "vo_take_babak": {
   "1": 16
  },
- "vo_speed": 1.0,
+ "vo_pilih": "utuh_12",
+ "vo_speed": 0.95,
  "vo_max_pause": 0.45,
  "characters": {},
  "vo_style": "perempuan muda dua puluh tiga tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",

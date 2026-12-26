@@ -133,7 +133,7 @@ def babak(ed, ep, N, X, ada):
 def main(ed, pub):
     global WANITA; ep = json.load(open(ed + '/episode.json')); WANITA = bool(ep.get('vo_wanita')); X = bagi(ep); G = [q for b in X for q in b]; D = suara_tokoh(ed, ep); M = [q[2].split() for q in G]; kata = [w for n in M for w in n]; akhir = set((np.cumsum([len(n) for n in M]) - 1).tolist()); awal = np.cumsum([0] + [len(n) for n in M]); H = []
     if len(X) > 1: return_babak = babak(ed, ep, M, X, bool(D))
-    for p in sorted(glob.glob(ed + '/audio/utuh_*.wav')) if len(X) == 1 else []:
+    for p in sorted(glob.glob(f"{ed}/audio/{ep.get('vo_pilih', 'utuh_*')}.wav")) if len(X) == 1 else []:   # "vo_pilih": "utuh_12" = pakai rekaman itu saja
         y = baca(p); S = segmen(y); T, c = cocok(kata, S, akhir); Y = [y[max(0, int((T[awal[i]][0] - .06) * SR)):int((T[awal[i + 1] - 1][1] + .10) * SR)] for i in range(len(M))]; U = np.array([nada(q) for q in Y]); st = 12 * np.log2(U[:, 0] / np.nanmedian(U[:, 0])); laju = np.array([sum(map(syl, n)) / sum(e - s for s, e in segmen(q)) for n, q in zip(M, Y)])
         n = np.nanmax(st) - np.nanmin(st) + .4 * np.ptp(U[:, 1]) + 6 * laju.std() / laju.mean(); H.append((n, p, Y, st, U)); print(os.path.basename(p), 'beda nada %.1f semiton, keras %.1f dB, tempo ±%.0f%%, kecocokan %.1f -> nilai %.1f' % (np.ptp(st), np.ptp(U[:, 1]), 100 * laju.std() / laju.mean(), c, n)); print('   nada', np.round(st, 1).tolist())
     if len(X) > 1: Y, st, U = return_babak
