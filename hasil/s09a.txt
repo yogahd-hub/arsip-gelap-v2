@@ -1,0 +1,6 @@
+s09a TEMBUS
+   rani.kulit x sari.kulit: 1.5 cm di frame 38
+   rani.baju [lowerarm] x rani.baju (badan sendiri): 1.3 cm di frame 48
+TOTAL 2
+
+TERANG s09a [49] gelap% [29]
