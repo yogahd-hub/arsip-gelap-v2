@@ -4,7 +4,7 @@ Mengirim HANYA folder blender3d ke cabang cek-3d, menunggu, lalu menulis satu le
 import json, os, re, subprocess, sys, tempfile, time
 import cv2, numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); G = os.path.dirname(D); st = sys.argv[1]; R = [s['id'] for s in json.load(open(f'{D}/{st}/rencana.json'))['shots']]; p = sys.argv[2] if len(sys.argv) > 2 else 'all'; S = R if p == 'all' else p.split(','); out = sys.argv[3] if len(sys.argv) > 3 else '/tmp/cek.jpg'; T = time.time()
-assert set(S) <= set(R), set(S) - set(R); json.dump(dict(set=st, shots=S, w=int(os.environ.get('W', 240)), momen=os.environ.get('MOMEN', '.12,.55,.93'), video=os.environ.get('VIDEO')), open(D + '/cek.json', 'w'))
+assert set(S) <= set(R), set(S) - set(R); json.dump(dict(set=st, shots=S, w=int(os.environ.get('W', 240)), momen=os.environ.get('MOMEN', '.12,.55,.93'), video=os.environ.get('VIDEO'), tangan=json.loads(os.environ.get('TANGAN', 'null'))), open(D + '/cek.json', 'w'))
 def git(*a, **k): return subprocess.run(['git', '-C', G, *a], capture_output=True, text=True, check=True, **k).stdout.strip()
 repo = git('remote', 'get-url', 'origin').removesuffix('.git').split('github.com/')[-1]; e = dict(os.environ, GIT_INDEX_FILE=tempfile.mktemp())
 git('add', 'blender3d', '.github/workflows/cek3d.yml', env=e); git('add', '-f', 'blender3d/cek.json', *([os.environ['VIDEO'] + '/' + q for q in ('episode.json', 'timeline.json')] if os.environ.get('VIDEO') else []), env=e); sha = git('commit-tree', git('write-tree', env=e), '-m', f'cek {st} {time.time():.0f}'); git('push', '-q', '-f', 'origin', f'{sha}:refs/heads/cek-3d')
@@ -25,5 +25,5 @@ for s in S:
     t = txt.get(s, (s + ' TIDAK ADA HASIL').encode()).decode(); ok = 'TOTAL 0' in t and 'GAGAL' not in t; buruk += not ok
     if not ok: print(t.strip())
 I = [cv2.imdecode(np.frombuffer(img[s], np.uint8), 1) for s in S if s in img]
-if I: k = min(len(I), int(os.environ.get('KOL', 3))); I += [np.zeros_like(I[0])] * (-len(I) % k); cv2.imwrite(out, np.vstack([np.hstack(I[i:i + k]) for i in range(0, len(I), k)]))
+if I: k = min(len(I), int(os.environ.get('KOL', 3))); I += [np.zeros_like(I[0])] * (-len(I) % k); mx = max(i.shape[1] for i in I); I = [np.pad(i, ((0, 0), (0, mx - i.shape[1]), (0, 0))) for i in I]; cv2.imwrite(out, np.vstack([np.hstack(I[i:i + k]) for i in range(0, len(I), k)]))
 print(f'SELESAI {len(txt)}/{len(S)} shot, {buruk} bermasalah, {time.time() - T:.0f} dtk, lembar: {out}')

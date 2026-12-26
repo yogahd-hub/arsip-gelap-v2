@@ -32,7 +32,7 @@ def raih(m, k, target, tulang='index_03', awal=(-40, 0, -40, 0), siku=.0008):
                 if n < b - 1e-6: v, b, maju = w, n, True; break
         if not maju: st *= .5
     m.sisa = (titik(m, f'{tulang}_{k}') - T).length; return v
-def pasang(m, k, v): m.putar('upperarm_' + k, v[0], v[1]); m.putar('lowerarm_' + k, v[2], v[3])
+def pasang(m, k, v): m.putar('upperarm_' + k, v[0], v[1]); m.putar('lowerarm_' + k, v[2], v[3]); m.putar('hand_' + k)
 def campur(a, b, q): return [x + (y - x) * q for x, y in zip(a, b)]
 def tempel(m, tulang, o):
     """Benda ikut tulang. Panggil setelah pose; posisi benda dibuat dalam ruang badan saat berdiri diam."""

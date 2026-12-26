@@ -4,9 +4,10 @@ import numpy as np
 from mathutils import Quaternion, Vector
 from mathutils.bvhtree import BVHTree
 from kit import mat
+from tangan import Tangan
 KAIN = [(.55, .54, .50), (.03, .03, .035), (.05, .08, .16), (.28, .05, .05), (.08, .13, .08), (.34, .24, .10), (.30, .32, .34), (.10, .20, .24), (.26, .12, .20), (.42, .34, .22)]
 CELANA = [(.025, .035, .065), (.025, .025, .03), (.16, .13, .09), (.09, .10, .11), (.06, .045, .03)]
-class Manusia:
+class Manusia(Tangan):
     """m = Manusia('tokoh.blend', 'emma', loc, rz, warna={'baju': (r,g,b)}, pola={'baju': ('kotak', (r,g,b), .06)}). Tanpa putaran menghadap -Y."""
     def __init__(s, berkas, nama, loc=(0, 0, 0), rz=0, warna=None, pola=None, parent=None, rambut=1.0):
         with bpy.data.libraries.load(berkas) as (a, b): b.objects = [o for o in a.objects if o == nama or o.startswith(nama + '.')]
@@ -32,24 +33,21 @@ class Manusia:
             o.data.materials.append(M)
         s.r.hide_render = True; s.r.location = (loc[0], loc[1], loc[2] + s.m['sol']); s.r.rotation_euler.z = rz; s.r.parent = parent; s.z = loc[2] + s.m['sol']; s.B = {}; s.S = s.m['S']
         for p in s.r.pose.bones: p.rotation_mode = 'QUATERNION'; s.B[p.name] = p.bone.matrix_local.to_quaternion()
-        up = s.r.data.bones['upperarm_l'].head_local; s.ln = math.degrees(math.asin(max(-.3, min(.5, (s.m['pinggul'] + .080 * s.S - up.x) / (.50 * s.S))))); s.ln = 41 - max(3, s.ln); s.diam(); s._siap_rambut(rambut)
+        up = s.r.data.bones['upperarm_l'].head_local; s.ln = math.degrees(math.asin(max(-.3, min(.5, (s.m['pinggul'] + .080 * s.S - up.x) / (.50 * s.S))))); s.ln = 41 - max(3, s.ln); s._siap_tangan(); s.diam(); s._siap_rambut(rambut)
     # ---------- pose
     def putar(s, tulang, x=0, y=0, z=0):
         """Derajat terhadap sumbu badan: x- = ayun ke depan, z = menoleh."""
         q = Quaternion((0, 0, 1), math.radians(z)) @ Quaternion((0, 1, 0), math.radians(y)) @ Quaternion((1, 0, 0), math.radians(x)); b = s.B[tulang]; s.r.pose.bones[tulang].rotation_quaternion = b.inverted() @ q @ b
     def diam(s, t=0):
-        for q, k in ((1, 'l'), (-1, 'r')): s.putar('upperarm_' + k, 4, s.ln * q); s.putar('lowerarm_' + k, 14, 6 * q); s.putar('thigh_' + k, 0, 4 * q); s.putar('calf_' + k); s.putar('foot_' + k, 0, -3 * q); s.jari(k, 20)
+        for q, k in ((1, 'l'), (-1, 'r')): s.putar('upperarm_' + k, 4, s.ln * q); s.putar('lowerarm_' + k, 14, 6 * q); s.putar('thigh_' + k, 0, 4 * q); s.putar('calf_' + k); s.putar('foot_' + k, 0, -3 * q); s.putar('hand_' + k); s.rileks(k)
         s.putar('spine_03', -1.2 * math.sin(t * 1.6)); s.putar('spine_01', .8 * math.sin(t * .7))
-    def jari(s, k, a):
-        for j in ('index', 'middle', 'ring', 'pinky'):
-            for n in ('01', '02', '03'): s.putar(f'{j}_{n}_{k}', a)
     def kepala(s, z=0, x=0, y=0): s.putar('neck_01', x * .4, y * .4, z * .4); s.putar('head', x * .6, y * .6, z * .6)
     def langkah(s, jarak, lari=0, ayun=1):
         """jarak = meter ditempuh; lari 0 (jalan) .. 1 (lari)."""
         f = jarak / ((1.15 + 1.1 * lari) * s.S) * 2 * math.pi; A = (22 + 20 * lari) * (.62 if {'sarung', 'rok', 'gaun', 'gamis'} & set(s.m['pakai']) else 1)
         for i, k in enumerate('lr'):
             q = f + i * math.pi; sg = 1 if k == 'l' else -1; t = math.sin(q); fl = max(0, math.cos(q)); lt = 8 + 38 * fl ** 1.2 * (1 + .9 * lari); s.putar('thigh_' + k, -A * t - 6 - 10 * lari - 6 * fl, 4 * sg); s.putar('calf_' + k, lt); s.putar('foot_' + k, A * t * .35 - lt * .30 + 4, -3 * sg)
-            s.putar('upperarm_' + k, 4 + ayun * (16 + 26 * lari) * t, (s.ln - 3 - 5 * lari) * sg); s.putar('lowerarm_' + k, -8 - 55 * lari - ayun * 6 * t, 6 * sg); s.jari(k, 20 + 25 * lari)
+            s.putar('upperarm_' + k, 4 + ayun * (16 + 26 * lari) * t, (s.ln - 3 - 5 * lari) * sg); s.putar('lowerarm_' + k, -8 - 55 * lari - ayun * 6 * t, 6 * sg); s.putar('hand_' + k); s.rileks(k) if lari < .5 else s.jari(k, 48, 30)
         s.putar('spine_01', -3 - 9 * lari, 0, 4 * math.sin(f)); s.putar('spine_03', 0, 0, -8 * math.sin(f) * ayun); s.r.location.z = s.z - .012 + .020 * abs(math.cos(f)) * (1 + 1.5 * lari); s.napak(.055 * lari * abs(math.cos(f)))
     def napak(s, lompat=0):
         """Kaki penopang selalu menapak lantai (z=0); lompat = melayang sesaat waktu lari."""

@@ -105,22 +105,34 @@ class Rani:
             q = o_.modifiers.new('halus', 'SMOOTH'); q.factor = .5; q.iterations = 10; q = o_.modifiers.new('longgar', 'DISPLACE'); q.strength = .016 if o_ is not n.o['celana'] else .009; q.mid_level = 0
         c = np.array([0, H['cy'], H['ez'] + .008 * hS]); E = np.array([H['a'], H['b'], H['top'] - c[2] + .004]); g = np.random.default_rng(8); N = 1500; K = 12; f = g.uniform(-1, 1, N) * .92; t1 = math.acos(max(-1, min(1, .020 * hS / E[2]))); th = np.linspace(0, 1, K)[None] * (t1 - .30 + g.normal(0, .045, N)[:, None]) + .30; f = f[:, None] * (1 - .25 * np.linspace(0, 1, K)[None] ** 2) + g.normal(0, .02, N)[:, None]; rr = 1.075 + .055 * np.sin(np.linspace(0, 1, K) * 2.6)[None] + g.uniform(0, .035, N)[:, None]; Q = c + E * np.stack([np.sin(th) * np.sin(f), -np.sin(th) * np.cos(f), np.cos(th)], -1) * rr[..., None]
         hc = bpy.data.hair_curves.new('poni'); hc.add_curves([K] * N); o = s.poni = link(bpy.data.objects.new('rani.helai_poni', hc)); hc.materials.append(n.hr[0]['ob'].data.materials[0]); a = hc.attributes.get('radius') or hc.attributes.new('radius', 'FLOAT', 'POINT'); a.data.foreach_set('value', (np.tile(np.linspace(1, .4, K), N) * .0006).astype(np.float32)); hc.attributes['position'].data.foreach_set('vector', Q.astype(np.float32).ravel()); o['tempel'] = 1; s.hp = None
+        s.kaus_kaki()
+    def kaus_kaki(s, tinggi=.17):
+        """Kaus kaki putih sebagai kain sungguhan: jari kaki tidak lagi terlihat satu-satu."""
+        import bmesh
+        k = s.n.o['kulit']; o = k.copy(); o.data = k.data.copy(); bpy.context.scene.collection.objects.link(o); o.name = s.n.n + '.kauskaki'; o.shape_key_clear() if o.data.shape_keys else None; b = bmesh.new(); b.from_mesh(o.data); z0 = min(v.co.z for v in b.verts); bmesh.ops.delete(b, geom=[v for v in b.verts if v.co.z > z0 + tinggi], context='VERTS'); bmesh.ops.remove_doubles(b, verts=b.verts, dist=.0004); bmesh.ops.holes_fill(b, edges=[e for e in b.edges if e.is_boundary], sides=0); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(o.data); b.free(); o.data.materials.clear(); o.data.materials.append(mat('kaus_kaki', (.60, .59, .56), .95, color2=(.50, .49, .46), nscale=9, bump=.35, bscale=160))
+        for q in [m for m in o.modifiers if m.type in ('SUBSURF', 'SOLIDIFY')]: o.modifiers.remove(q)
+        q = o.modifiers.new('tebal', 'DISPLACE'); q.strength = .0105; q.mid_level = 0; q = o.modifiers.new('tutup', 'REMESH'); q.mode = 'VOXEL'; q.voxel_size = .0085; q.use_smooth_shade = True; q = o.modifiers.new('halus', 'SMOOTH'); q.factor = .5; q.iterations = 9; o['tempel'] = 1; s.kk = o; g = k.vertex_groups.new(name='dalam_kk'); g.add([v.index for v in k.data.vertices if v.co.z < z0 + tinggi - .035], 1, 'REPLACE'); q = k.modifiers.new('sembunyi_kk', 'MASK'); q.vertex_group = 'dalam_kk'; q.invert_vertex_group = True      # kulit di dalam kaus kaki tidak dirender
     def hpt(s, sisi='r'):
-        """HP di telinga: benda ikut kepala, tangan meraihnya."""
-        n = s.n; H = n.m; q = 1 if sisi == 'l' else -1; e = s.hp = empty('hp_t'); e['tempel'] = 1; x = q * (H['a'] + .050); b = box((x, H['cy'] - .035, H['ez'] - .040), (.010, .072, .150), mat('hp_p', (.40, .41, .43), .3, coat=.6), e, .005, (.30, 0, 0)); light_ = mat('hp_l', (0, 0, 0), .3, emit=(.5, .7, 1), power=.8); s.akhir(0); bpy.context.view_layer.update(); p = e.matrix_world @ Vector((x + q * .024, H['cy'] - .050, H['ez'] - .055)); s.vt = raih2(n, sisi, p, 'middle_02'); s.sisi = sisi; return s
-    def telepon(s): pasang(s.n, s.sisi, s.vt); s.n.jari(s.sisi, 34)
-    def akhir(s, t, a=.05):
-        s.n.rambut(t, a); bpy.context.view_layer.update(); tempel(s.n, 'head', s.poni); s.hp and tempel(s.n, 'head', s.hp)
+        """HP di telinga: benda ditempel ke tulang TANGAN, lengan diarahkan supaya HP menempel di telinga (mesin tangan.py)."""
+        n = s.n; H = n.m; q = 1 if sisi == 'l' else -1; e = s.hp = empty('hp_t'); e['tempel'] = 1; box((0, 0, 0), (.070, .146, .009), mat('hp_t', (.030, .034, .045), .25, coat=.6), e, .005, seg=3); box((0, 0, .0048), (.064, .136, .0006), mat('hp_tl', (.01, .012, .016), .1, coat=1), e, .0002); box((.018, .052, -.0052), (.020, .026, .002), mat('hp_tk', (.008, .008, .010), .3, coat=1), e, .001)
+        z = Vector((-q, -.10, 0)).normalized(); y = Vector((q * .16, .46, .87)); y = (y - z * z.dot(y)).normalized(); m = Matrix((y.cross(z), y, z)).transposed().to_4x4(); m.translation = (q * (H['a'] + .026), H['cy'] - .034, H['ez'] - .050); s.mt = m; s.sisi = sisi; s.vt = [-40, -20, -100, 0]; s.angkat = 1; s.akhir(0); return s
+    def di_telinga(s): bpy.context.view_layer.update(); p = s.n.r.pose.bones['head']; return s.n.r.matrix_world @ p.matrix @ p.bone.matrix_local.inverted() @ s.mt
+    def telepon(s): pass      # tangan dan HP diatur di akhir(), sesudah kepala dan badan berpose
+    def akhir(s, t, a=.05, dunia=None):
+        """dunia = matriks HP yang lain dari telinga (mis. waktu diangkat)."""
+        n = s.n
+        if s.hp: M_ = dunia or s.di_telinga(); q = 1 if s.sisi == 'l' else -1; R3 = n.r.matrix_world.to_3x3(); n.pegang(s.sisi, s.hp, M_, 'hp', siku=R3 @ Vector((.75 * q, -.25, -1)))
+        n.rambut(t, a); bpy.context.view_layer.update(); tempel(n, 'head', s.poni)
 class Jas:
     """Orang jas hujan: sangat tinggi, jubah mengilap sampai betis, tudung dengan lubang wajah hitam pekat."""
     def __init__(s, loc, rz=0, rok=True):
         k = (.008, .009, .010); n = s.n = Manusia(TB, 'jas', loc, rz, warna={'baju': k, 'celana': k, 'sepatu': (.012, .012, .013), 'sol': (.02, .02, .02)}); [h['ob'].__setattr__('hide_render', True) for h in n.hr]; M = s.M = mat('karet', (.010, .011, .012), .30, color2=(.018, .019, .020), nscale=5, bump=.35, bscale=16, coat=.7)
         for q in ('baju', 'celana'): n.o[q].data.materials.clear(); n.o[q].data.materials.append(M)
-        H = n.m; S = n.S; c = np.array([0, H['cy'], H['ez'] + .012]); R = np.array([H['a'] * 1.42, H['b'] * 1.36, (H['top'] - H['ez']) * 1.30]); s.hd = empty('tudung'); s.hd['tempel'] = 1; U, W = 72, 44; hz = H['ez'] - H['leh']
+        H = n.m; S = n.S; c = np.array([0, H['cy'], H['ez'] + .012]); R = np.array([H['a'] * 1.42, H['b'] * 1.36, (H['top'] - H['ez']) * 1.30]); s.hd = empty('tudung'); s.hd['tempel'] = 1; U, W = 144, 88; hz = H['ez'] - H['leh']
         def fn(A, T):
             z = np.where(A < .5, np.cos(A * pi), -(A - .5) * 2); r = np.where(A < .5, np.sin(A * pi), 1 - .10 * (A - .5) * 2); X = R[0] * r * np.cos(T); Y = R[1] * r * np.sin(T); Z = np.where(A < .5, R[2] * z, (hz + .035) * z); d = np.clip(-np.sin(T), 0, 1); Y = Y - .045 * d ** 2 * np.clip(np.sin(np.clip(A, 0, 1) * pi) * 1.2, 0, 1); q = 1 + .025 * np.sin(5 * T + A * 9); return np.stack([c[0] + X * q, c[1] + Y * q, c[2] + Z], -1).reshape(-1, 3)
         keep = lambda a, b: not (sin(b) < 0 and (cos(b) / .62) ** 2 + ((a - .50) / .235) ** 2 < 1)
-        s.fn_hd = fn; o = lathe('tudung', fn, U, W, M, s.hd, .006, keep); ball((0, c[1] - .004, c[2] - .035), (H['a'] * 1.22, H['b'] * 1.16, (H['top'] - H['ez']) * 1.12), mat('kosong', (0, 0, 0), 1, fog=False), s.hd, 4)
+        s.fn_hd = fn; o = lathe('tudung', fn, U, W, M, s.hd, .006, keep); F_ = np.linspace(0, 2 * pi, 97); tube([tuple(fn(np.array([[.50 + .243 * sin(f)]]), np.array([[-math.acos(.64 * cos(f))]]))[0]) for f in F_], .0125, M, s.hd, 16)['tempel'] = 1; ball((0, c[1] - .004, c[2] - .035), (H['a'] * 1.22, H['b'] * 1.16, (H['top'] - H['ez']) * 1.12), mat('kosong', (0, 0, 0), 1, fog=False), s.hd, 4)
         s.kp = empty('jubah_bahu'); s.kp['tempel'] = 1; zb = H['leh']; ny = H['leher'][2]; lathe('bahu', lambda A, T: np.stack([np.interp(A, [0, .35, 1], [.105, .165, .262]) * S * np.cos(T), ny + np.interp(A, [0, .35, 1], [.115, .150, .172]) * S * np.sin(T) + .01, zb + .055 - np.interp(A, [0, .35, 1], [0, .065, .235]) * S - .03 * S * A * np.cos(T) ** 2], -1).reshape(-1, 3), 60, 14, M, s.kp, .006)
         s.S = S; s.zp = n.r.data.bones['thigh_l'].head_local.z; s.yp = n.r.data.bones['pelvis'].head_local.y; s.sk = lathe('rok_jas', lambda A, T: s._rok(A, T, 0, 0), 90, 26, M, n.r, .005) if rok else None
         if s.sk: s.sk['tempel'] = 1
