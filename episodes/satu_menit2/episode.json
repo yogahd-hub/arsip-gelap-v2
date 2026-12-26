@@ -1,0 +1,392 @@
+{
+ "id": "satu_menit2",
+ "title": "Satu Menit — Part 2",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "vo_style": "perempuan muda dua puluh tiga tahun menceritakan pengalamannya sendiri kepada teman dekat, bahasa sehari-hari yang santai dan natural, suara dekat ke telinga, pelan dan agak tertahan, tegang tapi tidak berlebihan",
+ "voices": {
+  "PAK SURYA": {
+   "voice": "Charon",
+   "nada": 0,
+   "style": "bapak-bapak Jawa lima puluh lima tahun sedang menelepon, suara halus, ramah, sopan, dan tenang sekali, tidak terdengar mengancam"
+  }
+ },
+ "vo_speed": 1.05,
+ "vo_max_pause": 0.45,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "vo_take": 3,
+ "vo_bagian": [
+  "s05",
+  "s09",
+  "s12",
+  "s16"
+ ],
+ "pilihan": {
+  "adegan": "s19",
+  "a": [
+   "LARI KE",
+   "PINTU DEPAN"
+  ],
+  "a_at": "Lari",
+  "b": [
+   "NAIK KE",
+   "LOTENG"
+  ],
+  "b_at": "naik",
+  "lanjut": "Part 3"
+ },
+ "cover": {
+  "title": [
+   "KENAPA DIA",
+   "TAHU AKU",
+   "SEMBUNYI DI MANA?"
+  ],
+  "accent": [
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s09a",
+  "photo_at": 4.2,
+  "text_y": 100,
+  "size": 96,
+  "elements": []
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Satu menit lagi, aku ketahuan di kolong meja.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Aku tahu, soalnya sudah kulihat di CCTV. Kamera vila ini lebih cepat satu menit.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "CCTV": 0.5
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Jadi aku nggak sembunyi di situ. Aku berdiri di belakang pintu.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "situ": 0.6
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Layarnya kedip. Gambarnya berubah. Sekarang, kolong mejanya kosong. Berarti bisa diakalin.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "berubah": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "kosong"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Pintunya kebuka. Orang itu masuk. Jas hujannya netes. Padahal di luar kering.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kebuka": 0.8
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Dia jongkok. Nengok ke kolong meja. Persis kayak yang tadi di layar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "jongkok": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Kolongnya kosong. Tapi dia nggak pergi. Dia ngeluarin HP. Kukira mau nyenter.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pergi": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "ngeluarin"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "HP di kantongku geter. Chat dari Sari. Kamu sembunyi di mana?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "geter": 0.8,
+    "Sari": 0.5
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "Chat"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Dia dengar geternya. Pelan-pelan, kepalanya nengok ke pintu. Ke arahku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "geternya": 0.6
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Aku lari keluar. Pintunya kubanting, kukunci dari luar. Dia nggak gedor. Diam saja.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "luar": 0.6
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "kukunci"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Di sofa, kucingnya masih tidur. Enak banget jadi dia.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "tidur": 0.5
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "HP-ku bunyi. [PAK SURYA, telepon] \"Mbak, CCTV-nya jangan dimatikan, ya.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "bunyi": 0.6
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "\"Pak, ada orang masuk!\" Dia nggak kaget. [PAK SURYA, telepon] \"Naik saja ke loteng, Mbak.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "kaget": 0.6
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "Suaranya kedengeran dobel, kayak ada gemanya. Kukira sinyalnya jelek.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "gemanya": 0.6
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Dia ngirim link. Katanya, CCTV-nya bisa kubuka dari HP. Baik banget.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "link": 0.4
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "Di layar, pintu kamar jaga sudah kebuka. Di pintu yang asli, kuncinya mulai muter.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kebuka": 0.8
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "asli"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Jam di HP kuhitung. Sekarang kameranya cuma lebih cepat empat puluh lima detik.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kuhitung": 0.5
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "Gagangnya turun pelan. Kalian lihat sendiri, yang di layar bisa berubah. Tolong pilihin.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pelan": 0.8
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "Lari ke pintu depan, dua kilo gelap-gelapan? Atau naik ke loteng, kata Pak Surya?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "naik"
+    }
+   ]
+  }
+ ]
+}
