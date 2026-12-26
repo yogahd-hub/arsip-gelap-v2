@@ -27,7 +27,7 @@
  },
  "vo_take": 3,
  "vo_take_babak": {
-  "1": 8
+  "1": 16
  },
  "characters": {},
  "scenes": [
@@ -205,5 +205,10 @@
    "jeda": {},
    "jeda_akhir": 1.0
   }
- ]
+ ],
+ "vo_pilih": "utuh_1",
+ "vo_pilih_tokoh": {
+  "RANI BISIK": 3,
+  "PAK SURYA": 2
+ }
 }

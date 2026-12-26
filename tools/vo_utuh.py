@@ -85,7 +85,7 @@ def suara_tokoh(ed, ep):
     O = {}
     for t, L in dialog(ep).items():
         n = [q[3].split() for q in L]; kt = [w for q in n for w in q]; ak = set((np.cumsum([len(q) for q in n]) - 1).tolist()); aw = np.cumsum([0] + [len(q) for q in n]); c = []
-        for p in sorted(glob.glob(f'{ed}/audio/{nama_file(t)}_[0-9]*.wav')):
+        for p in sorted(glob.glob(f"{ed}/audio/{nama_file(t)}_{(ep.get('vo_pilih_tokoh') or {}).get(t, '[0-9]*')}.wav")):   # "vo_pilih_tokoh": {"SARI": 3} = pakai rekaman ke-3
             y = baca(p); S = bicara(y); laju = sum(map(syl, kt)) / sum(e - s for s, e in S); info = '%s %.1f dtk, laju %.1f' % (os.path.basename(p), len(y) / SR, laju)
             if len(S) < len(L) or not 2 < laju < 9: print(info, 'RUSAK, dilewati'); continue
             T, ck = cocok(kt, S, ak); print(info, 'kecocokan %.1f' % ck); c.append((ck, p, [y[max(0, int((T[aw[i]][0] - .05) * SR)):int((T[aw[i + 1] - 1][1] + .10) * SR)] for i in range(len(n))]))

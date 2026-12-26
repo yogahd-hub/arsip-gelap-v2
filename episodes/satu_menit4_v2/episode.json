@@ -199,5 +199,10 @@
    "jeda": {},
    "jeda_akhir": 1.0
   }
- ]
+ ],
+ "vo_pilih": "utuh_8",
+ "vo_pilih_tokoh": {
+  "SARI": 3,
+  "PAK SURYA": 3
+ }
 }
