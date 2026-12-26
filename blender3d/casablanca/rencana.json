@@ -1,0 +1,77 @@
+{
+ "fps": 30,
+ "shots": [
+  {
+   "id": "s02a",
+   "scene": "s02",
+   "at": null,
+   "n": 190
+  },
+  {
+   "id": "s02b",
+   "scene": "s02",
+   "at": "melintas",
+   "n": 97
+  },
+  {
+   "id": "s02c",
+   "scene": "s02",
+   "at": "wajib",
+   "n": 85
+  },
+  {
+   "id": "s02d",
+   "scene": "s02",
+   "at": "sebagai",
+   "n": 94
+  },
+  {
+   "id": "s05a",
+   "scene": "s05",
+   "at": null,
+   "n": 91
+  },
+  {
+   "id": "s05b",
+   "scene": "s05",
+   "at": "sosok",
+   "n": 112
+  },
+  {
+   "id": "s05c",
+   "scene": "s05",
+   "at": "tepi",
+   "n": 150
+  },
+  {
+   "id": "s05d",
+   "scene": "s05",
+   "at": "lupa",
+   "n": 71
+  },
+  {
+   "id": "s06a",
+   "scene": "s06",
+   "at": null,
+   "n": 197
+  },
+  {
+   "id": "s06b",
+   "scene": "s06",
+   "at": "spion",
+   "n": 115
+  },
+  {
+   "id": "s06c",
+   "scene": "s06",
+   "at": "pocong",
+   "n": 84
+  },
+  {
+   "id": "s06d",
+   "scene": "s06",
+   "at": "saat",
+   "n": 76
+  }
+ ]
+}

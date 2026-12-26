@@ -1,0 +1,5 @@
+{"shots": {"s01":[["a"]],"s02":[["a"],["b","lebih"]],"s03":[["a"],["b","Dan"],["c","masuk"]],"s04":[["a"],["b","aku"]],"s05":[["a"],["b","Sekarang"]],"s06":[["a"],["b","asal"]],"s07":[["a"],["b","Padahal"],["c","Orang"]],"s08":[["a"],["b","Terus"]],"s09":[["a"],["b","Ada"],["c","Isinya"]],"s10":[["a"],["b","Jangan"]],"s11":[["a"],["b","nengok"],["c","tempat"]],"s12":[["a"],["b","terus"]],"s13":[["a"],["b","Diam"]],"s14":[["a"],["b","naik"]],"s15":[["a"]],"s16":[["a"],["b","biar"]],"s17":[["a"],["b","Berarti"]],"s18":[["a"],["b","Kalian"]],"s19":[["a"],["b","naik"]]},
+"cctv": {"s01a":["00.03","KAMAR JAGA",3],"s05b":["00.03","KAMAR JAGA",3],"s17a":["00.05","RUANG TENGAH",2]},
+"mulut": ["s02a","s03a","s04b","s06a","s06b","s10b","s13a","s15a","s16b","s17b","s18a","s18b"],
+"ep": {"cover":{"title":["KENAPA DIA","PUNYA KUNCI","VILA INI?"],"accent":[1],"background":"b3d","background_variant":"s90c","photo_at":1.0,"text_y":100,"size":104,"elements":[]},
+"pilihan":{"adegan":"s19","a":["LARI KE","PINTU DEPAN"],"a_at":"Lari","b":["NAIK KE","LOTENG"],"b_at":"naik","lanjut":"Part 3","ajakan":"Kalian jadi Rani. Pilih yang mana?"}}}
