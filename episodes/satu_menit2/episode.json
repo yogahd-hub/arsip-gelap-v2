@@ -7,7 +7,7 @@
  "vo_mode": "utuh",
  "vo_wanita": true,
  "vo_efek": false,
- "vo_style": "perempuan muda dua puluh tiga tahun menceritakan pengalamannya sendiri kepada teman dekat, bahasa sehari-hari yang santai dan natural, suara dekat ke telinga, pelan dan agak tertahan, tegang tapi tidak berlebihan",
+ "vo_style": "perempuan muda dua puluh tiga tahun menceritakan pengalamannya sendiri kepada teman dekat, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang, tegang tapi tidak berlebihan",
  "voices": {
   "PAK SURYA": {
    "voice": "Charon",
@@ -388,5 +388,9 @@
     }
    ]
   }
- ]
+ ],
+ "vo_take_babak": {
+  "1": 5,
+  "4": 5
+ }
 }
