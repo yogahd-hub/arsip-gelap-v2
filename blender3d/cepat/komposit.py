@@ -42,14 +42,15 @@ def tanda(w, judul, part):
     return o
 class Komposit:
     def __init__(s, V, terang=1.55, fx=None):
-        s.ep = json.load(open(V + '/episode.json')); s.tl = json.load(open(V + '/timeline.json'))['scenes']; s.gelap = s.ep.get('mood') in ('horor', 'tegang'); s.c = {}
+        s.ep = json.load(open(V + '/episode.json')); s.tl = json.load(open(V + '/timeline.json'))['scenes']; s.gelap = s.ep.get('mood') in ('horor', 'tegang'); s.c = {}; s.hangat = s.ep.get('nada') == 'hangat'; terang = 1.5 if s.hangat else terang; s.sifat = {h['background_variant']: h for q in s.ep['scenes'] for h in q.get('shots', [])}   # sifat shot: "cctv": {jam, tempat, cam}, "mulut": true
         s.cover = round(s.ep.get('cover_seconds', .8) * FPS) if s.ep.get('cover') else 0; s.awal = {}; a = s.cover
         for t in s.tl: s.awal[t['id']] = a; a += t['frames']
         s.pil = s.ep.get('pilihan'); s.ekor = ekor(s.ep); s.belah = bool(s.pil) and isinstance(s.pil['a'], dict); s.idpil = s.tl[-1]['id'] if s.pil else None; assert not s.pil or s.pil.get('adegan', s.idpil) == s.idpil, 'adegan pilihan harus adegan terakhir'; s.nakhir = s.tl[-1]['frames']; s.total = a + s.ekor; s.lut = np.clip(np.arange(256) * terang, 0, 255).astype(np.uint8)
         if s.gelap:
             L = np.array([.213, .715, .072]); I = np.eye(3); sat = .62 * I + .38 * np.ones((3, 1)) * L; h = math.radians(-10); hue = np.ones((3, 1)) * L + math.cos(h) * (I - np.ones((3, 1)) * L) + math.sin(h) * np.array([[-.213, -.715, .928], [.143, .140, -.283], [-.787, .715, .072]]); mul = np.diag(1 - .3 + .3 * np.array([0x16, 0x32, 0x4a]) / 255); s.M = {}
-            for d in (1, .78, .55): A = mul @ hue @ (np.eye(3) * .93 * d) * 1.18 @ sat; b = mul @ hue @ np.full(3, (.5 - .5 * 1.18) * 255 * .93 * d); m = np.hstack([A, b[:, None]]); s.M[d] = np.vstack([np.append(m[2 - i, 2::-1], m[2 - i, 3]) for i in range(3)])
-            y = np.linspace(0, 1, H)[:, None]; g = 1 - np.maximum(np.interp(y, [0, .34], [.45, 0]), np.interp(y, [.70, 1], [0, .5])); xx, yy = np.meshgrid((np.arange(W) - W * .5) / (W * .75), (np.arange(H) - H * .48) / (H * .60)); r = np.clip((np.sqrt(xx * xx + yy * yy) - .45) / .55, 0, 1); s.vig = [cv2.merge([(255 * g * (1 - r * b)).astype(np.uint8)] * 3) for b in np.linspace(.74, .90, 9)]
+            if s.hangat: sat = .80 * I + .20 * np.ones((3, 1)) * L; hue = I; mul = np.diag([1.05, 1.0, .92])   # kejadian SEKARANG: kuning hangat dan terang
+            for d in (1, .78, .55) if not s.hangat else (1, .97, .93): A = mul @ hue @ (np.eye(3) * .93 * d) * 1.18 @ sat; b = mul @ hue @ np.full(3, (.5 - .5 * 1.18) * 255 * .93 * d); m = np.hstack([A, b[:, None]]); s.M[d] = np.vstack([np.append(m[2 - i, 2::-1], m[2 - i, 3]) for i in range(3)])
+            y = np.linspace(0, 1, H)[:, None]; g = 1 - np.maximum(np.interp(y, [0, .34], [.45, 0]), np.interp(y, [.70, 1], [0, .5])); xx, yy = np.meshgrid((np.arange(W) - W * .5) / (W * .75), (np.arange(H) - H * .48) / (H * .60)); r = np.clip((np.sqrt(xx * xx + yy * yy) - .45) / .55, 0, 1); s.vig = [cv2.merge([(255 * g * (1 - r * b)).astype(np.uint8)] * 3) for b in np.linspace(.74, .90, 9) * (.45 if s.hangat else 1)]; s.vig = [cv2.addWeighted(v, .6, np.full_like(v, 255), .4, 0) for v in s.vig] if s.hangat else s.vig
             F = fx or os.path.join(V, 'fx'); s.grain = []
             for i in range(4):
                 q = cv2.imread(f'{F}/grain_{i}.png', -1); al = q[..., 3:] / 255 if q.ndim == 3 and q.shape[2] == 4 else 1; q = (q if q.ndim == 3 else q[..., None])[..., :3] * al * .16; q = cv2.resize(np.broadcast_to(q, q.shape[:2] + (3,)).astype(np.float32), (1280, 2120)); s.grain.append((np.round(255 - q).astype(np.uint8), np.round(q).astype(np.uint8)))
@@ -67,8 +68,24 @@ class Komposit:
         """im BGR ukuran bebas -> 1080x1920 dengan gaya akhir."""
         im = cv2.resize(cv2.LUT(im, s.lut), (W, H), interpolation=cv2.INTER_CUBIC)
         if not s.gelap: return im
-        r = random.Random(f'{seed}-fl-{f // 2}').random(); im = cv2.transform(im, s.M[.55 if r < .035 else .78 if r < .07 else 1]); f = f if atmos is None else atmos
+        r = random.Random(f'{seed}-fl-{f // 2}').random(); im = cv2.transform(im, s.M[(.93 if s.hangat else .55) if r < .035 else (.97 if s.hangat else .78) if r < .07 else 1]); f = f if atmos is None else atmos
         b = .82 + .08 * math.sin(f / 38); im = cv2.multiply(im, s.vig[int(round((b - .74) / .02))], scale=1 / 255); g = random.Random(f'{seed}-g-{f}'); inv, q = s.grain[g.randrange(4)]; x, y = g.randrange(200), g.randrange(200); return cv2.add(cv2.multiply(im, inv[y:y + H, x:x + W], scale=1 / 255), q[y:y + H, x:x + W])
+    def cctv(s, im, f, seed, c, tulis=True):
+        """Gambar rekaman CCTV: hijau satu warna, garis pindai, jam, dan tulisan besar "1 MENIT LAGI". c = {jam, tempat, cam, jam_besar}."""
+        g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY); g = cv2.resize(g, (W, H), interpolation=cv2.INTER_CUBIC); k = ('lut_c',)
+        if k not in s.c:
+            x = np.arange(256) / 255; y = np.clip((x * 1.55) ** .72 * .94 + .055, 0, 1); s.c[k] = np.stack([y * .36 + .30 * y ** 5, y, y * .30 + .38 * y ** 5], -1).clip(0, 1) * 255; s.c[k] = s.c[k].astype(np.uint8)[None]
+            p = np.full((H, 1, 1), 1.0); p[::6] = p[1::6] = .80; yy, xx = np.mgrid[-1:1:H * 1j, -1:1:W * 1j]; s.c['pindai'] = np.repeat((255 * p * (1 - .30 * np.clip(xx ** 2 * .6 + yy ** 2 * .7, 0, 1))[..., None]), 3, 2).astype(np.uint8)
+        o = cv2.LUT(cv2.merge([g] * 3), s.c[k]); r = random.Random(f'{seed}-c-{f // 2}'); y = (f * 9) % (H + 300) - 150; a, b = max(0, y), min(H, y + 110)
+        if b > a: o[a:b] = cv2.convertScaleAbs(o[a:b], alpha=1.10, beta=5)      # pita terang yang merambat turun
+        o = cv2.multiply(o, s.c['pindai'], scale=1 / 255); inv, q = s.grain[r.randrange(4)]; x, y = r.randrange(200), r.randrange(200); o = cv2.add(cv2.multiply(o, inv[y:y + H, x:x + W], scale=1 / 255), q[y:y + H, x:x + W] // 2)
+        if tulis:
+            F = font('ExtraBold', 118); t = '1 MENIT LAGI'; k = 'cc1'
+            if k not in s.c: s.c[k] = pre(teks(t, F, (214, 255, 220), 9, .6, 8)); s.c['cc2'] = pre(teks(f"CAM {c.get('cam', 2)}  {c['tempat']}", font('Bold', 40), (190, 255, 200), 4, .4, 3))
+            tempel(o, s.c[k], W / 2 - F.getlength(t) / 2 - 13, 262); tempel(o, pre(teks(f"CAM {c.get('cam', 2)}  {c['tempat']}", font('Bold', 40), (190, 255, 200), 4, .4, 3)), 60, 440)
+            z = 1 + (.04 * math.sin(f / 5) if c.get('jam_besar') else 0); J = font('ExtraBold', int((250 if c.get('jam_besar') else 74) * z)); n = J.getlength(c['jam']); tempel(o, pre(teks(c['jam'], J, (214, 255, 220), 8 if c.get('jam_besar') else 5, .5, 5)), W - 70 - n, 560 if c.get('jam_besar') else 424)
+            if f % 30 < 18: cv2.circle(o, (int(W - 100 - n) if not c.get('jam_besar') else W - 90, 474), 15, (40, 40, 235), -1, cv2.LINE_AA)
+        return o
     def kata(s, t, w, on, tk=False):
         k = (w, on, tk)
         if k not in s.c:
@@ -91,9 +108,9 @@ class Komposit:
                     if on == ps:
                         p, _, n2 = s.kata(t, w, on, tk); dx, dy = (math.sin(t * 60) * 2, math.cos(t * 47) * 2) if on and s.gelap else (0, 0); tempel(im, p, q - (n2 - n) / 2 - 11 + dx, y0 + j * lh - 7 - 16 - (3 if on else 0) + dy)
                     q += n + 22
-    def frame(s, im, idx, f, kilat=0):
+    def frame(s, im, idx, f, kilat=0, sid=None):
         """f = frame di dalam adegan idx."""
-        o = s.warna(im, f, idx)
+        cc = s.sifat.get(sid, {}).get('cctv'); o = s.cctv(im, f, idx, cc) if cc else s.warna(im, f, idx)
         if kilat > 0: o = cv2.addWeighted(o, 1 - kilat, np.full_like(o, 255), kilat, 0)
         s.subtitle(o, idx, f / FPS)
         s.cap(o)
@@ -148,7 +165,7 @@ class Komposit:
             if kz not in s.c: s.c[kz] = pre(s.c['pil', q].resize((int(w * z), int(h * z)), Image.LANCZOS))
             tempel(o, s.c[kz], 70 + i * (W - 140 - w) + w / 2 - w * z / 2, y0 + h / 2 - h * z / 2, masuk)
     def sampul(s, im, fr):
-        c = s.ep['cover']; o = s.warna(im, 1, 'cover', 2); L = c['title']; top = c.get('text_y', 260); sz = c.get('size', 118); y = np.arange(H); a = np.interp(y, [max(0, top - 120), top + 60, top + 120 * len(L) + 60, top + 120 * len(L) + 240], [0, .62, .62, 0]); o = (o * (1 - a)[:, None, None]).astype(np.uint8); k = min(1, .85 + fr * .03); f = font('ExtraBold', max(10, int(sz * k)))
+        c = s.ep['cover']; cc = s.sifat.get(c['background_variant'], {}).get('cctv'); o = s.cctv(im, 1, 'cover', cc, False) if cc else s.warna(im, 1, 'cover', 2); L = c['title']; top = c.get('text_y', 260); sz = c.get('size', 118); y = np.arange(H); a = np.interp(y, [max(0, top - 120), top + 60, top + 120 * len(L) + 60, top + 120 * len(L) + 240], [0, .62, .62, 0]); o = (o * (1 - a)[:, None, None]).astype(np.uint8); k = min(1, .85 + fr * .03); f = font('ExtraBold', max(10, int(sz * k)))
         for i, l in enumerate(L): p = teks(l.upper(), f, (255, 43, 43) if i in c.get('accent', []) else (255, 255, 255), 8, .55, 10); tempel(o, pre(p), W / 2 - f.getlength(l.upper()) / 2 - 12, top + i * sz * 1.02 * k - 8 - sz * .24 * k)
         e = c.get('circle')
         if e:

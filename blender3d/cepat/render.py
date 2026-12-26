@@ -30,14 +30,14 @@ def potong(sid, x, y):
     S = kini[1]; n = SID[sid]['n']; idx = SID[sid]['scene']; B = {}
     if a.penuh: B = {f: S(f) for f in range(x, y)}
     else:
-        z = min(y, n - 1); kunci = sorted({*range(x, z + 1, 4), z})
+        z = min(y, n - 1); kunci = sorted({*range(x, z + 1, 2 if K.sifat.get(sid, {}).get('mulut') else 4), z})   # mulut mengikuti suara: gambar asli tiap 2 frame
         for f in kunci: B[f] = S(f)
         def isi(p, q):
             if q - p < 2: return
             m = (p + q) // 2; g = antara(B[p], B[q], 30 if q - p == 2 else 13) if m - p == q - m else None; stat['antara'] += g is not None; B[m] = S(m) if g is None else g; isi(p, m); isi(m, q)
         for p, q in zip(kunci, kunci[1:]): isi(p, q)
     t = time.time(); W = Tulis(f"{a.out}/{K.awal[idx] + off[sid] + x:06d}.mp4")
-    for f in range(x, y): W(K.frame(B[f], idx, off[sid] + f, max(0, 1 - f / 5) if kilat.get(sid) else 0))
+    for f in range(x, y): W(K.frame(B[f], idx, off[sid] + f, max(0, 1 - f / 5) if kilat.get(sid) else 0, sid))
     W.tutup(); stat['susun'] += time.time() - t
 def sampul():
     c = K.ep['cover']; sid = c['background_variant']; SID.setdefault(sid, dict(id=sid, n=150, scene=None))   # sampul boleh memakai shot yang tidak ada di video

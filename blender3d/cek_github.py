@@ -4,13 +4,13 @@ Mengirim HANYA folder blender3d ke cabang cek-3d, menunggu, lalu menulis satu le
 import json, os, re, subprocess, sys, tempfile, time
 import cv2, numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); G = os.path.dirname(D); st = sys.argv[1]; R = [s['id'] for s in json.load(open(f'{D}/{st}/rencana.json'))['shots']]; p = sys.argv[2] if len(sys.argv) > 2 else 'all'; S = R if p == 'all' else p.split(','); out = sys.argv[3] if len(sys.argv) > 3 else '/tmp/cek.jpg'; T = time.time()
-assert set(S) <= set(R), set(S) - set(R); json.dump(dict(set=st, shots=S, w=int(os.environ.get('W', 240)), momen=os.environ.get('MOMEN', '.12,.55,.93')), open(D + '/cek.json', 'w'))
+assert set(S) <= set(R), set(S) - set(R); json.dump(dict(set=st, shots=S, w=int(os.environ.get('W', 240)), momen=os.environ.get('MOMEN', '.12,.55,.93'), video=os.environ.get('VIDEO')), open(D + '/cek.json', 'w'))
 def git(*a, **k): return subprocess.run(['git', '-C', G, *a], capture_output=True, text=True, check=True, **k).stdout.strip()
 repo = git('remote', 'get-url', 'origin').removesuffix('.git').split('github.com/')[-1]; e = dict(os.environ, GIT_INDEX_FILE=tempfile.mktemp())
-git('add', 'blender3d', '.github/workflows/cek3d.yml', env=e); git('add', '-f', 'blender3d/cek.json', env=e); sha = git('commit-tree', git('write-tree', env=e), '-m', f'cek {st} {time.time():.0f}'); git('push', '-q', '-f', 'origin', f'{sha}:refs/heads/cek-3d')
+git('add', 'blender3d', '.github/workflows/cek3d.yml', env=e); git('add', '-f', 'blender3d/cek.json', *([os.environ['VIDEO'] + '/' + q for q in ('episode.json', 'timeline.json')] if os.environ.get('VIDEO') else []), env=e); sha = git('commit-tree', git('write-tree', env=e), '-m', f'cek {st} {time.time():.0f}'); git('push', '-q', '-f', 'origin', f'{sha}:refs/heads/cek-3d')
 def api(u): r = subprocess.run(['gh', 'api', u], capture_output=True); return r.stdout if r.returncode == 0 else b'{}'
 run = None; gagal = 0; A = {}; txt, img = {}, {}
-while time.time() - T < 560:
+while time.time() - T < float(os.environ.get("BATAS", 560)):
     if not run and gagal < 3: run = next((r['id'] for r in json.loads(api(f'repos/{repo}/actions/runs?head_sha={sha}')).get('workflow_runs', [])), None); gagal += not run; time.sleep(2); continue   # tanpa akses API: cukup tunggu ref hasil
     r = json.loads(api(f'repos/{repo}/actions/runs/{run}')) if run else {}; L = [q.split('\t') for q in git('ls-remote', 'origin', f'refs/cek/{sha}/*').splitlines()]; B = [x for x in L if x[1] not in A]
     if B:
