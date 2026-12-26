@@ -1,0 +1,26 @@
+{
+ "episode": "satu_menit4",
+ "model": "gemini-2.5-flash-preview-tts",
+ "voice": "Achernar",
+ "scenes": {
+  "babak1_1": "baru",
+  "babak1_2": "baru",
+  "babak1_3": "baru",
+  "babak2_1": "baru",
+  "babak2_2": "baru",
+  "babak2_3": "baru",
+  "babak3_1": "baru",
+  "babak3_2": "baru",
+  "babak3_3": "baru",
+  "babak4_1": "baru",
+  "babak4_2": "baru",
+  "babak4_3": "baru",
+  "dialog_sari_1": "GAGAL: HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+  "dialog_sari_2": "baru",
+  "dialog_sari_3": "baru",
+  "dialog_pak_surya_1": "baru",
+  "dialog_pak_surya_2": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_pak_surya_3": "baru"
+ },
+ "selesai": false
+}
