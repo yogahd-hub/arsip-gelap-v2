@@ -1,0 +1,18 @@
+{
+ "episode": "satu_menit1_v2",
+ "model": "gemini-2.5-flash-preview-tts",
+ "voice": "Achernar",
+ "scenes": {
+  "utuh_1": "baru",
+  "utuh_2": "baru",
+  "utuh_3": "baru",
+  "utuh_4": "baru",
+  "utuh_5": "baru",
+  "utuh_6": "baru",
+  "utuh_7": "baru",
+  "utuh_8": "baru",
+  "dialog_pak_surya_1": "baru",
+  "dialog_pak_surya_2": "baru"
+ },
+ "selesai": true
+}
