@@ -55,17 +55,19 @@ def s02c():
     return u
 def s03a():
     R = ruang_t(1.05); pintu_pegang(R); light('AREA', (.5, 11.0, 1.8), 8, KN, .4, target=(1.2, 11.9, 1.0), gl=False); light('AREA', (2.4, 10.4, 1.9), 5, BR, .5, target=(1.5, 11.5, 1.2), gl=False); r = Rani((1.44, 11.37, 0), pi); n = r.n; c = Cam(44)
-    def u(t, d): n.diam(t * .3); n.putar('spine_01', 10); n.putar('spine_02', 8); n.kepala(x=20, z=10); q = ease((t - .15) / .7); f = Vector((-.12, 1, -.10)).normalized(); T = LB + Vector((.020, -.10 * (1 - q) + .004 * sin(t * 5) * q, .006 * sin(t * 3.3) * q)); n.letak('l', T - f * .113, f, (.25, -.1, -1), siku=(-.5, -.4, -1)); n.tunjuk('l'); n.letak('r', (1.66, 11.905, 1.24), (.1, 0, 1), (0, 1, 0), siku=(.8, -.2, -1)); n.rileks('r', .35); r.akhir(t, .05); a, b = shake(t, .004); e = ease(t / d); c.at((.42 + .04 * e + a, 11.22 + .03 * e, 1.34 + b), (1.24, 11.78, 1.06))
+    def u(t, d): n.diam(t * .3); n.putar('spine_01', 10); n.putar('spine_02', 8); n.kepala(x=20, z=10); q = ease((t - .15) / .7); f = Vector((-.12, 1, -.10)).normalized(); T = LB + Vector((-.058, .008 - .10 * (1 - q) + .003 * sin(t * 5) * q, .034 + .006 * sin(t * 3.3) * q)); n.letak('l', T - f * .113, f, (.25, -.1, -1), siku=(-.5, -.4, -1)); n.tunjuk('l'); n.letak('r', (1.66, 11.905, 1.24), (.1, 0, 1), (0, 1, 0), siku=(.8, -.2, -1)); n.rileks('r', .35); r.akhir(t, .05); a, b = shake(t, .004); e = ease(t / d); c.at((.42 + .04 * e + a, 11.22 + .03 * e, 1.34 + b), (1.24, 11.78, 1.06))
     return u
 def s03b():
     R = ruang_t(1.1); pintu_pegang(R); r = Rani((1.42, 11.35, 0), pi - .4); n = r.n; light('AREA', (.2, 9.7, 2.0), 22, KN, .6, target=(1.4, 11.4, 1.2), gl=False); c = Cam(46)
     def u(t, d): q = ease((t - .30) / .75); n.r.rotation_euler.z = pi - .4 - 1.9 * q; n.langkah(.16 * q, 0, .1) if .02 < q < .98 else (n.diam(t * .3), n.r.location.__setattr__('z', n.z)); n.putar('spine_03', 0, 0, -14 * q); n.kepala(x=4, z=-34 * q); ucap(n, 's03b', t, takut=.45 + .3 * q, kaget=.35 * q); n.rileks('l'); n.rileks('r'); r.akhir(t, .1 + .3 * q * (t < 1.4)); a, b = shake(t, .005); e = ease(t / d); c.at((.50 + a, 9.75 + .10 * e, 1.42 + b), (1.36, 11.35, 1.20))
     return u
-def s04a():
-    K = kamar(.55, pintu=0, jam='00.03', lp=False); R = ruang_t(1.2); light('AREA', (-.8, 6.8, 2.4), 24, KN, .9, target=(.75, 4.3, .9), gl=False); light('AREA', (2.1, 6.2, 1.9), 8, BR, .7, target=(.7, 4.5, 1.1), gl=False); j_, n = jas_diri(.70, 2.6, pi); c = Cam(33); tb = W('s04a', 'kebuka', 1.8) - .35
-    def u(t, d): K.buka(1.45 * ease((t - tb) / 1.2)); j = min(.72 * max(0, t - tb - .85), 1.9); y = 2.95 + j; n.r.location.x, n.r.location.y = .70, y; n.langkah(j, 0, .35) if 0 < j < 1.9 else (n.diam(t * .2), n.r.location.__setattr__('z', n.z)); g = M.tunduk(4.03 - y); n.putar('spine_01', 12 * g); n.putar('spine_02', 26 * g); n.kepala(x=6 + 22 * g); j_.ayun(j, t); j_.akhir(); a, b = shake(t, .004); e = ease(t / d); c.at((-.55 + .10 * e + a, 8.0 - .25 * e, 1.40 + b), (.62, 4.3, 1.08))
+def pintu_jaga(lens, cam, tgt, y0, tbuka):
+    K = kamar(.55, pintu=0, jam='00.03', lp=False); R = ruang_t(1.2); light('AREA', (-.8, 6.8, 2.4), 24, KN, .9, target=(.75, 4.3, .9), gl=False); light('AREA', (2.1, 6.2, 1.9), 8, BR, .7, target=(.7, 4.5, 1.1), gl=False); j_, n = jas_diri(.70, 2.6, pi); c = Cam(lens)
+    def u(t, d): K.buka(1.45 * ease((t - tbuka) / 1.2)); j = max(0, min(.72 * (t - (tbuka + .85 if tbuka > 0 else 0)), 1.9)); y = y0 + j; n.r.location.x, n.r.location.y = .70, y; n.langkah(j, 0, .35) if 0 < j < 1.9 else (n.diam(t * .2), n.r.location.__setattr__('z', n.z)); g = M.tunduk(4.03 - y); n.putar('spine_01', 12 * g); n.putar('spine_02', 26 * g); n.kepala(x=6 + 22 * g); j_.ayun(j, t); j_.akhir(); a, b = shake(t, .004); e = ease(t / d); c.at((cam[0] + .10 * e + a, cam[1] - .25 * e, cam[2] + b), tgt)
     return u
-def s04b():
+def s04a(): return pintu_jaga(33, (-.55, 8.0, 1.40), (.62, 4.3, 1.08), 2.95, W('s04a', 'kebuka', 1.8) - .35)
+def s04b(): return pintu_jaga(42, (1.75, 7.6, 1.30), (.70, 4.2, 1.10), 3.45, -9)
+def s04c():
     K = kamar(.8, pintu=1.45, jam='00.03'); R = ruang_t(1.15); light('AREA', (.1, 6.6, 1.5), 34, KN, .8, target=(.95, 6.2, .15), gl=False); light('AREA', (2.2, 5.4, 1.2), 12, BR, .8, target=(1.0, 5.6, .3), gl=False); j_, n = jas_diri(.95, 4.9, pi); c = Cam(36)
     def u(t, d): j = .46 * t; n.r.location.x, n.r.location.y = .95, 5.0 + j; n.langkah(j + .3, 0, .3); n.kepala(x=8); j_.ayun(j + .3, t); j_.akhir(); a, b = shake(t, .003); e = ease(t / d); c.at((1.42 + a, 8.35, .24 + b), (.98, 5.9, .42))
     return u

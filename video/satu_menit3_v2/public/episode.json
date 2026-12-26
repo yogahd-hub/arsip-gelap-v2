@@ -1,0 +1,518 @@
+{
+ "id": "satu_menit3_v2",
+ "title": "Satu Menit — Part 3",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh tiga tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "RANI BISIK": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "keras": -3,
+   "style": "perempuan muda dua puluh tiga tahun berbisik panik dan sangat pendek supaya tidak ketahuan, setiap kata tetap terdengar jelas, dekat ke mikrofon"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 24
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Pintu depan terkunci. Kuncinya sudah nggak ada.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "terkunci": 0.3
+   },
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s01b",
+     "at": "Kuncinya"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Rani. Aku lagi dikejar orang berjas hujan, di vila yang CCTV-nya lebih cepat satu menit.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "dikejar",
+     "cctv": {
+      "jam": "00.05",
+      "tempat": "RUANG TENGAH",
+      "cam": 2
+     }
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02c",
+     "at": "lebih",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Kunci pintu itu tadi kutinggal nempel di lubangnya. Berarti dia yang ngambil.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "Berarti",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Di belakangku, pintu kamar jaga kebuka. Orang itu keluar, jalannya pelan, nggak buru-buru.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kebuka": 0.5
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "Orang"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04c",
+     "at": "jalannya"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Aku sembunyi di balik sofa. Kucingnya malah ngelihatin aku. [RANI BISIK] \"Jangan ngeong, ya.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "aku": 0.3
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "malah"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05c",
+     "at": "Jangan",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Kubuka CCTV di HP. Di layar, satu menit lagi, dia berdiri di depan sofa.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "satu",
+     "cctv": {
+      "jam": "00.06",
+      "tempat": "RUANG TENGAH",
+      "cam": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Jadi aku pindah, pelan-pelan, ke bawah tangga.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Kulihat lagi layarnya. Gambarnya berubah. Sekarang dia jongkok di bawah tangga.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "berubah": 0.4
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "Sekarang",
+     "cctv": {
+      "jam": "00.07",
+      "tempat": "RUANG TENGAH",
+      "cam": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Aneh. Aku pindah ke mana pun, dia selalu datang ke situ.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Aneh": 0.3
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "dia"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Padahal aku nggak bersuara. Lampunya juga remang. Kok dia bisa tahu?",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "remang",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Aku ngintip dari sela anak tangga. Dia nggak nyari aku. Dia malah lihat HP.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tangga": 0.4
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "nyari"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "Di HP-nya ada gambar hijau. Gambar yang sama persis kayak di HP-ku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "hijau": 0.4
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "sama"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Dia juga nonton CCTV itu. Jadi dia sudah lihat aku bakal sembunyi di mana.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "itu": 0.5
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s13b",
+     "at": "sudah"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "Belum sempat aku lari, ada gambar baru di HP-ku. Kamera empat. Ruangannya sempit, kayak gudang bawah tanah.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "Kamera",
+     "cctv": {
+      "jam": "00.09",
+      "tempat": "",
+      "cam": 4
+     }
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14c",
+     "at": "kayak",
+     "cctv": {
+      "jam": "00.09",
+      "tempat": "",
+      "cam": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Ada perempuan duduk di lantai, meluk lutut. Kaus kuning, rambut pendek. Itu Sari.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a",
+     "cctv": {
+      "jam": "00.09",
+      "tempat": "",
+      "cam": 4
+     }
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "Kaus",
+     "cctv": {
+      "jam": "00.09",
+      "tempat": "",
+      "cam": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "Sari ngangkat kertas ke kamera. Tulisannya, bukan aku yang chat.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kamera": 0.4
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a",
+     "cctv": {
+      "jam": "00.09",
+      "tempat": "",
+      "cam": 4
+     }
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "bukan",
+     "cctv": {
+      "jam": "00.09",
+      "tempat": "",
+      "cam": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Berarti yang nanya aku sembunyi di mana tadi, bukan Sari.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "bukan"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "Sepatu orang itu mulai jalan ke arahku. Kalian yang nonton, tolong bantu aku pilih.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "arahku": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "Kalian",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "Cari Sari, padahal aku nggak tahu gudangnya di mana? Atau pecahin jendela, lari cari bantuan?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "pecahin"
+    }
+   ]
+  }
+ ],
+ "vo_pilih_tokoh": {
+  "RANI BISIK": 3
+ },
+ "vo_pilih": "utuh_25",
+ "cover": {
+  "title": [
+   "KENAPA DIA",
+   "SELALU TAHU",
+   "AKU DI MANA?"
+  ],
+  "accent": [
+   1
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 104,
+  "elements": []
+ },
+ "pilihan": {
+  "adegan": "s19",
+  "a": [
+   "CARI",
+   "SARI"
+  ],
+  "a_at": "Cari",
+  "b": [
+   "PECAHIN",
+   "JENDELA"
+  ],
+  "b_at": "pecahin",
+  "lanjut": "Part 4",
+  "ajakan": "Kalian jadi Rani. Pilih yang mana?"
+ }
+}
