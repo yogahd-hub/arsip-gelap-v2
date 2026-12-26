@@ -55,6 +55,7 @@ def api(met, path, body=None):
         try: return json.load(urllib.request.urlopen(q, timeout=30))
         except urllib.error.HTTPError as e:
             if e.code == 422: return None
+            print('API', met, path[:60], e.code, e.read()[:200], flush=True)
             time.sleep(2 + 4 * k)
         except OSError: time.sleep(2)
     raise SystemExit('API GitHub tidak menjawab')
@@ -69,7 +70,8 @@ if a.lokal:
     if a.lokal == 'sampul': sampul()
     else: i, r = a.lokal.split(':'); x, y = map(int, r.split('-')); pilihan(x, y) if i == 'pilihan' else potong(i, x, y)
 else:
-    ns = f"klaim/{os.environ['GITHUB_RUN_ID']}"; n = 0; import random; acak = random.Random(a.part)
+    # penanda antrean menunjuk ujung cabang: GitHub menolak ref ke commit lama yang berkas workflow-nya sudah berbeda dari cabang
+    ujung = api('GET', 'git/ref/heads/' + os.environ['GITHUB_REF_NAME'])['object']['sha']; ns = f"klaim/{os.environ['GITHUB_RUN_ID']}"; n = 0; import random; acak = random.Random(a.part)
     while True:
         ada = {int(x['ref'].rsplit('/', 1)[1]) for g in range(1, len(P) // 100 + 2) for x in (api('GET', f'git/matching-refs/{ns}/?per_page=100&page={g}') or [])} if n else set(); sisa = [k for k in range(len(P)) if k not in ada]
         if not sisa: break
@@ -77,6 +79,6 @@ else:
         else:
             g = [k for k in sisa if k < len(BS)] or sisa; sm = [k for k in g if P[k][0] == kini[0]]; acak.shuffle(g); acak.shuffle(sm); sisa = sm[:2] + g
         for k in sisa[:4]:
-            if api('POST', 'git/refs', {'ref': f'refs/{ns}/{k}', 'sha': os.environ['GITHUB_SHA']}): kerja(P[k]); break
+            if api('POST', 'git/refs', {'ref': f'refs/{ns}/{k}', 'sha': ujung}): kerja(P[k]); break
         n += 1
 print('SELESAI total %.0f dtk |' % (time.time() - T0), ' '.join(f'{k} {v:.1f}' for k, v in stat.items()), flush=True)
