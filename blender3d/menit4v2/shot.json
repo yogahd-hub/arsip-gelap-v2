@@ -1,0 +1,259 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+],
+[
+"b",
+"berarti"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"selalu"
+],
+[
+"c",
+"soalnya"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"layar"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"jaga"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"kukunci"
+],
+[
+"c",
+"tapi"
+]
+],
+"s06": [
+[
+"a"
+],
+[
+"b",
+"kukira"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"bawah"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"Ran"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"Aku"
+]
+],
+"s10": [
+[
+"a"
+],
+[
+"b",
+"nawarin"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"sebelum"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"Mbak"
+]
+],
+"s13": [
+[
+"a"
+],
+[
+"b",
+"lagi"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"berdiri"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"senyum"
+],
+[
+"c",
+"itu"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"Naik"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"pintunya"
+],
+[
+"c",
+"kekunci"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"Kalian"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"ikutin"
+]
+]
+},
+"cctv": {
+"s03b": [
+"00.10",
+"RUANG TENGAH",
+2
+],
+"s17b": [
+"00.13",
+"",
+4
+],
+"s17c": [
+"00.13",
+"",
+4
+]
+},
+"mulut": [
+"s01a",
+"s01b",
+"s03a",
+"s04b",
+"s05c",
+"s08b",
+"s09a",
+"s09b",
+"s10a",
+"s11a",
+"s13a",
+"s16a",
+"s16b",
+"s17a",
+"s18a",
+"s18b"
+],
+"ep": {
+"cover": {
+"title": [
+"SIAPA ORANG",
+"DI BALIK",
+"JAS HUJAN ITU?"
+],
+"accent": [
+2
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 104,
+"elements": []
+},
+"pilihan": {
+"adegan": "s19",
+"a": [
+"MATIIN",
+"CCTV"
+],
+"a_at": "Matiin",
+"b": [
+"IKUTIN",
+"LAYARNYA"
+],
+"b_at": "ikutin",
+"lanjut": "Part 5",
+"ajakan": "Kalian jadi Rani. Pilih yang mana?"
+}
+}
+}

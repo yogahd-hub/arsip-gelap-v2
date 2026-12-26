@@ -62,7 +62,9 @@ def cocok(kata, S, akhir):
 def cocok_kunci(kata, S, akhir, awal, kunci):
     """"vo_kunci": {"1": 5.44} = paragraf ke-1 (mulai dari 0) PASTI mulai di detik 5.44 rekaman; dipakai kalau jeda di rekaman menipu cocok()."""
     if not kunci: return cocok(kata, S, akhir)
-    B = [(0, 0.)] + sorted((int(k), float(v)) for k, v in kunci.items()) + [(len(awal) - 1, 1e9)]; T = []; c = 0
+    for v in kunci.values():      # [3.5, 4.36] = paragraf sebelumnya selesai di 3.5, yang ini mulai di 4.36 (napas di sela membuat keduanya menyatu)
+        if isinstance(v, list): S = [q for z in S for q in ([[z[0], v[0]], [v[1], z[1]]] if z[0] < v[0] and z[1] > v[1] else [z])]
+    B = [(0, 0.)] + sorted((int(k), float(v[1] if isinstance(v, list) else v)) for k, v in kunci.items()) + [(len(awal) - 1, 1e9)]; T = []; c = 0
     for (a, t0), (b, t1) in zip(B, B[1:]): i, j = int(awal[a]), int(awal[b]); X, q = cocok(kata[i:j], [z for z in S if t0 - .05 <= z[0] < t1 - .05], {k - i for k in akhir if i <= k < j}); T += X; c += q
     return T, c
 def nada(y):

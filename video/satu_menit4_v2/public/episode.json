@@ -1,0 +1,505 @@
+{
+ "id": "satu_menit4_v2",
+ "title": "Satu Menit — Part 4",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh tiga tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "PAK SURYA": {
+   "voice": "Charon",
+   "nada": 0,
+   "style": "bapak-bapak Jawa lima puluh lima tahun sedang menelepon, suara halus, ramah, sopan, dan tenang sekali, tidak terdengar mengancam"
+  },
+  "SARI": {
+   "voice": "Leda",
+   "nada": 0,
+   "speed": 1.2,
+   "style": "perempuan muda Sunda dua puluh empat tahun yang kelelahan, suaranya lemah dan serak karena lama berteriak minta tolong, logat Sunda halus, lega tapi masih takut, tetap bersuara dan tidak berbisik"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 8
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Kalau dia nonton CCTV, berarti dia bisa kutipu.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s01b",
+     "at": "berarti",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Rani. Orang berjas hujan ini selalu tahu aku di mana, soalnya CCTV-nya lebih cepat satu menit.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "selalu"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02c",
+     "at": "soalnya"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Jadi aku sengaja jalan ke kamar jaga, biar di layar aku kelihatan ke situ.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "layar",
+     "cctv": {
+      "jam": "00.10",
+      "tempat": "RUANG TENGAH",
+      "cam": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Begitu dia masuk duluan ke kamar jaga, aku langsung belok.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "jaga",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Pintunya kubanting, kukunci lagi. Dia punya kuncinya, tapi lumayan buat ngulur waktu.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "lagi": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "kukunci"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05c",
+     "at": "tapi",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Di bawah tangga ada pintu kecil. Dari tadi kukira itu cuma lemari.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "kukira"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Pas kubuka, ada tangga turun. Dari bawah, kedengeran orang nangis.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "turun": 0.4
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "bawah"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Itu Sari. Dia langsung meluk aku. [SARI] \"Ran, kamu beneran datang?\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "aku": 0.3
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "Ran",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "[SARI] \"HP-ku diambil dia. Aku dikurung udah seminggu.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "Aku",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Berarti selama ini yang chat aku bukan Sari. Yang nawarin kerjaan ini juga bukan Sari.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "nawarin"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Kutanya, siapa orang itu. Tapi sebelum Sari jawab, HP-ku bunyi.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "itu": 0.3
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "sebelum"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "Pak Surya yang nelepon. [PAK SURYA, telepon] \"Mbak Rani, sudah ketemu temannya?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "nelepon": 0.3
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "Mbak"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Suaranya kedengeran dua kali. Satu dari HP. Satu lagi dari atas tangga.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kali": 0.4,
+    "HP": 0.4
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s13b",
+     "at": "lagi"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "Aku nengok. Orang berjas hujan itu berdiri di atas tangga, HP-nya nempel di telinga.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "nengok": 0.4
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "berdiri"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Dia buka tudungnya, terus senyum. Orang berjas hujan itu Pak Surya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "senyum": 0.7
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "senyum"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15c",
+     "at": "itu"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "[PAK SURYA] \"Kan sudah saya bilang, Mbak. Naik ke loteng.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "Naik",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Kulihat CCTV di HP. Satu menit lagi, pintunya ketutup, aku sama Sari kekunci di bawah sini.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "pintunya",
+     "cctv": {
+      "jam": "00.13",
+      "tempat": "",
+      "cam": 4
+     }
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17c",
+     "at": "kekunci",
+     "cctv": {
+      "jam": "00.13",
+      "tempat": "",
+      "cam": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "Di dinding sebelahku, ada saklar CCTV. Kalian yang nonton, tolong bantu aku pilih.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "Kalian",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "Matiin CCTV-nya, biar dia nggak bisa lihat apa-apa lagi? Atau ikutin layarnya, sambil cari celah?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "ikutin"
+    }
+   ]
+  }
+ ],
+ "vo_pilih": "utuh_8",
+ "vo_pilih_tokoh": {
+  "SARI": 3,
+  "PAK SURYA": 3
+ },
+ "vo_kunci": {
+  "1": [
+   3.5,
+   4.34
+  ]
+ },
+ "cover": {
+  "title": [
+   "SIAPA ORANG",
+   "DI BALIK",
+   "JAS HUJAN ITU?"
+  ],
+  "accent": [
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 104,
+  "elements": []
+ },
+ "pilihan": {
+  "adegan": "s19",
+  "a": [
+   "MATIIN",
+   "CCTV"
+  ],
+  "a_at": "Matiin",
+  "b": [
+   "IKUTIN",
+   "LAYARNYA"
+  ],
+  "b_at": "ikutin",
+  "lanjut": "Part 5",
+  "ajakan": "Kalian jadi Rani. Pilih yang mana?"
+ }
+}
