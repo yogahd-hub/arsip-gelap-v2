@@ -25,7 +25,8 @@ def tempel(img, p, x, y, op=1.0):
     img[y0:y1, x0:x1] = np.clip(r * kk + cc, 0, 255).astype(np.uint8)
 def ekor(ep):
     """Frame tambahan setelah narasi habis: hitung mundur + kartu ajakan (hanya kalau episode punya "pilihan")."""
-    p = ep.get('pilihan'); return round((p.get('hitung', 5) + p.get('kartu', 4)) * FPS) if p else 0
+    p = ep.get('pilihan'); k = ep.get('tamat')   # "tamat": {"teks": "TAMAT", "detik": 3} = kartu gelap penutup, hening
+    return round((p.get('hitung', 5) + p.get('kartu', 4)) * FPS) if p else round(k.get('detik', 3) * FPS) if k else 0
 def judul_part(ep):
     """Judul + nomor part untuk watermark. Part dari "part", atau dari ujung judul ("Sandal Terbalik — Part 1"). "judul_pendek" dipakai kalau judulnya panjang."""
     j = ep.get('title', ''); m = re.search(r'\W*\bpart\s*(\w+)\)?\s*$', j, re.I); return ep.get('judul_pendek') or (j[:m.start()] if m else j).strip(), ep.get('part') or (m[1] if m else None)
@@ -114,7 +115,7 @@ class Komposit:
         p = s.pil; nh = round(p.get('hitung', 5) * FPS); q = f - s.nakhir
         if q >= nh:   # kartu ajakan
             o = np.full((H, W, 3), 9, np.uint8); u = q - nh; L = p.get('lanjut') or (f'Part {int(s.part) + 1}' if str(s.part).isdigit() else 'part berikutnya')
-            for i, (t, z, c, y) in enumerate((('TULIS A ATAU B', 96, (241, 237, 230), 740), ('DI KOMENTAR', 96, (241, 237, 230), 850), (f'Suara terbanyak jadi {L}', 48, (255, 74, 74), 1020))): fo = font('ExtraBold' if z > 60 else 'Bold', z); tempel(o, pre(teks(t, fo, c, 0, .5, 3)), W / 2 - fo.getlength(t) / 2 - 4, y, min(1, max(0, (u - 4 - (0, 0, 12)[i]) / 8)))
+            for i, (t, z, c, y) in enumerate((('TULIS A ATAU B', 96, (241, 237, 230), 740), ('DI KOMENTAR', 96, (241, 237, 230), 850), (p.get('ajakan') or f'Suara terbanyak jadi {L}', 48, (255, 74, 74), 1020))): fo = font('ExtraBold' if z > 60 else 'Bold', z); tempel(o, pre(teks(t, fo, c, 0, .5, 3)), W / 2 - fo.getlength(t) / 2 - 4, y, min(1, max(0, (u - 4 - (0, 0, 12)[i]) / 8)))
             s.cap(o); return o
         beku = lambda k, im: s.c.setdefault(('beku', k), s.warna(im, s.tenang, 'pilihan'))
         if s.belah:
@@ -129,6 +130,8 @@ class Komposit:
             d = q / FPS; r = 118; n = max(1, math.ceil(p.get('hitung', 5) - d - 1e-6)); l = o.copy(); cv2.circle(l, (W // 2, cy), r + 26, (10, 10, 10), -1, cv2.LINE_AA); o = cv2.addWeighted(l, .82, o, .18, 0); cv2.circle(o, (W // 2, cy), r, (60, 60, 60), 14, cv2.LINE_AA); cv2.ellipse(o, (W // 2, cy), (r, r), -90, 0, 360 * (1 - q / nh), (40, 40, 225), 14, cv2.LINE_AA)
             fo = font('ExtraBold', int(126 * (1 + .22 * max(0, 1 - d % 1 / .25)))); im = Image.new('RGBA', (240, 240), (0, 0, 0, 0)); ImageDraw.Draw(im).text((120, 120), str(n), font=fo, fill=(255, 255, 255), anchor='mm'); tempel(o, pre(im), W / 2 - 120, cy - 120)
         s.cap(o); return o
+    def tamat(s, f):
+        o = np.full((H, W, 3), 6, np.uint8); fo = font('ExtraBold', 128); t = s.ep['tamat'].get('teks', 'TAMAT'); im = teks(t, fo, (241, 237, 230), 0, .5, 3, 14); tempel(o, pre(im), W / 2 - (fo.getlength(t) + 14 * (len(t) - 1)) / 2 - 4, 850, min(1, max(0, (f - 8) / 20))); s.cap(o); return o
     def cap(s, o):
         """Watermark kiri atas sepanjang video: ARSIP GELAP · PART n, lalu judul."""
         if s.wm: tempel(o, s.wm, 52, 128, .62)

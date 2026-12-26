@@ -40,7 +40,8 @@ def potong(sid, x, y):
     for f in range(x, y): W(K.frame(B[f], idx, off[sid] + f, max(0, 1 - f / 5) if kilat.get(sid) else 0))
     W.tutup(); stat['susun'] += time.time() - t
 def sampul():
-    c = K.ep['cover']; sid = c['background_variant']; kini[:] = [sid, Shot(sid)]; bpy.context.scene.cycles.samples = 4 if a.lokal else 16; im = kini[1](min(SID[sid]['n'] - 1, round(c.get('photo_at', 3) * 30))); W = Tulis(f'{a.out}/000000.mp4'); [W(K.sampul(im, f)) for f in range(K.cover)]; W.tutup(); bpy.context.scene.cycles.samples = a.samples
+    c = K.ep['cover']; sid = c['background_variant']; SID.setdefault(sid, dict(id=sid, n=150, scene=None))   # sampul boleh memakai shot yang tidak ada di video
+    kini[:] = [sid, Shot(sid)]; bpy.context.scene.cycles.samples = 4 if a.lokal else 16; im = kini[1](min(SID[sid]['n'] - 1, round(c.get('photo_at', 3) * 30))); W = Tulis(f'{a.out}/000000.mp4'); [W(K.sampul(im, f)) for f in range(K.cover)]; W.tutup(); bpy.context.scene.cycles.samples = a.samples
 def pilihan(x, y):
     """Adegan pilihan + hitung mundur + kartu ajakan: tiap shot dirender SATU gambar diam, sisanya disusun tanpa render."""
     if not hasattr(pilihan, 'g'):
@@ -64,10 +65,13 @@ BS, KC = [('sampul', 0, 0)] if K.cover else [], []
 for s in [s for s in R['shots'] if s['scene'] != K.idpil]:
     b = int(s['n'] * .72) // a.uk * a.uk; BS += [(s['id'], f, f + a.uk) for f in range(0, b, a.uk)]; KC += [(s['id'], f, min(s['n'], f + 8)) for f in range(b, s['n'], 8)]
 if K.pil: q = K.nakhir + K.ekor; BS += [('pilihan', f, min(q, f + 240)) for f in range(0, q, 240)]
+if K.ep.get('tamat') and not K.pil: BS += [('tamat', 0, K.ekor)]
 P = BS + KC
-def kerja(p): sampul() if p[0] == 'sampul' else pilihan(*p[1:]) if p[0] == 'pilihan' else potong(*p)
+def tamat(x, y): W = Tulis(f'{a.out}/{K.total - K.ekor + x:06d}.mp4'); [W(K.tamat(f)) for f in range(x, y)]; W.tutup()
+def kerja(p): tamat(*p[1:]) if p[0] == 'tamat' else sampul() if p[0] == 'sampul' else pilihan(*p[1:]) if p[0] == 'pilihan' else potong(*p)
 if a.lokal:
     if a.lokal == 'sampul': sampul()
+    elif a.lokal == 'tamat': tamat(0, K.ekor)
     else: i, r = a.lokal.split(':'); x, y = map(int, r.split('-')); pilihan(x, y) if i == 'pilihan' else potong(i, x, y)
 else:
     # penanda antrean menunjuk ujung cabang: GitHub menolak ref ke commit lama yang berkas workflow-nya sudah berbeda dari cabang

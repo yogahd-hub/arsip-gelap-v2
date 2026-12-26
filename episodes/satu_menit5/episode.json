@@ -12,12 +12,14 @@
   "PAK SURYA": {
    "voice": "Charon",
    "nada": 0,
-   "style": "bapak-bapak Jawa lima puluh lima tahun sedang menelepon, suara halus, ramah, sopan, dan tenang sekali, tidak terdengar mengancam"
+   "style": "bapak-bapak Jawa lima puluh lima tahun sedang menelepon, suara halus, ramah, sopan, dan tenang sekali, tidak terdengar mengancam",
+   "speed": 0.86
   },
   "SARI": {
    "voice": "Leda",
    "nada": 0,
-   "style": "perempuan muda Sunda dua puluh empat tahun yang kelelahan, suaranya lemah dan serak karena lama berteriak minta tolong, logat Sunda halus, lega tapi masih takut, tetap bersuara dan tidak berbisik"
+   "style": "perempuan muda Sunda dua puluh empat tahun yang kelelahan, suaranya lemah dan serak karena lama berteriak minta tolong, logat Sunda halus, lega tapi masih takut, tetap bersuara dan tidak berbisik",
+   "speed": 1.35
   }
  },
  "vo_speed": 1.05,
