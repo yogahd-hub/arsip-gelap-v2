@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: render-3d
-  cancel-in-progress: true
+  cancel-in-progress: false   # dua episode berurutan: yang kedua menunggu, tidak membatalkan yang pertama
 
 env:
   ID: satu_menit2
