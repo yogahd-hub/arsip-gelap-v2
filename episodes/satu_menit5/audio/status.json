@@ -1,0 +1,29 @@
+{
+ "episode": "satu_menit5",
+ "model": "gemini-2.5-flash-preview-tts",
+ "voice": "Achernar",
+ "scenes": {
+  "babak1_1": "baru",
+  "babak1_2": "baru",
+  "babak1_3": "baru",
+  "babak2_1": "baru",
+  "babak2_2": "baru",
+  "babak2_3": "baru",
+  "babak3_1": "baru",
+  "babak3_2": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "babak3_3": "baru",
+  "babak4_1": "baru",
+  "babak4_2": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "babak4_3": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "babak5_1": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "babak5_2": "baru",
+  "babak5_3": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_pak_surya_1": "baru",
+  "dialog_pak_surya_2": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_pak_surya_3": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_sari_1": "baru",
+  "dialog_sari_2": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_sari_3": "GAGAL: semua kunci Gemini habis kuota (429)"
+ },
+ "selesai": false
+}
