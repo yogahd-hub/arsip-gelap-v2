@@ -7,7 +7,7 @@ Pakai: python3 tools/vo_utuh.py episodes/<id> <folder public>
 3. Efek suara (nada berat, gema) dipasang SEKALI di seluruh rekaman, bukan per adegan.
 4. Dialog berlabel [TOKOH] "..." diambil dari audio/dialog_<tokoh>_<n>.wav lalu disisipkan di tempatnya (efek: telepon, corong, jauh).
 Menulis public/audio/sNN.wav + public/timeline.json (waktu kata untuk subtitle)."""
-import glob, json, os, re, subprocess, sys, tempfile
+import librosa, glob, json, os, re, subprocess, sys, tempfile
 import numpy as np
 from gh_tts import bagi, dialog, nama_file, pecah
 EFEK = dict(telepon='highpass=f=380,highpass=f=380,lowpass=f=3000,acrusher=bits=10:mix=0.25', corong='highpass=f=480,lowpass=f=2600,lowpass=f=3200,acrusher=bits=9:mix=0.3,aecho=0.8:0.6:90|180:0.35|0.2', jauh='highpass=f=250,lowpass=f=2400,aecho=0.8:0.7:120|240:0.4|0.25')
@@ -121,6 +121,9 @@ def babak(ed, ep, N, X, ada):
                 if not rusak: break
             if rusak: print(info, 'RUSAK, dilewati'); continue
             if not np.isfinite(f0(y)): print(info, 'RUSAK (tidak ada nada suara), dilewati'); continue
+            if halus and WANITA:   # sebagian dibisikkan = suara berubah di tengah jalan
+                z = librosa.pyin(librosa.resample(y, orig_sr=SR, target_sr=16000), fmin=90, fmax=420, sr=16000, frame_length=1024)[1]; bs = [round(float(s_), 1) for s_, e_ in S if e_ - s_ > .4 and z[int(s_ * 62.5):int(e_ * 62.5)].mean() < .12]
+                if bs: print(info, 'BERBISIK di detik', bs, 'dilewati'); continue
             T, ck = cocok(kt, S, ak); print(info, 'kecocokan %.1f' % ck); c.append((p, [y[max(0, int((T[aw[i]][0] - .06) * SR)):int((T[aw[i + 1] - 1][1] + .10) * SR)] for i in range(len(n))], w, laju, ck, f0(y))); print('     nada %.0f Hz' % c[-1][5])
         if not c: sys.exit(f'Babak {b + 1} tidak punya take yang layak: hapus babak{b + 1}_* di episodes lalu push ulang, atau pecah lebih pendek lewat vo_bagian.')
         C.append(c)

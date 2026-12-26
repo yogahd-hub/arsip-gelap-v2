@@ -51,7 +51,7 @@
   ],
   "background": "b3d",
   "background_variant": "s13b",
-  "photo_at": 2.0,
+  "photo_at": 1.6,
   "text_y": 100,
   "size": 96,
   "elements": []
@@ -104,7 +104,7 @@
     {
      "background": "b3d",
      "background_variant": "s03b",
-     "at": "Kunci"
+     "at": "yang"
     }
    ]
   },

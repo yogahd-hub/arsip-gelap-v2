@@ -17,8 +17,8 @@ concurrency:
   cancel-in-progress: false   # dua episode berurutan: yang kedua menunggu, tidak membatalkan yang pertama
 
 env:
-  ID: satu_menit2
-  SET: menit2
+  ID: satu_menit3
+  SET: menit3
 
 jobs:
   render:
@@ -37,8 +37,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /blender3d/
-            /video/satu_menit2/public/*.json
-            /video/satu_menit2/public/audio.m4a
+            /video/satu_menit3/public/*.json
+            /video/satu_menit3/public/audio.m4a
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"

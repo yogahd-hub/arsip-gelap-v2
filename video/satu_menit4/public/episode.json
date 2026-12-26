@@ -1,0 +1,391 @@
+{
+ "id": "satu_menit4",
+ "title": "Satu Menit — Part 4",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "vo_style": "perempuan muda dua puluh tiga tahun menceritakan pengalamannya sendiri kepada teman dekat, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang, tegang tapi tidak berlebihan",
+ "voices": {
+  "PAK SURYA": {
+   "voice": "Charon",
+   "nada": 0,
+   "style": "bapak-bapak Jawa lima puluh lima tahun sedang menelepon, suara halus, ramah, sopan, dan tenang sekali, tidak terdengar mengancam"
+  },
+  "SARI": {
+   "voice": "Leda",
+   "nada": 0,
+   "style": "perempuan muda Sunda dua puluh empat tahun yang kelelahan, suaranya lemah dan serak karena lama berteriak minta tolong, logat Sunda halus, lega tapi masih takut, tetap bersuara dan tidak berbisik"
+  }
+ },
+ "vo_speed": 1.05,
+ "vo_max_pause": 0.45,
+ "watermark": "ARSIP GELAP",
+ "characters": {},
+ "vo_take": 3,
+ "vo_bagian": [
+  "s05",
+  "s11",
+  "s16"
+ ],
+ "pilihan": {
+  "adegan": "s19",
+  "a": [
+   "MATIIN",
+   "CCTV"
+  ],
+  "a_at": "Matiin",
+  "b": [
+   "IKUTIN",
+   "LAYARNYA"
+  ],
+  "b_at": "ikutin",
+  "lanjut": "Part 5"
+ },
+ "cover": {
+  "title": [
+   "SIAPA ORANG",
+   "DI BALIK",
+   "JAS HUJAN ITU?"
+  ],
+  "accent": [
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s13a",
+  "photo_at": 1.36,
+  "text_y": 100,
+  "size": 96,
+  "elements": []
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Kalau dia nonton layarnya, berarti dia bisa kutipu.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Dia lihat semua yang bakal kulakuin. Soalnya CCTV vila ini lebih cepat dari waktu asli.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "kulakuin": 0.4
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Jadi aku jalan ke kamar jaga. Beneran niat ke situ. Di layar, dia nunggu di dalam.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "situ": 0.4
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "layar"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Dia masuk duluan. Baru aku belok.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "duluan": 0.7
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Di bawah tangga ada pintu kecil. Kukira gudang. Dari baliknya, kedengeran tetesan air.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "gudang": 0.5
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Tangganya turun. Dindingnya basah. Di bawah sana, ada yang nangis.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "basah": 0.5
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Sari meluk aku kenceng banget. [SARI] \"Ran, kamu beneran datang?\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "banget": 0.4
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "[SARI] \"HP-ku dia yang pegang. Udah seminggu.\" Jadi yang nawarin aku kerja di sini, dia.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "seminggu": 0.7
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "nawarin"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Kutanya, dia itu siapa. Sari belum sempat jawab. HP-ku bunyi.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "siapa": 0.5
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Kuangkat. [PAK SURYA, telepon] \"Mbak Rani, sudah ketemu temannya?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.3,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Suaranya kedengeran dobel. Satu dari HP. Satu lagi, dari atas tangga.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "dobel": 0.7
+   },
+   "jeda_akhir": 1.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "lagi"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "Kutengok. Orang itu berdiri di ujung tangga. HP-nya di kuping.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Kutengok": 0.6
+   },
+   "jeda_akhir": 1.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Dia buka tudungnya. Mukanya ramah. Senyum. Persis kayak suaranya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tudungnya": 1.0
+   },
+   "jeda_akhir": 1.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "[PAK SURYA] \"Jahenya kok nggak dihabisin, Mbak?\" Terus dia turun satu anak tangga.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "Terus"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Kubuka layar keempat di HP. Sekarang cuma lebih cepat lima belas detik.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "HP": 0.4
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "Di layar, pintu atas sudah ketutup. Di dalamnya ada dua perempuan. Aku sama Sari.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "ketutup": 0.6
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Di dinding ada saklar CCTV. Dia nggak ngejar. Dia cuma ngelihatin HP-nya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "CCTV": 0.5
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "ngejar"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "Kalian merhatiin, kan? Dia selalu lihat HP dulu, baru jalan. Bantu aku pilih.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kan": 0.4
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "Matiin CCTV-nya, biar kita sama-sama buta? Atau ikutin layarnya sekali lagi, cari celah?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "ikutin"
+    }
+   ]
+  }
+ ]
+}

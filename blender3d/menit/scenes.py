@@ -120,7 +120,7 @@ class Jas:
         def fn(A, T):
             z = np.where(A < .5, np.cos(A * pi), -(A - .5) * 2); r = np.where(A < .5, np.sin(A * pi), 1 - .10 * (A - .5) * 2); X = R[0] * r * np.cos(T); Y = R[1] * r * np.sin(T); Z = np.where(A < .5, R[2] * z, (hz + .035) * z); d = np.clip(-np.sin(T), 0, 1); Y = Y - .045 * d ** 2 * np.clip(np.sin(np.clip(A, 0, 1) * pi) * 1.2, 0, 1); q = 1 + .025 * np.sin(5 * T + A * 9); return np.stack([c[0] + X * q, c[1] + Y * q, c[2] + Z], -1).reshape(-1, 3)
         keep = lambda a, b: not (sin(b) < 0 and (cos(b) / .62) ** 2 + ((a - .50) / .235) ** 2 < 1)
-        o = lathe('tudung', fn, U, W, M, s.hd, .006, keep); ball((0, c[1] - .004, c[2] - .035), (H['a'] * 1.22, H['b'] * 1.16, (H['top'] - H['ez']) * 1.12), mat('kosong', (0, 0, 0), 1, fog=False), s.hd, 4)
+        s.fn_hd = fn; o = lathe('tudung', fn, U, W, M, s.hd, .006, keep); ball((0, c[1] - .004, c[2] - .035), (H['a'] * 1.22, H['b'] * 1.16, (H['top'] - H['ez']) * 1.12), mat('kosong', (0, 0, 0), 1, fog=False), s.hd, 4)
         s.kp = empty('jubah_bahu'); s.kp['tempel'] = 1; zb = H['leh']; ny = H['leher'][2]; lathe('bahu', lambda A, T: np.stack([np.interp(A, [0, .35, 1], [.105, .165, .262]) * S * np.cos(T), ny + np.interp(A, [0, .35, 1], [.115, .150, .172]) * S * np.sin(T) + .01, zb + .055 - np.interp(A, [0, .35, 1], [0, .065, .235]) * S - .03 * S * A * np.cos(T) ** 2], -1).reshape(-1, 3), 60, 14, M, s.kp, .006)
         s.S = S; s.zp = n.r.data.bones['thigh_l'].head_local.z; s.yp = n.r.data.bones['pelvis'].head_local.y; s.sk = lathe('rok_jas', lambda A, T: s._rok(A, T, 0, 0), 90, 26, M, n.r, .005) if rok else None
         if s.sk: s.sk['tempel'] = 1
