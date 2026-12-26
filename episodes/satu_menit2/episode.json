@@ -51,7 +51,7 @@
   ],
   "background": "b3d",
   "background_variant": "s09a",
-  "photo_at": 4.2,
+  "photo_at": 5.8,
   "text_y": 100,
   "size": 96,
   "elements": []
@@ -212,6 +212,11 @@
     {
      "background": "b3d",
      "background_variant": "s09a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "arahku"
     }
    ]
   },
