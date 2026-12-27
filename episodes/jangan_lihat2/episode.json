@@ -8,7 +8,7 @@
  "vo_wanita": true,
  "vo_efek": false,
  "watermark": "ARSIP GELAP",
- "vo_speed": 0.95,
+ "vo_speed": 1.0,
  "vo_max_pause": 0.45,
  "vo_style": "perempuan muda dua puluh dua tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
  "voices": {
@@ -219,5 +219,11 @@
    "jeda_akhir": 0.6
   }
  ],
- "narator_tokoh": "NISA"
+ "narator_tokoh": "NISA",
+ "vo_pilih_tokoh": {
+  "SEKAR": 1,
+  "SEKAR BISIK": 3,
+  "DEWI": 3
+ },
+ "vo_pilih": "utuh_10"
 }

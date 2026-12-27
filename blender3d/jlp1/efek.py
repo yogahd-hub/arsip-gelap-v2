@@ -1,0 +1,11 @@
+"""Efek Part 1, dari naskah: siulan s12 @siulan, s13 @lorong, s18 @angin; kain jatuh s15 @jatuh; hit s17 @bolong; derit s19 @bunyi. siulan.wav dibuat buat_siulan.py dan dipakai di semua part."""
+def efek(X):
+    t, alas = X.taruh, X.alas; kamar = (.6, .16, 4200); lorong = (1.3, .24, 3600); besar = (1.4, .26, 2600); D = lambda s: X.A[s][1] if s in X.A else 0
+    def ada(s, k, lain): return X.K.get(s, {}).get(k, lain)
+    def siul(s, a, db, lama=3.0, hi=2600, g=lorong): t(s, a, 'siulan', db, pot=(0, lama), masuk=.35, keluar=.6, gema=g, hi=hi)
+    alas('s01a', 's01b', 'ruang', -26); alas('s02a', 's02b', 'angin', -22, hi=2600); alas('s03a', 's11b', 'ruang', -28); alas('s12a', 's19c', 'ruang', -26, nada=.8)
+    [t('s01a', a, f'kayu_{i % 4 + 1}', -22, gema=lorong) for i, a in enumerate((.35, .95)) if a < D('s01a') - .1]; [t('s02b', a, 'mendarat', -20, nada=1.2, gema=kamar, hi=3000) for a in (.3, .8, 1.3, 1.8) if a < D('s02b') - .1]; t('s03a', 1.35, 'impact-deep-soft', -16, nada=1.3, gema=kamar, hi=1600); t('s04a', .6, 'kunci', -20, gema=lorong); t('s05b', max(.55, D('s05b') * .32) + .1, 'kunci', -15, nada=1.1, gema=lorong)
+    [t('s06a', a, 'derit_1', -20, nada=n, gema=lorong, hi=3000) for a, n in ((.15, 1.0), (.55, .9))]; [t('s08a', a, f'kayu_{i % 4 + 1}', -19, gema=lorong) for i, a in enumerate((.5, 1.2, 1.9, 2.6)) if a < D('s08a') - .1]; t('s11b', .7, 'kain', -23, gema=lorong)
+    siul('s12b', max(.05, ada('s12b', 'siulan', .1) - .05), -13, 3.4, 1700); siul('s13a', max(.3, ada('s13a', 'lorong', .9)), -10.5, 3.2, 2000); [t('s13a', a, f'kayu_{i % 4 + 1}', -22, gema=kamar) for i, a in enumerate((.4, 1.0, 1.6)) if a < D('s13a') - .1]; t('s13b', .15, 'derit_1', -17, nada=.85, gema=kamar, hi=2800)
+    t('s15a', .7, 'kain', -19, gema=lorong); a = ada('s15b', 'jatuh', .95); t('s15b', max(.1, a - .45), 'kain', -14, nada=.85, gema=lorong); t('s15b', a, 'impact-deep-soft', -11, nada=1.1, gema=lorong, hi=1500)
+    t('s17a', max(.02, ada('s17a', 'bolong', .7) - .05), 'cinematic-drum-big', -7.5, hi=1500, gema=(1.8, .28, 2400)); siul('s18a', max(.02, ada('s18a', 'angin', .9)), -9, 4.6, 2600); t('s19a', max(.1, ada('s19a', 'bunyi', 2.2) - .05), 'derit_2', -10, nada=.8, gema=besar, hi=3000)
