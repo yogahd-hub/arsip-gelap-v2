@@ -1,0 +1,232 @@
+{
+ "id": "ibu_pulang2",
+ "title": "Ibu Pulang — Part 2",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh satu tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "BAPAK": {
+   "voice": "Algenib",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "bapak desa Jawa empat puluh delapan tahun yang sangat capek dan berduka, suara berat dan rendah, bicara pelan, pendek-pendek, datar, menahan sesuatu, dan kalimat terakhir diucapkan sambil menahan tangis"
+  },
+  "DIMAS": {
+   "voice": "Leda",
+   "nada": 1.2,
+   "speed": 1.0,
+   "style": "anak laki-laki kecil umur sembilan tahun, suara kecil, tinggi, dan polos seperti anak SD, bicara pelan dan manja kepada kakaknya sebelum tidur, dan kalimat terakhir diucapkan datar, dingin, tanpa emosi"
+  },
+  "DIMAS BISIK": {
+   "voice": "Leda",
+   "nada": 1.2,
+   "speed": 1.0,
+   "keras": -3,
+   "style": "anak laki-laki kecil umur sembilan tahun, suara kecil, tinggi, dan polos, berbisik pelan sekali dekat telinga kakaknya, setiap kata tetap terdengar jelas"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 20
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Pagi itu, ada bekas jari biru di tanganku.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Laras. Ibuku dikubur hari Senin, dan semalam dia berdiri di pagar rumah kami.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s03",
+   "narration": "Kugosok berkali-kali, nggak hilang. Rasanya dingin, kayak habis megang es.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "hilang": 0.3
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s04",
+   "narration": "[DIMAS] \"Itu Ibu yang megang, Mbak. Semalam Ibu masuk.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Mbak": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s05",
+   "narration": "Aku langsung ngecek pintu depan. Dua grendelnya masih rapat. Nggak ada yang masuk.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "rapat": 0.3
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s06",
+   "narration": "Kutunjukin ke Bapak. Dia diam, terus narik lengan bajunya sendiri sampai nutup tangan.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "diam": 0.4
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s07",
+   "narration": "[BAPAK] \"Nanti malam, tidur sama Bapak aja.\" [DIMAS] \"Nggak boleh. Mbak tidur sama aku.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "aja": 0.5
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s08",
+   "narration": "Bapak langsung nunduk. Dimas narik ujung bajuku, jadi malamnya aku tetap tidur di kamar itu.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "nunduk": 0.4
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s09",
+   "narration": "Bapak cuma pesan satu. Gordennya jangan dibuka.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "satu": 0.3
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s10",
+   "narration": "Jam dua belas, bunyi itu datang lagi. Kali ini, nggak berhenti di pagar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "lagi": 0.5
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s11",
+   "narration": "Bunyinya naik ke teras. Gelas di meja sampai bergetar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "teras": 0.5
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s12",
+   "narration": "Terus pintu depan diketuk. Tiga kali, pelan-pelan, kayak tamu.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "diketuk": 1.6
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s13",
+   "narration": "Kudengar Bapak nangis di depan pintu. [BAPAK, jauh] \"Jangan bawa dia. Tolong.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pintu": 0.4
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s14",
+   "narration": "Ketukannya berhenti. Terus bunyinya pindah, nyusurin teras, ke arah kamar kami.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "berhenti": 0.7
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s15",
+   "narration": "Berhenti tepat di balik gorden. Bayangannya tinggi, dan nggak bergerak sama sekali.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "gorden": 0.6
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s16",
+   "narration": "Kacanya diketuk. Tiga kali. Aku tahu itu dilarang, tapi itu ibuku. Kubuka gordennya, sedikit aja.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "diketuk": 1.5,
+    "ibuku": 0.6
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s17",
+   "narration": "Wajahnya nempel di kaca. Itu benar Ibu. Alisnya, hidungnya, persis yang di foto.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kaca": 0.9,
+    "Ibu": 0.5
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s18",
+   "narration": "Tapi Ibu nggak ngelihatin aku. Dia ngelihatin Dimas. [DIMAS BISIK] \"Mbak, jangan dibukain ya.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "aku": 0.5,
+    "Dimas": 0.7
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s19",
+   "narration": "Kalian jadi aku, pilih mana? Lari ke Bapak, atau buka jendelanya buat Ibu?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mana": 0.4
+   },
+   "jeda_akhir": 0.6
+  }
+ ],
+ "narator_tokoh": "LARAS"
+}
