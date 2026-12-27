@@ -1,19 +1,22 @@
-"""Contoh gaya HD: update, tokoh = A(); update(detik). Lihat ../GAYA_HD.md"""
+"""Contoh gaya HD: update, tokoh = A(); A(True) = jarak dekat. Lihat ../GAYA_HD.md"""
 import sys,os,time,math; sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from kit import *; from alat import *; import hd, pose; from orang import orang; from hantu import hantu; from perabot import Rakit, bahan as bh
-def A():
+from kit import *; from alat import *; import hd, pose; from wajah_hd import wajah_hd; from orang import orang; from hantu import hantu; from perabot import Rakit, bahan as bh
+def A(dekat=False):
     reset(); FOG.update(k=.012,color=(.010,.008,.006)); bg=next(q for q in bpy.context.scene.world.node_tree.nodes if q.type=='BACKGROUND'); bg.inputs[0].default_value=(.006,.008,.011,1)
     tb=hd.bahan('tb','tembok',uk=2.6,timbul=.020,kasar=(.75,.98),cat=(150,126,96)); pp=hd.bahan('pp','papan',uk=1.5,timbul=.014,kasar=(.45,.9)); ub=hd.bahan('ub','ubin',uk=2.0,timbul=.008,kasar=(.28,.85)); pl=hd.bahan('pl','plafon',uk=3.2,timbul=.015)
     box('lt',(0,0,-.05),(5,6,.1),ub) if False else mesh('lt',[(-2.5,-4,0),(2.5,-4,0),(2.5,2.2,0),(-2.5,2.2,0)],[(0,1,2,3)],ub); mesh('pf',[(-2.5,-4,2.75),(-2.5,2.2,2.75),(2.5,2.2,2.75),(2.5,-4,2.75)],[(0,1,2,3)],pl); K=Rakit(empty('d'))
     K.k(tb,-1.40,2.25,1.375,2.2,.1,2.75); K.k(tb,1.65,2.25,1.375,1.7,.1,2.75); K.k(tb,.25,2.25,2.45,1.1,.1,.60); [K.k(tb,q*2.55,-.9,1.375,.1,6.2,2.75) for q in(-1,1)]; km=hd.bahan('km','papan',uk=.9,timbul=.006,warna=(84,54,34),baris=3); [K.k(km,x,2.19,1.09,.09,.12,2.18,bv=.006) for x in(-.27,.77)]; K.k(km,.25,2.19,2.17,1.13,.12,.09,bv=.006); K.k(km,-1.4,2.185,.07,2.17,.03,.14,bv=.005); K.k(km,1.67,2.185,.07,1.7,.03,.14,bv=.005); K.k(mat('gl',(.002,.002,.002),1),.25,3.6,1.3,4.5,.02,3.6); K.jadi('d')
     e=empty('pd',(-1.55,2.10,1.45)); K=Rakit(e); L=Rakit(empty('lm',(1.62,1.86,0))); lk=hd.bahan('lk','papan',uk=1.1,timbul=.008,warna=(96,62,38),baris=5); L.k(lk,0,0,.95,1.1,.55,1.9,bv=.01); [L.k(lk,q*.27,-.285,.95,.50,.025,1.74,bv=.008) for q in(-1,1)]; [L.o(bh('kuningan','emas'),(q*.05,-.31,.98),.016,14) for q in(-1,1)]; L.jadi('lm')
-    n=orang('nara',(-.14,0,0),0,berkas=os.path.dirname(os.path.abspath(__file__)),warna=dict(baju=(.42,.40,.36),celana=(.05,.06,.09))); hd.kulit_hd(n); hd.rambut_hd(n); hd.kain_hd(n,'baju','katun',uk=.30,timbul=.0006); hd.kain_hd(n,'celana','denim',uk=.30,timbul=.0006); hd.kardigan(n,(146,110,62)); al=hd.alis(n,tebal=.72); 'kerah' in n.o and setattr(n.o['kerah'],'hide_render',True); [setattr(o,'hide_render',True) for k,o in n.o.items() if k.startswith(('kerah','kancing'))]
+    n=orang('nara',(-.14,0,0),0,berkas=os.path.dirname(os.path.abspath(__file__)),warna=dict(baju=(.42,.40,.36),celana=(.05,.06,.09))); hd.kain_hd(n,'baju','katun',uk=.30,timbul=.0006); hd.kain_hd(n,'celana','denim',uk=.30,timbul=.0006); hd.kardigan(n,(146,110,62)); al=wajah_hd(n,seed=6,merah=.55); 'kerah' in n.o and setattr(n.o['kerah'],'hide_render',True); [setattr(o,'hide_render',True) for k,o in n.o.items() if k.startswith(('kerah','kancing'))]
     g=mat('kc',(1,.72,.42),.3,emit=(1,.62,.28),power=26,fog=False); b=empty('bh',(-.62,.55,2.75)); K=Rakit(b); K.p(bh('plastik','hitam'),[(0,0,0),(0,0,-.42)],.004,halus=False); K.b(bh('besi','hitam'),[(0,0),(.018,0),(.020,.05),(.008,.07),(0,.07)],(0,0,-.47),20); K.i(g,(0,0,-.515),(.058,.058,.085),1,1,24); K.jadi('bh')
-    kl=light('POINT',(-.85,-.62,2.20),78,(1,.66,.34),.045,gl=False); is_=light('AREA',(2.0,-2.6,1.6),9,(.34,.52,1),1.6,target=(0,0,1.3),gl=False); lh=light('AREA',(-.1,2.55,2.2),7,(.50,.66,1),.35,target=(.5,2.9,1.35),gl=False); rm=light('AREA',(1.3,1.5,2.3),16,(.50,.66,1),.5,target=(0,0,1.5),gl=False)
+    kl=light('POINT',(-.85,-.62,2.20),78,(1,.74,.47),.045,gl=False); mt=light('AREA',(.35,-1.7,2.0),2.2,(1,.86,.68),.22,target=(0,0,1.5)); rb=light('AREA',(-1.1,.9,2.45),26,(.62,.72,1),.7,target=(-.1,0,1.45),gl=False); rb.visible_glossy=True; is_=light('AREA',(2.0,-2.6,1.6),9,(.34,.52,1),1.6,target=(0,0,1.3),gl=False); lh=light('AREA',(-.1,2.55,2.2),7,(.50,.66,1),.35,target=(.5,2.9,1.35),gl=False); rm=light('AREA',(1.3,1.5,2.3),16,(.50,.66,1),.5,target=(0,0,1.5),gl=False)
     h=hantu('kun',(.50,3.05,0),0,berkas=os.path.dirname(os.path.abspath(__file__))); hd.rambut_hd(h); [hd.tekstur(m_,'katun',uk=.8,warna=(150,140,118),timbul=.004) for m_ in {h.gaun.data.materials[0]}]
     c=Cam(40,fstop=1.8); nz=lambda t,s:math.sin(t*1.1+s)*.6+math.sin(t*2.3+s*2)*.4
     def u(t):
         k=1+.05*math.sin(t*9)*math.sin(t*3.1); kl.data.energy=78*k; w=.10*math.sin(t*2.6); b.rotation_euler=(w*.6,w,0); kl.location=(-.85-.9*w,-.62,2.12)
-        q=ease((t-.95)/.45); pose.sikap(h,'melayang',t,rz=0,tinggi=.10); pose.wajah(h,'marah',.7); h.r.location.y=3.15-.50*ease((t-.7)/1.6); lh.data.energy=.2+7*ease((t-.75)/.7); h.rambut(t,.5); pose.sikap(n,'berdiri',t,rz=.10); pose.wajah(n,'cemas',.8,t,lanjut=('takut',ease((t-1.1)/.4)*.8)); pose.tatap(n,(1.5*q-.12,-2.2+.7*q,1.42+.05*q),.9); n.rambut(t,.12); al()
+        q=ease((t-.95)/.45); pose.sikap(h,'melayang',t,rz=0,tinggi=.10); pose.wajah(h,'marah',.7); h.r.location.y=3.15-.50*ease((t-.7)/1.6); lh.data.energy=.2+7*ease((t-.75)/.7); h.rambut(t,.5); pose.sikap(n,'berdiri',t,rz=.10); pose.wajah(n,'cemas',.45,t,lanjut=('takut',ease((t-1.1)/.4)*.6)); pose.tatap(n,(1.5*q-.12,-2.2+.7*q,1.42+.05*q),.9); n.rambut(t,.12); al()
         d=2.05-.10*t; c.at((.10+.012*nz(t,0),-d,1.46+.010*nz(t,2)),(.02+.010*nz(t,1),0,1.42+.008*nz(t,3)),focus=d-.10)
-    return u,n
+    def ud(t):
+        u(t); h=titik(n,'head',False); c.d.lens=52; c.d.dof.aperture_fstop=2.4; q=ease((t-.95)/.5); c.at((h0.x+.20+.010*nz(t,0),h0.y-1.02+.05*t,h0.z+.05+.008*nz(t,2)),(h0.x+.075+.006*nz(t,1),h0.y,h0.z+.015+.006*nz(t,3)),focus=.93-.05*t)
+    u(0); h0=titik(n,'head',False).copy()
+    return (ud if dekat else u),n

@@ -23,6 +23,18 @@ def pasang():
     d = bpy.utils.user_resource('EXTENSIONS', path='user_default', create=True); t = os.path.join(d, 'mpfb')
     if not os.path.exists(t): os.symlink(MP + '/src/mpfb', t)
     bpy.ops.preferences.addon_enable(module='bl_ext.user_default.mpfb')
+def peta_uv(w, us, f):
+    import gzip
+    if not hasattr(peta_uv, 'T'):
+        vt, T = [], {}
+        for l in open(MP + '/src/mpfb/data/3dobjs/base.obj'):
+            if l.startswith('vt '): vt.append(tuple(map(float, l.split()[1:3])))
+            elif l.startswith('f '): q = [x.split('/') for x in l.split()[1:]]; T[frozenset(int(x[0]) - 1 for x in q)] = {int(x[0]) - 1: vt[int(x[1]) - 1] for x in q if len(x) > 1 and x[1]}
+        FF = [list(q) for q in T]; peta_uv.T = T; peta_uv.L = {k: {v for i in json.load(gzip.open(f'{MP}/src/mpfb/data/uv_layers/{n}.json.gz')) for v in FF[int(i)]} for k, n in (('bibir', 'lips_solid'), ('kelopak', 'eyelids_solid'))}
+    u = w.uv_layers.new(name='mh'); D = [peta_uv.T.get(frozenset(int(i) for i in q), {}) for q in f]
+    for p, q, d in zip(w.polygons, f, D):
+        for li, i in zip(p.loop_indices, q): u.data[li].uv = d.get(int(i), (0, 0))
+    for k, L_ in peta_uv.L.items(): a = w.attributes.new(k, 'FLOAT', 'POINT'); a.data.foreach_set('value', np.array([float(int(i) in L_) for i in us], np.float32))
 def lengkapi(s, nama):
     """Isi pilihan yang kosong secara acak tapi masuk akal (tetap sama untuk seed yang sama)."""
     g = random.Random(str(s.get('seed', nama))); s = dict(s); s.setdefault('ras', 'indonesia'); s.setdefault('kelamin', g.choice('LP')); s.setdefault('umur', g.randint(22, 55)); s.setdefault('badan', round(g.uniform(.3, .75), 2)); s.setdefault('otot', round(g.uniform(.3, .65), 2)); s.setdefault('tinggi', round(g.uniform(.35, .65), 2)); L_ = s['kelamin'] == 'L'; r = s['ras']
@@ -101,6 +113,7 @@ def buat(nama, s):
         for b, a in enumerate(us):
             for k, x in W[a].items(): (g.get(k) or g.setdefault(k, ob.vertex_groups.new(name=k))).add([b], x, 'REPLACE')
         if warna is not None: c = w.color_attributes.new('col', 'FLOAT_COLOR', 'POINT'); c.data.foreach_set('color', np.concatenate([warna(P[us], np.array(us)), np.ones((len(us), 1))], 1).astype(np.float32).ravel())
+        if n == 'kulit' and s.get('hd'): peta_uv(w, us, f)   # UV asli MakeHuman + penanda bibir dan kelopak, untuk kulit HD
         if muka:
             ob.shape_key_add(name='Basis')
             for e, d in D.items(): k = ob.shape_key_add(name=e, from_mix=False); k.data.foreach_set('co', (V + d[us]).astype(np.float32).ravel()); k.value = 0
