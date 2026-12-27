@@ -1,0 +1,33 @@
+{
+ "episode": "satu_menit5_v2",
+ "model": "gemini-2.5-flash-preview-tts",
+ "voice": "Achernar",
+ "scenes": {
+  "utuh_1": "baru",
+  "utuh_2": "baru",
+  "utuh_3": "baru",
+  "utuh_4": "baru",
+  "utuh_5": "baru",
+  "utuh_6": "baru",
+  "utuh_7": "baru",
+  "utuh_8": "baru",
+  "utuh_9": "baru",
+  "utuh_10": "baru",
+  "utuh_11": "baru",
+  "utuh_12": "baru",
+  "utuh_13": "baru",
+  "utuh_14": "baru",
+  "utuh_15": "baru",
+  "utuh_16": "baru",
+  "dialog_pak_surya_1": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_pak_surya_2": "baru",
+  "dialog_pak_surya_3": "baru",
+  "dialog_rani_bisik_1": "baru",
+  "dialog_rani_bisik_2": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_rani_bisik_3": "baru",
+  "dialog_sari_1": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_sari_2": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_sari_3": "baru"
+ },
+ "selesai": false
+}
