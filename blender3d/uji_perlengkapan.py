@@ -1,4 +1,4 @@
-"""Uji angka perabot.py dan ruang.py (tanpa merender): python3 blender3d/uji_perlengkapan.py [benda|ruang] [banyak seed]
+"""Uji angka perabot.py dan ruang.py (tanpa merender): python3 blender3d/uji_perlengkapan.py [benda|ruang|tempat] [banyak seed] [nama tempat]
 benda: semua gaya berdiri di lantai (alas z = 0) dan daun pintu/jendela tidak menembus kusennya di semua sudut.
 ruang: tiap ruangan dengan banyak seed dan ukuran; dua benda tidak boleh saling masuk lebih dari 1 cm, kaki menapak, jalur pintu bebas."""
 import sys, os, math, numpy as np
@@ -46,7 +46,24 @@ def uji_benda():
         for a in (0, 30, 90, 150): b.buka(a); segar(); k = jala(K); x = max([x] + [dalam(k, jala(e.children)) for e, _ in b.daun])
         if x > .006: buruk += 1; print('KUSEN jendela', g, 'masuk %.1f cm' % (x * 100))
     print('BENDA bermasalah', buruk)
+def uji_tempat(N=6, nama=None):
+    """Semua tempat di tempat.py: benda besar tidak saling masuk > 1,5 cm dan tidak menembus dinding."""
+    import tempat as T; buruk = 0; tipis = ('sajadah', 'karpet', 'daun', 'tirai', 'kabel', 'pagar', 'handuk', 'cermin', 'papan_tulis', 'jam', 'bingkai', 'lampu')
+    for n, f in T.TEMPAT.items():
+        if nama and n != nama: continue
+        for sd in range(1, N + 1):
+            kit.reset(); L = f(sd); segar(); B = {k: b for k, b in L.isi.items() if hasattr(b, 'e') and not k.startswith(tipis) and not k.startswith('pohon')}; J = {k: jala([o for o in b.e.children_recursive]) for k, b in B.items()}; W = {o.name: jala([o]) for o in bpy.context.scene.objects if o.type == 'MESH' and o.name.startswith(('dinding_', 'tembok_gang'))}; X = []; K = list(J)
+            for i, p in enumerate(K):
+                for q in K[i + 1:]:
+                    m = dalam(J[p], J[q])
+                    if m > .015: X.append(f'{p} x {q} {m * 100:.1f} cm')
+                for w, j in W.items():
+                    m = dalam(J[p], j)
+                    if m > .015: X.append(f'{p} x {w} {m * 100:.1f} cm')
+            buruk += len(X); print(n, sd, 'AMAN' if not X else X, '| isi:', len(L.isi), flush=True)
+    print('TEMPAT bermasalah', buruk)
 if __name__ == '__main__':
     apa = sys.argv[1] if len(sys.argv) > 1 else 'benda'
     if apa == 'benda': uji_benda()
+    elif apa == 'tempat': uji_tempat(int(sys.argv[2]) if len(sys.argv) > 2 else 6, sys.argv[3] if len(sys.argv) > 3 else None)
     else: from ruang import uji_ruang; uji_ruang(int(sys.argv[2]) if len(sys.argv) > 2 else 6)

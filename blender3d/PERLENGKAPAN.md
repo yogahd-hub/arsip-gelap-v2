@@ -1,6 +1,6 @@
 # Perlengkapan adegan 3D
 
-Benda, sikap, ekspresi, dan ruangan tinggal dipanggil. Tempat, wajah, dan baju wajib baru di tiap CERITA atau SERI baru: ganti `seed`, ukuran, warna, bahan, dan gaya.
+Benda, tokoh, hantu, sikap, ekspresi, dan tempat tinggal dipanggil. Tempat, wajah, dan baju wajib baru di tiap CERITA atau SERI baru: ganti `seed`, ukuran, warna, bahan, dan gaya.
 
 **Part lanjutan dalam satu seri:** tokoh, wajah, rambut, baju, dan tempat HARUS sama dengan part sebelumnya, kecuali naskah meminta lain. Pakai dulu set dan `tokoh.blend` seri itu; perlengkapan di sini hanya untuk yang belum ada.
 
@@ -92,9 +92,57 @@ biasa, senyum, kaget, takut, cemas, marah, sedih, kosong; tambahan teriak, terta
 - `R.taruh('lemari', 'kanan', 2.2, gaya='kaca')`: punggung menempel dinding. Tanpa angka = cari tempat kosong. Hasil `None` berarti tidak muat atau menutup pintu.
 - Di balik pintu ada ruang gelap supaya langit tidak terlihat. Kalau di sana ada ruangan lain: `dict(di=..., gelap=False)`.
 
+## Tokoh segala usia (orang.py)
+Di chat, sebelum menulis adegan (butuh MPFB, diunduh otomatis; render cukup `tokoh.blend` + `tokoh.json`):
+```
+python3 blender3d/orang.py blender3d/<set> rara="anak SD perempuan" pakde="kakek:72" sinta="pemudi:23:7" mbak="kuntilanak"
+```
+Bentuknya `nama="jenis"`, `"jenis:umur"`, `"jenis:umur:seed"`, atau `"jenis@ras"`. Tanpa seed, wajah dan baju ditentukan nama folder set + nama tokoh, jadi set baru = wajah baru. Untuk part lanjutan jangan dibuat ulang: salin `tokoh.blend` dan `tokoh.json` part sebelumnya, dan pakai `seed` tempat yang sama. `python3 blender3d/orang.py daftar` = semua jenis.
+```python
+from orang import orang, bertongkat
+n = orang('rara', (0, 2, 0))          # pengganti Manusia(TB, ...): warna, pola, tinggi badan sudah terpasang; n.umur, n.tinggi
+```
+Jenis: balita laki-laki, balita perempuan, anak laki-laki, anak perempuan, anak SD laki-laki, anak SD perempuan, anak SD berkerudung, pramuka laki-laki, pramuka perempuan, anak ngaji laki-laki, anak ngaji perempuan, siswa SMP, siswi SMP, siswa SMA, siswi SMA, siswi SMA berkerudung, remaja laki-laki, remaja perempuan, pemuda, pemudi, pemudi berkerudung, karyawan, karyawati, bapak, bapak sarung, ibu, ibu daster, ibu berkerudung, kakek, kakek sarung, nenek, nenek berkerudung, ustaz, ustazah, santri, santriwati, guru laki-laki, guru perempuan, dokter laki-laki, dokter perempuan, perawat laki-laki, perawat perempuan, satpam, hansip, montir, tukang, pengemudi, pedagang laki-laki, pedagang perempuan, petani laki-laki, petani perempuan, nelayan, pendaki laki-laki, pendaki perempuan.
+Usia 60 ke atas otomatis sedikit bungkuk (`tua=False` mematikan). Tongkat: `tk = tongkat(); bertongkat(n, tk, t)` setelah `sikap`.
+
+## Hantu (hantu.py)
+```python
+from hantu import hantu, Pocong_, HantuSeprai, Banaspati
+k = hantu('mbak', (0, 4, 0)); sikap(k, 'melayang', t, gaya='meraih'); wajah(k, 'marah', 1); k.rambut(t, .5)
+p = Pocong_((1, 3, 0), mata='merah'); p.update(t, lompat=[.6, 1.3, 2.0], dari=(1, 5), ke=(1, 2))
+h = HantuSeprai((0, 4, 0)); h.update(t); b = Banaspati((0, 4, 1.6)); b.update(t, p=(x, y, z))
+```
+`k.rambut(...)` wajib tiap frame: kuku, gaun, topi, tulang, dan bulu ikut digerakkan di sana.
+- Indonesia: kuntilanak, kuntilanak merah, sundel bolong, suster ngesot, wewe gombel, tuyul, arwah anak perempuan, arwah anak laki-laki, nenek gentayangan, noni belanda, tentara tanpa kepala, kuyang, genderuwo, buto ijo, leak, hantu air, jerangkong, pocong, banaspati.
+- Luar negeri: vampir, zombie laki-laki, zombie perempuan, jiangshi, yurei, la llorona, banshee, penyihir, mumi, pengantin hantu, manusia serigala, badut, orang-orangan sawah, kepala labu, malaikat maut, wendigo, bayangan, hantu seprai.
+- Sikap tambahan (semua tokoh juga bisa, asal hantu.py diimpor): `melayang` (`tinggi=.28`, `gaya='gantung'|'meraih'`), `merangkak` (`dari=, ke=, cepat=2`), `ngesot` (`dari=, ke=`), `zombie` (dengan `ke=` berjalan), `tangan ke depan` (`lompat=[detik mendarat]`), `menerkam`.
+- Warga biasa berubah jadi hantu: `hantu('sinta', jenis='zombie perempuan')`.
+- Riasan lepas: `mata(n, 'putih'|'hitam'|'nyala', warna, kuat)`, `cekung(n)`, `urat(n)`, `kuku(n)`, `darah(n)`, `poni(n)`, `gaun(n)`, `taring(n)`, `bolong(n)`, `bulu(n)`, `tulang(n)`, `jubah(n)`.
+- Poni menutup sisi kiri tubuhnya; bidik dari sisi kanan tubuhnya supaya wajah terlihat.
+
+## Tempat (tempat.py)
+```python
+from tempat import *
+R = kelas(seed=4, hari='malam', tanpa=('depan',)); c = Cam(R.kamera[2]); c.at(*R.kamera[:2])
+L = makam(seed=2, hari='malam'); L.angin(t); L.nyala(kedip(t)); L.taruh('batu', 1, 3); L.isi['pohon']
+```
+- Dalam (hasilnya `Ruang`): kamar_mandi, kos, gudang, kelas (`R.siswa` = kursi), mushola (`R.saf`), warung, kamar_pasien, lorong_rumah_sakit, kantor, rumah_kosong.
+- Luar (hasilnya `Luar`): jalan_kampung (`pos=True` pos ronda), gang, jalan_raya (`lingkungan='kota'|'hutan'|'kampung'`, `basah=`, `mobil=`), makam, sawah (`padi='hijau'|'kuning'|'muda'`), hutan, belakang_rumah, halaman_sekolah (`tulisan=`), sungai (`jembatan=`), pantai.
+- `hari`: malam, gelap, sore, siang. `R.kamera` / `L.kamera` = (posisi, sasaran, lensa) untuk memulai.
+- Di luar ruangan kamera melihat ke +y; tokoh paling aman di x = `L.jalur(y)`, y 2 sampai 6. `L.angin(t)` juga menggerakkan air sungai dan laut.
+
+## Benda tambahan (properti.py, `from properti import *`)
+Semua juga bisa lewat `R.taruh('tv', 'kiri', 2)` dan `L.taruh('motor', 1, 3)`.
+- Rumah: tv (datar, tabung), kulkas, kipas, komputer, radio, mesin_cuci, cermin, sapu, tangga, kardus, karung, toples, tempat_sampah, koper, payung, senter, tongkat, tas, bola, boneka, jemuran.
+- Kamar mandi: kloset (jongkok, duduk), bak_mandi, wastafel, handuk. Sekolah/ibadah: papan_tulis (`tulisan=`), buku, sajadah, mimbar, beduk, kentongan. Rumah sakit/warung: infus, kursi_roda, etalase, gerobak.
+- Jalan: sepeda, motor, mobil, lampu_jalan (tiang, kampung), tiang_listrik, kabel(a, b), papan_nama, gapura, pos_ronda, rumah_luar, tiang_bendera, drum. Alam: nisan (batu, kayu, keramik; `nama=`), sumur, gubuk, batu.
+- `salin(benda, x, y, putar=, skala=)` = salinan ringan untuk pohon, nisan, atau rumah yang banyak.
+
 ## Batasan
 - Sarung, gamis, dan gaun menggembung saat jongkok: bingkai dari pinggang ke atas.
 - Tokoh yang tidur sebaiknya tanpa sepatu; solnya masuk kasur beberapa cm.
 - Pantat menekan dudukan keras sampai 2 cm (sama dengan duduk_tepi). Jok, dudukan plastik, kasur, dan bantal kasur ditandai `tempel`, jadi dilewati cek_tembus.py.
 - `cek_tembus.py` bisa melaporkan `lowerarm x celana (badan sendiri)` saat tangan di paha pada baju longgar; lihat gambarnya dulu.
-- Uji ulang setelah mengubah perlengkapan: `python3 blender3d/uji_perlengkapan.py benda` dan `... ruang 10`.
+- Uji ulang setelah mengubah perlengkapan: `python3 blender3d/uji_perlengkapan.py benda` `... ruang 10`, dan `... tempat 6`.
+- Gaun hantu dan jubah dibuat untuk berdiri, berjalan, dan melayang; duduk atau jongkok kurang rapi.
+- `cek_tembus.py` pada sikap ngesot melaporkan ujung jari masuk lantai sampai 3 cm; tidak terlihat di gambar.
