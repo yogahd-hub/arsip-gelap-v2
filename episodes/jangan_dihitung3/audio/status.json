@@ -1,0 +1,24 @@
+{
+ "episode": "jangan_dihitung3",
+ "model": "gemini-2.5-flash-preview-tts",
+ "voice": "Achernar",
+ "scenes": {
+  "utuh_1": "GAGAL: semua kuota harian Gemini habis (429)",
+  "utuh_2": "GAGAL: semua kuota harian Gemini habis (429)",
+  "utuh_3": "GAGAL: semua kuota harian Gemini habis (429)",
+  "utuh_4": "GAGAL: semua kuota harian Gemini habis (429)",
+  "utuh_5": "GAGAL: semua kuota harian Gemini habis (429)",
+  "utuh_6": "GAGAL: semua kuota harian Gemini habis (429)",
+  "utuh_7": "GAGAL: semua kuota harian Gemini habis (429)",
+  "utuh_8": "GAGAL: semua kuota harian Gemini habis (429)",
+  "utuh_9": "GAGAL: semua kuota harian Gemini habis (429)",
+  "utuh_10": "GAGAL: semua kuota harian Gemini habis (429)",
+  "dialog_lala_1": "GAGAL: semua kuota harian Gemini habis (429)",
+  "dialog_lala_2": "GAGAL: semua kuota harian Gemini habis (429)",
+  "dialog_lala_3": "GAGAL: semua kuota harian Gemini habis (429)",
+  "dialog_tari_bisik_1": "GAGAL: semua kuota harian Gemini habis (429)",
+  "dialog_tari_bisik_2": "GAGAL: semua kuota harian Gemini habis (429)",
+  "dialog_tari_bisik_3": "GAGAL: semua kuota harian Gemini habis (429)"
+ },
+ "selesai": false
+}

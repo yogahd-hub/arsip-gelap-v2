@@ -1,0 +1,27 @@
+{
+ "episode": "jangan_dihitung2",
+ "model": "gemini-2.5-flash-preview-tts",
+ "voice": "Achernar",
+ "scenes": {
+  "utuh_1": "baru",
+  "utuh_2": "baru",
+  "utuh_3": "baru",
+  "utuh_4": "baru",
+  "utuh_5": "baru",
+  "utuh_6": "baru",
+  "utuh_7": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "utuh_8": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "utuh_9": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "utuh_10": "baru",
+  "dialog_lala_1": "baru",
+  "dialog_lala_2": "baru",
+  "dialog_lala_3": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_tari_1": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_tari_2": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_tari_3": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_pak_karso_1": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_pak_karso_2": "baru",
+  "dialog_pak_karso_3": "GAGAL: semua kunci Gemini habis kuota (429)"
+ },
+ "selesai": false
+}
