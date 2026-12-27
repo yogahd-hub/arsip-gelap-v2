@@ -1,0 +1,232 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"semalam"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"Rasanya"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"megang"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"grendelnya"
+]
+],
+"s06": [
+[
+"a"
+],
+[
+"b",
+"narik"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"Nggak"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"Dimas"
+],
+[
+"c",
+"malamnya"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"Gordennya"
+]
+],
+"s10": [
+[
+"a"
+],
+[
+"b",
+"Kali"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"Gelas"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"@sesudah diketuk"
+],
+[
+"c",
+"pelan"
+]
+],
+"s13": [
+[
+"a"
+],
+[
+"b",
+"Jangan"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"nyusurin"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"Bayangannya"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"tahu"
+],
+[
+"c",
+"Kubuka"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"Alisnya"
+],
+[
+"c",
+"persis"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"Dia"
+],
+[
+"c",
+"Mbak"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"buka"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s04a",
+"s07a",
+"s07b",
+"s13b",
+"s18c"
+],
+"ep": {
+"cover": {
+"title": [
+"KENAPA IBU",
+"NGELIHATIN",
+"DIMAS?"
+],
+"accent": [
+2
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 104,
+"elements": []
+},
+"pilihan": {
+"adegan": "s19",
+"a": [
+"LARI KE",
+"BAPAK"
+],
+"a_at": "Lari",
+"b": [
+"BUKA",
+"JENDELANYA"
+],
+"b_at": "buka",
+"lanjut": "Part 3",
+"ajakan": "Kalian jadi Laras. Pilih yang mana?"
+}
+}
+}

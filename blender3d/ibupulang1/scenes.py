@@ -34,7 +34,7 @@ class Rumah:
         if 'sekat' not in tanpa: K += [(1.0, 1.70, 1.04, .15, .07, 2.08), (1.0, 2.55, 1.04, .15, .07, 2.08), (1.0, 2.125, 2.09, .15, .92, .07)]
         if 'depan_k' not in tanpa: K += [(2.0, -.05, 1.435, .07, .16, 1.10), (3.1, -.05, 1.435, .07, .16, 1.10), (2.55, -.05, 1.975, 1.17, .16, .07), (2.55, -.05, .90, 1.24, .17, .05)]
         if K: balok(K, m['kj'], None, 'kusen', .006)
-        s.p = empty('pintu_d', (-1.41, -.05, 0)); balok([(.041 + .1035 * i + .05, 0, 1.03, .100, .040, 2.02) for i in range(8)], m['kj'], s.p, 'daun_p', .004); balok([(.45, .030, z, .80, .022, .11) for z in (.32, 1.02, 1.72)], m['kg'], s.p, 'palang_p', .004); ball((.80, .066, .86), .024, m['kn'], s.p, 3); ball((.80, -.046, .86), .024, m['kn'], s.p, 3); s.p.rotation_euler.z = pintu; s.gr = []
+        s.p = empty('pintu_d', (-1.41, -.05, 0)); balok([(.020, 0, 1.03, .052, .040, 2.02)] + [(.041 + .1035 * i + .05, 0, 1.03, .100, .040, 2.02) for i in range(8)], m['kj'], s.p, 'daun_p', .004); balok([(.45, .030, z, .80, .022, .11) for z in (.32, 1.02, 1.72)], m['kg'], s.p, 'palang_p', .004); ball((.80, .066, .86), .024, m['kn'], s.p, 3); ball((.80, -.046, .86), .024, m['kn'], s.p, 3); s.p.rotation_euler.z = pintu; s.gr = []
         for z in (1.36, 1.18)[:grendel]:
             balok([(.735, .026, z, .17, .012, .062)], m['gr'], s.p, 'plat_g', .003); [torus(.0145, .0045, m['gr'], s.p, (x, .043, z), 'X', 24, 8) for x in (.68, .72, .79)]; b = empty('batang_g', (0, 0, 0), s.p); tube([(.672, .043, z), (.852, .043, z)], .0092, m['gr'], b, 12); tube([(.700, .043, z), (.700, .076, z)], .0058, m['gr'], b, 10); [ball((.735 + a * .07, .033, z + c * .022), .0045, m['ht'], s.p, 2) for a in (-1, 1) for c in (-1, 1)]; s.gr.append(b); balok([(-.553, .042, z, .03, .022, .050)], m['gr'], None, 'kait_g', .003)
         if 'depan_k' not in tanpa: s.gorden(*celah)
@@ -131,8 +131,8 @@ def rebah(n, x, y, putar=0, f=0, alas=.158):
     n.r.location.z = C[k]
 # ---------- pocong
 class Ibu_:
-    def __init__(s, loc=PC, rz=RP):
-        p = s.p = kit.Pocong(tuple(loc), rz); s.r = p.root; s.r['tokoh'] = 1; s.r.scale = (.91,) * 3; s.x0 = Vector(loc); [o.__setattr__('hide_render', True) for o in p.hd.children_recursive]; ball((0, .030, .000), (.066, .050, .096), mat('gelap_muka', (.0012, .0012, .0014), .95), p.hd, 4)
+    def __init__(s, loc=PC, rz=RP, buka=(.062, .093)):
+        p = s.p = kit.Pocong(tuple(loc), rz, buka=buka); s.r = p.root; s.r['tokoh'] = 1; s.r.scale = (.91,) * 3; s.x0 = Vector(loc); [o.__setattr__('hide_render', True) for o in p.hd.children_recursive]; s.gm = ball((0, .030, .000), (.066, .050, .096), mat('gelap_muka', (.0012, .0012, .0014), .95), p.hd, 4)
         m = bpy.data.materials['kafan']; nt = m.node_tree; N, L = nt.nodes, nt.links; b = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
         if 'noda' not in N:
             asal = b.inputs['Base Color'].links[0].from_socket; tc = N.new('ShaderNodeTexCoord'); sx = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sx.inputs[0]); nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 7; nz.inputs['Detail'].default_value = 4; L.new(tc.outputs['Object'], nz.inputs['Vector']); a = N.new('ShaderNodeMath'); a.operation = 'MULTIPLY_ADD'; a.inputs[1].default_value = 1.15; L.new(nz.outputs[0], a.inputs[0]); L.new(sx.outputs[2], a.inputs[2]); r = N.new('ShaderNodeMapRange'); r.inputs[1].default_value = .62; r.inputs[2].default_value = 1.12; r.inputs[3].default_value = 1; r.inputs[4].default_value = 0; L.new(a.outputs[0], r.inputs[0]); x = N.new('ShaderNodeMix'); x.name = 'noda'; x.data_type = 'RGBA'; L.new(r.outputs[0], x.inputs[0]); L.new(asal, x.inputs[6]); x.inputs[7].default_value = (.200, .062, .028, 1); L.new(x.outputs[2], b.inputs['Base Color'])

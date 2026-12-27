@@ -19,6 +19,10 @@ class Campur:
         s.N = f * SR // FPS; s.vo, s.fx, s.amb = (np.zeros((s.N, 2)) for _ in range(3)); f = s.cv
         for t in s.tl['scenes']: x = baca(f"{V}/{t['audio']}"); a = f * SR // FPS; x = x[:s.N - a]; s.vo[a:a + len(x)] += x; f += t['frames']
     def w(s, sh, k): return s.K[sh][k]
+    def lama(s, sh, k):
+        """Lama kata k (detik) di shot sh, supaya efek bisa ditaruh tepat sesudah kata itu selesai."""
+        import re
+        b = lambda q: re.sub(r'\W', '', q.lower()); return next(w['e'] - w['s'] for t in s.tl['scenes'] if t['id'] == sh[:3] for w in t['words'] if b(w['w']) == k)
     def ruang(s, x, d, wet, hi=3500): n = int(d * SR); t = np.arange(n) / SR; ir = eq(s.rng.standard_normal((n, 2)) * np.exp(-t * 6.9 / d)[:, None], 180, hi); ir /= np.sqrt((ir ** 2).sum(0)); o = np.stack([fftconvolve(x[:, c], ir[:, c]) for c in (0, 1)], 1) * wet; o[:len(x)] += x * (1 - wet * .5); return o
     def bunyi(s, n, db, nada=1, lo=None, hi=None, gema=None, pot=None, masuk=0, keluar=.05):
         x = baca(s.kit.get(n) or f'{s.es}/{n}.wav'); a = s.sy.get(n, 0) if n in s.kit else 0

@@ -324,8 +324,8 @@ class Kunti:
 
 class Pocong:
     """Pocong: kafan terlilit, simpul kepala, wajah abu dengan rongga mata hitam. Menghadap -Y, tinggi ±1,75 m."""
-    def __init__(s, loc, rotz=0, parent=None, seed=4, eye=0):
-        s.root = empty('pocong', loc, parent); s.root.rotation_euler.z = rotz
+    def __init__(s, loc, rotz=0, parent=None, seed=4, eye=0, buka=(.062, .093)):
+        bx, bz = buka; s.root = empty('pocong', loc, parent); s.root.rotation_euler.z = rotz
         skin = mat('kulit', (1, 1, 1), .48, sss=.12, attr=True, bump=.18, bscale=160, coat=.12)
         kafan = mat('kafan', (.62, .60, .53), .9, color2=(.25, .20, .13), nscale=4, stretch=(1, 1, .5), bump=.35, bscale=110)
         tali = mat('tali', (.40, .36, .27), .9, bump=.4, bscale=200)
@@ -338,15 +338,15 @@ class Pocong:
             if eye: ball((.031 * sx, -.0785, .011), (.0022, .0016, .0022), ir, s.hd, 2)
         zof = lambda S: 1.92 - S * 1.90
         U, W = 260, 300
-        inn = lambda i, j: math.sin(2 * math.pi * j / U) < 0 and (.155 * math.cos(2 * math.pi * j / U) / .062) ** 2 + ((zof(i / (W - 1)) - s.fz + .006) / .093) ** 2 < 1
+        inn = lambda i, j: math.sin(2 * math.pi * j / U) < 0 and (.155 * math.cos(2 * math.pi * j / U) / bx) ** 2 + ((zof(i / (W - 1)) - s.fz + .006) / bz) ** 2 < 1
         def keep(a, b):
             i = round(a * (W - 1)); j = round(b / 2 / math.pi * U)
             return not all(inn(p, q) for p in (i, i + 1) for q in (j, j + 1))
         def fn(S, T):
             z = zof(S)
-            u = .155 * np.cos(T) / .062; v = (z - s.fz + .006) / .093; q = np.sqrt(u * u + v * v) + 1e-9
+            u = .155 * np.cos(T) / bx; v = (z - s.fz + .006) / bz; q = np.sqrt(u * u + v * v) + 1e-9
             hit = (np.sin(T) < 0) & (q < 1)
-            T = np.where(hit, -np.arccos(np.clip(u / q * .062 / .155, -1, 1)), T); z = np.where(hit, v / q * .093 + s.fz - .006, z); zz = [0, .04, .13, .16, .22, .34, .45, .52, .58, .82, .98, 1.05, 1.12, 1.36, 1.46, 1.56, 1.64, 1.70, 1.735, 1.80, 1.86, 1.92]
+            T = np.where(hit, -np.arccos(np.clip(u / q * bx / .155, -1, 1)), T); z = np.where(hit, v / q * bz + s.fz - .006, z); zz = [0, .04, .13, .16, .22, .34, .45, .52, .58, .82, .98, 1.05, 1.12, 1.36, 1.46, 1.56, 1.64, 1.70, 1.735, 1.80, 1.86, 1.92]
             rr = [.10, .13, .115, .098, .118, .150, .142, .128, .150, .180, .176, .160, .182, .205, .160, .126, .112, .070, .030, .058, .085, .100]
             r = np.interp(z, zz, rr); c, d = np.cos(T), np.sin(T)
             hz = np.clip(1 - np.abs(z - 1.735) / .30, 0, 1); body = np.clip((1.45 - z) / .1, 0, 1)
