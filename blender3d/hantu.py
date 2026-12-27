@@ -48,7 +48,7 @@ def _sk_ngesot(n, t, dari=None, ke=None, laju=.35, **k):
     for x, v in (('pelvis', 84), ('spine_01', 74 - .2 * up), ('spine_02', 66 - .35 * up), ('spine_03', 84 - .85 * up + 6), ('neck_01', 14), ('head', -8)): W[x] = _QZ(4 * sin(f * .5)) @ _QX(v)
     for q, s in (('l', 1), ('r', -1)): W['clavicle_' + q] = W['spine_03'].copy(); W['thigh_' + q] = _QZ(7 * s) @ _QX(87); W['calf_' + q] = _QZ(4 * s) @ _QX(93); W['foot_' + q] = _QX(166); W['ball_' + q] = _QX(166)
     _tulis_W(n, W); n.r.pose.bones['pelvis'].location = (0, 0, 0); L = _letak_W(n, W); z = n.r.scale.z; n.r.location.z = n.gerak_lantai + .172 * n.S * z - L['pelvis'].z * z; u = _maju(n, t, dari, ke, laju); upd()
-    for q, s in (('l', 1), ('r', -1)): b = titik(n, 'upperarm_' + q, False); g = .5 + .5 * sin(f * .5 + (0 if s > 0 else pi)); p = Vector((b.x, b.y, n.gerak_lantai + .036)) + _badan(n, (.05 * s * z, -(.06 + .26 * g) * z, 0)) + Vector((0, 0, .05 * max(0, cos(f * .5 + (0 if s > 0 else pi))))); n.letak(q, p, _badan(n, (-.1 * s, -1, 0)), (0, 0, -1), siku=_badan(n, (1.0 * s, .5, .4))); n.jari(q, 6, 6)
+    for q, s in (('l', 1), ('r', -1)): b = titik(n, 'upperarm_' + q, False); g = .5 + .5 * sin(f * .5 + (0 if s > 0 else pi)); p = Vector((b.x, b.y, n.gerak_lantai + .056)) + _badan(n, (.05 * s * z, -(.06 + .26 * g) * z, 0)) + Vector((0, 0, .05 * max(0, cos(f * .5 + (0 if s > 0 else pi))))); n.letak(q, p, _badan(n, (-.1 * s, -1, 0)), (0, 0, -1), siku=_badan(n, (1.0 * s, .5, .4))); n.jari(q, 6, 6)
     return u
 @_daftar('zombie')
 def _sk_zombie(n, t, dari=None, ke=None, detik=None, **k):
