@@ -263,5 +263,9 @@
    "jeda_akhir": 3.4
   }
  ],
- "narator_tokoh": "TARI"
+ "narator_tokoh": "TARI",
+ "tamat": {
+  "teks": "TAMAT",
+  "detik": 3
+ }
 }
