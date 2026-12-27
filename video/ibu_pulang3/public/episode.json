@@ -1,0 +1,526 @@
+{
+ "id": "ibu_pulang3",
+ "title": "Ibu Pulang — Part 3",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh satu tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "LARAS": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh satu tahun berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, pelan dan agak bingung, sama sekali tidak berbisik, menuntut jawaban"
+  },
+  "BAPAK": {
+   "voice": "Algenib",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "bapak desa Jawa empat puluh delapan tahun yang sangat capek dan berduka, suara berat dan rendah, bicara pelan, pendek-pendek, datar, menahan sesuatu, kalimat pertama sampai ketiga pendek dan panik, dan kalimat terakhir berteriak sambil menangis"
+  },
+  "DIMAS": {
+   "voice": "Leda",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "anak laki-laki kecil umur sembilan tahun, suara kecil, tinggi, dan polos seperti anak SD, bicara pelan dan manja kepada kakaknya sebelum tidur, sangat tenang dan hampir bangga"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 16
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Aku lari ke Bapak. Dimas kutinggal sendirian di kamar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Bapak": 0.3
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s01b",
+     "at": "Dimas"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Laras. Sudah dua malam, ibuku yang baru dikubur datang ke rumah.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "dikubur"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Bapak nggak mau masuk kamar. Dia cuma berdiri di ambang pintu, gemetaran.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "berdiri"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Di jendela sudah nggak ada siapa-siapa. [DIMAS] \"Ibu udah aku usir, Mbak.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "siapa-siapa": 0.4
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "udah",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Kamis pagi, birunya sudah nutup satu tangan. Jariku mulai susah digerakin.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "tangan": 0.3
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "Jariku"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Kalau memang Ibu yang megang, aku harus tahu kenapa. Jadi aku ke makamnya, sendirian.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "kenapa": 0.3
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "Jadi"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Kuburan Ibu masih utuh. Bunganya masih segar. Nggak ada bekas dibongkar.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "utuh": 0.3
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "Bunganya"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Tapi di sebelahnya, ada satu kuburan lagi. Tanahnya sama merahnya. Sama barunya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "lagi": 0.6
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "Tanahnya"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Papan namanya jatuh, ngadep ke tanah. Aku jongkok, papannya mau kubalik.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tanah": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "jongkok"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Tanganku ditarik dari belakang. [BAPAK] \"Pulang, Ras! Sekarang juga!\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "belakang": 0.3
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "Pulang",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "[LARAS] \"Itu makam siapa, Pak?\" [BAPAK] \"Bukan siapa-siapa. Jangan pernah ke sini lagi.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Pak": 0.6
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "Bukan",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11c",
+     "at": "Jangan"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "Waktu dia narik aku, kerah bajunya kebuka. Lehernya biru. Bekas jari yang sama.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kebuka": 0.4,
+    "biru": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "kerah"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12c",
+     "at": "Lehernya"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Malamnya, Bapak nyuruh aku ngunci kamar bareng Dimas. Dia sendiri jaga pintu depan, megang linggis.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s13b",
+     "at": "Dia"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "Jam dua belas, bunyinya langsung ada di teras. Kali ini nggak pakai ngetuk.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "teras": 0.6
+   },
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "Kali"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Pintunya didorong dari luar. Grendel pertama lepas. Terus grendel yang kedua.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "luar": 0.5,
+    "lepas": 0.6
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "Grendel"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15c",
+     "at": "Terus"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "Pintunya jebol. Ibu sudah di dalam rumah.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "jebol": 0.9
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "Ibu"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Bapak ngadang di depannya. [BAPAK] \"Dia anakku juga! Biarin dia di sini!\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "depannya": 0.3
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "anakku",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17c",
+     "at": "Biarin"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "Ibu nggak nyentuh Bapak sama sekali. Dia cuma lewat, lompat ke arah kamar kami.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "sekali": 0.4
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "lompat"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "Terus Dimas menjerit. Lampunya mati. Pas nyala lagi, Ibu hilang. Tinggal tanah basah di depan kamar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "menjerit": 0.5,
+    "mati": 0.7
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "mati"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19c",
+     "at": "Tinggal"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "narration": "Kalian jadi aku, pilih mana? Paksa Bapak ngomong, atau balik ke makam malam ini juga?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mana": 0.4
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s20a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s20b",
+     "at": "balik"
+    }
+   ]
+  }
+ ],
+ "narator_tokoh": "LARAS",
+ "cover": {
+  "title": [
+   "KUBURAN",
+   "SIAPA YANG",
+   "SATU LAGI?"
+  ],
+  "accent": [
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 104,
+  "elements": []
+ },
+ "pilihan": {
+  "adegan": "s20",
+  "a": [
+   "PAKSA BAPAK",
+   "NGOMONG"
+  ],
+  "a_at": "Paksa",
+  "b": [
+   "BALIK",
+   "KE MAKAM"
+  ],
+  "b_at": "balik",
+  "lanjut": "Part 4",
+  "ajakan": "Kalian jadi Laras. Pilih yang mana?"
+ },
+ "vo_pilih": "utuh_31",
+ "vo_pilih_tokoh": {
+  "BAPAK": 2,
+  "LARAS": 3,
+  "DIMAS": 1
+ }
+}
