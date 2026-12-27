@@ -1,0 +1,492 @@
+{
+ "id": "jangan_dihitung4",
+ "title": "Jangan Dihitung — Part 4",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 1.08,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh empat tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "TARI": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh empat tahun, guru sekolah dasar, berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, sedikit tegang, sama sekali tidak berbisik"
+  },
+  "PAK KARSO": {
+   "voice": "Algenib",
+   "nada": -0.5,
+   "speed": 1.0,
+   "style": "penjaga sekolah Jawa enam puluh dua tahun, suara tua, berat, dan rendah, bicara pelan dan lelah, menyimpan rasa bersalah"
+  },
+  "DANU": {
+   "voice": "Leda",
+   "nada": 1.2,
+   "speed": 1.0,
+   "style": "anak laki-laki umur sepuluh tahun yang pendiam, suara kecil, pelan, dan serius kepada gurunya, tetap bersuara dan tidak berbisik"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Aku lari bawa tiga anak. Sampainya cuma dua.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "anak": 0.5
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Tari. Ketua kelasku bukan anak, dan tangannya bisa sampai ke mana aja.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "tangannya"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Aku gandeng Putri. Putri gandeng Danu. Danu gandeng Wahyu.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "Danu"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Terus ada tiga ketukan. Pas kutengok, tangan Danu sudah megang angin.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "ketukan": 1.0
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "tangan"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Pak Karso bukain pintu. Dia nggak kaget sama sekali.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "pintu": 0.3
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "nggak"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Di dindingnya ada foto anak perempuan, pakai seragam. Mukanya persis Lala.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "seragam": 0.5
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "pakai"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "[PAK KARSO] \"Itu anak saya. Dua puluh tahun lalu, saya yang ngitung.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "lalu": 0.4
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "tahun",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Angka di daftar absen itu juga dia yang nulis. Diam-diam, tiap pagi.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "nulis": 0.4
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "Diam-diam"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "[PAK KARSO] \"Yang di kelas itu Wewe Gombel. Dia pakai muka anak saya.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Gombel": 0.7
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "pakai",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "[TARI] \"Jadi Bapak tahu, tapi diam aja?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "[PAK KARSO] \"Cuma di kelas itu saya bisa lihat muka dia lagi.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "lihat",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "Dari atap, ada dua ketukan. Apinya langsung mati.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "ketukan": 0.9
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "ketukan"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Pas nyala lagi, yang kupeluk tinggal Danu.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "lagi": 0.3
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "Terus pintunya kebuka. Dia masuk sambil nunduk, saking tingginya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kebuka": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "sambil"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Rambutnya putih, awut-awutan. Dua tangannya nyeret di lantai.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "awut-awutan": 0.4
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "tangannya"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "Buat pertama kalinya, Danu ngomong. [DANU] \"Bu Tari, jangan lupain aku, ya.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "ngomong": 0.5
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "Bu",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16c",
+     "at": "jangan",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Satu ketukan. Habis itu, pelukanku kosong.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "ketukan": 1.1
+   },
+   "jeda_akhir": 1.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "Habis"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "[PAK KARSO] \"Mereka masih hidup, Bu. Dia cuma nyimpen anak yang nggak dicari.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Bu": 0.6
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "nyimpen",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "Makanya semua orang dibikin lupa. Biar nggak ada yang nyari.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "lupa": 0.5
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "narration": "Kalian jadi aku, pilih mana? Masuk ke hutan sekarang, atau pulang sendirian naik bus pagi?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mana": 0.4
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s20a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s20b",
+     "at": "Masuk"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s20c",
+     "at": "pulang"
+    }
+   ]
+  }
+ ],
+ "narator_tokoh": "TARI",
+ "vo_pilih": "utuh_5",
+ "vo_pilih_tokoh": {
+  "PAK KARSO": 4,
+  "TARI": 2,
+  "DANU": 2
+ },
+ "cover": {
+  "title": [
+   "SIAPA YANG",
+   "PAKAI MUKA",
+   "LALA?"
+  ],
+  "accent": [
+   1
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 100,
+  "elements": []
+ },
+ "pilihan": {
+  "adegan": "s20",
+  "a": [
+   "MASUK HUTAN",
+   "SEKARANG"
+  ],
+  "a_at": "Masuk",
+  "b": [
+   "PULANG",
+   "SENDIRIAN"
+  ],
+  "b_at": "pulang",
+  "lanjut": "Part 5 (tamat)",
+  "ajakan": "Kalian jadi Tari. Pilih yang mana?"
+ }
+}

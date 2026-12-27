@@ -1,0 +1,223 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"tangannya"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"Danu"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"tangan"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"nggak"
+]
+],
+"s06": [
+[
+"a"
+],
+[
+"b",
+"pakai"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"tahun"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"Diam-diam"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"pakai"
+]
+],
+"s10": [
+[
+"a"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"lihat"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"ketukan"
+]
+],
+"s13": [
+[
+"a"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"sambil"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"tangannya"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"Bu"
+],
+[
+"c",
+"jangan"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"Habis"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"nyimpen"
+]
+],
+"s19": [
+[
+"a"
+]
+],
+"s20": [
+[
+"a"
+],
+[
+"b",
+"Masuk"
+],
+[
+"c",
+"pulang"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s07a",
+"s07b",
+"s09a",
+"s09b",
+"s10a",
+"s11a",
+"s11b",
+"s16b",
+"s16c",
+"s18a",
+"s18b"
+],
+"ep": {
+"cover": {
+"title": [
+"SIAPA YANG",
+"PAKAI MUKA",
+"LALA?"
+],
+"accent": [
+1
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 100,
+"elements": []
+},
+"pilihan": {
+"adegan": "s20",
+"a": [
+"MASUK HUTAN",
+"SEKARANG"
+],
+"a_at": "Masuk",
+"b": [
+"PULANG",
+"SENDIRIAN"
+],
+"b_at": "pulang",
+"lanjut": "Part 5 (tamat)",
+"ajakan": "Kalian jadi Tari. Pilih yang mana?"
+}
+}
+}
