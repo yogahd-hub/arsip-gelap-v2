@@ -3,7 +3,7 @@ python render.py --set panggil --video video/panggil3d/public --out hasil [--par
 Tes lokal: --lokal s05a:0-32"""
 import argparse, json, os, sys, time, glob
 D = os.path.dirname(os.path.abspath(__file__)); ap = argparse.ArgumentParser(); A = ap.add_argument
-A('--set', required=True); A('--video', required=True); A('--out', default='hasil'); A('--part', type=int, default=0); A('--parts', type=int, default=1); A('--w', type=int, default=576); A('--samples', type=int, default=3); A('--uk', type=int, default=24); A('--lokal'); A('--penuh', action='store_true', help='tanpa frame antara'); a = ap.parse_args(); T0 = time.time()
+A('--set', required=True); A('--video', required=True); A('--out', default='hasil'); A('--part', type=int, default=0); A('--parts', type=int, default=1); A('--w', type=int, default=576); A('--samples', type=int, default=3); A('--uk', type=int, default=24); A('--lokal'); A('--lengkapi', action='store_true', help='render hanya potongan yang berkasnya belum ada di --out'); A('--penuh', action='store_true', help='tanpa frame antara'); a = ap.parse_args(); T0 = time.time()
 sys.path[:0] = [os.path.join(os.path.dirname(D), a.set), os.path.dirname(D), D]
 import cv2, numpy as np, bpy, kit, scenes; from komposit import Komposit, Tulis
 R = json.load(open(os.path.join(os.path.dirname(D), a.set, 'rencana.json'))); K = Komposit(a.video, fx=os.path.join(D, 'fx') if os.path.isdir(D + '/fx') else None); os.makedirs(a.out, exist_ok=True); TMP = '/dev/shm/f' + str(os.getpid()) + '.jpg'; SID = {s['id']: s for s in R['shots']}; off = {}; st = {}
@@ -49,6 +49,7 @@ def pilihan(x, y):
         for sid, m, saat in S: kini[:] = [sid, Shot(sid)]; bpy.context.scene.cycles.samples = 4 if a.lokal else 16; pilihan.g.append((kini[1](round((SID[sid]['n'] - 1) * saat)), m))
         kini[:] = [None, None]
     t = time.time(); W = Tulis(f"{a.out}/{K.awal[K.idpil] + x:06d}.mp4"); [W(K.layar_pilihan(pilihan.g, f)) for f in range(x, y)]; W.tutup(); stat['susun'] += time.time() - t
+class Putus(Exception): pass
 def api(met, path, body=None):
     import urllib.request, urllib.error
     q = urllib.request.Request(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/{path}", method=met, data=json.dumps(body).encode() if body else None, headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'})
@@ -58,8 +59,8 @@ def api(met, path, body=None):
             if e.code == 422: return None
             print('API', met, path[:60], e.code, e.read()[:200], flush=True)
             time.sleep(2 + 4 * k)
-        except OSError: time.sleep(2)
-    raise SystemExit('API GitHub tidak menjawab')
+        except OSError as e: print('API putus', met, path[:60], repr(e)[:120], flush=True); time.sleep(2 + 3 * k)
+    raise Putus('API GitHub tidak menjawab')
 # potongan besar dikerjakan dulu, potongan kecil di akhir supaya semua mesin selesai hampir bersamaan
 BS, KC = [('sampul', 0, 0)] if K.cover else [], []
 for s in [s for s in R['shots'] if s['scene'] != K.idpil]:
@@ -68,21 +69,26 @@ if K.pil: q = K.nakhir + K.ekor; BS += [('pilihan', f, min(q, f + 240)) for f in
 if K.ep.get('tamat') and not K.pil: BS += [('tamat', 0, K.ekor)]
 P = BS + KC
 def tamat(x, y): W = Tulis(f'{a.out}/{K.total - K.ekor + x:06d}.mp4'); [W(K.tamat(f)) for f in range(x, y)]; W.tutup()
+def berkas(p): return f"{a.out}/{0 if p[0] == 'sampul' else K.total - K.ekor + p[1] if p[0] == 'tamat' else K.awal[K.idpil] + p[1] if p[0] == 'pilihan' else K.awal[SID[p[0]]['scene']] + off[p[0]] + p[1]:06d}.mp4"
 def kerja(p): tamat(*p[1:]) if p[0] == 'tamat' else sampul() if p[0] == 'sampul' else pilihan(*p[1:]) if p[0] == 'pilihan' else potong(*p)
-if a.lokal:
+if a.lengkapi:      # mesin 0: potongan yang hilang karena ada mesin yang putus di tengah jalan
+    L = [p for p in P if not os.path.exists(berkas(p))]; print('dilengkapi', len(L), 'dari', len(P), L, flush=True); [kerja(p) for p in L]
+elif a.lokal:
     if a.lokal == 'sampul': sampul()
     elif a.lokal == 'tamat': tamat(0, K.ekor)
     else: i, r = a.lokal.split(':'); x, y = map(int, r.split('-')); pilihan(x, y) if i == 'pilihan' else potong(i, x, y)
 else:
-    # penanda antrean menunjuk ujung cabang: GitHub menolak ref ke commit lama yang berkas workflow-nya sudah berbeda dari cabang
-    ujung = api('GET', 'git/ref/heads/' + os.environ['GITHUB_REF_NAME'])['object']['sha']; ns = f"klaim/{os.environ['GITHUB_RUN_ID']}"; n = 0; import random; acak = random.Random(a.part)
-    while True:
-        ada = {int(x['ref'].rsplit('/', 1)[1]) for g in range(1, len(P) // 100 + 2) for x in (api('GET', f'git/matching-refs/{ns}/?per_page=100&page={g}') or [])} if n else set(); sisa = [k for k in range(len(P)) if k not in ada]
-        if not sisa: break
-        if n == 0 and a.part < len(BS): sisa = [a.part * len(BS) // a.parts] + sisa
-        else:
-            g = [k for k in sisa if k < len(BS)] or sisa; sm = [k for k in g if P[k][0] == kini[0]]; acak.shuffle(g); acak.shuffle(sm); sisa = sm[:2] + g
-        for k in sisa[:4]:
-            if api('POST', 'git/refs', {'ref': f'refs/{ns}/{k}', 'sha': ujung}): kerja(P[k]); break
-        n += 1
+    try:
+        # penanda antrean menunjuk ujung cabang: GitHub menolak ref ke commit lama yang berkas workflow-nya sudah berbeda dari cabang
+        ujung = api('GET', 'git/ref/heads/' + os.environ['GITHUB_REF_NAME'])['object']['sha']; ns = f"klaim/{os.environ['GITHUB_RUN_ID']}"; n = 0; import random; acak = random.Random(a.part)
+        while True:
+            ada = {int(x['ref'].rsplit('/', 1)[1]) for g in range(1, len(P) // 100 + 2) for x in (api('GET', f'git/matching-refs/{ns}/?per_page=100&page={g}') or [])} if n else set(); sisa = [k for k in range(len(P)) if k not in ada]
+            if not sisa: break
+            if n == 0 and a.part < len(BS): sisa = [a.part * len(BS) // a.parts] + sisa
+            else:
+                g = [k for k in sisa if k < len(BS)] or sisa; sm = [k for k in g if P[k][0] == kini[0]]; acak.shuffle(g); acak.shuffle(sm); sisa = sm[:2] + g
+            for k in sisa[:4]:
+                if api('POST', 'git/refs', {'ref': f'refs/{ns}/{k}', 'sha': ujung}): kerja(P[k]); break
+            n += 1
+    except Putus as e: print('BERHENTI MENGAMBIL POTONGAN:', e, '- yang sudah jadi tetap diunggah, sisanya dilengkapi mesin 0', flush=True)
 print('SELESAI total %.0f dtk |' % (time.time() - T0), ' '.join(f'{k} {v:.1f}' for k, v in stat.items()), flush=True)
