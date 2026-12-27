@@ -149,12 +149,12 @@ def berhadapan(L, m, t, lutut=1.0):
 def s13a():
     H = tepi(1.1); L = lala((*LJ, 0), 0, 5); m = karso(); tp = Teplok(kuat=1.6); isi((-5.4, 3.7, 2.0), (-6.0, 5.5, .9), 15, KN, .8); c = Cam(33); a = max(.9, W('s13a', 'berlutut', 1.6) - .25); r = yaw((*KJ, 0), (*LJ, 0)); PL = Vector((-5.95, 4.95, .012))
     def u(t, d):
+        if getattr(tp, 'p0', None) is None and t > a + .09: tp.p0 = 0; u(a + .09, d); tp.p0 = Vector(tp.e.location)   # potongan render bisa mulai di tengah shot: hitung dulu tempat lampu sebelum dilepas
         H.angin(t, .15); q = ease((t - a) / 1.0)
         if t < .8: jalan(m, 'walk', (-4.75, 5.05), KJ, t, detik=.85)
         else: berhadapan(None, m, t, q)
-        siap(L, t * .3, *LJ, r + pi); L.kepala(x=-6 + 6 * q); L.ekspresi(senyum=.65, kedip=kd(t)); L.rambut(t, .1); g = ease((t - a - .1) / .7); m.kepala(x=8 * g, z=0); bawa_teplok(m, tp, t, 'r', .36, .22) if g <= 0 else None; p0 = getattr(tp, 'p0', None) or Vector(tp.e.location)
-        if g <= 0: tp.p0 = Vector(tp.e.location)
-        else: tp.taruh(Vector(tp.p0).lerp(PL, g)); tp.api(t); g < 1 and tgn(m, 'r', Vector(tp.e.location) + Vector((.06, 0, .06)), (-.6, -.5, -.3), (-.5, 0, -.5), siku=(.6, .4, -.6))
+        siap(L, t * .3, *LJ, r + pi); L.kepala(x=-6 + 6 * q); L.ekspresi(senyum=.65, kedip=kd(t)); L.rambut(t, .1); g = ease((t - a - .1) / .7); m.kepala(x=8 * g, z=0); bawa_teplok(m, tp, t, 'r', .36, .22) if g <= 0 else None
+        if g > 0: tp.taruh(Vector(tp.p0).lerp(PL, g)); tp.api(t); g < 1 and tgn(m, 'r', Vector(tp.e.location) + Vector((.06, 0, .06)), (-.6, -.5, -.3), (-.5, 0, -.5), siku=(.6, .4, -.6))
         m.ekspresi(sedih=.6, kedip=.2); m.rambut(t, .1); kam(c, t, d, (-6.05, 2.55, 1.42), (-6.05, 5.5, .86), (0, .15, 0), .004)
     return u
 def s14a():
