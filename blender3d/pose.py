@@ -234,7 +234,7 @@ def _sk_mundur(n, t, dari=None, ke=None, detik=None, kuat=1, berhenti=True, tang
 def _sk_duduk(n, t, kursi=None, di=None, z=None, rz=None, tangan='paha', geser=0, maju=0, **k):
     """kursi = Benda dari perabot.py (atau di + z + rz untuk dudukan lain). geser = ke samping di bangku/sofa. Telapak selalu dibuat menapak, juga di kursi yang agak tinggi."""
     tp = .23
-    if kursi is not None: p = kursi.titik(geser, 0, 0); x, y = p.x, p.y; z = p.z + getattr(kursi, 'duduk', kursi.atas) + .012; rz = math.radians(kursi.putar); tp = getattr(kursi, 'tepi', kursi.kotak[1] / 2)
+    if kursi is not None: p = kursi.titik(geser, 0, 0); x, y = p.x, p.y; z = p.z + getattr(kursi, 'duduk', kursi.atas) + .022; rz = math.radians(kursi.putar); tp = getattr(kursi, 'tepi', kursi.kotak[1] / 2)
     else: x, y = di[:2]; z = tinggi_duduk(n) if z is None else z; rz = n.r.rotation_euler.z if rz is None else rz
     zl = kursi.titik(0, 0, 0).z if kursi is not None else n.z - n.m['sol']; n.__dict__.setdefault('gerak_lantai', n.z - n.m['sol']); duduk_tepi(n, 'sitting-idle', t, x, y, z, rz, tepi=tp); W = _baca_W(n); L = _letak_W(n, W); sd = getattr(kursi, 'sandar', None)
     if sd is not None: d = Vector((math.sin(rz), -math.cos(rz), 0)); pg = n.r.matrix_basis @ L['pelvis']; n.r.location += d * max(0, (Vector((x, y, 0)) - pg).dot(d) + _tebal_punggung(n) * n.r.scale.z - sd)      # punggung tidak menembus sandaran
@@ -251,7 +251,7 @@ def _sk_duduk(n, t, kursi=None, di=None, z=None, rz=None, tangan='paha', geser=0
     ln = getattr(kursi, 'lengan', None)
     if ln and tangan == 'paha':   # kursi berlengan: tangan di sandaran lengan supaya siku tidak menembusnya
         bpy.context.view_layer.update()
-        for q, s in (('l', 1), ('r', -1)): n.letak(q, kursi.titik(s * ln[0], ln[1], ln[2] + .032), _badan(n, (-.10 * s, -1, -.12)), (0, 0, -1), siku=_badan(n, (.7 * s, .85, -.25))); n.rileks(q, 1.3)
+        for q, s in (('l', 1), ('r', -1)): n.letak(q, kursi.titik(s * ln[0], ln[1], ln[2] + .044), _badan(n, (-.10 * s, -1, -.12)), (0, 0, -1), siku=_badan(n, (.7 * s, .85, -.25))); n.rileks(q, 1.3)
     elif tangan == 'paha': [_tangan_paha(n, q) for q in 'lr']
 def _kaki_W(n, W, paha, betis, buka=0):
     for q, s in (('l', 1), ('r', -1)): W['thigh_' + q] = _QZ(buka * s) @ _QX(paha); W['calf_' + q] = _QZ(buka * s) @ _QX(betis); W['foot_' + q] = _QZ(buka * .8 * s); W['ball_' + q] = _QZ(buka * .8 * s)
@@ -282,8 +282,7 @@ def _sk_intip(n, t, sisi='kanan', kuat=1, tepi=None, **k):
     """Berdiri di balik dinding, badan condong ke samping, satu tangan di tepi dinding. sisi = arah condong menurut tokoh. tepi = titik dunia tepi dinding setinggi dada (bawaan: 30 cm di depan)."""
     gerak(n, 'idle-subtle', t); q = 'l' if sisi == 'kiri' else 'r'; s = 1 if q == 'l' else -1; _lurus(n); W = _baca_W(n); L = _letak_W(n, W); d = .11 * n.S * kuat; lg = L['thigh_l'].z - L['foot_l'].z; e = -math.degrees(math.asin(d / lg)) * s; b = .8 * math.sin(t * 1.3)
     for a in 'lr': [W.__setitem__(f'{x}_{a}', _QY(e) @ W[f'{x}_{a}']) for x in ('thigh', 'calf')]
-    W['thigh_' + q] = _QX(-12 * kuat) @ W['thigh_' + q]; W['calf_' + q] = _QX(13 * kuat) @ W['calf_' + q]
-    for x, a in (('pelvis', 3), ('spine_01', 9), ('spine_02', 15), ('spine_03', 20), ('neck_01', 21), ('head', 15)): W[x] = _QY((a + (x == 'spine_03') * b) * s * kuat) @ _QX((6 if x != 'pelvis' else 2) * kuat) @ W[x]
+    for x, a in (('pelvis', 0), ('spine_01', 9), ('spine_02', 15), ('spine_03', 20), ('neck_01', 21), ('head', 15)): W[x] = _QY((a + (x == 'spine_03') * b) * s * kuat) @ _QX((6 if x != 'pelvis' else 2) * kuat) @ W[x]
     for a in 'lr': [W.__setitem__(f'{x}_{a}', _QY(20 * s * kuat * (.35 if x != 'clavicle' else 1)) @ W[f'{x}_{a}']) for x in ('clavicle', 'upperarm', 'lowerarm', 'hand')]
     _tulis_W(n, W); _geser_panggul(n, (d * s, 0, 0)); tapak(n); bpy.context.view_layer.update(); b0 = n.ambil(q); p = Vector(tepi) if tepi is not None else _titik(n, 'upperarm_' + q, False) + _badan(n, (.015 * s, -.31 * n.S, -.06)); n.letak(q, p, _badan(n, (.30 * s, -.05, 1)), _badan(n, (0, -1, 0)), siku=_badan(n, (.5 * s, .3, -1))); n.rileks(q, .7); n.pasang_pose(q, b0, n.ambil(q), min(1, kuat * 1.2))
 @_daftar('mengetuk')

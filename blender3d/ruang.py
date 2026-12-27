@@ -104,9 +104,9 @@ class Ruang:
         Benda dinding (jam, bingkai, rak gaya='dinding', lampu 'dinding'/'teplok') otomatis menempel di muka dinding."""
         gantung = nama in ('jam', 'bingkai') or (nama == 'rak' and k.get('gaya') == 'dinding') or (nama == 'lampu' and k.get('gaya') in ('dinding', 'teplok'))
         if gantung:
-            z = z or {'jam': 2.0, 'bingkai': 1.6, 'rak': 1.55, 'lampu': 1.75}[nama]; w = {'rak': .85, 'bingkai': (k.get('ukuran') or (.5,))[0], 'jam': .4, 'lampu': .2}[nama]; pos = s._celah(dinding, w, z, seed) if pos is None else pos
+            z = z or {'jam': 2.0, 'bingkai': 1.6, 'rak': 1.55, 'lampu': 1.75}[nama]; w = {'rak': .85, 'bingkai': (k.get('ukuran') or (.5,))[0], 'jam': .4, 'lampu': .2}[nama]; zb = z - (.72 if k.get('gaya') == 'bandul' else .3); pos = s._celah(dinding, w, z, seed, zb) if pos is None else pos
             if pos is None: return None
-            u = s._u(dinding, pos); s.lubang[dinding].append((u - w / 2 - .05, u + w / 2 + .05, z - .3, z + .3)); q = s.di(dinding, pos, .014 if s.gaya_dinding == 'setengah' and z < .95 else -.018 if s.gaya_dinding == 'papan' else 0); b = getattr(P, nama)(q['x'], q['y'], z, q['putar'], **k)
+            u = s._u(dinding, pos); s.lubang[dinding].append((u - w / 2 - .05, u + w / 2 + .05, zb, z + .3)); q = s.di(dinding, pos, .014 if s.gaya_dinding == 'setengah' and z < .95 else -.018 if s.gaya_dinding == 'papan' else 0); b = getattr(P, nama)(q['x'], q['y'], z, q['putar'], **k)
         else:
             b = getattr(P, nama)(putar=0, **k); tinggi = b.__dict__.get('ukuran', (0, 0, 0))[2]; tinggi = max(b.atas, tinggi, {'kursi': .95, 'pot': 1.0, 'kasur': .4, 'galon': 1.0, 'rak': 1.0}.get(nama, 0)); d = b.kotak[1] / 2 + jarak + (.012 if s.gaya_dinding == 'setengah' else 0)
             if dinding: C = [pos] if pos is not None else s._calon(dinding, b.kotak[0], seed); C = [(c, s.di(dinding, c, d)) for c in C]; C = [(q['x'], q['y'], q['putar'] + putar) for _, q in C]
@@ -122,11 +122,11 @@ class Ruang:
         a, b = (-s.w / 2, s.w / 2) if d in ('depan', 'belakang') else (0, s.p); a, b = a + w / 2 + .03, b - w / 2 - .03
         if a > b: return []
         L = list(np.linspace(a, b, max(3, int((b - a) / .08)))); L = [a, b] + L[1:-1]; g = random.Random(seed); g.random() < .5 and L.reverse() ; return L if seed else L
-    def _celah(s, d, w, z, seed):
+    def _celah(s, d, w, z, seed, zb):
         g = random.Random(seed + 5); a, b = (-s.w / 2, s.w / 2) if d in ('depan', 'belakang') else (0, s.p); L = [a + w / 2 + .2 + i * .1 for i in range(int(max(0, (b - a - w - .4) / .1)) + 1)]; m = (a + b) / 2; L.sort(key=lambda q: abs(q - m - g.uniform(-.8, .8)))
         for q in L:
             u = s._u(d, q)
-            if not any(l[0] < u + w / 2 + .05 and l[1] > u - w / 2 - .05 and l[2] < z + .35 and l[3] > z - .35 for l in s.lubang[d]): return q
+            if not any(l[0] < u + w / 2 + .20 and l[1] > u - w / 2 - .20 and l[2] < z + .35 and l[3] > zb - .05 for l in s.lubang[d]): return q
     def nyala(s, k):
         for l in s.lampu: l.nyala(k)
         s.cahaya.data.energy = s.__dict__.setdefault('_e0', s.cahaya.data.energy) * (.35 + .65 * k)
@@ -152,7 +152,7 @@ def kamar(seed=1, isi=True, **k):
     if o['dinding'] == 'anyaman' and 'warna' not in k: o['warna'] = 'bambu'
     pt = k.pop('pintu', [dict(di=lain, pos=round(p - .72, 2), gaya=g.choice(['polos', 'panel', 'tua', 'krepyak']))]); jd = k.pop('jendela', [dict(di='belakang', pos=round(sp * w * .10, 2), gaya=g.choice(['kaca', 'kotak', 'nako']), tirai=g.choice(['krem', 'biru', 'hijau tua', 'merah muda']), teralis=g.random() < .4, ukuran=(1.0, 1.1))]); R = Ruang(pintu=pt, jendela=jd, **o, **k)
     if not isi: return R
-    kw = g.choice([1.0, 1.2, 1.2, 1.4]); gy = g.choice(['ranjang', 'besi', 'dipan', 'lantai']); sr = g.choice(['biru muda', 'krem', 'hijau muda', 'merah muda', 'putih']); kk = dict(gaya=gy, ukuran=(kw, 1.95), sprei=sr, jumlah_bantal=2 if kw > 1.3 else 1, guling=g.random() < .6, selimut=g.choice([None, 'merah tua', 'biru', 'hijau', 'cokelat'])); s = seed; xk = -sp * (w / 2 - kw / 2 - .07); b = R.taruh('kasur', 'belakang', xk, jarak=.115, **kk) or R.taruh('kasur', 'belakang', **kk, jarak=.115); xn = xk + sp * (kw / 2 + .30); n = R.taruh('meja', 'belakang', round(xn, 2), sebagai='nakas', gaya='nakas', warna=o['warna_kayu'], seed=s)
+    kw = g.choice([1.0, 1.2, 1.2, 1.4]); gy = g.choice(['ranjang', 'besi', 'dipan', 'lantai']); sr = g.choice(['biru muda', 'krem', 'hijau muda', 'merah muda', 'putih']); kk = dict(gaya=gy, ukuran=(kw, 1.95), sprei=sr, jumlah_bantal=2 if kw > 1.3 else 1, guling=g.random() < .6, selimut=g.choice([None, 'merah tua', 'biru', 'hijau', 'cokelat'])); s = seed; xk = -sp * (w / 2 - kw / 2 - .07); b = R.taruh('kasur', 'belakang', xk, jarak=.145, **kk) or R.taruh('kasur', 'belakang', **kk, jarak=.145); xn = xk + sp * (kw / 2 + .30); n = R.taruh('meja', 'belakang', round(xn, 2), sebagai='nakas', gaya='nakas', warna=o['warna_kayu'], seed=s)
     if n: x, y, z = n.di(-.05, -.045); R.isi['lampu_meja'] = P.lampu(x, y, z, gaya='meja', kuat=.5, warna=g.choice(['krem', 'merah tua', 'hijau tua'])); x, y, z = n.di(.15, -.13); R.isi['gelas'] = P.gelas(x, y, z, isi='air', gaya='bening')
     R.taruh('lemari', lain, gaya=g.choice(['kayu', 'cermin', 'plastik']), warna=o['warna_kayu'], seed=s) or R.taruh('lemari', sisi, gaya='plastik', seed=s); mj = R.taruh('meja', lain, gaya='belajar', ukuran=(.95, .50, .74), warna=o['warna_kayu'], seed=s + 1)
     if mj and g.random() < .8: q = mj.titik(0, -.42); R.taruh('kursi', x=q.x, y=q.y, putar=mj.putar + 180, gaya=g.choice(['makan', 'plastik', 'bakso']))
@@ -196,7 +196,7 @@ def teras(seed=1, isi=True, luar=True, **k):
     s = seed; kg = g.choice(['rotan', 'kayu', 'plastik']); xm = -sp * w * .30; b = R.taruh('meja', x=xm, y=p - .62, gaya='nakas' if g.random() < .3 else 'kayu', ukuran=(.50, .46, .52), warna=o['warna_kayu']); [R.taruh('kursi', x=xm + q * .66, y=p - .62, putar=0, gaya=kg, **({'warna': o['warna_kayu']} if kg == 'kayu' else {})) for q in (-1, 1)]
     if b: x, y, z = b.di(.08, -.05); R.isi['gelas'] = P.gelas(x, y, z, gaya=g.choice(['bening', 'blirik', 'cangkir']), isi=g.choice(['kopi', 'teh']))
     for i, x in enumerate((-w / 2 + .32, w / 2 - .32)): tn = g.choice(['puring', 'lidah mertua', 'palem', 'bunga']); lb = P.LEBAR_DAUN[tn] / 2; R.taruh('pot', x=math.copysign(w / 2 - max(.24, lb + .02), x), y=.20 + lb, tanaman=tn, seed=s + i)
-    if R.pintu: x = R.pintu[0].e.location.x; R.isi['keset'] = P.alas(x, p - .30, gaya='keset'); R.isi['sandal'] = P.sandal(x + sp * .62, p - .30, putar=g.choice([0, 180, 25]), warna=g.choice(['hijau', 'biru', 'merah', 'kuning']), letak=g.choice(['rapi', 'terbalik', 'berantakan']))
+    if R.pintu: x = R.pintu[0].e.location.x; R.isi['keset'] = P.alas(x, p - .30, gaya='keset'); R.isi['sandal'] = P.sandal(x + sp * .62, p - .30, putar=g.choice([0, 180, 25]), warna=g.choice(['hijau', 'biru', 'merah', 'kuning']), letak=g.choice(['rapi', 'terbalik', 'berantakan'])); xs = x + sp * .62; R.penuh.append((xs - .24, xs + .24, p - .54, p - .06, 0))
     r = R.taruh('rak', 'belakang', gaya='bambu', ukuran=(.70, .30, .62), susun=2, seed=s)
     if r: q = r.titik(-.12, 0, r.papan[0]); R.isi['sandal2'] = P.sandal(q.x, q.y, q.z, 0, warna=g.choice(['cokelat', 'hitam', 'biru tua']))
     return R
