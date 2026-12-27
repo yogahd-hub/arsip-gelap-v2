@@ -10,7 +10,7 @@ import kit, bpy, bmesh, numpy as np; from kit import *; from alat import *; from
 from pose import gerak, jalan, duduk_di, duduk_tepi, lepas, laju
 pi, sin, cos = math.pi, math.sin, math.cos
 # ---------- bekas jari biru
-def biru(n, kuat=1.0, k='r'):
+def biru(n, kuat=1.0, k='r', penuh=0):
     """Bekas empat jari kecil melingkar di pergelangan k. Dihitung di shader dari posisi badan diam, jadi ikut tangan. Lengan baju kanan digulung sedikit di atasnya."""
     Bn = n.r.data.bones; w = Bn['hand_' + k].head_local.copy(); e = Bn['lowerarm_' + k].head_local.copy(); ax = (e - w).normalized(); o = n.o['kulit']; me = o.data; ts, tl = me.texspace_size.copy(), me.texspace_location.copy()
     rad = lambda c: (c - w) - ax * (c - w).dot(ax); b = bmesh.new(); b.from_mesh(me); b.verts.ensure_lookup_table(); E = [q for q in b.edges if q.is_boundary and all((v.co - w).length < .14 and (v.co - w).dot(ax) > .02 for v in q.verts)]; LY = list(b.verts.layers.shape.values())
@@ -44,7 +44,9 @@ def biru(n, kuat=1.0, k='r'):
     ua = mt('ABSOLUTE', u)
     for c, lebar, ujung in ((.006, .0056, 1.75), (.0205, .0062, 2.15), (.035, .0060, 2.0), (.0485, .0052, 1.55)):
         a = mt('DIVIDE', mt('SUBTRACT', s, c), lebar); a = mt('POWER', 2.718, mt('MULTIPLY', mt('MULTIPLY', a, a), -1)); q = N.new('ShaderNodeMapRange'); q.interpolation_type = 'SMOOTHSTEP'; L.new(ua, q.inputs[0]); q.inputs[1].default_value = ujung - .45; q.inputs[2].default_value = ujung + .25; q.inputs[3].default_value = 1; q.inputs[4].default_value = .06; a = mt('MULTIPLY', a, q.outputs[0]); T = a if T is None else mt('ADD', T, a)
-    dekat = mt('LESS_THAN', j.outputs['Value'], .085); f = mt('MULTIPLY', mt('MULTIPLY', mt('MINIMUM', T, 1), dekat), .94 * kuat); x = N.new('ShaderNodeMix'); x.data_type = 'RGBA'; L.new(f, x.inputs[0]); L.new(s0, x.inputs[6]); x.inputs[7].default_value = (.016, .020, .088, 1); L.new(x.outputs[2], p.inputs['Base Color'])
+    dekat = mt('LESS_THAN', j.outputs['Value'], .085); f = mt('MULTIPLY', mt('MULTIPLY', mt('MINIMUM', T, 1), dekat), .94 * kuat)
+    if penuh: q = N.new('ShaderNodeMapRange'); L.new(s, q.inputs[0]); q.inputs[1].default_value = .048; q.inputs[2].default_value = .068; q.inputs[3].default_value = 1; q.inputs[4].default_value = 0; f = mt('MAXIMUM', f, mt('MULTIPLY', mt('MULTIPLY', q.outputs[0], mt('LESS_THAN', j.outputs['Value'], .26)), mt('MULTIPLY_ADD', nz.outputs[0], .35, .50 * penuh)))
+    x = N.new('ShaderNodeMix'); x.data_type = 'RGBA'; L.new(f, x.inputs[0]); L.new(s0, x.inputs[6]); x.inputs[7].default_value = (.016, .020, .088, 1); L.new(x.outputs[2], p.inputs['Base Color'])
 _dimas = dimas
 def dimas(loc, rz=0):
     n = _dimas(loc, rz); [q.__setattr__('strength', .003) for q in n.o['baju'].modifiers if q.type == 'DISPLACE']; return n
