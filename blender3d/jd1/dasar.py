@@ -130,11 +130,11 @@ def halaman_absen(part=1):
         from PIL import Image, ImageDraw, ImageFont, ImageFilter
         W_, H_ = 900, 1260; im = Image.new('RGB', (W_, H_), (206, 196, 168)); g = np.random.default_rng(4); a = np.asarray(im).astype(np.int16) + g.normal(0, 3, (H_, W_, 1)).astype(np.int16); im = Image.fromarray(a.clip(0, 255).astype(np.uint8)); d = ImageDraw.Draw(im); F = lambda s: ImageFont.truetype(DJ + '/tulis.ttf', s); G = ImageFont.truetype(f'{B}/cepat/fonts/Poppins-Bold.ttf', 44); tn = (34, 38, 66)
         d.text((W_ / 2, 74), 'DAFTAR HADIR MURID', font=G, fill=(58, 48, 40), anchor='mm'); [d.line((60, 150 + i * 112, W_ - 60, 150 + i * 112), fill=(120, 104, 84), width=4) for i in range(8)]; [d.line((x, 150, x, 150 + 7 * 112), fill=(120, 104, 84), width=4) for x in (60, 150, 560, 640, 720, 800, W_ - 60)]; d.text((105, 206), 'No', font=G, fill=(58, 48, 40), anchor='mm'); d.text((355, 206), 'Nama', font=G, fill=(58, 48, 40), anchor='mm')
-        for i, nm in enumerate(NAMA):
+        for i, nm in enumerate(NAMA if part != 5 else NAMA[:5]):
             y = 206 + (i + 1) * 112; d.text((105, y), str(i + 1), font=F(76), fill=tn, anchor='mm')
             if (part == 2 and i == 0): continue
             d.text((182, y - 4), nm, font=F(104), fill=tn, anchor='lm'); [d.line([(x - 18, y), (x - 5, y + 18), (x + 20, y - 24)], fill=tn, width=6) for x in (600, 680)]
-        q = Image.new('RGBA', (W_, 260), (0, 0, 0, 0)); e = ImageDraw.Draw(q); e.text((90, 130), f'Jumlah murid: {5 if part == 1 else 4 if part == 2 else 3}', font=F(134), fill=(92, 26, 22, 255), anchor='lm'); q = q.rotate(2.2, resample=Image.BICUBIC); im.paste(q, (0, 975), q); im.save(f)
+        q = Image.new('RGBA', (W_, 260), (0, 0, 0, 0)); e = ImageDraw.Draw(q); e.text((90, 130), f'Jumlah murid: {5 if part in (1, 5) else 4 if part == 2 else 3}', font=F(134), fill=(92, 26, 22, 255), anchor='lm'); q = q.rotate(2.2, resample=Image.BICUBIC); im.paste(q, (0, 975), q); im.save(f)
     return f
 def gbr_mat(nama, f, terang_=.62, rough=.85):
     m = bpy.data.materials.get(nama)

@@ -48,6 +48,10 @@ class Wewe:
                 if q and nm in q.inputs: [m.node_tree.links.remove(l) for l in list(q.inputs[nm].links)]; q.inputs[nm].default_value = (.50, .50, .47, 1)
         s.asli = n.rambut; s.liar(); s.L = {}
         if lengan: topeng_kulit(n, _JR['l'] + _JR['r'] + ('lowerarm_l', 'lowerarm_r')); s.L = {k: Lengan(k, kuku_=.050, besar=1.55, jari=1.55, tebal=.046) for k in 'rl'}
+    def ukuran(s, h):
+        """Ubah tinggi badan (meter); lengannya ikut membesar."""
+        n = s.n; k = h / (n.m['top'] + n.m['sol']); n.r.scale = (k,) * 3; n.z = n.m['sol'] * k; s.h_ = h; f = h / 2.55
+        for L in s.L.values(): L.sk0 = getattr(L, 'sk0', L.sk); L.tb0 = getattr(L, 'tb0', L.tb); L.sk = L.sk0 * f; L.tb = L.tb0 * f
     def liar(s, M_=520):
         """Helai kusut tambahan: mengembang di sekitar kepala dan jatuh ke dada."""
         n = s.n; H = n.m; g = np.random.default_rng(8); K = 18; u = np.linspace(0, 1, K)[None]; ph = g.uniform(-pi, pi, M_); ph = np.where(np.abs(ph) < .42, np.sign(ph + 1e-6) * g.uniform(.42, 1.2, M_), ph); r0 = np.array([H['a'], H['b']]) * 1.02; zt = H['top'] - .03; L = g.uniform(.28, .62, M_); f = np.clip(u * 4, 0, 1) ** .55; rr = 1 + g.uniform(.10, .75, M_)[:, None] * np.sin(np.clip(u * 1.5, 0, 1) * pi) + g.uniform(0, .5, M_)[:, None] * u; x = np.sin(ph)[:, None] * r0[0] * f * rr + .012 * np.sin(u * 17 + ph[:, None] * 9); y = H['cy'] - np.cos(ph)[:, None] * r0[1] * f * rr + .012 * np.cos(u * 14 + ph[:, None] * 7); z = zt - L[:, None] * u ** 1.25 + .03 * np.sin(u * pi) * g.uniform(0, 1, M_)[:, None]
@@ -58,8 +62,8 @@ class Wewe:
         n = s.n; upd(); a, e, w = (titik(n, q + k, False) for q in ('upperarm_', 'lowerarm_', 'hand_')); L = s.L[k]; L.curl(*curl); tl(L, p, F, N, [Vector(q) for q in tengah] + [w + (w - e).normalized() * .10, w - (w - e) * .15, e.lerp(w, .3)])
     def seret(s, t, maju=.75, lebar=.42, tarik=0.0):
         """Kedua tangan terseret di lantai di depan badan."""
-        n = s.n; f = arah(n, (0, -1, 0)).normalized(); r = arah(n, (-1, 0, 0)).normalized(); c = Vector((n.r.location.x, n.r.location.y, 0))
-        for k, q in (('r', 1), ('l', -1)): d = tarik + .05 * sin(t * 1.7 + q); p = c + f * (maju + d) + r * q * lebar + UP * .062; s.tangan(k, p, f * 1.0 + r * q * .10 - UP * .10, (0, 0, -1), [p - f * .34 + UP * .10, p - f * .62 + r * q * .06 + UP * .42])
+        n = s.n; g = getattr(s, 'h_', 2.55) / 2.55; f = arah(n, (0, -1, 0)).normalized(); r = arah(n, (-1, 0, 0)).normalized(); c = Vector((n.r.location.x, n.r.location.y, 0))
+        for k, q in (('r', 1), ('l', -1)): d = tarik + .05 * sin(t * 1.7 + q); p = c + f * (maju + d) * g + r * q * lebar * g + UP * .062 * g; s.tangan(k, p, f * 1.0 + r * q * .10 - UP * .10, (0, 0, -1), [p - f * .34 * g + UP * .10 * g, p - f * .62 * g + r * q * .06 * g + UP * .42 * g])
     def rambut(s, t=0, angin=.25): s.asli(t, angin); upd(); tempel(s.n, 'head', s.lr); [tempel(s.n, b, o) for b, o in s.n.nempel]; [q() for q in s.n.tiap]
     def sembunyi(s, k): [setattr(o, 'hide_render', bool(k)) for o in list(s.n.r.children_recursive) + [s.lr]]; [L.sembunyi(k) for L in s.L.values()]
 # ---------- bergandengan

@@ -1,0 +1,120 @@
+{
+ "tari_k": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 24,
+  "seed": 31222,
+  "rambut": "panjang",
+  "pakai": [
+   "kemeja",
+   "sarung",
+   "sepatu",
+   "lengan_pendek"
+  ],
+  "badan": 0.4,
+  "otot": 0.57,
+  "tinggi": 0.44,
+  "warna_rambut": "hitam",
+  "panjang_rambut": 0.15,
+  "kulit": [
+   0.321,
+   0.189,
+   0.12
+  ],
+  "jenis": "guru perempuan",
+  "tubuh": 1.593,
+  "warna": {
+   "baju": [
+    0.26,
+    0.4,
+    0.55
+   ],
+   "bawahan": [
+    0.018,
+    0.018,
+    0.022
+   ],
+   "kerudung": [
+    0.46,
+    0.25,
+    0.18
+   ],
+   "sepatu": [
+    0.012,
+    0.012,
+    0.014
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ]
+  },
+  "pola": {},
+  "wajah_halus": 0.8
+ },
+ "tari_p": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 24,
+  "seed": 31222,
+  "rambut": "panjang",
+  "pakai": [
+   "kemeja",
+   "lengan_panjang",
+   "sarung",
+   "sepatu"
+  ],
+  "badan": 0.4,
+  "otot": 0.57,
+  "tinggi": 0.44,
+  "warna_rambut": "hitam",
+  "panjang_rambut": 0.15,
+  "kulit": [
+   0.321,
+   0.189,
+   0.12
+  ],
+  "jenis": "guru perempuan",
+  "tubuh": 1.593,
+  "warna": {
+   "baju": [
+    0.26,
+    0.4,
+    0.55
+   ],
+   "bawahan": [
+    0.018,
+    0.018,
+    0.022
+   ],
+   "kerudung": [
+    0.46,
+    0.25,
+    0.18
+   ],
+   "sepatu": [
+    0.012,
+    0.012,
+    0.014
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ]
+  },
+  "pola": {},
+  "wajah_halus": 0.8
+ }
+}
