@@ -1,0 +1,11 @@
+"""Efek Part 5 dari naskah: hit s03 @dipegang, paku s09 @lepas, siulan s10, kain jatuh s11 @jatuh, angin s15 @angin, hit s16 @hilang, kaca pecah s17 @pecah, siulan s22 @siulan dan s23 @aku."""
+def efek(X):
+    t, alas = X.taruh, X.alas; kamar = (.6, .16, 4200); lorong = (1.3, .24, 3600); besar = (1.4, .26, 2600); luar = (.2, .05, 6000); D = lambda s: X.A[s][1] if s in X.A else 0
+    def ada(s, k, lain): return X.K.get(s, {}).get(k, lain)
+    def siul(s, a, db, lama=3.0, hi=2600, g=lorong, keluar=.6, nada=1.0): t(s, a, 'siulan', db, nada=nada, pot=(0, lama), masuk=.35, keluar=keluar, gema=g, hi=hi)
+    alas('s01a', 's06b', 'ruang', -27, nada=.9); alas('s07a', 's14b', 'ruang', -26, nada=.8); alas('s15a', 's15b', 'angin', -14, hi=3200); alas('s17a', 's17b', 'ruang', -28, nada=.8); alas('s18a', 's23c', 'angin', -27, hi=2400)
+    t('s01a', .42, 'kayu_3', -17, nada=1.6, gema=kamar); a = max(.3, ada('s03b', 'dipegang', 1.5) - .05); t('s03b', a, 'cinematic-drum-big', -8.5, hi=1500, gema=(1.8, .28, 2400)); t('s03b', a + .62, 'impact-deep-soft', -14, nada=1.8, gema=kamar, hi=2600) if a + .7 < D('s03b') else None
+    [t('s07b', a, f'kayu_{i % 4 + 1}', -20, nada=1.15, gema=lorong) for i, a in enumerate((.3, .75, 1.2, 1.65, 2.1, 2.55)) if a < D('s07b') - .2]; t('s09a', .5, 'kain', -14, gema=lorong); [t('s09b', a, 'kunci', -14, nada=n, pot=(0, .22), gema=lorong) for a, n in ((.15, 1.7), (.62, 1.9), (1.05, 1.6), (1.5, 1.8)) if a < D('s09b') - .1]
+    siul('s10a', max(.02, ada('s10a', 'Siulannya', .1) - .05), -8.5, 5.0, 3400); t('s11a', max(.05, ada('s11a', 'jatuh', .6) - .35), 'kain', -12, nada=.85, gema=lorong); t('s11a', max(.3, ada('s11a', 'jatuh', .6) + .15), 'impact-deep-soft', -11, nada=1.1, gema=lorong, hi=1500)
+    siul('s15a', .02, -12, 1.4, 3600, besar, .5, 1.1); t('s15a', max(.1, ada('s15a', 'angin', 1.4) - .15), 'angin', -8, masuk=.4, keluar=.9, pot=(0, 4.4), gema=lorong, hi=4200); a = max(.2, ada('s16b', 'hilang', .7) - .10); t('s16b', a - .02, 'cinematic-drum-big', -8, hi=1400, gema=(1.8, .28, 2400)); t('s16b', a + .55, 'kain', -17, nada=.8, gema=lorong)
+    a = max(.1, ada('s17a', 'pecah', .8) - .25); t('s17a', a, 'kaca1', -9, gema=lorong, hi=7000); siul('s22b', max(.02, ada('s22b', 'siulan', .1) - .05), -12, 3.6, 2000, luar); siul('s23c', max(.02, ada('s23c', 'aku', .05)), -8.5, 3.0, 2600, luar, 1.0)

@@ -8,7 +8,10 @@ KN_, HPM, CK, KG, FT = (.50, 2.05), Vector((1.13, 1.74)), Vector((1.06, 2.16)), 
 def layar_rara(nama='jlp4_hp', baris=('siap, besok pagi', 'aku sampai'), retak=0, balas=None):
     from PIL import Image, ImageDraw, ImageFont
     f = f'/dev/shm/{nama}.png'; W_, H_ = 540, 1128; im = Image.new('RGB', (W_, H_), (12, 18, 24)); d = ImageDraw.Draw(im); F = lambda n, s: ImageFont.truetype(f'{B}/cepat/fonts/Poppins-{n}.ttf', s); d.rectangle((0, 0, W_, 190), fill=(26, 44, 52)); d.ellipse((34, 62, 134, 162), fill=(206, 120, 140)); d.text((84, 112), 'R', font=F('Bold', 56), fill=(40, 16, 22), anchor='mm'); d.text((160, 112), 'Rara', font=F('Bold', 60), fill=(235, 240, 240), anchor='lm'); y = 300; w = max(d.textlength(b, font=F('Bold', 54)) for b in baris); d.rounded_rectangle((26, y, 26 + w + 56, y + 40 + 76 * len(baris)), 30, fill=(52, 74, 84)); [d.text((54, y + 52 + 76 * i), b, font=F('Bold', 54), fill=(240, 244, 244), anchor='lm') for i, b in enumerate(baris)]; d.rounded_rectangle((26, 1010, 514, 1098), 40, fill=(30, 42, 50))
-    if balas: d.text((54, 1054), balas, font=F('Bold', 42), fill=(240, 244, 244), anchor='lm')
+    if balas is not None:
+        d.rounded_rectangle((18, 610, 522, 716), 44, fill=(74, 102, 112)); d.text((48, 662), balas + '|', font=F('Bold', 48), fill=(250, 252, 252), anchor='lm'); d.rectangle((0, 740, W_, H_), fill=(24, 34, 40)); r_ = ('qwertyuiop', 'asdfghjkl', 'zxcvbnm')
+        for i, L_ in enumerate(r_): x0 = (W_ - len(L_) * 53) / 2; [(d.rounded_rectangle((x0 + 53 * j + 3, 760 + 92 * i, x0 + 53 * j + 50, 838 + 92 * i), 8, fill=(58, 76, 84)), d.text((x0 + 53 * j + 26, 799 + 92 * i), q, font=F('Bold', 32), fill=(225, 232, 232), anchor='mm')) for j, q in enumerate(L_)]
+        d.rounded_rectangle((130, 1042, 410, 1110), 10, fill=(58, 76, 84))
     if retak:
         r = random.Random(5); c = (390, 330)
         for i in range(15):
