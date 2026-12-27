@@ -153,3 +153,224 @@ def tinggi_duduk(n): """Tinggi dudukan yang pas: kaki tokoh ini menapak lantai w
 def lepas(n):
     for b in T: n.r.pose.bones[b].rotation_quaternion = (1, 0, 0, 0)
     n.r.pose.bones['pelvis'].location = (0, 0, 0); n.r.location.z = n.z
+# =====================================================================================================================
+# SIKAP BERNAMA + EKSPRESI BERNAMA (perlengkapan, lihat PERLENGKAPAN.md). Bagian di atas garis ini tidak diubah.
+# from pose import sikap, wajah, tatap
+#   sikap(n, 'duduk', t, kursi=k)          sikap(n, 'jalan', t, dari=(0, 3), ke=(0, 1))          sikap(n, 'berdiri', t, lanjut=('menoleh', q, dict(arah='kiri')))
+#   wajah(n, 'takut', .8, t)               wajah(n, 'cemas', 1, t, lanjut=('kaget', q))          lalu n.rambut(t) seperti biasa
+# Urutan tiap frame: sikap -> tatap (boleh dilewati) -> wajah -> rambut. di = (x, y[, z lantai]), hadap = titik (x, y) yang dihadapi, atau rz = radian.
+# =====================================================================================================================
+from kit import ease as _ease; from alat import titik as _titik; from mathutils import Matrix
+_QX = lambda a: Quaternion((1, 0, 0), math.radians(a)); _QY = lambda a: Quaternion((0, 1, 0), math.radians(a)); _QZ = lambda a: Quaternion((0, 0, 1), math.radians(a))
+def _baca_W(n):
+    """Putaran tiap tulang utama terhadap badan berdiri (tanpa depsgraph, jadi murah)."""
+    _siap(n); R = n.__dict__.setdefault('gerak_R', {b: Quaternion(q) for b, q in n.gerak_siap['rest'].items()}); P = n.r.pose.bones; W = {}
+    for b in T: p = INDUK[b]; q = R[b] @ P[b].rotation_quaternion @ R[b].inverted(); W[b] = q if p is None else W[p] @ q
+    return W
+def _tulis_W(n, W):
+    R = n.gerak_R; P = n.r.pose.bones
+    for b in T: p = INDUK[b]; q = W[b] if p is None else W[p].inverted() @ W[b]; P[b].rotation_quaternion = R[b].inverted() @ q @ R[b]
+def _letak_W(n, W):
+    H = n.gerak_siap['kepala']; L = {'pelvis': Vector(H['pelvis']) + n.gerak_R['pelvis'] @ n.r.pose.bones['pelvis'].location}
+    for b in T[1:]: p = INDUK[b]; L[b] = L[p] + W[p] @ Vector(H[b] - H[p])
+    return L
+def _geser_panggul(n, v): p = n.r.pose.bones['pelvis']; p.location = p.location + n.gerak_R['pelvis'].inverted() @ Vector(v)
+def tapak(n, lantai=None):
+    """Turunkan / naikkan tokoh sampai titik terendah telapaknya tepat di lantai."""
+    W = _baca_W(n); L = _letak_W(n, W); H = n.gerak_siap['kepala']; lo = min((L[b] + W[b] @ Vector(v - H[b])).z for b, X in n.gerak_siap['telapak'].items() for v in X); n.r.location.z = (n.gerak_lantai if lantai is None else lantai) - lo * n.r.scale.z
+def _naikkan(n):
+    """Hanya kalau telapak tenggelam (peralihan lari ke diam): naikkan sampai pas di lantai."""
+    z = n.r.location.z; tapak(n); n.r.location.z = max(z, n.r.location.z)
+def _badan(n, v): return n.r.matrix_basis.to_3x3().normalized() @ Vector(v)
+def tatap(n, ke, q=1, badan=.35, maks=72):
+    """Kepala (dan sebagian badan) menoleh ke titik dunia (x, y, z) di atas sikap apa pun. ke juga boleh (derajat kiri, derajat bawah). q = 0..1."""
+    W = _baca_W(n); L = _letak_W(n, W)
+    if len(ke) == 3: d = n.r.matrix_basis.inverted() @ Vector(ke) - (L['head'] + Vector((0, 0, .06 * n.S))); z = math.degrees(math.atan2(d.x, -d.y)); x = -math.degrees(math.atan2(d.z, math.hypot(d.x, d.y)))
+    else: z, x = ke
+    tk = max(-40, min(45, x)); kp = max(-maks, min(maks, z * (1 - badan))); bd = max(-62, min(62, z - kp)); f = W['spine_03'].copy(); lengan = ('clavicle_l', 'clavicle_r', 'upperarm_l', 'upperarm_r', 'lowerarm_l', 'lowerarm_r', 'hand_l', 'hand_r'); W0 = {b: w.copy() for b, w in W.items()}
+    for b, u in (('spine_01', .25), ('spine_02', .6), ('spine_03', 1)) + tuple((b, 1) for b in lengan): W[b] = _QZ(bd * u * q) @ W[b]
+    A = _QZ(bd + kp) @ _QX(tk); W['head'] = W0['head'].slerp(A, q); W['neck_01'] = (_QZ(bd * q) @ W0['neck_01']).slerp(_QZ(bd + kp * .5) @ _QX(tk * .4), q); _tulis_W(n, W)
+def _tebal_punggung(n):
+    """Jarak panggul ke bagian paling belakang badan berbaju (m), dihitung sekali."""
+    if 'tebal_punggung' not in n.__dict__:
+        y0 = n.gerak_siap['kepala']['pelvis']; Y = [0]
+        for k in ('baju', 'kulit', 'bawahan', 'celana'):
+            if k in n.o: v = np.empty(len(n.o[k].data.vertices) * 3, np.float32); n.o[k].data.vertices.foreach_get('co', v); v = v.reshape(-1, 3); v = v[(abs(v[:, 0]) < .12 * n.S) & (v[:, 2] > y0[2] - .06 * n.S) & (v[:, 2] < y0[2] + .42 * n.S)]; len(v) and Y.append(float(v[:, 1].max() - y0[1]))
+        n.tebal_punggung = max(Y) + .022
+    return n.tebal_punggung
+def _tangan_paha(n, k, u=.40, naik=0):
+    bpy.context.view_layer.update(); s = 1 if k == 'l' else -1; p = _titik(n, 'calf_' + k, False).lerp(_titik(n, 'thigh_' + k, False), u) + Vector((0, 0, (.128 + naik) * n.r.scale.z)); a = lambda v: _badan(n, v); n.letak(k, p, a((-.25 * s, -1, -.10)), (0, 0, -1), siku=a((.9 * s, .3, -.4))); n.rileks(k, .6)
+def _lurus(n, kecuali=()):
+    """Lengan bebas menggantung dekat badan memakai sudut aman tokoh ini (dari n.diam)."""
+    for k, s in (('l', 1), ('r', -1)):
+        if k not in kecuali: n.r.pose.bones['clavicle_' + k].rotation_quaternion = (1, 0, 0, 0); n.putar('upperarm_' + k, 4, n.ln * s); n.putar('lowerarm_' + k, 14, 6 * s); n.putar('hand_' + k); n.rileks(k)
+SIKAP = {}
+def _daftar(*nama):
+    def f(g): [SIKAP.__setitem__(a, g) for a in nama]; return g
+    return f
+@_daftar('berdiri')
+def _sk_berdiri(n, t, gaya='biasa', **k):
+    gerak(n, {'biasa': 'idle-subtle', 'mendengar': 'idle-listening', 'bicara': 'idle-talking', 'gemetar': 'shiver'}[gaya], t); gaya == 'biasa' and _lurus(n)
+def _berjalan(n, nm, t, dari, ke, detik, berhenti, mundur=0, cepat=1):
+    if ke is None: gerak(n, nm, t, cepat=cepat); return 0
+    dari = dari or tuple(n.r.location)[:2]; J = (Vector(ke[:2]) - Vector(dari[:2])).length; TT = detik or J / (laju(n, nm) * cepat); u = jalan(n, nm, dari, ke, t, detik=TT, mundur=mundur); q = _ease((t - TT + .22) / .40) if berhenti else 0
+    if q: a = J / (TT * laju(n, nm)); r = n.r.rotation_euler.z; gerak(n, nm, min(t, TT) * a, ke=('idle-subtle', t, q)); n.r.rotation_euler.z = r
+    _naikkan(n); return u
+@_daftar('jalan')
+def _sk_jalan(n, t, dari=None, ke=None, detik=None, gaya='biasa', berhenti=True, **k): return _berjalan(n, {'biasa': 'walk', 'santai': 'walk-relaxed', 'perempuan': 'walk-female', 'hati-hati': 'walk-cautious', 'mengendap': 'walk-stealth', 'pincang': 'walk-injured', 'membawa': 'walk-carry'}[gaya], t, dari, ke, detik, berhenti)
+@_daftar('lari')
+def _sk_lari(n, t, dari=None, ke=None, detik=None, gaya='biasa', berhenti=True, **k): return _berjalan(n, {'biasa': 'jog', 'kencang': 'sprint'}[gaya], t, dari, ke, detik, berhenti)
+@_daftar('mundur takut', 'mundur')
+def _sk_mundur(n, t, dari=None, ke=None, detik=None, kuat=1, berhenti=True, tangan=True, **k):
+    """Badan menghadap arah asal (yang ditakuti), kaki melangkah mundur, tangan terangkat di depan dada, badan condong ke belakang."""
+    u = _berjalan(n, 'walk-backwards', t, dari, ke, detik, berhenti, 1); W = _baca_W(n); g = .8 * math.sin(t * 31) * kuat
+    for b, a in (('spine_01', -3), ('spine_02', -6), ('spine_03', -8), ('neck_01', -2), ('head', 2)): W[b] = _QX(a * kuat + g * .3) @ W[b]
+    _tulis_W(n, W)
+    if tangan:
+        bpy.context.view_layer.update()
+        for a, s in (('l', 1), ('r', -1)): b = _titik(n, 'upperarm_' + a, False); z = n.r.scale.z * n.S; n.letak(a, b + _badan(n, (-.03 * s * z, (-.30 - .03 * (s > 0)) * z, (-.10 + .05 * (s > 0)) * z + .003 * math.sin(t * 29 + s))), _badan(n, (-.30 * s, -.25, 1)), _badan(n, (0, -1, -.15)), siku=_badan(n, (.75 * s, .1, -1))); n.rileks(a, .8)
+    return u
+@_daftar('duduk')
+def _sk_duduk(n, t, kursi=None, di=None, z=None, rz=None, tangan='paha', geser=0, maju=0, **k):
+    """kursi = Benda dari perabot.py (atau di + z + rz untuk dudukan lain). geser = ke samping di bangku/sofa. Telapak selalu dibuat menapak, juga di kursi yang agak tinggi."""
+    tp = .23
+    if kursi is not None: p = kursi.titik(geser, 0, 0); x, y = p.x, p.y; z = p.z + getattr(kursi, 'duduk', kursi.atas) + .012; rz = math.radians(kursi.putar); tp = getattr(kursi, 'tepi', kursi.kotak[1] / 2)
+    else: x, y = di[:2]; z = tinggi_duduk(n) if z is None else z; rz = n.r.rotation_euler.z if rz is None else rz
+    zl = kursi.titik(0, 0, 0).z if kursi is not None else n.z - n.m['sol']; n.__dict__.setdefault('gerak_lantai', n.z - n.m['sol']); duduk_tepi(n, 'sitting-idle', t, x, y, z, rz, tepi=tp); W = _baca_W(n); L = _letak_W(n, W); sd = getattr(kursi, 'sandar', None)
+    if sd is not None: d = Vector((math.sin(rz), -math.cos(rz), 0)); pg = n.r.matrix_basis @ L['pelvis']; n.r.location += d * max(0, (Vector((x, y, 0)) - pg).dot(d) + _tebal_punggung(n) * n.r.scale.z - sd)      # punggung tidak menembus sandaran
+    H = n.gerak_siap['kepala']; s = n.r.scale.z
+    for q in 'lr':   # telapak ke lantai: paha diturunkan (kursi tinggi) atau lutut diangkat (kursi rendah)
+        tel = [(b, Vector(v - H[b])) for b, X in n.gerak_siap['telapak'].items() if b.endswith(q) for v in X[::4]]; lp = (L['calf_' + q] - L['thigh_' + q]).length
+        for i in range(6):   # sedikit turun dari paha, lalu tumit terangkat (orang pendek), sisanya paha lagi
+            L = _letak_W(n, W); dz = n.r.location.z + s * min((L[b] + W[b] @ v).z for b, v in tel) - zl
+            if abs(dz) < .001: break
+            if i == 1 and dz > 0: a = min(26, math.degrees(math.asin(min(.9, dz / (.135 * n.S * s))))); W['foot_' + q] = _QX(a) @ W['foot_' + q]; W['ball_' + q] = _QX(a * .25) @ W['ball_' + q]; continue
+            a = math.degrees(max(-.5, min(.5, dz / (lp * s)))); a = min(a, 6) if i == 0 else a; W['thigh_' + q] = _QX(a) @ W['thigh_' + q]
+    if maju: [W.__setitem__(b, _QX(maju * u) @ W[b]) for b, u in [('spine_01', .5), ('spine_02', .8), ('spine_03', 1), ('neck_01', .8), ('head', .5)] + [(f'{a}_{q}', 1) for a in ('clavicle', 'upperarm', 'lowerarm', 'hand') for q in 'lr']]
+    _tulis_W(n, W)
+    ln = getattr(kursi, 'lengan', None)
+    if ln and tangan == 'paha':   # kursi berlengan: tangan di sandaran lengan supaya siku tidak menembusnya
+        bpy.context.view_layer.update()
+        for q, s in (('l', 1), ('r', -1)): n.letak(q, kursi.titik(s * ln[0], ln[1], ln[2] + .032), _badan(n, (-.10 * s, -1, -.12)), (0, 0, -1), siku=_badan(n, (.7 * s, .85, -.25))); n.rileks(q, 1.3)
+    elif tangan == 'paha': [_tangan_paha(n, q) for q in 'lr']
+def _kaki_W(n, W, paha, betis, buka=0):
+    for q, s in (('l', 1), ('r', -1)): W['thigh_' + q] = _QZ(buka * s) @ _QX(paha); W['calf_' + q] = _QZ(buka * s) @ _QX(betis); W['foot_' + q] = _QZ(buka * .8 * s); W['ball_' + q] = _QZ(buka * .8 * s)
+@_daftar('jongkok')
+def _sk_jongkok(n, t, kuat=1, tangan='lutut', **k):
+    """Jongkok penuh, telapak rata di lantai. kuat .5 = setengah jongkok. tangan: 'lutut', 'lantai', None."""
+    gerak(n, 'idle-subtle', t); _lurus(n); W = _baca_W(n); c = kuat; _kaki_W(n, W, -103 * c, 33 * c, 15 * c); b = 1.2 * math.sin(t * 1.7)
+    for x, a in (('pelvis', 14), ('spine_01', 24), ('spine_02', 32), ('spine_03', 38 + b), ('neck_01', 24), ('head', 10)): W[x] = _QX(a * c)
+    _tulis_W(n, W); n.r.pose.bones['pelvis'].location = (0, 0, 0); tapak(n); bpy.context.view_layer.update()
+    for q, s in (('l', 1), ('r', -1)):
+        if tangan == 'lutut': p = _titik(n, 'calf_' + q, False); n.letak(q, p + _badan(n, (-.035 * s * n.S, -.105 * n.S, .062 * n.S)), _badan(n, (-.75 * s, -1, -.30)), _badan(n, (0, -.25, -1)), siku=_badan(n, (1.0 * s, 0, -.6))); n.rileks(q, 1)
+        elif tangan == 'lantai' and s < 0: p = _titik(n, 'foot_' + q, False); n.letak(q, Vector((p.x, p.y, n.gerak_lantai + .028)) + _badan(n, (-.02 * s, -.30, 0)), _badan(n, (-.2 * s, -1, -.10)), (0, 0, -1), siku=_badan(n, (.6 * s, .4, 0))); n.rileks(q, .3)
+@_daftar('membungkuk')
+def _sk_bungkuk(n, t, kuat=1, tangan=None, **k):
+    """kuat 1 = badan condong sekitar 60 derajat. tangan: None (menggantung), 'lutut'."""
+    gerak(n, 'idle-subtle', t); _lurus(n); W = _baca_W(n); L = _letak_W(n, W); d = .12 * n.S * kuat; lg = L['thigh_l'].z - L['foot_l'].z; e = -math.degrees(math.asin(d / lg)); b = 1.0 * math.sin(t * 1.6)
+    for q in 'lr': W['thigh_' + q] = _QX(e - 7 * kuat) @ W['thigh_' + q]; W['calf_' + q] = _QX(e + 7 * kuat) @ W['calf_' + q]
+    for x, a in (('pelvis', 27), ('spine_01', 40), ('spine_02', 52), ('spine_03', 62 + b), ('neck_01', 47), ('head', 28)): W[x] = _QX(a * kuat) @ W[x]
+    for q in 'lr': W['clavicle_' + q] = _QX(62 * kuat) @ W['clavicle_' + q]; [W.__setitem__(f'{x}_{q}', _QX(-6 * kuat) @ W[f'{x}_{q}']) for x in ('upperarm', 'lowerarm', 'hand')]
+    _tulis_W(n, W); _geser_panggul(n, (0, d, 0)); tapak(n)
+    if tangan == 'lutut': bpy.context.view_layer.update(); [(n.letak(q, _titik(n, 'calf_' + q, False).lerp(_titik(n, 'thigh_' + q, False), .10) + _badan(n, (.0, -.100 * n.S, .02)), _badan(n, (-.35 * s, -.45, -1)), _badan(n, (0, 1, -.35)), siku=_badan(n, (1.0 * s, .3, 0))), n.rileks(q, .8)) for q, s in (('l', 1), ('r', -1))]
+@_daftar('menoleh')
+def _sk_menoleh(n, t, arah='kiri', kuat=1, **k):
+    """arah: 'kiri', 'kanan' (tokoh), 'belakang', 'belakang kanan', 'atas', 'bawah', atau titik dunia (x, y, z)."""
+    _sk_berdiri(n, t); A = {'kiri': (62, 2), 'kanan': (-62, 2), 'belakang': (122, 4), 'belakang kanan': (-122, 4), 'atas': (0, -38), 'bawah': (0, 36)}; tatap(n, A[arah] if isinstance(arah, str) else arah, kuat, badan=.42)
+@_daftar('mengintip')
+def _sk_intip(n, t, sisi='kanan', kuat=1, tepi=None, **k):
+    """Berdiri di balik dinding, badan condong ke samping, satu tangan di tepi dinding. sisi = arah condong menurut tokoh. tepi = titik dunia tepi dinding setinggi dada (bawaan: 30 cm di depan)."""
+    gerak(n, 'idle-subtle', t); q = 'l' if sisi == 'kiri' else 'r'; s = 1 if q == 'l' else -1; _lurus(n); W = _baca_W(n); L = _letak_W(n, W); d = .11 * n.S * kuat; lg = L['thigh_l'].z - L['foot_l'].z; e = -math.degrees(math.asin(d / lg)) * s; b = .8 * math.sin(t * 1.3)
+    for a in 'lr': [W.__setitem__(f'{x}_{a}', _QY(e) @ W[f'{x}_{a}']) for x in ('thigh', 'calf')]
+    W['thigh_' + q] = _QX(-12 * kuat) @ W['thigh_' + q]; W['calf_' + q] = _QX(13 * kuat) @ W['calf_' + q]
+    for x, a in (('pelvis', 3), ('spine_01', 9), ('spine_02', 15), ('spine_03', 20), ('neck_01', 21), ('head', 15)): W[x] = _QY((a + (x == 'spine_03') * b) * s * kuat) @ _QX((6 if x != 'pelvis' else 2) * kuat) @ W[x]
+    for a in 'lr': [W.__setitem__(f'{x}_{a}', _QY(20 * s * kuat * (.35 if x != 'clavicle' else 1)) @ W[f'{x}_{a}']) for x in ('clavicle', 'upperarm', 'lowerarm', 'hand')]
+    _tulis_W(n, W); _geser_panggul(n, (d * s, 0, 0)); tapak(n); bpy.context.view_layer.update(); b0 = n.ambil(q); p = Vector(tepi) if tepi is not None else _titik(n, 'upperarm_' + q, False) + _badan(n, (.015 * s, -.31 * n.S, -.06)); n.letak(q, p, _badan(n, (.30 * s, -.05, 1)), _badan(n, (0, -1, 0)), siku=_badan(n, (.5 * s, .3, -1))); n.rileks(q, .7); n.pasang_pose(q, b0, n.ambil(q), min(1, kuat * 1.2))
+@_daftar('mengetuk')
+def _sk_ketuk(n, t, pintu=None, titik=None, tangan='r', ketukan=(.40, .72, 1.04), kuat=1, **k):
+    """Buku jari tepat mengenai daun pintu di setiap waktu pada ketukan. pintu = Benda pintu (sisi ditentukan dari posisi tokoh) atau titik dunia. Tokoh berdiri 45-65 cm dari pintu (lihat berdiri_di)."""
+    _sk_berdiri(n, t); s = 1 if tangan == 'l' else -1; bpy.context.view_layer.update(); f = _badan(n, (0, -1, 0)); bahu = _titik(n, 'upperarm_' + tangan, False)
+    if pintu is not None: lok = pintu.matriks().inverted() @ n.r.location; sisi = 'depan' if lok.y < 0 else 'belakang'; T0 = Vector(pintu.ketuk(sisi)); f = pintu.arah(0, 1 if sisi == 'depan' else -1, 0); T0 += f.cross(Vector((0, 0, 1))) * ((bahu - T0).dot(f.cross(Vector((0, 0, 1)))) * .6); T0.z = bahu.z - .02 * n.S
+    else: T0 = Vector(titik) if titik is not None else bahu + f * .46 * n.S + Vector((0, 0, .02))
+    d = min([.085] + [.085 * min(1, abs(t - m) / .13) ** 1.3 if t < m else .085 * _ease((t - m) / .16) for m in ketukan]) * kuat; F = (f * .80 + Vector((0, 0, .60))).normalized(); N = (f * .60 - Vector((0, 0, .80))).normalized(); p = T0 - f * (d + .058 * n.S) - Vector((0, 0, .030)); n.letak(tangan, p, F, N, siku=_badan(n, (.55 * s, .25, -1))); [n.tekuk(tangan, j, 74, 92, 50) for j in ('index', 'middle', 'ring', 'pinky')]; n.jempol(tangan, 42, 6, 44); return d
+@_daftar('memegang hp', 'hp')
+def _sk_hp(n, t, hp=None, tangan='r', gaya='melihat', kursi=None, jari=None, tinggi=0, **k):
+    """hp = Benda hp() atau empty. gaya: 'melihat' (di depan dada, kepala menunduk ke layar), 'telepon' (di telinga). kursi = sambil duduk. jari = 0..1 posisi jempol di layar (bawaan: menggeser pelan)."""
+    _sk_duduk(n, t, kursi, **k) if kursi is not None else _sk_berdiri(n, t); s = 1 if tangan == 'l' else -1; e = getattr(hp, 'e', hp); z = n.S * n.r.scale.z
+    if gaya == 'telepon': tatap(n, (-7 * s, 3), 1, 0); bpy.context.view_layer.update()
+    else: tatap(n, (0, 30 if kursi is None else 36), 1, 0); bpy.context.view_layer.update()
+    pb = n.r.pose.bones['head']; Mk = n.r.matrix_world @ pb.matrix @ pb.bone.matrix_local.inverted(); H = n.m; M3 = Mk.to_3x3().normalized()
+    if gaya == 'telepon': x0 = H['a'] + .030; p = Mk @ Vector((s * x0, H['cy'] - .030, H['ez'] - .045)); zz = M3 @ Vector((-s, -.16, .10)); yy = M3 @ Vector((0, .42, 1))
+    else: mt = Mk @ Vector((0, H['cy'] - H['b'], H['ez'])); p = mt + _badan(n, (.030 * s, -.20 * z, 0)) + Vector((0, 0, (-.285 + tinggi) * z)); zz = mt - p; yy = Vector((0, 0, 1)) + _badan(n, (0, -.4, 0))
+    if gaya == 'telepon' and hasattr(hp, 'nyala'): hp.nyala(.04)      # layar menempel di pipi
+    zz.normalize(); yy = (yy - zz * zz.dot(yy)).normalized(); P = Matrix((yy.cross(zz), yy, zz)).transposed().to_4x4(); P.translation = p + Vector((0, 0, .002 * math.sin(t * 1.9)))
+    if e is None: e = bpy.data.objects.get('hp_kosong') or bpy.data.objects.new('hp_kosong', None); e.name in bpy.context.scene.collection.objects or bpy.context.scene.collection.objects.link(e)
+    n.pegang(tangan, e, P, 'hp', siku=_badan(n, (.55 * s, .25, -1) if gaya != 'telepon' else (.7 * s, -.35, -1)))
+    if gaya == 'telepon': n.jempol(tangan, 4, 4, 8)
+    else: n.ketik_hp(tangan, .5 + .45 * math.sin(t * 2.6) if jari is None else jari)
+@_daftar('berlutut')
+def _sk_lutut(n, t, **k): gerak(n, 'kneel', 1.45 + .02 * math.sin(t)); _lurus(n); [_tangan_paha(n, 'l', .15, .0)]
+@_daftar('meringkuk')
+def _sk_ringkuk(n, t, **k): gerak(n, 'sit-ground-crying', t)
+@_daftar('duduk lantai')
+def _sk_dlantai(n, t, **k): gerak(n, 'sit-ground-idle', t)
+@_daftar('gemetar')
+def _sk_gemetar(n, t, kuat=1, **k): gerak(n, 'idle-subtle', t, ke=('shiver', t, kuat))
+@_daftar('menutup mulut')
+def _sk_mulut(n, t, tangan='r', kuat=1, **k):
+    _sk_berdiri(n, t); tatap(n, (0, 6), 1, 0); bpy.context.view_layer.update(); b0 = n.ambil(tangan); pb = n.r.pose.bones['head']; Mk = n.r.matrix_world @ pb.matrix @ pb.bone.matrix_local.inverted(); H = n.m; M3 = Mk.to_3x3().normalized(); s = 1 if tangan == 'r' else -1; F = (M3 @ Vector((s, 0, .45))).normalized(); n.letak(tangan, Mk @ Vector((0, H['cy'] - H['b'] - .024, H['mz'] - .004)) - F * .012, F, M3 @ Vector((0, 1, 0)), siku=_badan(n, (-.5 * s, -.6, -1))); n.jari(tangan, 14, 10); n.pasang_pose(tangan, b0, n.ambil(tangan), kuat)
+@_daftar('menunjuk')
+def _sk_tunjuk(n, t, titik=None, tangan='r', kuat=1, **k):
+    """Lengan dan telunjuk mengarah ke titik dunia (bawaan: lurus ke depan)."""
+    _sk_berdiri(n, t); bpy.context.view_layer.update(); s = 1 if tangan == 'l' else -1; b = _titik(n, 'upperarm_' + tangan, False); g = Vector(titik) if titik is not None else b + _badan(n, (0, -2, .1)); d = (g - b).normalized(); b0 = n.ambil(tangan); n.letak(tangan, b + d * .54 * n.S * n.r.scale.z, d, Vector((0, 0, -1)) - d * d.dot(Vector((0, 0, -1))), siku=_badan(n, (.6 * s, .2, -1))); n.tunjuk(tangan); n.pasang_pose(tangan, b0, n.ambil(tangan), kuat); titik is not None and tatap(n, tuple(titik), kuat, .1)
+@_daftar('tidur')
+def _sk_tidur(n, t, kasur=None, di=None, z=None, miring=0, geser=0, **k):
+    """Berbaring telentang, kepala ke arah +Y kasur. miring = derajat (55 = menghadap kanan kasur). geser = ke samping di kasur lebar."""
+    if kasur is not None: p = kasur.titik(geser, 0, 0); x, y = p.x, p.y; z = p.z + kasur.atas; a = math.radians(kasur.putar); u = kasur.ukuran[1] / 2 - .20
+    else: x, y = (di or tuple(n.r.location))[:2]; z = n.z - n.m['sol'] if z is None else z; a = n.r.rotation_euler.z; u = .80
+    n.__dict__.setdefault('gerak_lantai', n.z - n.m['sol']); gerak(n, 'laytoidle', 0, _f=0); C = n.__dict__.setdefault('sikap_tidur', {}); n.r.rotation_euler = (0, 0, 0)
+    if miring not in C:   # titik terendah badan dan letak kepala, dihitung sekali
+        n.r.rotation_euler = (0, math.radians(miring), 0); n.r.location = (0, 0, 0); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); lo = 9
+        for q in ('kulit', 'baju', 'celana', 'bawahan'):
+            if q in n.o: o = n.o[q].evaluated_get(dg); me = o.to_mesh(); v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', v); M = np.array(o.matrix_world); lo = min(lo, float(np.percentile(v.reshape(-1, 3) @ M[2, :3] + M[2, 3], .2))); o.to_mesh_clear()
+        C[miring] = lo, n.r.matrix_world.to_3x3() @ n.r.pose.bones['head'].head
+    lo, hd = C[miring]; from mathutils import Euler; R = Euler((0, math.radians(miring), a)); f = Vector((-math.sin(a), math.cos(a), 0)); hz = Euler((0, 0, a)).to_matrix() @ hd; n.r.rotation_mode = 'XYZ'; n.r.rotation_euler = R; n.r.location = Vector((x, y, z - lo - .012)) + f * u - Vector((hz.x, hz.y, 0))
+    if kasur is not None and kasur.bantal:   # kepala terangkat oleh bantal, bantal tertekan kepala
+        W0 = _baca_W(n); H = n.m; K0 = n.gerak_siap['kepala']['head']; dekat = [e for e in kasur.bantal if abs(e.location.x - geser) < .30]; [setattr(e.scale, 'z', .62) for e in dekat]; zt = z + .054; Mb = Matrix.LocRotScale(n.r.location, n.r.rotation_euler, n.r.scale); a_, b_ = 0., 1.6
+        for _ in range(9 if dekat else 0):   # cari angkatan leher yang membuat belakang kepala tepat di bantal
+            g = (a_ + b_) / 2; W = {b: w.copy() for b, w in W0.items()}; [W.__setitem__(b, W0['pelvis'] @ _QX(v * g) @ W0['pelvis'].inverted() @ W0[b]) for b, v in (('spine_03', 7), ('neck_01', 24), ('head', 20), *((f'clavicle_{q}', 7) for q in 'lr'))]; h = _letak_W(n, W)['head']; lo = min((Mb @ (h + W['head'] @ (Vector(v) - Vector(K0)))).z for v in ((0, H['cy'] + H['b'], H['ez']), (H['a'], H['cy'], H['ez']), (-H['a'], H['cy'], H['ez']))); a_, b_ = (g, b_) if lo < zt else (a_, g)
+        dekat and _tulis_W(n, W)
+def berdiri_di(n, benda, jarak=.55, sisi='depan', geser=0):
+    """Taruh tokoh di depan benda (pintu, lemari, meja, jendela), menghadap benda itu."""
+    s = -1 if sisi == 'depan' else 1; d = benda.kotak[1] / 2 * (benda.nama != 'pintu'); p = benda.titik(geser, s * (d + jarak), 0); n.r.location.x, n.r.location.y = p.x, p.y; f = benda.arah(0, -s, 0); n.r.rotation_euler.z = math.atan2(f.x, -f.y)
+def _potret(n): return {b.name: b.rotation_quaternion.copy() for b in n.r.pose.bones}, n.r.pose.bones['pelvis'].location.copy(), n.r.location.copy(), n.r.rotation_euler.to_quaternion()
+_BADAN = {'duduk', 'tidur', 'meringkuk', 'duduk lantai'}
+def sikap(n, nama, t=0, lanjut=None, di=None, hadap=None, rz=None, **k):
+    """Pasang sikap bernama pada tokoh Manusia. lanjut = (sikap berikutnya, q 0..1[, dict pilihannya]) untuk perpindahan halus; q sudah dihaluskan sendiri. Kembalikan nilai sikapnya (jalan/lari/mundur: 0..1 = sudah sampai mana)."""
+    assert nama in SIKAP, f'sikap {nama!r} tidak ada. Pilihan: {", ".join(SIKAP)}'
+    n.__dict__.setdefault('gerak_lantai', n.z - n.m['sol']); n.r.rotation_euler.x = n.r.rotation_euler.y = 0
+    if di is not None:
+        n.r.location.x, n.r.location.y = di[:2]
+        if len(di) > 2: n.z = di[2] + n.m['sol']; n.gerak_lantai = di[2]
+    if hadap is not None: n.r.rotation_euler.z = math.atan2(hadap[0] - n.r.location.x, -(hadap[1] - n.r.location.y))
+    if rz is not None: n.r.rotation_euler.z = rz
+    if nama == 'duduk' and di is not None: k['di'] = di
+    if nama == 'tidur' and di is not None: k['di'] = di
+    v = SIKAP[nama](n, t, **k)
+    if n.r.scale.z != 1 and nama not in _BADAN: tapak(n)
+    if lanjut and lanjut[1] > 0:
+        A = _potret(n); b = lanjut[0]; q = _ease(lanjut[1]); sikap(n, b, t, **(lanjut[2] if len(lanjut) > 2 else {}))
+        if q < 1:
+            B = _potret(n)
+            for x, a in A[0].items(): w = B[0][x]; n.r.pose.bones[x].rotation_quaternion = a.slerp(w if a.dot(w) >= 0 else -w, q)
+            n.r.pose.bones['pelvis'].location = A[1].lerp(B[1], q); n.r.location = A[2].lerp(B[2], q); n.r.rotation_euler = A[3].slerp(B[3], q).to_euler('XYZ', n.r.rotation_euler)
+            if not {nama, b} & _BADAN: tapak(n)
+    return v
+MUKA = {'biasa': {}, 'senyum': dict(senyum=.85), 'kaget': dict(kaget=.95, takut=.15), 'takut': dict(takut=1, kaget=.28), 'cemas': dict(takut=.50, sedih=.40), 'marah': dict(marah=1), 'sedih': dict(sedih=.95), 'kosong': dict(kedip=.30), 'teriak': dict(teriak=1), 'tertawa': dict(tertawa=1), 'menangis': dict(sedih=1, kedip=.55, teriak=.12), 'jijik': dict(jijik=1), 'tidur': dict(kedip=1)}
+def wajah(n, nama='biasa', kuat=1, t=None, lanjut=None, bicara=None, **tambah):
+    """Ekspresi bernama. t = berkedip sendiri dengan irama tiap tokoh. lanjut = ('kaget', q). bicara = 0..1 bukaan mulut, atau True = mulut bergerak menurut t. tambah: nama bentuk asli (takut=.2)."""
+    assert nama in MUKA, f'ekspresi {nama!r} tidak ada. Pilihan: {", ".join(MUKA)}'; E = {a: b * kuat for a, b in MUKA[nama].items()}
+    if lanjut: q = _ease(lanjut[1]); F = MUKA[lanjut[0]]; k2 = lanjut[2] if len(lanjut) > 2 else 1; E = {a: E.get(a, 0) * (1 - q) + F.get(a, 0) * k2 * q for a in {*E, *F}}
+    if t is not None and max(E.get('kaget', 0), E.get('teriak', 0)) < .7: f = sum(map(ord, n.n)) % 17 * .31; u = (t + f) % 3.7; u = min(abs(u - 1.2), abs(u - 3.1)); E['kedip'] = max(E.get('kedip', 0), max(0, 1 - u / .085))
+    if bicara is not None: E['bicara'] = max(0, .55 * math.sin((t or 0) * 17) + .45 * math.sin((t or 0) * 29 + 1)) ** .7 if bicara is True else bicara
+    n.ekspresi(**{**E, **tambah})
