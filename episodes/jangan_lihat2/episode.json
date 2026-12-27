@@ -44,7 +44,13 @@
    "music": "hening",
    "sfx": "none",
    "jeda": {},
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    }
+   ]
   },
   {
    "id": "s02",
@@ -52,7 +58,18 @@
    "music": "redup",
    "sfx": "none",
    "jeda": {},
-   "jeda_akhir": 0.5
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "cermin"
+    }
+   ]
   },
   {
    "id": "s03",
@@ -60,7 +77,18 @@
    "music": "redup",
    "sfx": "none",
    "jeda": {},
-   "jeda_akhir": 0.5
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "senyum"
+    }
+   ]
   },
   {
    "id": "s04",
@@ -70,7 +98,19 @@
    "jeda": {
     "Nis": 0.6
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "bilang"
+    }
+   ]
   },
   {
    "id": "s05",
@@ -80,7 +120,18 @@
    "jeda": {
     "lagi": 0.4
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "Kali"
+    }
+   ]
   },
   {
    "id": "s06",
@@ -88,7 +139,18 @@
    "music": "normal",
    "sfx": "none",
    "jeda": {},
-   "jeda_akhir": 0.4
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "Dewi"
+    }
+   ]
   },
   {
    "id": "s07",
@@ -98,7 +160,19 @@
    "jeda": {
     "dapur": 0.4
    },
-   "jeda_akhir": 0.7
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "Kamu",
+     "mulut": true
+    }
+   ]
   },
   {
    "id": "s08",
@@ -108,7 +182,25 @@
    "jeda": {
     "tahu": 0.5
    },
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "lihat"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08c",
+     "at": "giliran",
+     "mulut": true
+    }
+   ]
   },
   {
    "id": "s09",
@@ -118,7 +210,18 @@
    "jeda": {
     "apa": 0.4
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "jawab"
+    }
+   ]
   },
   {
    "id": "s10",
@@ -126,7 +229,18 @@
    "music": "redup",
    "sfx": "none",
    "jeda": {},
-   "jeda_akhir": 0.5
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "Kursi"
+    }
+   ]
   },
   {
    "id": "s11",
@@ -136,7 +250,18 @@
    "jeda": {
     "belas": 0.4
    },
-   "jeda_akhir": 0.9
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "Pelan"
+    }
+   ]
   },
   {
    "id": "s12",
@@ -146,7 +271,18 @@
    "jeda": {
     "kenceng": 0.6
    },
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "Berarti"
+    }
+   ]
   },
   {
    "id": "s13",
@@ -156,7 +292,18 @@
    "jeda": {
     "berhenti": 1.0
    },
-   "jeda_akhir": 0.9
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s13b",
+     "at": "celah"
+    }
+   ]
   },
   {
    "id": "s14",
@@ -166,7 +313,18 @@
    "jeda": {
     "aku": 0.8
    },
-   "jeda_akhir": 1.0
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "Dia"
+    }
+   ]
   },
   {
    "id": "s15",
@@ -176,7 +334,18 @@
    "jeda": {
     "sendiri": 0.5
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "lari"
+    }
+   ]
   },
   {
    "id": "s16",
@@ -186,7 +355,18 @@
    "jeda": {
     "masuk": 0.5
    },
-   "jeda_akhir": 0.9
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "Dinginnya"
+    }
+   ]
   },
   {
    "id": "s17",
@@ -196,7 +376,19 @@
    "jeda": {
     "pintu": 0.5
    },
-   "jeda_akhir": 1.4
+   "jeda_akhir": 1.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "Nis",
+     "mulut": true
+    }
+   ]
   },
   {
    "id": "s18",
@@ -206,7 +398,18 @@
    "jeda": {
     "menjauh": 0.8
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "Dewi"
+    }
+   ]
   },
   {
    "id": "s19",
@@ -216,7 +419,18 @@
    "jeda": {
     "mana": 0.4
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "kabur"
+    }
+   ]
   }
  ],
  "narator_tokoh": "NISA",
@@ -225,5 +439,36 @@
   "SEKAR BISIK": 3,
   "DEWI": 3
  },
- "vo_pilih": "utuh_10"
+ "vo_pilih": "utuh_10",
+ "cover": {
+  "title": [
+   "KAKI SIAPA",
+   "DI DEPAN",
+   "PINTUKU?"
+  ],
+  "accent": [
+   0
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 108,
+  "elements": []
+ },
+ "pilihan": {
+  "adegan": "s19",
+  "a": [
+   "KE KAMAR",
+   "DEWI"
+  ],
+  "a_at": "Pindah",
+  "b": [
+   "KABUR LEWAT",
+   "GERBANG"
+  ],
+  "b_at": "kabur",
+  "lanjut": "Part 3",
+  "ajakan": "Kalian jadi Nisa. Pilih yang mana?"
+ }
 }
