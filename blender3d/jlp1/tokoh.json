@@ -54,15 +54,16 @@
   "ras": "indonesia",
   "kelamin": "P",
   "umur": 24,
-  "seed": 6631,
-  "rambut": "pendek",
+  "seed": 1377,
+  "rambut": "bob",
   "warna_rambut": "hitam",
   "pakai": [
    "kaos",
    "rok"
   ],
   "badan": 0.2,
-  "tinggi": 0.32
+  "tinggi": 0.32,
+  "panjang_rambut": 0.04
  },
  "ratmi": {
   "ras": "indonesia",

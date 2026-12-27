@@ -1,0 +1,224 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"punggungnya"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"Siulannya"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"Kamu"
+]
+],
+"s05": [
+[
+"a"
+]
+],
+"s06": [
+[
+"a"
+],
+[
+"b",
+"Baru"
+],
+[
+"c",
+"Nggak"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"Sepuluh"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"diam"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"Dewi"
+]
+],
+"s10": [
+[
+"a"
+],
+[
+"b",
+"Kali"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"Kulihat"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"Dari"
+]
+],
+"s13": [
+[
+"a"
+],
+[
+"b",
+"selimut"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"Nggak"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"Aku"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"Kugedor"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"Punggungnya"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"Sekar"
+],
+[
+"c",
+"Semuanya"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"Gerbang"
+]
+],
+"s20": [
+[
+"a"
+],
+[
+"b",
+"gerbang"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s04b",
+"s07a",
+"s08a",
+"s15b"
+],
+"ep": {
+"cover": {
+"title": [
+"SIAPA LAGI",
+"YANG PUNGGUNGNYA",
+"BOLONG?"
+],
+"accent": [
+1
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 92,
+"elements": []
+},
+"pilihan": {
+"adegan": "s20",
+"a": [
+"LARI KE",
+"BU RATMI"
+],
+"a_at": "Lari",
+"b": [
+"LARI KE",
+"GERBANG"
+],
+"b_at": "gerbang",
+"lanjut": "Part 4",
+"ajakan": "Kalian jadi Nisa. Pilih yang mana?"
+}
+}
+}

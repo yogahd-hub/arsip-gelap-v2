@@ -1,0 +1,497 @@
+{
+ "id": "jangan_lihat3",
+ "title": "Jangan Lihat Punggungnya — Part 3",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 1.0,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh dua tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "NISA": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh dua tahun berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, hati-hati dan sedikit gugup, sama sekali tidak berbisik"
+  },
+  "DEWI": {
+   "voice": "Kore",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan dua puluh enam tahun yang lelah dan pasrah, bicara pelan dan rendah kepada temannya, tetap bersuara dan tidak berbisik"
+  },
+  "DEWI BISIK": {
+   "voice": "Kore",
+   "nada": 0,
+   "speed": 1.0,
+   "keras": -3,
+   "style": "perempuan dua puluh enam tahun berbisik sedih dan pelan di dekat temannya, setiap kata tetap terdengar jelas"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Kamar Dewi cuma dua pintu dari kamarku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Nisa. Penghuni kos ini ada yang punggungnya bolong, dan aku sudah terlanjur lihat.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "punggungnya"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Aku lari di lorong tanpa alas kaki. Siulannya kedengeran dari arah dapur.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "Siulannya"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Dewi narik aku masuk, terus ngunci pintunya. [DEWI] \"Kamu dingin banget, Nis.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "pintunya": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "Kamu",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Memang dari tadi punggungku dingin. Kukira masuk angin.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Dewi nempelin koyo di punggungku. Baru sebentar, koyonya jatuh. Nggak mau nempel.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "punggungku": 0.3
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "Baru"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06c",
+     "at": "Nggak"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "[DEWI] \"Sekar itu udah meninggal. Sepuluh tahun lalu, di rumah ini.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "meninggal": 0.6
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "Sepuluh"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "[NISA] \"Terus kenapa kamu nggak pindah?\" Dewi diam. Katanya, nggak bisa.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "diam": 0.7
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "diam"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Kami tidur sekasur. Dewi ngadep ke aku, jaketnya nggak dilepas.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "Dewi"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Jam dua, siulan itu kedengeran lagi. Kali ini dekat banget.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "lagi": 0.5
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "Kali"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Aku lihat ke pintu. Kosong. Kulihat ke jendela. Kosong juga.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pintu": 0.4,
+    "jendela": 0.4
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "Kulihat"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "Suaranya dari dalam kamar. Dari sebelahku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kamar": 0.7
+   },
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "Dari"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Dewi masih merem. Kutarik selimut, mau nutupin punggungnya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "merem": 0.3
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s13b",
+     "at": "selimut"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "Tanganku masuk. Nggak ada punggung di situ.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "masuk": 1.0
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "Nggak"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Matanya kebuka. [DEWI BISIK] \"Aku juga dulu cuma ngintip, Nis.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kebuka": 0.7
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "Aku",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "Aku lompat, lari ke kamar empat. Kugedor pintunya Yuli, kenceng banget.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "empat": 0.3
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "Kugedor"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Pintunya kebuka. Yuli berdiri di situ, senyum. Punggungnya nempel ke tembok.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "senyum": 0.5
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "Punggungnya"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "Pintu-pintu lain ikut kebuka. Sekar. Dewi. Yuli. Semuanya keluar, berdiri ngadep ke aku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Sekar": 0.4,
+    "Dewi": 0.4,
+    "Yuli": 0.4
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "Sekar"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18c",
+     "at": "Semuanya"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "Di ujung lorong, lampu kamar Bu Ratmi nyala. Gerbang depan juga kelihatan kebuka sedikit.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "nyala": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "Gerbang"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "narration": "Kalian jadi aku, pilih mana? Lari ke Bu Ratmi, atau ke gerbang yang kebuka itu?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mana": 0.4
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s20a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s20b",
+     "at": "gerbang"
+    }
+   ]
+  }
+ ],
+ "narator_tokoh": "NISA",
+ "vo_pilih_tokoh": {
+  "NISA": 1,
+  "DEWI": 1,
+  "DEWI BISIK": 1
+ },
+ "vo_pilih": "utuh_3",
+ "cover": {
+  "title": [
+   "SIAPA LAGI",
+   "YANG PUNGGUNGNYA",
+   "BOLONG?"
+  ],
+  "accent": [
+   1
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 92,
+  "elements": []
+ },
+ "pilihan": {
+  "adegan": "s20",
+  "a": [
+   "LARI KE",
+   "BU RATMI"
+  ],
+  "a_at": "Lari",
+  "b": [
+   "LARI KE",
+   "GERBANG"
+  ],
+  "b_at": "gerbang",
+  "lanjut": "Part 4",
+  "ajakan": "Kalian jadi Nisa. Pilih yang mana?"
+ }
+}
