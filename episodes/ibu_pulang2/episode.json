@@ -34,7 +34,7 @@
  },
  "vo_take": 3,
  "vo_take_babak": {
-  "1": 20
+  "1": 16
  },
  "characters": {},
  "scenes": [
@@ -44,7 +44,13 @@
    "music": "redup",
    "sfx": "none",
    "jeda": {},
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    }
+   ]
   },
   {
    "id": "s02",
@@ -52,7 +58,18 @@
    "music": "redup",
    "sfx": "none",
    "jeda": {},
-   "jeda_akhir": 0.5
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "semalam"
+    }
+   ]
   },
   {
    "id": "s03",
@@ -62,7 +79,18 @@
    "jeda": {
     "hilang": 0.3
    },
-   "jeda_akhir": 0.4
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "Rasanya"
+    }
+   ]
   },
   {
    "id": "s04",
@@ -72,7 +100,19 @@
    "jeda": {
     "Mbak": 0.4
    },
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "megang"
+    }
+   ]
   },
   {
    "id": "s05",
@@ -82,7 +122,18 @@
    "jeda": {
     "rapat": 0.3
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "grendelnya"
+    }
+   ]
   },
   {
    "id": "s06",
@@ -92,7 +143,18 @@
    "jeda": {
     "diam": 0.4
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "narik"
+    }
+   ]
   },
   {
    "id": "s07",
@@ -102,7 +164,20 @@
    "jeda": {
     "aja": 0.5
    },
-   "jeda_akhir": 0.9
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "Nggak",
+     "mulut": true
+    }
+   ]
   },
   {
    "id": "s08",
@@ -112,7 +187,23 @@
    "jeda": {
     "nunduk": 0.4
    },
-   "jeda_akhir": 0.4
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "Dimas"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08c",
+     "at": "malamnya"
+    }
+   ]
   },
   {
    "id": "s09",
@@ -122,7 +213,18 @@
    "jeda": {
     "satu": 0.3
    },
-   "jeda_akhir": 0.7
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "Gordennya"
+    }
+   ]
   },
   {
    "id": "s10",
@@ -132,7 +234,18 @@
    "jeda": {
     "lagi": 0.5
    },
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "Kali"
+    }
+   ]
   },
   {
    "id": "s11",
@@ -142,7 +255,18 @@
    "jeda": {
     "teras": 0.5
    },
-   "jeda_akhir": 0.9
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "Gelas"
+    }
+   ]
   },
   {
    "id": "s12",
@@ -152,7 +276,23 @@
    "jeda": {
     "diketuk": 1.6
    },
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "@sesudah diketuk"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12c",
+     "at": "pelan"
+    }
+   ]
   },
   {
    "id": "s13",
@@ -162,7 +302,19 @@
    "jeda": {
     "pintu": 0.4
    },
-   "jeda_akhir": 1.0
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s13b",
+     "at": "Jangan",
+     "mulut": true
+    }
+   ]
   },
   {
    "id": "s14",
@@ -172,7 +324,18 @@
    "jeda": {
     "berhenti": 0.7
    },
-   "jeda_akhir": 0.9
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "nyusurin"
+    }
+   ]
   },
   {
    "id": "s15",
@@ -182,7 +345,18 @@
    "jeda": {
     "gorden": 0.6
    },
-   "jeda_akhir": 1.0
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "Bayangannya"
+    }
+   ]
   },
   {
    "id": "s16",
@@ -193,7 +367,23 @@
     "diketuk": 1.5,
     "ibuku": 0.6
    },
-   "jeda_akhir": 0.9
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "tahu"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16c",
+     "at": "Kubuka"
+    }
+   ]
   },
   {
    "id": "s17",
@@ -204,7 +394,23 @@
     "kaca": 0.9,
     "Ibu": 0.5
    },
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "Alisnya"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17c",
+     "at": "persis"
+    }
+   ]
   },
   {
    "id": "s18",
@@ -215,7 +421,24 @@
     "aku": 0.5,
     "Dimas": 0.7
    },
-   "jeda_akhir": 1.0
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "Dia"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18c",
+     "at": "Mbak",
+     "mulut": true
+    }
+   ]
   },
   {
    "id": "s19",
@@ -225,8 +448,50 @@
    "jeda": {
     "mana": 0.4
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "buka"
+    }
+   ]
   }
  ],
- "narator_tokoh": "LARAS"
+ "narator_tokoh": "LARAS",
+ "cover": {
+  "title": [
+   "KENAPA IBU",
+   "NGELIHATIN",
+   "DIMAS?"
+  ],
+  "accent": [
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 104,
+  "elements": []
+ },
+ "pilihan": {
+  "adegan": "s19",
+  "a": [
+   "LARI KE",
+   "BAPAK"
+  ],
+  "a_at": "Lari",
+  "b": [
+   "BUKA",
+   "JENDELANYA"
+  ],
+  "b_at": "buka",
+  "lanjut": "Part 3",
+  "ajakan": "Kalian jadi Laras. Pilih yang mana?"
+ }
 }
