@@ -1,5 +1,5 @@
 """Gerak mulut dari rekaman suara: python3 blender3d/mulut.py <set> video/<id>/public  -> blender3d/<set>/mulut.json
-Tiap shot: [[buka, lebar], ..] per frame, untuk ucapan narator dan bisikannya (label RANI ...); kalimat tokoh lain masuk mulut_tokoh.json = {tokoh: {shot: [..]}}."""
+Tiap shot: [[buka, lebar], ..] per frame, HANYA untuk dialog berlabel nama tokoh narator ("narator_tokoh" di episode.json, bawaan RANI); narasi biasa = mulut diam; kalimat tokoh lain masuk mulut_tokoh.json = {tokoh: {shot: [..]}}."""
 import json, os, re, sys, wave, numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); st, V = sys.argv[1:3]; T = json.load(open(V + '/timeline.json'))['scenes']; R = json.load(open(f'{D}/{st}/rencana.json'))['shots']; BK = dict(a=1, e=.68, o=.72, i=.42, u=.38); LB = dict(a=.1, e=.6, i=1, o=0, u=0); A = {}
 for s in T:
@@ -18,5 +18,6 @@ def gerak(siapa):
     M, f = {}, {}
     for r in R: a = f.get(r['scene'], 0); M[r['id']] = E[r['scene']][a:a + r['n']].tolist(); f[r['scene']] = a + r['n']
     return M
-M = gerak(lambda w: not w.get('tokoh') or w['tokoh'].startswith('RANI')); TK = sorted({w['tokoh'] for s in T for w in s['words'] if w.get('tokoh') and not w['tokoh'].startswith('RANI')})
+NR = json.load(open(V + '/episode.json')).get('narator_tokoh', 'RANI')   # narasi = suara di atas gambar: mulut TERTUTUP. Mulut narator hanya bergerak di dialog berlabel [NAMA] / [NAMA BISIK]
+M = gerak(lambda w: (w.get('tokoh') or '').startswith(NR)); TK = sorted({w['tokoh'] for s in T for w in s['words'] if w.get('tokoh') and not w['tokoh'].startswith(NR)})
 json.dump({k: gerak(lambda w: w.get('tokoh') == k) for k in TK}, open(f'{D}/{st}/mulut_tokoh.json', 'w')); json.dump(M, open(f'{D}/{st}/mulut.json', 'w')); print('mulut', len(M), 'shot')
