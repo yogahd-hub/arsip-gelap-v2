@@ -17,6 +17,7 @@ from orang import orang, JENIS_HANTU
 pi, sin, cos = math.pi, math.sin, math.cos
 def upd(): bpy.context.view_layer.update()
 # ---------- sikap khas hantu
+pose._BADAN = set(pose._BADAN) | {'melayang', 'merangkak', 'ngesot', 'tangan ke depan'}   # tinggi badannya diatur sikap itu sendiri
 @_daftar('melayang')
 def _sk_melayang(n, t, tinggi=.28, gaya='gantung', **k):
     """Kaki menjuntai, naik-turun pelan. tinggi = jarak ujung kaki dari lantai. gaya 'gantung' (lengan menjuntai) atau 'meraih' (dua tangan ke depan)."""
@@ -34,7 +35,7 @@ def _sk_rangkak(n, t, cepat=1, dari=None, ke=None, dongak=1, **k):
     gerak(n, 'idle-subtle', 0); W = _baca_W(n); v = .45 * cepat; f = t * v * 2 * pi / .62 if ke is not None else .6; g = cos(f)
     for x, a in (('pelvis', 78), ('spine_01', 80), ('spine_02', 82), ('spine_03', 84), ('neck_01', 84 - 34 * dongak), ('head', 78 - 62 * dongak)): W[x] = _QZ(5 * sin(f) * (1 if x != 'head' else .3)) @ _QX(a)
     for q, s in (('l', 1), ('r', -1)): W['clavicle_' + q] = W['spine_03'].copy(); W['thigh_' + q] = _QY(-4 * s) @ _QX(-20 * s * sin(f) - 4); W['calf_' + q] = _QX(88 - 6 * max(0, s * g)); W['foot_' + q] = _QX(140); W['ball_' + q] = _QX(140)
-    _tulis_W(n, W); n.r.pose.bones['pelvis'].location = (0, 0, 0); L = _letak_W(n, W); z = n.r.scale.z; n.r.location.z = n.gerak_lantai + (.108 if 'bawahan' in n.o else .062) * n.S * z - min(L['calf_l'].z, L['calf_r'].z) * z; u = _maju(n, t, dari, ke, v); upd()
+    _tulis_W(n, W); n.r.pose.bones['pelvis'].location = (0, 0, 0); L = _letak_W(n, W); z = n.r.scale.z; n.r.location.z = n.gerak_lantai + (.125 if 'bawahan' in n.o else .062) * n.S * z - min(L[b + q].z - d for b, d in (('calf_', 0), ('foot_', 0), ('ball_', -.03)) for q in 'lr') * z; u = _maju(n, t, dari, ke, v); upd()
     for q, s in (('l', 1), ('r', -1)): b = titik(n, 'upperarm_' + q, False); p = Vector((b.x, b.y, n.gerak_lantai + .026)) + _badan(n, (.03 * s * z, -(.10 - .13 * s * sin(f)) * z, 0)) + Vector((0, 0, .06 * max(0, -s * g) if ke is not None else 0)); n.letak(q, p, _badan(n, (-.1 * s, -1, 0)), (0, 0, -1), siku=_badan(n, (.9 * s, .7, .2))); n.jari(q, 20, 10)
     return u
 def _maju(n, t, dari, ke, v):
@@ -45,9 +46,9 @@ def _sk_ngesot(n, t, dari=None, ke=None, laju=.35, **k):
     """Menyeret badan di lantai dengan dua tangan, kaki terkulai lurus ke belakang. dari/ke = titik lantai."""
     gerak(n, 'idle-subtle', 0); W = _baca_W(n); f = t * laju * 2 * pi / .55; a = .5 - .5 * cos(f); up = 52 + 5 * a
     for x, v in (('pelvis', 84), ('spine_01', 74 - .2 * up), ('spine_02', 66 - .35 * up), ('spine_03', 84 - .85 * up + 6), ('neck_01', 14), ('head', -8)): W[x] = _QZ(4 * sin(f * .5)) @ _QX(v)
-    for q, s in (('l', 1), ('r', -1)): W['clavicle_' + q] = W['spine_03'].copy(); W['thigh_' + q] = _QZ(7 * s) @ _QX(83); W['calf_' + q] = _QZ(4 * s) @ _QX(85); W['foot_' + q] = _QX(150); W['ball_' + q] = _QX(150)
-    _tulis_W(n, W); n.r.pose.bones['pelvis'].location = (0, 0, 0); L = _letak_W(n, W); z = n.r.scale.z; n.r.location.z = n.gerak_lantai + .178 * n.S * z - L['pelvis'].z * z; u = _maju(n, t, dari, ke, laju); upd()
-    for q, s in (('l', 1), ('r', -1)): b = titik(n, 'upperarm_' + q, False); g = .5 + .5 * sin(f * .5 + (0 if s > 0 else pi)); p = Vector((b.x, b.y, n.gerak_lantai + .026)) + _badan(n, (.05 * s * z, -(.06 + .26 * g) * z, 0)) + Vector((0, 0, .05 * max(0, cos(f * .5 + (0 if s > 0 else pi))))); n.letak(q, p, _badan(n, (-.1 * s, -1, 0)), (0, 0, -1), siku=_badan(n, (1.0 * s, .5, .4))); n.jari(q, 24, 10)
+    for q, s in (('l', 1), ('r', -1)): W['clavicle_' + q] = W['spine_03'].copy(); W['thigh_' + q] = _QZ(7 * s) @ _QX(87); W['calf_' + q] = _QZ(4 * s) @ _QX(93); W['foot_' + q] = _QX(166); W['ball_' + q] = _QX(166)
+    _tulis_W(n, W); n.r.pose.bones['pelvis'].location = (0, 0, 0); L = _letak_W(n, W); z = n.r.scale.z; n.r.location.z = n.gerak_lantai + .172 * n.S * z - L['pelvis'].z * z; u = _maju(n, t, dari, ke, laju); upd()
+    for q, s in (('l', 1), ('r', -1)): b = titik(n, 'upperarm_' + q, False); g = .5 + .5 * sin(f * .5 + (0 if s > 0 else pi)); p = Vector((b.x, b.y, n.gerak_lantai + .036)) + _badan(n, (.05 * s * z, -(.06 + .26 * g) * z, 0)) + Vector((0, 0, .05 * max(0, cos(f * .5 + (0 if s > 0 else pi))))); n.letak(q, p, _badan(n, (-.1 * s, -1, 0)), (0, 0, -1), siku=_badan(n, (1.0 * s, .5, .4))); n.jari(q, 6, 6)
     return u
 @_daftar('zombie')
 def _sk_zombie(n, t, dari=None, ke=None, detik=None, **k):
@@ -63,7 +64,7 @@ def _sk_tkd(n, t, lompat=None, **k):
     """Dua lengan lurus ke depan (jiangshi). lompat = waktu tiap pendaratan, badan tetap kaku."""
     gerak(n, 'idle-subtle', 0); _dua_tangan(n, .60, -.02, 0, F=(0, -1, .05), jari=5); z = 0
     for m in lompat or (): u = (t - m + .40) / .40; z = max(z, .20 * 4 * u * (1 - u)) if 0 < u < 1 else z
-    n.r.location.z += z
+    tapak(n); n.r.location.z += z
 @_daftar('menerkam')
 def _sk_terkam(n, t, kuat=1, **k):
     """Condong ke depan, dua tangan mencakar setinggi muka."""
