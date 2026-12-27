@@ -1,0 +1,33 @@
+{
+ "episode": "jangan_dihitung5",
+ "model": "gemini-2.5-flash-preview-tts",
+ "voice": "Achernar",
+ "scenes": {
+  "utuh_1": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "utuh_2": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "utuh_3": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "utuh_4": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "utuh_5": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "utuh_6": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "utuh_7": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "utuh_8": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "utuh_9": "baru",
+  "utuh_10": "baru",
+  "dialog_tari_1": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_tari_2": "baru",
+  "dialog_tari_3": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_gilang_1": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_gilang_2": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_gilang_3": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_pak_karso_1": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_pak_karso_2": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_pak_karso_3": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_lala_1": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_lala_2": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_lala_3": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_danu_1": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_danu_2": "GAGAL: semua kunci Gemini habis kuota (429)",
+  "dialog_danu_3": "GAGAL: semua kunci Gemini habis kuota (429)"
+ },
+ "selesai": false
+}
