@@ -159,7 +159,7 @@ def main(ed, pub):
             y = potong(y, mp, ini); w, _ = cocok(n, segmen(y), {len(n) - 1}) if D else (None, 0); siapa += [D[i, j][1] if (i, j) in D else None] * len(n)
             if ef:
                 if ef not in EFEK: sys.exit(f'Efek suara "{ef}" tidak dikenal, pilih: ' + ', '.join(EFEK))
-                kr = keras(y); y = ff(np.concatenate([y, np.zeros(int(.25 * SR), np.float32)]), EFEK[ef]); y = y * 10 ** ((kr - keras(y) - (6 if ef == 'jauh' else 1)) / 20); y = np.tanh(y / .95) * .95   # filter membuang tenaga: kembalikan kerasnya supaya terdengar di HP
+                kr = keras(y); y = ff(np.concatenate([y, np.zeros(int(.25 * SR), np.float32)]), (ep.get('efek_suara') or {}).get(ef) or EFEK[ef]); y = y * 10 ** ((kr - keras(y) - ((ep.get('turun_jauh') or 6) if ef == 'jauh' else 1)) / 20); y = np.tanh(y / .95) * .95   # filter membuang tenaga: kembalikan kerasnya supaya terdengar di HP
             if D: W += [[a + len(z) / SR, b + len(z) / SR] for a, b in w]
             z = np.concatenate([z, y]); N += n
         f = int(np.ceil((len(z) / SR + PAD + (PAD_LAST if i == len(ep['scenes']) - 1 else 0)) * FPS)); z = np.concatenate([z, np.zeros(f * SR // FPS - len(z), np.float32)])

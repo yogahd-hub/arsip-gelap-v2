@@ -20,7 +20,7 @@
   },
   "DIMAS": {
    "voice": "Leda",
-   "nada": 1.2,
+   "nada": 2.6,
    "speed": 1.0,
    "style": "anak laki-laki kecil umur sembilan tahun, suara kecil, tinggi, dan polos seperti anak SD, bicara pelan dan manja kepada kakaknya sebelum tidur, dan kalimat terakhir diucapkan datar, dingin, tanpa emosi"
   },
@@ -111,6 +111,11 @@
      "background": "b3d",
      "background_variant": "s04b",
      "at": "megang"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04c",
+     "at": "Semalam"
     }
    ]
   },
@@ -170,6 +175,11 @@
      "background": "b3d",
      "background_variant": "s07a",
      "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07c",
+     "at": "tidur"
     },
     {
      "background": "b3d",
@@ -313,6 +323,11 @@
      "background_variant": "s13b",
      "at": "Jangan",
      "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s13c",
+     "at": "Tolong"
     }
    ]
   },
@@ -493,5 +508,15 @@
   "b_at": "buka",
   "lanjut": "Part 3",
   "ajakan": "Kalian jadi Laras. Pilih yang mana?"
- }
+ },
+ "vo_pilih": "utuh_4",
+ "vo_pilih_tokoh": {
+  "BAPAK": 1,
+  "DIMAS": 1,
+  "DIMAS BISIK": 1
+ },
+ "efek_suara": {
+  "jauh": "highpass=f=160,lowpass=f=3400,aecho=0.9:0.6:70|150:0.18|0.09"
+ },
+ "turun_jauh": 4
 }

@@ -111,6 +111,10 @@ def s04b():
     R = kasur_pagi(); n = laras2((*LK, .16), LR); c = Cam(64)
     def u(t, d): duduk_k(n, t * .5, *LK, .1); [lutut_tangan(n, k) for k in 'lr']; q = ease((t - .55) / .28); n.putar('spine_03', 0, 0, 14 - 36 * q); n.kepala(x=2, z=58 - 122 * q); lirik(n, -.0014 * q, 0); n.ekspresi(takut=.35 + .45 * q, kaget=.35 * q, kedip=1 if .50 < t < .60 else 0); n.rambut(t, .2 * q); a, b = shake(t, .004); e = ease(t / d); h = titik(n, 'head', False); c.at((h.x - .50 + a, h.y - 1.28 + .06 * e, h.z + .10 + b), (h.x, h.y, h.z + .04))
     return u
+def s04c():
+    malam_r(); R = Rumah(tamu=.85, kamar=.40, isi_=False, tanpa=('kanan',)); suasana(.0035, (.016, .022, .024), (.05, .07, .075)); isi((2.4, .5, 1.8), (1.0, 2.1, 1.0), 14, PG, .7); isi((2.6, 2.7, 1.6), (1.0, 2.1, .9), 3, KN, .5); c = Cam(36)
+    def u(t, d): e = ease(t / d); a, b = shake(t, .004); c.at((3.15 - .55 * e + a, 1.86 + .06 * e, 1.10 + b), (1.0, 2.12, 1.04))
+    return u
 # ---------- s05
 def s05a():
     R = pagi(tanpa=('kiri',)); n = laras2((.55, 2.10, 0), 0); isi((-2.4, .6, 2.1), (-.4, 1.4, 1.0), 22, PG, .9); isi((-1.5, 3.4, 2.1), (-.3, 1.5, 1.0), 12, KN, .7); c = Cam(33); a0, a1 = (.72, 2.12), (-.88, .60); T = 1.75; a_ = 2.2 / (T * laju(n, 'walk-female'))
@@ -148,6 +152,10 @@ def ambang(rz=-pi / 2, x=1.02, y=2.12, kuat=1.0): R = pagi(tanpa=('kiri',), isi_
 def s07b():
     R, m = ambang(); psi = yaw((1.02, 2.12, 0), (-.10, 3.40, 0)); c = Cam(60)
     def u(t, d): tegak(m, t * .3); m.r.rotation_euler.z = -pi / 2 - .25; m.kepala(x=-9, z=math.degrees((psi - (-pi / 2 - .25) + pi) % (2 * pi) - pi) * .8); ucap_tokoh(m, 'DIMAS', 's07b', t); m.o['bulumata'] and [q.__setattr__('value', 0) for o in (m.o['kulit'], m.o['bulumata']) if o.data.shape_keys for q in o.data.shape_keys.key_blocks if q.name == 'kedip']; m.rambut(t, 0); a, b = shake(t, .003); e = ease(t / d); h = titik(m, 'head', False); c.at((h.x - 1.40 + .14 * e + a, h.y - .22 + .02 * e, h.z + .03 + b), (h.x, h.y, h.z + .01))
+    return u
+def s07c():
+    R = pagi(kasur=False, isi_=False); L0 = (-.55, 2.36, 0); psi = yaw(L0, (*KBp, 0)); n = laras2(L0, psi); isi((-1.9, 3.3, 1.8), (-.55, 2.36, 1.35), 8, PG, .5); isi((-1.7, 1.6, 1.6), (-.55, 2.36, 1.35), 4, KN, .5); c = Cam(64)
+    def u(t, d): tegak(n, t * .3); q = ease((t - .9) / .6); n.kepala(x=12 - 6 * q, z=-2 - 12 * q); lirik(n, -.0024 * ease((t - .65) / .4), 0); n.ekspresi(sedih=.35, takut=.30 + .15 * q, kedip=1 if .8 < t < .92 else 0); n.rambut(t, .05); a, b = shake(t, .004); e = ease(t / d); h = titik(n, 'head', False); c.at((h.x - 1.05 + a, h.y + .92 - .07 * e, h.z + .05 + b), (h.x, h.y, h.z + .04))
     return u
 def s08a():
     R, p, f = bapak_kursi(tanpa=('plafon',)); c = Cam(46)
@@ -224,6 +232,11 @@ def s13b():
     def u(t, d):
         tegak(p, t * .3); s = .5 + .5 * sin(t * 5.4); p.r.location.y = .42; p.putar('spine_01', 9); p.putar('spine_02', 8 + 1.5 * s); p.putar('spine_03', 5); p.kepala(x=11, z=-9); bpy.context.view_layer.update(); p.letak('l', (-.72, .020, 1.40), (-.15, 0, 1), (0, -1, 0), siku=(.9, .4, -.5)); p.rileks('l', .3); p.letak('r', (-1.16, .020, 1.06), (.15, 0, 1), (0, -1, 0), siku=(-.9, .4, -.5)); p.rileks('r', .3); ucap_tokoh(p, 'BAPAK', 's13b', t, sedih=.95, takut=.3); p.rambut(t, 0); a, b = shake(t, .004); e = ease(t / d); h = titik(p, 'head', False); c.at((h.x - 1.42 + .10 * e + a, h.y + .62, h.z - .02 + b), (h.x + .06, h.y - .02, h.z - .03))
     return u
+def s13c():
+    R = tamu_malam(.42, tanpa=('kiri', 'sekat')); p = bapak((-.90, .42, 0), .12); isi((-1.7, .8, 1.9), (-.9, 0, 1.3), 7, KN, .4); isi((-.1, .9, 1.7), (-.9, 0, 1.3), 5, BR, .4); c = Cam(58)
+    def u(t, d):
+        tegak(p, t * .3); p.r.location.y = .42; q = ease((t - .25) / 1.5); p.putar('spine_01', 9); p.putar('spine_02', 8); p.putar('spine_03', 5); p.kepala(x=11, z=-9); bpy.context.view_layer.update(); p.letak('l', (-.72, .022, 1.44 - .17 * q), (-.15, 0, 1), (0, -1, 0), siku=(.9, .4, -.5)); p.jari('l', 4 + 44 * ease((t - .5) / .9) + 2 * sin(t * 31), 8 + 22 * q); p.letak('r', (-1.16, .022, 1.06), (.15, 0, 1), (0, -1, 0), siku=(-.9, .4, -.5)); p.rileks('r', .3); p.ekspresi(sedih=1, kedip=1); p.rambut(t, 0); a, b = shake(t, .003); e = ease(t / d); c.at((-.10 - .04 * e + a, .92, 1.55 + b), (-.735, .06, 1.37 - .08 * e))
+    return u
 # ---------- s14
 def s14a():
     H = Halaman(tamu=.55, kamar=.35, kabut=.8); p = Ibu_((-1.0, -.75, 0), pi); light('AREA', (-.8, -5.4, 3.6), 95, (.70, .82, 1), 1.0, target=(0, -.9, .9), gl=False); c = Cam(38); mt = [1.05, 1.80, 2.55, 3.3]
@@ -246,10 +259,13 @@ def s15b():
     def u(t, d): p.update(t); q = ease((t - .25) / 1.9); gerak(n, 'laytoidle', 0, _f=46 * (.42 + .58 * q), ke=('sit-ground-idle', t, 1 - ease((t - .15) / .7)) if t < 1.3 else ('idle-subtle', t, ease((t - 1.35) / .75))); n.r.rotation_euler = (0, 0, .15); n.r.location.x, n.r.location.y = XA, 1.55; n.kepala(x=-3, z=6); n.ekspresi(takut=.65, kaget=.2, kedip=kd(t)); n.rambut(t, .1); a, b = shake(t, .004); e = ease(t / d); c.at((4.42 - .06 * e + a, 2.80 - .06 * e, 1.38 + b), (2.42, 1.00, .98 + .10 * q))
     return u
 # ---------- s16
+def _lama16():
+    p = os.path.join(B, 'ibupulang2', 'rencana.json'); return json.load(open(p)).get('lama_diketuk', .38) if os.path.exists(p) else .38
+LAMA16 = _lama16()
 def s16a():
     R = bayangan(.14, kuat=1.0); p = Ibu_((2.47, -.42, 0), pi); isi((3.3, 1.2, 1.8), (2.5, .1, 1.35), 3.5, BR, .5); c = Cam(47)
     def u(t, d):
-        p.update(t); g = guncang(t, W('s16a', 'diketuk', .7) + .38); [(x.location.__setattr__('y', .012 * abs(g) * s_), x.rotation_euler.__setattr__('z', .030 * g * s_)) for x, s_ in zip(R.gd, (1, .8))]; e = ease(t / d); c.at((2.92 - .06 * e, 1.36 - .06 * e, 1.44 + .002 * g), (2.50, .10, 1.38))
+        p.update(t); g = guncang(t, W('s16a', 'diketuk', .7) + LAMA16); [(x.location.__setattr__('y', .012 * abs(g) * s_), x.rotation_euler.__setattr__('z', .030 * g * s_)) for x, s_ in zip(R.gd, (1, .8))]; e = ease(t / d); c.at((2.92 - .06 * e, 1.36 - .06 * e, 1.44 + .002 * g), (2.50, .10, 1.38))
     return u
 def s16b():
     R = bayangan(.16); p = Ibu_((2.47, -.42, 0), pi); n = laras2((2.36, .55, 0), .1); isi((3.1, 1.3, 1.8), (2.5, .3, 1.25), 6, BR, .4); isi((1.6, 1.2, 1.7), (2.5, .3, 1.25), 3.5, KN, .4); c = Cam(46)
