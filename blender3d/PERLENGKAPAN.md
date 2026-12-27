@@ -1,6 +1,10 @@
 # Perlengkapan adegan 3D
 
-Benda, sikap, ekspresi, dan ruangan tinggal dipanggil. Tempat, wajah, dan baju tetap baru di tiap episode: ganti `seed`, ukuran, warna, bahan, dan gaya.
+Benda, sikap, ekspresi, dan ruangan tinggal dipanggil. Tempat, wajah, dan baju wajib baru di tiap CERITA atau SERI baru: ganti `seed`, ukuran, warna, bahan, dan gaya.
+
+**Part lanjutan dalam satu seri:** tokoh, wajah, rambut, baju, dan tempat HARUS sama dengan part sebelumnya, kecuali naskah meminta lain. Pakai dulu set dan `tokoh.blend` seri itu; perlengkapan di sini hanya untuk yang belum ada.
+
+**Nama render:** awali pesan commit render dengan `VIDEO: <Judul Seri> Part <n>`. Nama rilis dan berkas dibuat otomatis dari `title` di episode.json (`<Judul Seri> — Part <n>`).
 
 ```python
 from kit import *; from alat import *; from manusia import Manusia

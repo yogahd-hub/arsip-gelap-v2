@@ -1,4 +1,4 @@
-name: Render 3D Blender (uji)
+name: Lama - Render 3D Blender (tidak dipakai)
 
 # UJI COBA di branch uji-blender-3d. Tidak menyentuh alur produksi di main.
 # Blender (bpy) merender frame di banyak mesin, lalu mesin v2 menambah suara, subtitle, sampul.

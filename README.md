@@ -4,7 +4,7 @@ Perantara suara **Gemini TTS** untuk video animasi horor Arsip Gelap v2. Render 
 
 ## Alur
 1. Claude menaruh naskah di `episodes/<id>/episode.json` lalu push.
-2. GitHub Actions (**Suara Gemini TTS**) membuat suara per adegan memakai secret `GEMINI_API_KEY`
+2. GitHub Actions (**3 Rekam suara (bukan video)**) membuat suara per adegan memakai secret `GEMINI_API_KEY`
    dan menyimpannya ke `episodes/<id>/audio/` (`<adegan>_gemini.wav` + `status.json`).
    Hanya adegan yang narasinya berubah yang dibuat ulang, supaya kuota Gemini hemat.
 3. Claude mengambil suaranya, menambah efek seram, lalu menggambar, mengecek pratinjau, dan merender.

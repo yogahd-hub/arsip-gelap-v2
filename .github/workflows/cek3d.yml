@@ -1,4 +1,4 @@
-name: Cek 3D
+name: 2 Cek gambar (bukan video)
 
 # Pratinjau + cek tembus sebelum render penuh. Dipicu oleh: python3 blender3d/cek_github.py <set> [shot,shot]
 # (skrip itu mengisi cabang cek-3d; cabang lain tidak tersentuh dan tidak ada Release yang dibuat)

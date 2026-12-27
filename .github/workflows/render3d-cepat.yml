@@ -1,4 +1,4 @@
-name: Render 3D CEPAT
+name: 1 VIDEO 3D (render jadi)
 
 # Satu tahap: tiap mesin merender 3D + menempel subtitle, warna, grain; lalu satu mesin menyambung + audio.
 # Yang diganti tiap episode: ID (folder video/) dan SET (folder blender3d/).
@@ -22,8 +22,8 @@ env:
 
 jobs:
   render:
-    # hanya commit yang diawali "uji 3D" yang dirender; kirim suara / simpan sementara tidak memakai mesin render
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'uji 3D')
+    # hanya commit yang diawali "VIDEO" (atau cara lama "uji 3D") yang dirender; kirim suara / simpan sementara tidak memakai mesin render
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'VIDEO') || startsWith(github.event.head_commit.message, 'uji 3D')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
