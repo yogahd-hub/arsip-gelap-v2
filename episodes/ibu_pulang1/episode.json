@@ -1,0 +1,219 @@
+{
+ "id": "ibu_pulang1",
+ "title": "Ibu Pulang — Part 1",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh satu tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "LARAS": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh satu tahun berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, pelan dan agak bingung, sama sekali tidak berbisik"
+  },
+  "BAPAK": {
+   "voice": "Algenib",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "bapak desa Jawa empat puluh delapan tahun yang sangat capek dan berduka, suara berat dan rendah, bicara pelan, pendek-pendek, datar, menahan sesuatu"
+  },
+  "DIMAS": {
+   "voice": "Leda",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "anak laki-laki kecil umur sembilan tahun, suara kecil, tinggi, dan polos seperti anak SD, bicara pelan dan manja kepada kakaknya sebelum tidur"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 12
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Ibuku dikubur hari Senin. Selasa malam, dia pulang.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Senin": 0.4
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Laras. Aku kuliah di kota, jadi aku baru sampai rumah Senin malam.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.3
+  },
+  {
+   "id": "s03",
+   "narration": "Kata Bapak, Ibu kecelakaan motor. Waktu aku sampai, semuanya sudah selesai. Aku nggak sempat lihat wajahnya.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s04",
+   "narration": "Di rumah tinggal Bapak, sama adikku, Dimas. Umurnya sembilan tahun.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s05",
+   "narration": "Sejak aku pulang, Dimas nggak mau jauh dari aku. Tangannya juga dingin terus.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s06",
+   "narration": "Dia juga nggak mau makan. Kata Bapak, biarin aja, namanya juga lagi sedih.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "makan": 0.3
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s07",
+   "narration": "Siangnya Bu Narti datang bawa nasi. Cuma dua bungkus. Mungkin dia lupa ada Dimas.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s08",
+   "narration": "Dia pegang bahuku. Katanya, kami berdua harus kuat. Habis itu dia buru-buru pulang.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "kuat": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s09",
+   "narration": "Sorenya, Bapak masang grendel baru di pintu depan. Dua sekaligus.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s10",
+   "narration": "[BAPAK] \"Kalau ada yang ngetuk malam-malam, jangan dibukain. Walaupun kamu kenal suaranya.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "dibukain": 0.4
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s11",
+   "narration": "[LARAS] \"Memangnya siapa, Pak?\" Bapak nggak jawab. Dia cuma ngelihatin Dimas.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "jawab": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s12",
+   "narration": "Malamnya, aku tidur di sebelah Dimas. [DIMAS] \"Mbak, pintunya udah dikunci?\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s13",
+   "narration": "[LARAS] \"Udah, dua-duanya.\" Dia senyum, terus genggam tanganku sampai aku ketiduran.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "senyum": 0.3
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s14",
+   "narration": "Jam dua belas, aku kebangun. Ada bunyi dari halaman, kayak karung dijatuhin. Berat, pelan-pelan.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kebangun": 0.4,
+    "halaman": 0.3
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s15",
+   "narration": "Bunyinya makin dekat. Terus berhenti, tepat di depan pagar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "dekat": 0.8
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s16",
+   "narration": "Aku ngintip dari celah gorden. Di balik pagar, ada yang berdiri, diikat dari kepala sampai kaki.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "gorden": 0.4
+   },
+   "jeda_akhir": 1.2
+  },
+  {
+   "id": "s17",
+   "narration": "Aku lari ke ruang tamu. Bapak belum tidur. Dia duduk ngadep pintu, megangin kunci.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tidur": 0.3
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s18",
+   "narration": "[BAPAK] \"Itu Ibumu, Ras. Balik ke kamar. Temenin adikmu.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Ras": 0.7
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s19",
+   "narration": "Aku ngintip sekali lagi. Dia nggak ngadep ke pintu. Dia ngadep ke jendela kamar kami.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pintu": 0.6
+   },
+   "jeda_akhir": 3.0
+  }
+ ],
+ "narator_tokoh": "LARAS"
+}
