@@ -212,7 +212,7 @@ class Kamar:
         light('AREA', (-.42, 3.2, 2.0), 30 * bulan, BU, .8, target=(.6, 1.9, .4), gl=False); light('AREA', (0, 1.2, 2.6), 9 * bulan, BR, 1.0, target=(.3, 1.8, 0), gl=False)
 class Selimut_:
     """Selimut kotak-kotak menutup badan yang berbaring. atur(ytop) = tepi atasnya."""
-    def __init__(s, N, x0, x1, y0, y1, dasar, warna=(.150, .060, .055), warna2=(.30, .22, .12)):
+    def __init__(s, N, x0, x1, y0, y1, dasar, warna=(.150, .060, .055), warna2=(.30, .22, .12), atas=1.2):
         from mathutils.bvhtree import BVHTree
         upd(); dg = bpy.context.evaluated_depsgraph_get(); tr = []
         for n in N:
@@ -221,7 +221,7 @@ class Selimut_:
         U, V = 46, 60; X, Y = np.linspace(x0, x1, U), np.linspace(y0, y1, V); Z = np.full((U, V), dasar)
         for i, x in enumerate(X):
             for j, y in enumerate(Y):
-                for b in tr: h = b.ray_cast(Vector((x, y, dasar + 1.2)), Vector((0, 0, -1)))[0]; Z[i, j] = max(Z[i, j], h.z if h else dasar)
+                for b in tr: h = b.ray_cast(Vector((x, y, dasar + atas)), Vector((0, 0, -1)))[0]; Z[i, j] = max(Z[i, j], h.z if h else dasar)
         for _ in range(14): q = Z.copy(); q[1:-1, 1:-1] = (Z[:-2, 1:-1] + Z[2:, 1:-1] + Z[1:-1, :-2] + Z[1:-1, 2:]) / 4; Z = np.maximum(Z, q)
         for _ in range(3): Z[1:-1, 1:-1] = np.maximum(Z[1:-1, 1:-1], (Z[:-2, 1:-1] + Z[2:, 1:-1] + Z[1:-1, :-2] + Z[1:-1, 2:]) / 4)
         Z += .016 + .004 * np.sin(X[:, None] * 40 + 3 * np.sin(Y[None] * 7)); Z[0] = Z[-1] = dasar + .010; Z[:, 0] = np.minimum(Z[:, 0], Z[:, 0]); A, C = np.meshgrid(X, Y, indexing='ij'); s.Z, s.X, s.Y = Z, X, Y; s.o = mesh('selimut', np.stack([A, C, Z], -1).reshape(-1, 3), [(i * V + j, (i + 1) * V + j, (i + 1) * V + j + 1, i * V + j + 1) for i in range(U - 1) for j in range(V - 1)], bahan('kain', warna, ('kotak', warna2, .11))); s.o['tempel'] = 1; q = s.o.modifiers.new('t', 'SOLIDIFY'); q.thickness = .008; q.offset = 1

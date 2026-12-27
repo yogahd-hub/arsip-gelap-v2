@@ -1,0 +1,487 @@
+{
+ "id": "jangan_dihitung3",
+ "title": "Jangan Dihitung — Part 3",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 1.0,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh empat tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "TARI": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh empat tahun, guru sekolah dasar, berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, sedikit tegang, sama sekali tidak berbisik"
+  },
+  "TARI BISIK": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "keras": -3,
+   "style": "perempuan muda dua puluh empat tahun berbisik tegang kepada muridnya di dalam gelap, setiap kata tetap terdengar jelas"
+  },
+  "LALA": {
+   "voice": "Zephyr",
+   "nada": 2.0,
+   "speed": 1.0,
+   "style": "anak perempuan umur sepuluh tahun, suara kecil, ceria, manis, dan sopan kepada gurunya, polos seperti anak SD"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Malam itu, semua muridku kukumpulin di kelas.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Tari. Salah satu muridku bukan anak, dan aku belum tahu yang mana.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "anak": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "belum"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Ke orang tuanya, kubilang kemah sekolah. Pintu kukunci, jendela kuganjal meja.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "sekolah": 0.3
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "kukunci"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Nia, Wahyu, Putri, Danu, Lala. Kusuruh baring berjajar, biar kelihatan semua.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "Lala": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "Putri"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04c",
+     "at": "berjajar"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Aku paling curiga sama Danu. Dari tadi dia melek terus.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Danu": 0.4
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "Dari"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "[LALA] \"Ibu tidur aja. Biar aku yang jagain.\" Dia narik-narik lengan bajunya.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "jagain": 0.4
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "Dia"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Kusuruh dia tidur. Terus aku duduk di sebelah Danu, kupegang tangannya.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "tidur": 0.3
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "sebelah"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Aku yakin banget dia orangnya. Kalau dia ke mana-mana, aku pasti tahu.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "Kalau"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Jam sepuluh, lampunya mati. Terus ada yang ngetuk.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mati": 0.8
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "Terus"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Kali ini bunyinya bukan dari hutan. Dari papan tulis.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "hutan": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "hutan"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Empat ketukan. Habis itu sunyi lagi.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "ketukan": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "[TARI BISIK] \"Danu, jangan lepasin tangan Ibu.\" Dia nggak jawab. Tapi tangannya ngegenggam balik.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "jawab": 0.5
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "Dia"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12c",
+     "at": "Tapi"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Kenceng banget. Jarinya kok panjang, ya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "banget": 0.7
+   },
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "Lampunya nyala. Danu ada di pojok kelas, jauh dari aku, lagi nangis.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "nyala": 0.6
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "jauh"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Terus dari tadi, yang kupegang tangan siapa?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tadi": 0.5
+   },
+   "jeda_akhir": 1.3,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "Kuikutin pelan-pelan. Pergelangannya. Sikunya. Terus lengannya, nggak habis-habis.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pelan-pelan": 0.4,
+    "Sikunya": 0.5
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "Terus"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Di ujungnya ada Lala. Dia duduk di meja guru, senyum.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Lala": 0.8
+   },
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "duduk"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "[LALA] \"Kan Ibu yang mulai ngitung duluan.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "Aku nengok ke tikar. Wahyu ada, Putri ada. Nia sudah nggak ada.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tikar": 0.3
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "Putri"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "narration": "Kalian jadi aku, pilih mana? Lari ke rumah Pak Karso, atau sembunyi di gudang sekolah?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mana": 0.4
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s20a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s20b",
+     "at": "Lari"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s20c",
+     "at": "sembunyi"
+    }
+   ]
+  }
+ ],
+ "narator_tokoh": "TARI",
+ "vo_pilih": "utuh_8",
+ "vo_pilih_tokoh": {
+  "LALA": 1,
+  "TARI BISIK": 2
+ },
+ "cover": {
+  "title": [
+   "TERUS DARI TADI",
+   "AKU PEGANG",
+   "TANGAN SIAPA?"
+  ],
+  "accent": [
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 100,
+  "elements": []
+ },
+ "pilihan": {
+  "adegan": "s20",
+  "a": [
+   "LARI KE RUMAH",
+   "PAK KARSO"
+  ],
+  "a_at": "Lari",
+  "b": [
+   "SEMBUNYI",
+   "DI GUDANG"
+  ],
+  "b_at": "sembunyi",
+  "lanjut": "Part 4",
+  "ajakan": "Kalian jadi Tari. Pilih yang mana?"
+ }
+}
