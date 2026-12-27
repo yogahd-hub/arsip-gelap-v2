@@ -1,0 +1,219 @@
+{
+ "id": "satu_menit5_v2",
+ "title": "Satu Menit — Part 5",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh tiga tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "PAK SURYA": {
+   "voice": "Charon",
+   "nada": 0,
+   "style": "bapak-bapak Jawa lima puluh lima tahun, suara halus, sopan, dan tenang sekali, tidak terdengar mengancam; kalimat pertama sedikit dingin dan datar, kalimat kedua ramah dan lembut lagi"
+  },
+  "SARI": {
+   "voice": "Leda",
+   "nada": 0,
+   "speed": 1.2,
+   "style": "perempuan muda Sunda dua puluh empat tahun yang kelelahan, suaranya lemah dan serak karena lama berteriak minta tolong, logat Sunda halus, lega tapi masih takut, tetap bersuara dan tidak berbisik"
+  },
+  "RANI BISIK": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "keras": -3,
+   "style": "perempuan muda dua puluh tiga tahun berbisik panik dan sangat pendek supaya tidak ketahuan, setiap kata tetap terdengar jelas, dekat ke mikrofon"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 16
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Kumatiin CCTV-nya. Satu-satunya yang dilarang Pak Surya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Rani. Aku sama Sari kejebak di bawah tanah vila, dan Pak Surya berdiri di atas tangga.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s03",
+   "narration": "Dia yang ngurung Sari. Dia selalu tahu aku di mana, karena dia nonton CCTV.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s04",
+   "narration": "Nah, begitu CCTV-nya mati, layar HP-nya jadi hitam. Lampu bawah tanah juga ikut mati.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "hitam": 0.3
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s05",
+   "narration": "[PAK SURYA] \"Mbak Rani? Kok dimatiin?\" Suaranya sudah nggak seramah tadi.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s06",
+   "narration": "Akhirnya aku paham. CCTV itu bukan buat jaga vila. Itu buat ngawasin yang jaga.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "vila": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s07",
+   "narration": "Dia turun, pelan-pelan, sambil ngeraba tembok. Sekarang dia nggak bisa lihat kami.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tembok": 0.3
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s08",
+   "narration": "Tapi kami juga nggak bisa lihat dia. Terus aku ingat, HP Sari masih dia bawa.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "ingat": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s09",
+   "narration": "Kutelepon nomor Sari. Di dalam gelap, ada yang nyala. Di kantong jas hujannya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "nyala": 0.4
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s10",
+   "narration": "Dia cuma dua langkah dari kami.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.4
+  },
+  {
+   "id": "s11",
+   "narration": "[RANI BISIK] \"Sekarang, Sar.\" Kutarik tangan Sari, kami lari naik tangga.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s12",
+   "narration": "Pintu kecilnya kubanting, terus kugerendel dari luar. Kuncinya nggak bakal guna.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "luar": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s13",
+   "narration": "Kutelepon polisi. Katanya, dua puluh menit lagi sampai. [SARI] \"Lama banget, Ran.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "sampai": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s14",
+   "narration": "Kami nunggu di sofa, ngelihatin pintu itu. Kucingnya tidur lagi, kayak nggak ada apa-apa.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s15",
+   "narration": "Terus HP-ku nyala sendiri. CCTV-nya hidup lagi. Padahal saklarnya ada di bawah, sama dia.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "lagi": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s16",
+   "narration": "Di layar, ruang bawah tanahnya kosong. Pintunya kebuka lebar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kosong": 0.4
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s17",
+   "narration": "Aku lihat pintu yang asli. Masih kegerendel. [PAK SURYA, jauh] \"Saya masih di sini, Mbak.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kegerendel": 0.4
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s18",
+   "narration": "Harusnya aku lega. Terus aku ingat, kamera itu lebih cepat satu menit.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "lega": 0.4
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s19",
+   "narration": "Berarti satu menit lagi, pintu itu kebuka.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 2.0
+  }
+ ],
+ "tamat": {
+  "teks": "TAMAT",
+  "detik": 3
+ }
+}
