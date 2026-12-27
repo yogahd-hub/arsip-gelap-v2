@@ -34,7 +34,7 @@ def _lub(x, z, c, rx, rz):
     a = np.arctan2(z - c[1], x - c[0]); return np.hypot((x - c[0]) / rx, (z - c[1]) / rz) * (1 + .070 * np.sin(3 * a + .7) + .055 * np.sin(7 * a + 2.1) + .035 * np.sin(13 * a))
 def bolong(n, dalam=.12, darah=1.0, rx=.082, rz=.120, naik=0, turun=1.0):
     """Rongga oval gelap di punggung (pose diam: punggung = +y). Kainnya didorong masuk, tepinya tidak rata, bercak darah kering meresap di sekelilingnya dan melebar ke bawah."""
-    Bn = n.r.data.bones; z0 = Bn['spine_03'].head_local.z + naik; c = (0.0, z0); y0 = Bn['spine_03'].head_local.y; S = n.S; rx, rz = rx * S / .9, rz * S / .9; n.lub = dict(c=c, rx=rx, rz=rz, y0=y0)
+    Bn = n.r.data.bones; z0 = Bn['spine_03'].head_local.z + naik - .035; c = (0.0, z0); y0 = Bn['spine_03'].head_local.y; S = n.S; rx, rz = rx * S / .9, rz * S / .9; n.lub = dict(c=c, rx=rx, rz=rz, y0=y0)
     for k, o in n.o.items():
         if k not in ('baju', 'gaun', 'bawahan', 'kulit'): continue
         me = o.data; me.use_auto_texspace = False; ts, tl = me.texspace_size.copy(), me.texspace_location.copy(); b = bmesh.new(); b.from_mesh(me); R = lambda v: float(_lub(v.co.x, v.co.z, c, rx, rz)) if v.co.y > y0 + .01 else 9
@@ -59,14 +59,14 @@ def bolong(n, dalam=.12, darah=1.0, rx=.082, rz=.120, naik=0, turun=1.0):
         for w, ph, am in ((3, .7, .070), (7, 2.1, .055), (13, 0, .035)): g = mt('ADD', g, mt('MULTIPLY', mt('SINE', mt('MULTIPLY_ADD', a, w, ph)), am))
         r = mt('MULTIPLY', r, g); blk = mt('GREATER_THAN', Y, y0 + .01 - dalam * 1.1); nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 26; nz.inputs['Detail'].default_value = 4; L.new(tc.outputs['Object'], nz.inputs['Vector']); n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 9; n2.inputs['Detail'].default_value = 2; L.new(tc.outputs['Object'], n2.inputs['Vector'])
         bw = mt('MULTIPLY', mt('MAXIMUM', mt('MULTIPLY', dz, -1), 0), 3.2 * turun); jr = mt('ADD', mt('ADD', r, mt('MULTIPLY', mt('SUBTRACT', nz.outputs[0], .5), 1.5)), mt('MULTIPLY', mt('SUBTRACT', n2.outputs[0], .5), 1.2)); jr = mt('SUBTRACT', jr, bw); T1 = mt('MULTIPLY', mt('MULTIPLY', ramp(jr, 1.02 + .20 * darah, 1.25 + .45 * darah), min(1, .25 + .80 * darah)), blk); depan = mt('GREATER_THAN', Y, y0 + .005); T1 = mt('MULTIPLY', T1, mt('MAXIMUM', depan, ramp(r, .9, 1.0)))
-        x1 = N.new('ShaderNodeMix'); x1.data_type = 'RGBA'; L.new(T1, x1.inputs[0]); L.new(s0, x1.inputs[6]) if s0 else x1.inputs[6].__setattr__('default_value', q0.default_value); x1.inputs[7].default_value = (.026, .0052, .0040, 1); x2 = N.new('ShaderNodeMix'); x2.data_type = 'RGBA'; L.new(mt('MULTIPLY', ramp(r, .86, 1.0), blk), x2.inputs[0]); L.new(x1.outputs[2], x2.inputs[6]); x2.inputs[7].default_value = (.0011, .0008, .0008, 1); L.new(x2.outputs[2], q0); [p.inputs[w].__setattr__('default_value', v) for w, v in (('Specular IOR Level', .12),) if w in p.inputs]
+        x1 = N.new('ShaderNodeMix'); x1.data_type = 'RGBA'; L.new(T1, x1.inputs[0]); L.new(s0, x1.inputs[6]) if s0 else x1.inputs[6].__setattr__('default_value', q0.default_value); x1.inputs[7].default_value = (.026, .0052, .0040, 1); x2 = N.new('ShaderNodeMix'); x2.data_type = 'RGBA'; L.new(mt('MULTIPLY', ramp(r, .58, 1.0), blk), x2.inputs[0]); L.new(x1.outputs[2], x2.inputs[6]); x2.inputs[7].default_value = (.0011, .0008, .0008, 1); L.new(x2.outputs[2], q0); [p.inputs[w].__setattr__('default_value', v) for w, v in (('Specular IOR Level', .12),) if w in p.inputs]
     return n
-def sibak_rambut(n, lebar=1.10):
+def sibak_rambut(n, lebar=1.10, sisa=0.0):
     """Rambut terputus di tepi lubang (seperti tertarik masuk) supaya lubangnya terbaca. Panggil sesudah n.rambut()."""
     if not getattr(n, 'lub', None): return
     for h in n.hr:
         if h['j'] != 'kepala': continue
-        ob = h['ob']; K = h['K']; v = np.empty(len(ob.data.points) * 3, np.float32); ob.data.attributes['position'].data.foreach_get('vector', v); V = v.reshape(-1, K, 3); L_ = n.lub; upd(); b = n.r.pose.bones['spine_03']; Mi = np.array((b.matrix @ b.bone.matrix_local.inverted()).inverted()); Q = V @ Mi[:3, :3].T + Mi[:3, 3]; r = np.hypot((Q[..., 0] - L_['c'][0]) / (L_['rx'] * lebar), (Q[..., 2] - L_['c'][1]) / (L_['rz'] * lebar)); kena = np.maximum.accumulate((r < 1) & (Q[..., 1] > L_['y0'] - .02), axis=1); a = ob.data.attributes['radius']
+        ob = h['ob']; K = h['K']; v = np.empty(len(ob.data.points) * 3, np.float32); ob.data.attributes['position'].data.foreach_get('vector', v); V = v.reshape(-1, K, 3); L_ = n.lub; upd(); b = n.r.pose.bones['spine_03']; Mi = np.array((b.matrix @ b.bone.matrix_local.inverted()).inverted()); Q = V @ Mi[:3, :3].T + Mi[:3, 3]; r = np.hypot((Q[..., 0] - L_['c'][0]) / (L_['rx'] * lebar), (Q[..., 2] - L_['c'][1]) / (L_['rz'] * lebar)); kena = np.maximum.accumulate(((r < 1) | ((Q[..., 2] < L_['c'][1] + L_['rz'] * 1.75) & (np.abs(Q[..., 0]) < .22))) & (Q[..., 1] > L_['y0'] - .03), axis=1); kena[:int(len(kena) * sisa)] = False; a = ob.data.attributes['radius']
         if 'rad0' not in h: w = np.empty(len(a.data), np.float32); a.data.foreach_get('value', w); h['rad0'] = w
         w = h['rad0'].reshape(-1, K).copy(); w[kena] = 0; a.data.foreach_set('value', w.ravel()); ob.data.update_tag()
 def tarik_rambut(n, k=1.0, t=0):
@@ -153,7 +153,7 @@ class Kamar:
         if not kosong: P.lemari(-1.22 * q, 2.38, 0, putar=90 * q, gaya='kecil' if gaya == 'nisa' else 'kayu', warna={'nisa': 'jati', 'dewi': 'cokelat tua', 'ratmi': 'jati'}[gaya], ukuran=(.72, .44, 1.15 if gaya == 'nisa' else 1.75)); s.kr = P.kursi(-1.18 * q, 1.35, 0, putar=90 * q, gaya='makan')
         if gaya == 'dewi': P.alas(-.15, 1.4, 0, gaya='karpet', warna=(.17, .075, .065), ukuran=(1.0, 1.3))
         s.kp = empty('kipas', (0, 1.5, 2.42)); s.kp['tempel'] = 1; lg = mat('kipas_l', (.16, .14, .11), .4, metal=.3); tube([(0, 0, .28), (0, 0, .02)], .014, lg, s.kp, 10); ball((0, 0, 0), (.085, .085, .05), lg, s.kp, 3); s.kb = empty('baling', (0, 0, -.02), s.kp); s.kb['tempel'] = 1
-        for i in range(4): e = empty('bilah', (0, 0, 0), s.kb); e.rotation_euler.z = i * pi / 2; o = balok([(.34, 0, 0, .50, .115, .010)], mat('bilah_k', (.20, .115, .060), .5), e, 'bilah_b', .004); o.rotation_euler.x = .16
+        for i in range(4): e = empty('bilah', (0, 0, 0), s.kb); e.rotation_euler.z = i * pi / 2; o = balok([(.34, 0, 0, .50, .115, .010)], mat('bilah_k', (.060, .034, .018), .5), e, 'bilah_b', .004); o.rotation_euler.x = .16
         s.lp = P.lampu(.55 * -q, 1.1, 2.70, gaya='bohlam', kuat=(.55 if malam else .22) * lampu) if lampu > 0 else None
         if malam: light('AREA', (.3, 4.6, 2.6), 130 * luar_, BU, .8, target=(0, 1.6, .4), gl=False); light('AREA', (0, 1.6, 2.6), 9 * luar_, BR, 1.2, target=(0, 1.6, 0), gl=False)
         else: light('AREA', (.3, 4.6, 2.6), 300 * luar_, PGJ, 1.2, target=(0, 1.4, .4), gl=False); light('AREA', (0, 1.6, 2.62), 34 * luar_, PGJ, 1.6, target=(0, 1.6, 0), gl=False)
@@ -178,5 +178,5 @@ def kunci_cincin(n=4):
     for i in range(n): a = -.9 + 1.8 * i / max(1, n - 1); q = empty('ank', (0, 0, 0), e); q.rotation_euler.y = a * .55; torus(.0085, .0028, m, q, (0, 0, -.034), 'Y', 20, 8); tube([(0, 0, -.042), (0, 0, -.082)], .0026, m, q, 8); balok([(.005, 0, -.070, .009, .002, .006), (.005, 0, -.079, .009, .002, .006)], m, q, 'gigi_k', .0005)
     return e
 def duduk_k(n, t, k, nm='sitting-idle', maju=0): p = k.e.location; duduk_tepi(n, nm, t, p.x, p.y, k.duduk, math.radians(k.putar), tepi=k.tepi); maju and n.putar('spine_02', maju); upd()
-def tepi_kasur(n, t, K, y=1.5): """Duduk di tepi kasur menghadap tengah kamar."""; q = K.q; duduk_tepi(n, 'sitting-idle', t, K.XK - q * (.51 - .23), y, K.ZK, -q * pi / 2, tepi=.23); upd()
+def tepi_kasur(n, t, K, y=1.5): """Duduk di tepi kasur menghadap tengah kamar."""; q = K.q; duduk_tepi(n, 'sitting-idle', t, K.XK - q * (.51 - .23), y, K.ZK + .025, -q * pi / 2, tepi=.23); upd()
 def pangkuan(n): [paha(n, k) for k in 'lr']
