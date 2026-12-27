@@ -1,0 +1,221 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"padahal"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"ketinggalan"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"Kutanya"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"satu"
+]
+],
+"s06": [
+[
+"a"
+],
+[
+"b",
+"kayak"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"berubah"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"kemarin"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"lagi"
+]
+],
+"s10": [
+[
+"a"
+],
+[
+"b",
+"mikir"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"langsung"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"cuma"
+]
+],
+"s13": [
+[
+"a"
+],
+[
+"b",
+"selama"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"siang"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"Lima-limanya"
+]
+],
+"s16": [
+[
+"a"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"Dia"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"tangan"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"Sebentar"
+]
+],
+"s20": [
+[
+"a"
+],
+[
+"b",
+"Kumpulin"
+],
+[
+"c",
+"cari"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s05a",
+"s11a",
+"s12a",
+"s12b",
+"s14a"
+],
+"ep": {
+"cover": {
+"title": [
+"YANG MANA",
+"YANG BUKAN",
+"ANAK?"
+],
+"accent": [
+1
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 100,
+"elements": []
+},
+"pilihan": {
+"adegan": "s20",
+"a": [
+"KUMPULIN SEMUA",
+"DI KELAS"
+],
+"a_at": "Kumpulin",
+"b": [
+"CARI GILANG",
+"KE HUTAN"
+],
+"b_at": "cari",
+"lanjut": "Part 3",
+"ajakan": "Kalian jadi Tari. Pilih yang mana?"
+}
+}
+}
