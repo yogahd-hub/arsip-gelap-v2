@@ -39,7 +39,7 @@ def buat(nama, s):
     for d, n, lo, hi in (('head', 3, .15, .55), ('nose', 5, .2, .7), ('mouth', 4, .15, .55), ('chin', 2, .2, .6), ('cheek', 2, .2, .6), ('eyes', 3, .15, .5), ('ears', 2, .2, .7), ('eyebrows', 1, .2, .6), ('forehead', 1, .2, .6)):
         F = sorted({os.path.basename(f)[:-10] for f in glob.glob(f'{T_}{d}/*.target.gz')}); F = [f for f in F if not any(x in f for x in ('trans', 'angle', 'age', 'open', 'push', 'corner', 'scale-depth-incr', 'square')) and not f.startswith('r-')]
         for f in rng.sample(F, min(n, len(F))):
-            w = rng.uniform(lo, hi)
+            w = rng.uniform(lo, hi) * s.get('wajah_halus', 1)      # < 1: bentuk wajah lebih lembut (anak-anak)
             for q in ([f, 'r-' + f[2:]] if f.startswith('l-') else [f]):
                 if os.path.exists(f'{T_}{d}/{q}.target.gz'): TS.load_target(o, f'{T_}{d}/{q}.target.gz', weight=w)
     r = HS.add_builtin_rig(o, 'game_engine'); r.name = nama; r.data.name = nama
@@ -112,7 +112,7 @@ def buat(nama, s):
         for k, t in ((pipi * .25, (1.05, .80, .76)), (ln * .30, (.62, .48, .48)), (lip * .7, (.80, .46, .43) if LK else (.95, .30, .30)), (np.clip(al * 1.3, 0, .9), td * .8), (sk * .80, td)): c = c * (1 - k[:, None]) + np.array(t) * k[:, None]
         return np.clip(c, 0, 1.2)
     # ---- pakaian
-    atas = next((x for x in ('kaos', 'kemeja', 'hoodie', 'kutang') if x in pk), None) or ('gaun' if {'gaun', 'gamis'} & pk else None); panjang = atas in ('kemeja', 'hoodie') or 'gamis' in pk or 'lengan_panjang' in pk; bwh = next((x for x in ('celana', 'celana_pendek', 'sarung', 'rok') if x in pk), None) or ('gaun' if {'gaun', 'gamis'} & pk else None); alas = next((x for x in ('sepatu', 'bot', 'sandal') if x in pk), None)
+    atas = next((x for x in ('kaos', 'kemeja', 'hoodie', 'kutang') if x in pk), None) or ('gaun' if {'gaun', 'gamis'} & pk else None); panjang = (atas in ('kemeja', 'hoodie') or 'gamis' in pk or 'lengan_panjang' in pk) and 'lengan_pendek' not in pk; bwh = next((x for x in ('celana', 'celana_pendek', 'sarung', 'rok') if x in pk), None) or ('gaun' if {'gaun', 'gamis'} & pk else None); alas = next((x for x in ('sepatu', 'bot', 'sandal') if x in pk), None)
     prj = lambda i: np.dot([abs(P[i, 0]) - eb[0], P[i, 1] - eb[1], P[i, 2] - eb[2]], wrp - eb) / np.dot(wrp - eb, wrp - eb); pul = lambda i: (abs(P[i, 0]) - h['upperarm_l'][0]) / (eb[0] - h['upperarm_l'][0]); btlut = {'celana': 0, 'sarung': 0, 'celana_pendek': lut + .06 * S, 'rok': lut + .06 * S, 'gaun': lut + .02 * S if 'gamis' not in pk else 0}.get(bwh, 9)
     def tutup(i):
         k, q = lk(i), P[i]

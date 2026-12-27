@@ -199,7 +199,7 @@ def _tebal_punggung(n):
         n.tebal_punggung = max(Y) + .022
     return n.tebal_punggung
 def _tangan_paha(n, k, u=.40, naik=0):
-    bpy.context.view_layer.update(); s = 1 if k == 'l' else -1; p = _titik(n, 'calf_' + k, False).lerp(_titik(n, 'thigh_' + k, False), u) + Vector((0, 0, (.128 + naik) * n.r.scale.z)); a = lambda v: _badan(n, v); n.letak(k, p, a((-.25 * s, -1, -.10)), (0, 0, -1), siku=a((.9 * s, .3, -.4))); n.rileks(k, .6)
+    bpy.context.view_layer.update(); s = 1 if k == 'l' else -1; p = _titik(n, 'calf_' + k, False).lerp(_titik(n, 'thigh_' + k, False), u) + Vector((0, 0, (.128 * min(1, n.S * 1.06) + naik) * n.r.scale.z)); a = lambda v: _badan(n, v); n.letak(k, p, a((-.25 * s, -1, -.10)), (0, 0, -1), siku=a((.9 * s, .3, -.4))); n.rileks(k, .6)
 def _lurus(n, kecuali=()):
     """Lengan bebas menggantung dekat badan memakai sudut aman tokoh ini (dari n.diam)."""
     for k, s in (('l', 1), ('r', -1)):
@@ -243,7 +243,7 @@ def _sk_duduk(n, t, kursi=None, di=None, z=None, rz=None, tangan='paha', geser=0
         tel = [(b, Vector(v - H[b])) for b, X in n.gerak_siap['telapak'].items() if b.endswith(q) for v in X[::4]]; lp = (L['calf_' + q] - L['thigh_' + q]).length
         for i in range(6):   # sedikit turun dari paha, lalu tumit terangkat (orang pendek), sisanya paha lagi
             L = _letak_W(n, W); dz = n.r.location.z + s * min((L[b] + W[b] @ v).z for b, v in tel) - zl
-            if abs(dz) < .001: break
+            if abs(dz) < .001 or (i == 0 and dz > .13): break      # kursi jauh lebih tinggi dari kakinya (anak kecil): kaki menggantung
             if i == 1 and dz > 0: a = min(26, math.degrees(math.asin(min(.9, dz / (.135 * n.S * s))))); W['foot_' + q] = _QX(a) @ W['foot_' + q]; W['ball_' + q] = _QX(a * .25) @ W['ball_' + q]; continue
             a = math.degrees(max(-.5, min(.5, dz / (lp * s)))); a = min(a, 6) if i == 0 else a; W['thigh_' + q] = _QX(a) @ W['thigh_' + q]
     if maju: [W.__setitem__(b, _QX(maju * u) @ W[b]) for b, u in [('spine_01', .5), ('spine_02', .8), ('spine_03', 1), ('neck_01', .8), ('head', .5)] + [(f'{a}_{q}', 1) for a in ('clavicle', 'upperarm', 'lowerarm', 'hand') for q in 'lr']]
@@ -343,6 +343,11 @@ def berdiri_di(n, benda, jarak=.55, sisi='depan', geser=0):
     """Taruh tokoh di depan benda (pintu, lemari, meja, jendela), menghadap benda itu."""
     s = -1 if sisi == 'depan' else 1; d = benda.kotak[1] / 2 * (benda.nama != 'pintu'); p = benda.titik(geser, s * (d + jarak), 0); n.r.location.x, n.r.location.y = p.x, p.y; f = benda.arah(0, -s, 0); n.r.rotation_euler.z = math.atan2(f.x, -f.y)
 def _potret(n): return {b.name: b.rotation_quaternion.copy() for b in n.r.pose.bones}, n.r.pose.bones['pelvis'].location.copy(), n.r.location.copy(), n.r.rotation_euler.to_quaternion()
+def _sepuh(n, k):
+    """Punggung orang tua sedikit membungkuk, kepala tetap melihat ke depan. Lengan ikut bahu tapi tetap menggantung."""
+    W = _baca_W(n); kd = 'kerudung' in n.m['pakai']      # kerudung ikut dada dan kepala: selisih sudutnya harus kecil supaya tidak menutup wajah
+    for b, a in (('spine_01', 5), ('spine_02', 9), ('spine_03', 12), ('neck_01', 11), ('head', 9), *((f'clavicle_{q}', 12) for q in 'lr'), *((f'{x}_{q}', 3) for x in ('upperarm', 'lowerarm', 'hand') for q in 'lr')) if kd else (('spine_01', 5), ('spine_02', 12), ('spine_03', 20), ('neck_01', 15), ('head', 3), *((f'clavicle_{q}', 20) for q in 'lr'), *((f'{x}_{q}', 4) for x in ('upperarm', 'lowerarm', 'hand') for q in 'lr')): W[b] = _QX(a * k) @ W[b]
+    _tulis_W(n, W)
 _BADAN = {'duduk', 'tidur', 'meringkuk', 'duduk lantai'}
 def sikap(n, nama, t=0, lanjut=None, di=None, hadap=None, rz=None, **k):
     """Pasang sikap bernama pada tokoh Manusia. lanjut = (sikap berikutnya, q 0..1[, dict pilihannya]) untuk perpindahan halus; q sudah dihaluskan sendiri. Kembalikan nilai sikapnya (jalan/lari/mundur: 0..1 = sudah sampai mana)."""
@@ -357,6 +362,7 @@ def sikap(n, nama, t=0, lanjut=None, di=None, hadap=None, rz=None, **k):
     if nama == 'tidur' and di is not None: k['di'] = di
     v = SIKAP[nama](n, t, **k)
     if n.r.scale.z != 1 and nama not in _BADAN: tapak(n)
+    if getattr(n, 'bungkuk_tua', 0) and nama in ('berdiri', 'jalan', 'menoleh'): _sepuh(n, n.bungkuk_tua)
     if lanjut and lanjut[1] > 0:
         A = _potret(n); b = lanjut[0]; q = _ease(lanjut[1]); sikap(n, b, t, **(lanjut[2] if len(lanjut) > 2 else {}))
         if q < 1:
