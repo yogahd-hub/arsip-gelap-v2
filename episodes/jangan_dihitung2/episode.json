@@ -1,0 +1,231 @@
+{
+ "id": "jangan_dihitung2",
+ "title": "Jangan Dihitung — Part 2",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 1.0,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh empat tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "TARI": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh empat tahun, guru sekolah dasar, berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, sedikit tegang, sama sekali tidak berbisik"
+  },
+  "PAK KARSO": {
+   "voice": "Algenib",
+   "nada": -0.5,
+   "speed": 1.0,
+   "style": "penjaga sekolah Jawa enam puluh dua tahun, suara tua, berat, dan rendah, bicara pelan dan lelah, menyimpan rasa bersalah"
+  },
+  "LALA": {
+   "voice": "Zephyr",
+   "nada": 2.0,
+   "speed": 1.0,
+   "style": "anak perempuan umur sepuluh tahun, suara kecil, ceria, manis, dan sopan kepada gurunya, polos seperti anak SD"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Kukejar Gilang sampai ke pinggir hutan bambu.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Tari. Kemarin aku ngitung muridku, padahal sudah dilarang.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s03",
+   "narration": "Dia sudah nggak ada. Yang ketinggalan cuma sandalnya, sebelah kiri.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "ada": 0.5
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s04",
+   "narration": "Paginya bangku Gilang kosong. Kutanya ke anak-anak, Gilang mana?",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "kosong": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s05",
+   "narration": "[LALA] \"Gilang siapa, Bu?\" Nggak ada satu pun yang ketawa.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Bu": 0.6
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s06",
+   "narration": "Kubuka daftar absen. Namanya hilang, kayak nggak pernah ditulis.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "absen": 0.4
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s07",
+   "narration": "Angka di bawahnya juga berubah. Jumlah murid, empat.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "berubah": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s08",
+   "narration": "Padahal di depanku masih ada lima anak. Dari kemarin memang selalu lebih satu.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "anak": 0.8
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s09",
+   "narration": "Aku datangi rumah Gilang. Ibunya lagi jemur seragam kecil.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "Gilang": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s10",
+   "narration": "Kutanya, ini seragam siapa? Dia mikir lama. Katanya, nggak tahu.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "siapa": 0.6,
+    "lama": 0.7
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s11",
+   "narration": "[TARI] \"Bapak ingat Gilang, kan?\" Pak Karso langsung nutup pintu kelas.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "kan": 0.5
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s12",
+   "narration": "[PAK KARSO] \"Yang masih ingat cuma yang pernah ngitung, Bu.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s13",
+   "narration": "Berarti dia juga pernah ngitung, dan selama ini diam aja.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s14",
+   "narration": "[PAK KARSO] \"Malam, dia di hutan. Kalau siang, dia duduk di kelas Ibu.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "hutan": 0.6
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s15",
+   "narration": "Aku nengok ke jendela. Lima-limanya lagi ngelihatin aku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "jendela": 0.6
+   },
+   "jeda_akhir": 1.2
+  },
+  {
+   "id": "s16",
+   "narration": "Salah satu dari mereka bukan anak.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s17",
+   "narration": "Sorenya, Danu berdiri sendirian di pinggir hutan. Dia dadah ke seseorang.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "hutan": 0.5
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s18",
+   "narration": "Dari dalam hutan, ada tangan panjang yang dadah balik.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.3
+  },
+  {
+   "id": "s19",
+   "narration": "Matahari mulai turun. Sebentar lagi, dia pasti ngitung lagi.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "turun": 0.4
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s20",
+   "narration": "Kalian jadi aku, pilih mana? Kumpulin semua anak di kelas, atau cari Gilang ke hutan sekarang?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mana": 0.4
+   },
+   "jeda_akhir": 0.6
+  }
+ ],
+ "narator_tokoh": "TARI"
+}
