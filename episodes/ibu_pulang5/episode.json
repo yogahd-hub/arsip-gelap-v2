@@ -33,7 +33,7 @@
  },
  "vo_take": 4,
  "vo_take_babak": {
-  "1": 10
+  "1": 22
  },
  "characters": {},
  "scenes": [
@@ -264,5 +264,10 @@
  "tamat": {
   "teks": "TAMAT",
   "detik": 3
+ },
+ "vo_pilih_tokoh": {
+  "BAPAK": 4,
+  "LARAS": 3,
+  "DIMAS": 4
  }
 }
