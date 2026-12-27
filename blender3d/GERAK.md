@@ -16,6 +16,10 @@ Cara pakai ada di awal `pose.py`. Urutan tiap frame: `gerak()` / `jalan()` / `du
 | Duduk, tidur | sitting-enter, sitting-idle, sitting-exit, sit-ground-idle, kneel, sleeping, laytoidle |
 | Sosok | levitate-idle, zombie-idle |
 
+## Kaki dan perabot
+- Duduk di kursi/bangku: selalu `duduk_tepi(n, 'sitting-idle', t, x, y, z, rz)`, bukan `duduk_di`. Lutut otomatis lewat tepi depan, jadi betis tidak menembus dudukan (di Ibu Pulang Part 1 dulu 17,6 cm, sekarang sekitar 2 cm: pantat menekan dudukan).
+- Bergegas di dalam rumah (jarak di bawah 3 meter): `walk` yang dipercepat. `run-stealth` dan `jog` membuat tokoh merunduk seperti kuda-kuda.
+
 ## Hasil uji (26 Des 2026): `python3 blender3d/uji_pose.py <set> <tokoh>`
 - Rani, semua 44 gerakan: 43 aman. Tokoh lain: jas, kunti, ayah (sarung), ibu (gaun).
 - Telapak yang menapak bergeser paling banyak sekitar 3 cm per putaran langkah (lari sekitar 4 cm).

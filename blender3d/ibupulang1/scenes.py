@@ -7,7 +7,7 @@ def _muat(nama, set_):
     return sys.modules[nama]
 V5 = _muat('menit_v5', 'menit5v2'); from menit_v5 import *; M = V5.M; MU = _muat('musola', 'mushola'); DI = os.path.join(B, 'ibupulang1'); TI = DI + '/tokoh.blend'; muat(DI)
 import kit, bpy, numpy as np; from kit import *; from alat import *; from manusia import Manusia; from mathutils import Vector, Matrix; from mathutils.bvhtree import BVHTree
-from pose import gerak, jalan, duduk_di, lepas; from prop import kabut_bahan
+from pose import gerak, jalan, duduk_di, duduk_tepi, lepas; from prop import kabut_bahan
 pi, sin, cos = math.pi, math.sin, math.cos; KN = (1, .70, .36); BR = (.62, .80, .95); BU = (.46, .64, 1); balok, bidang, suasana = M.balok, M.bidang, M.suasana
 PC = Vector((1.9, -6.65, 0)); JD = Vector((2.55, 0, 1.4)); RP = math.atan2(JD.x - PC.x, -(JD.y - PC.y))      # pocong menghadap jendela
 def bh():
@@ -176,7 +176,7 @@ class Debu:
 def isi(p, tgt, k, w=BR, sz=.7): return light('AREA', p, k, w, sz, target=tgt, gl=False)
 def ruang_m(**a): malam_r(); return Rumah(**a)
 XL, XD = -1.78, -1.32      # Laras, Dimas di bangku
-def di_bangku(n, t, x, ph=0, z=None): duduk_di(n, 'sitting-idle', t, x, 3.52, .362 if z is None else z, 0, mulai=ph); bpy.context.view_layer.update(); [paha(n, k) for k in 'lr']
+def di_bangku(n, t, x, ph=0, z=None): duduk_tepi(n, 'sitting-idle', t, x, 3.5, .362 if z is None else z, 0, mulai=ph); bpy.context.view_layer.update(); [paha(n, k) for k in 'lr']
 def foto_meja(x=-1.6, y=2.62, rz=pi, miring=.22): f = Foto(); z = Vector((0, -1, 0)); f.e.matrix_world = Matrix.Translation((x, y, MJ + .128)) @ Matrix.Rotation(rz, 4, 'Z') @ Matrix.Rotation(pi / 2 - miring, 4, 'X'); return f
 # ---------- s01
 def s01a():
@@ -223,7 +223,7 @@ KBp = (-.10, 3.45)      # kursi Bapak
 def kursi(x, y, rz, h=.425): return bangku(x, y, rz, .50, h, False)
 def s04a():
     R = ruang_m(kasur=False); kursi(*KBp, 0); n = bapak((0, 0, 0)); foto_meja(rz=0); isi((-1.3, 1.6, 1.8), (-.1, 3.3, 1.0), 14, KN, .6); isi((.6, 1.6, 1.8), (-.1, 3.3, 1.0), 8, BR, .6); c = Cam(33)
-    def u(t, d): duduk_di(n, 'sitting-idle', t, KBp[0], KBp[1] + .02, .43, 0); q = ease((t - .3) / 1.1); n.putar('spine_01', 6 + 7 * q); n.putar('spine_02', 6 + 5 * q); n.kepala(x=12 + 14 * q, z=6); [paha(n, k) for k in 'lr']; n.ekspresi(sedih=.8, kedip=max(.2, kd(t))); n.rambut(t, 0); a, b = shake(t, .004); e = ease(t / d); c.at((-1.35 + .12 * e + a, .62 + .16 * e, 1.40 + b), (-.42, 3.2, .74))
+    def u(t, d): duduk_tepi(n, 'sitting-idle', t, *KBp, .43, 0); q = ease((t - .3) / 1.1); n.putar('spine_01', 6 + 7 * q); n.putar('spine_02', 6 + 5 * q); n.kepala(x=12 + 14 * q, z=6); [paha(n, k) for k in 'lr']; n.ekspresi(sedih=.8, kedip=max(.2, kd(t))); n.rambut(t, 0); a, b = shake(t, .004); e = ease(t / d); c.at((-1.35 + .12 * e + a, .62 + .16 * e, 1.40 + b), (-.42, 3.2, .74))
     return u
 def s04b():
     R = ruang_m(tamu=1.0, kamar=.5); n = dimas((1.30, 2.9, 0), -pi / 2); isi((-.4, 1.5, 1.5), (1.1, 2.6, 1.0), 11, KN, .5); isi((-.5, 3.3, 1.3), (1.1, 2.6, 1.0), 6, BR, .5); c = Cam(64)
@@ -396,7 +396,7 @@ def s16c():
 KM = (-1.0, 1.50)      # kursi Bapak menghadap pintu
 def jaga(k=.62, **a):
     malam_r(); R = Rumah(tamu=k, kamar=.25, isi_=False, **a); kursi(*KM, 0); p = bapak((0, 0, 0))
-    def f(t): duduk_di(p, 'sitting-idle', t, KM[0], KM[1] + .02, .43, 0); p.putar('spine_02', 5); bpy.context.view_layer.update(); [paha(p, h) for h in 'lr']
+    def f(t): duduk_tepi(p, 'sitting-idle', t, *KM, .43, 0); p.putar('spine_02', 5); bpy.context.view_layer.update(); [paha(p, h) for h in 'lr']
     return R, p, f
 def kunci_genggam(n, t, kuat):
     e = bpy.data.objects.get('kunci_g')
@@ -405,9 +405,9 @@ def kunci_genggam(n, t, kuat):
         for a in (-.35, .30): q = empty('anak', (0, 0, -.017), e); q.rotation_euler.y = a; torus(.0095, .0030, m, q, (0, 0, -.009), 'Y', 24, 8); tube([(0, 0, -.018), (0, 0, -.060)], .0030, m, q, 8); balok([(.006, 0, -.053, .010, .003, .012)], m, q, 'gigi_k', .001)
     bpy.context.view_layer.update(); f = arah(n, (0, -1, 0)); P = titik(n, 'pelvis', False) + f * .40 + Vector((-.02, 0, .235 + .0016 * sin(t * 37) * kuat)); n.letak('r', P, f + Vector((.45, 0, -.10)), (.85, 0, -.25), siku=(-.9, .3, -.6)); n.jari('r', 50 + 16 * kuat, 34 + 8 * kuat); n.letak('l', P + Vector((.052, -.022, -.018)), f + Vector((-.75, 0, .05)), (-.8, .15, .25), siku=(.9, .3, -.6)); n.jari('l', 34 + 12 * kuat, 24); T = n.telapak('r').translation; e.matrix_world = Matrix.Translation(T + Vector((.012, -.022, -.050))) @ Matrix.Rotation(.10 * sin(t * 6), 4, 'X'); return P
 def s17a():
-    R, p, f = jaga(.75, tanpa=('belakang_t',)); n = laras((2.0, 2.12, 0), -pi / 2); isi((-.6, 3.6, 2.1), (-.3, 2.2, 1.0), 13, BR, .8); isi((-2.4, 2.4, 1.9), (-.4, 2.0, 1.1), 7, KN, .6); c = Cam(29); a0, a1 = (1.95, 2.12), (-.28, 2.42); T = 1.25; from pose import laju; a_ = 2.25 / (T * laju(n, 'run-stealth'))
+    R, p, f = jaga(.75, tanpa=('belakang_t',)); n = laras((1.62, 2.12, 0), -pi / 2); isi((-.6, 3.6, 2.1), (-.3, 2.2, 1.0), 13, BR, .8); isi((-2.4, 2.4, 1.9), (-.4, 2.0, 1.1), 7, KN, .6); c = Cam(29); a0, a1 = (1.60, 2.12), (-.28, 2.42); T = 1.5; from pose import laju; a_ = 1.90 / (T * laju(n, 'walk'))
     def u(t, d):
-        f(t); p.kepala(x=6); kunci_genggam(p, t, .4); p.ekspresi(kedip=kd(t)); p.rambut(t, 0); q = jalan(n, 'run-stealth', a0, a1, t, detik=T); qq = ease((t - T + .22) / .40); qq and gerak(n, 'run-stealth', min(t, T) * a_, ke=('idle-subtle', t, qq)); w = ease((t - T + .2) / .6); n.r.rotation_euler.z += .75 * w; n.kepala(x=4, z=-4 * w); n.ekspresi(takut=.8, kaget=.2, kedip=kd(t)); n.rambut(t, .5 * (1 - w)); a, b = shake(t, .008); e = ease(t / d); c.at((-.75 + .05 * e + a, 4.75 - .20 * e, 1.62 + b), (-.30, 2.0, .92))
+        f(t); p.kepala(x=6); kunci_genggam(p, t, .4); p.ekspresi(kedip=kd(t)); p.rambut(t, 0); q = jalan(n, 'walk', a0, a1, t, detik=T); qq = ease((t - T + .22) / .40); qq and gerak(n, 'walk', min(t, T) * a_, ke=('idle-subtle', t, qq)); w = ease((t - T + .2) / .6); n.r.rotation_euler.z += .75 * w; n.kepala(x=4, z=-4 * w); n.ekspresi(takut=.8, kaget=.2, kedip=kd(t)); n.rambut(t, .5 * (1 - w)); a, b = shake(t, .008); e = ease(t / d); c.at((-.75 + .05 * e + a, 4.75 - .20 * e, 1.62 + b), (-.30, 2.0, .92))
     return u
 def s17b():
     R, p, f = jaga(.7); isi((-1.7, .5, 1.5), (-1.0, 1.1, .7), 5, KN, .35); isi((-.4, .5, 1.3), (-1.0, 1.1, .7), 5, BR, .35); c = Cam(58)

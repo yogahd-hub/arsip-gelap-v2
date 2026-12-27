@@ -1,5 +1,5 @@
 """Gerakan badan siap pakai (Mesh2Motion, CC0) untuk semua tokoh Manusia. Data: gerak.npz, 44 gerakan.
-from pose import gerak, jalan, laju, lepas, duduk_di, tinggi_duduk, DAFTAR
+from pose import gerak, jalan, laju, lepas, duduk_di, duduk_tepi, tinggi_duduk, DAFTAR
 Alur tiap frame:  gerak(...) / jalan(...)  ->  kepala / letak / pegang / tunjuk (menimpa bagian yang perlu)  ->  ekspresi  ->  rambut
   gerak(n, 'idle-listening', t)                      gerakan di tempat; diulang otomatis kalau jenisnya berulang, berhenti di pose akhir kalau sekali jalan
   gerak(n, 'knock', t, mulai=.4, cepat=1.2)          mulai dari detik ke-.4, 1,2x lebih cepat
@@ -8,6 +8,7 @@ Alur tiap frame:  gerak(...) / jalan(...)  ->  kepala / letak / pegang / tunjuk 
   jalan(..., detik=2.5)                              paksa tiba dalam 2,5 detik (irama langkah ikut menyesuaikan)
   jalan(..., mundur=1)                               untuk walk-backwards: badan tetap menghadap ke titik asal gerak
   duduk_di(n, 'sitting-idle', t, x, y, z, rz)        panggul di dudukan setinggi z; tinggi_duduk(n) = tinggi kursi yang membuat kakinya menapak
+  duduk_tepi(n, 'sitting-idle', t, x, y, z, rz)      sama, untuk KURSI/BANGKU: (x, y) = pusat kursi; lutut otomatis lewat tepi depan, betis tidak menembus dudukan
   lepas(n)                                           WAJIB sebelum kembali ke n.diam()/n.langkah(): mengembalikan panggul, leher, dan kaki
 Pilihan lain: lengan=derajat (jarak lengan dari badan, bawaan otomatis supaya tidak menembus baju), atas=0..1 (berapa banyak gerakan lengan dipakai)."""
 import bpy, os, json, math, numpy as np
@@ -144,6 +145,10 @@ def jalan(n, nm, dari, ke, t, detik=None, mundur=0, mulai=0, **a):
 def duduk_di(n, nm, t, x, y, z, rz=0, **a):
     """Panggul di dudukan. Saat duduk penuh, pantat tepat di tinggi z; saat berdiri (enter/exit), kaki menapak lantai."""
     k = gerak(n, nm, t, **a); f = _waktu(k, t, a.get('cepat', 1), a.get('mulai', 0)); g = np.interp(f, np.arange(k.N), k.g[:, 2]); zd = z + .098 * n.S - k.H - g; zk = -float(np.interp(f, np.arange(k.N), k.rendah)); e = zd - zk; n.r.location = (x, y, n.gerak_lantai + zk + .5 * (e + math.sqrt(e * e + .0004))); n.r.rotation_euler.z = rz; return k
+def duduk_tepi(n, nm, t, x, y, z, rz=0, tepi=.23, sela=.085, **a):
+    """duduk_di yang lututnya selalu lewat tepi depan dudukan, supaya betis tidak menembus kursi. (x, y) = pusat kursi, rz = arah kursi, tepi = jarak pusat ke tepi depan (bangku() = .23), sela = lutut di depan tepi."""
+    k = duduk_di(n, nm, t, x, y, z, rz, **a); bpy.context.view_layer.update(); d = Vector((math.sin(rz), -math.cos(rz), 0)); M = n.r.matrix_world; P = n.r.pose.bones
+    m = min((M @ P['calf_' + q].head - Vector((x, y, 0))).dot(d) for q in 'lr'); n.r.location += d * (tepi + sela * n.S - m); bpy.context.view_layer.update(); return k
 def tinggi_duduk(n): """Tinggi dudukan yang pas: kaki tokoh ini menapak lantai waktu duduk."""; k = klip(n, 'sitting-idle'); return float(-k.rendah.mean() + k.H + k.g[:, 2].mean() - .098 * n.S)
 def lepas(n):
     for b in T: n.r.pose.bones[b].rotation_quaternion = (1, 0, 0, 0)
