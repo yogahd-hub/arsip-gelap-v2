@@ -1,0 +1,644 @@
+{
+ "tari": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 24,
+  "seed": 31222,
+  "rambut": "panjang",
+  "pakai": [
+   "kemeja",
+   "lengan_panjang",
+   "sarung",
+   "sepatu"
+  ],
+  "badan": 0.4,
+  "otot": 0.57,
+  "tinggi": 0.44,
+  "warna_rambut": "hitam",
+  "panjang_rambut": 0.15,
+  "kulit": [
+   0.321,
+   0.189,
+   0.12
+  ],
+  "jenis": "guru perempuan",
+  "tubuh": 1.593,
+  "warna": {
+   "baju": [
+    0.26,
+    0.4,
+    0.55
+   ],
+   "bawahan": [
+    0.018,
+    0.018,
+    0.022
+   ],
+   "kerudung": [
+    0.46,
+    0.25,
+    0.18
+   ],
+   "sepatu": [
+    0.012,
+    0.012,
+    0.014
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ]
+  },
+  "pola": {},
+  "wajah_halus": 0.8
+ },
+ "karso": {
+  "ras": "indonesia",
+  "kelamin": "L",
+  "umur": 62,
+  "seed": 43814,
+  "rambut": "cepak",
+  "pakai": [
+   "kemeja",
+   "lengan_panjang",
+   "celana",
+   "sandal"
+  ],
+  "badan": 0.12,
+  "otot": 0.18,
+  "tinggi": 0.44,
+  "warna_rambut": "putih",
+  "kulit": [
+   0.351,
+   0.206,
+   0.131
+  ],
+  "jenis": "kakek",
+  "tubuh": 1.625,
+  "warna": {
+   "baju": [
+    0.2,
+    0.135,
+    0.085
+   ],
+   "celana": [
+    0.02,
+    0.02,
+    0.022
+   ],
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.022,
+    0.016,
+    0.012
+   ],
+   "tali": [
+    0.03,
+    0.02,
+    0.014
+   ]
+  },
+  "pola": {},
+  "kumis": true
+ },
+ "gilang": {
+  "ras": "indonesia",
+  "kelamin": "L",
+  "umur": 8,
+  "seed": 88491,
+  "rambut": "cepak",
+  "pakai": [
+   "kemeja",
+   "celana_pendek",
+   "lengan_panjang",
+   "sandal"
+  ],
+  "badan": 0.34,
+  "otot": 0.21,
+  "tinggi": 0.47,
+  "wajah_halus": 0.45,
+  "warna_rambut": "hitam",
+  "kulit": [
+   0.461,
+   0.271,
+   0.173
+  ],
+  "jenis": "anak SD laki-laki",
+  "tubuh": 1.261,
+  "warna": {
+   "baju": [
+    0.55,
+    0.54,
+    0.5
+   ],
+   "celana": [
+    0.3,
+    0.02,
+    0.022
+   ],
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.03,
+    0.12,
+    0.34
+   ],
+   "tali": [
+    0.02,
+    0.07,
+    0.2
+   ]
+  },
+  "pola": {}
+ },
+ "nia": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 8,
+  "seed": 64952,
+  "rambut": "bob",
+  "pakai": [
+   "kemeja",
+   "rok",
+   "lengan_panjang",
+   "sepatu"
+  ],
+  "badan": 0.36,
+  "otot": 0.14,
+  "tinggi": 0.52,
+  "wajah_halus": 0.45,
+  "warna_rambut": "hitam",
+  "kulit": [
+   0.345,
+   0.203,
+   0.13
+  ],
+  "jenis": "anak SD perempuan",
+  "tubuh": 1.268,
+  "warna": {
+   "baju": [
+    0.55,
+    0.54,
+    0.5
+   ],
+   "bawahan": [
+    0.3,
+    0.02,
+    0.022
+   ],
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ]
+  },
+  "pola": {},
+  "panjang_rambut": 0.03
+ },
+ "wahyu": {
+  "ras": "indonesia",
+  "kelamin": "L",
+  "umur": 9,
+  "seed": 25131,
+  "rambut": "cepak",
+  "pakai": [
+   "kemeja",
+   "celana_pendek",
+   "lengan_panjang",
+   "sepatu"
+  ],
+  "badan": 0.98,
+  "otot": 0.14,
+  "tinggi": 0.58,
+  "wajah_halus": 0.45,
+  "warna_rambut": "hitam",
+  "kulit": [
+   0.375,
+   0.22,
+   0.14
+  ],
+  "jenis": "anak SD laki-laki",
+  "tubuh": 1.289,
+  "warna": {
+   "baju": [
+    0.55,
+    0.54,
+    0.5
+   ],
+   "celana": [
+    0.3,
+    0.02,
+    0.022
+   ],
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ]
+  },
+  "pola": {}
+ },
+ "putri": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 9,
+  "seed": 835,
+  "rambut": "kuncir",
+  "pakai": [
+   "kemeja",
+   "rok",
+   "lengan_panjang",
+   "sepatu"
+  ],
+  "badan": 0.34,
+  "otot": 0.2,
+  "tinggi": 0.54,
+  "wajah_halus": 0.45,
+  "warna_rambut": "hitam",
+  "kulit": [
+   0.451,
+   0.265,
+   0.169
+  ],
+  "jenis": "anak SD perempuan",
+  "tubuh": 1.338,
+  "warna": {
+   "baju": [
+    0.55,
+    0.54,
+    0.5
+   ],
+   "bawahan": [
+    0.3,
+    0.02,
+    0.022
+   ],
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ]
+  },
+  "pola": {},
+  "panjang_rambut": 0.22
+ },
+ "danu": {
+  "ras": "indonesia",
+  "kelamin": "L",
+  "umur": 10,
+  "seed": 91368,
+  "rambut": "belah",
+  "pakai": [
+   "kemeja",
+   "celana_pendek",
+   "lengan_panjang",
+   "sepatu"
+  ],
+  "badan": 0.1,
+  "otot": 0.19,
+  "tinggi": 0.46,
+  "wajah_halus": 0.45,
+  "warna_rambut": "hitam",
+  "kulit": [
+   0.336,
+   0.197,
+   0.126
+  ],
+  "jenis": "anak SD laki-laki",
+  "tubuh": 1.351,
+  "warna": {
+   "baju": [
+    0.55,
+    0.54,
+    0.5
+   ],
+   "celana": [
+    0.3,
+    0.02,
+    0.022
+   ],
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ]
+  },
+  "pola": {}
+ },
+ "lala": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 10,
+  "seed": 83120,
+  "rambut": "kuncir",
+  "pakai": [
+   "kemeja",
+   "rok",
+   "lengan_panjang",
+   "sepatu"
+  ],
+  "badan": 0.3,
+  "otot": 0.25,
+  "tinggi": 0.56,
+  "wajah_halus": 0.45,
+  "warna_rambut": "hitam",
+  "panjang_rambut": 0.03,
+  "kulit": [
+   0.401,
+   0.236,
+   0.15
+  ],
+  "jenis": "anak SD perempuan",
+  "tubuh": 1.398,
+  "warna": {
+   "baju": [
+    0.44,
+    0.42,
+    0.36
+   ],
+   "bawahan": [
+    0.22,
+    0.026,
+    0.026
+   ],
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ]
+  },
+  "pola": {}
+ },
+ "ibu_g": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 34,
+  "seed": 52683,
+  "rambut": "kuncir",
+  "pakai": [
+   "gaun",
+   "sandal"
+  ],
+  "badan": 0.69,
+  "otot": 0.59,
+  "tinggi": 0.43,
+  "warna_rambut": "hitam",
+  "kulit": [
+   0.449,
+   0.264,
+   0.169
+  ],
+  "jenis": "ibu daster",
+  "tubuh": 1.579,
+  "warna": {
+   "baju": [
+    0.17,
+    0.095,
+    0.055
+   ],
+   "bawahan": [
+    0.17,
+    0.095,
+    0.055
+   ],
+   "sepatu": [
+    0.52,
+    0.52,
+    0.5
+   ],
+   "sol": [
+    0.15,
+    0.082,
+    0.042
+   ],
+   "tali": [
+    0.083,
+    0.045,
+    0.023
+   ]
+  },
+  "pola": {},
+  "panjang_rambut": 0.05
+ },
+ "wewe": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 60,
+  "seed": 16891,
+  "rambut": "gelombang",
+  "pakai": [
+   "gamis",
+   "lengan_panjang"
+  ],
+  "badan": 0.35,
+  "otot": 0.23,
+  "tinggi": 0.46,
+  "warna_rambut": "abu",
+  "panjang_rambut": 0.42,
+  "kulit": [
+   0.189,
+   0.172,
+   0.135
+  ],
+  "jenis": "wewe gombel",
+  "tubuh": 1.531,
+  "warna": {
+   "baju": [
+    0.15,
+    0.13,
+    0.1
+   ],
+   "bawahan": [
+    0.15,
+    0.13,
+    0.1
+   ],
+   "sepatu": [
+    0.52,
+    0.52,
+    0.5
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ]
+  },
+  "pola": {}
+ },
+ "lala_k": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 10,
+  "seed": 83120,
+  "rambut": "kuncir",
+  "pakai": [
+   "kemeja",
+   "rok",
+   "sepatu",
+   "lengan_pendek"
+  ],
+  "badan": 0.3,
+  "otot": 0.25,
+  "tinggi": 0.56,
+  "wajah_halus": 0.45,
+  "warna_rambut": "hitam",
+  "panjang_rambut": 0.03,
+  "kulit": [
+   0.401,
+   0.236,
+   0.15
+  ],
+  "jenis": "anak SD perempuan",
+  "tubuh": 1.398,
+  "warna": {
+   "baju": [
+    0.44,
+    0.42,
+    0.36
+   ],
+   "bawahan": [
+    0.22,
+    0.026,
+    0.026
+   ],
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ]
+  },
+  "pola": {}
+ },
+ "tangan": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 45,
+  "seed": 77,
+  "rambut": "bob",
+  "pakai": [
+   "kemeja",
+   "lengan_pendek",
+   "rok",
+   "sepatu"
+  ],
+  "badan": 0.02,
+  "otot": 0.2,
+  "tinggi": 0.56,
+  "warna_rambut": "hitam",
+  "panjang_rambut": 0.03,
+  "kulit": [
+   0.4,
+   0.385,
+   0.345
+  ],
+  "jenis": "ibu",
+  "tubuh": 1.6,
+  "warna": {
+   "baju": [
+    0.44,
+    0.42,
+    0.36
+   ],
+   "bawahan": [
+    0.22,
+    0.026,
+    0.026
+   ],
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ]
+  },
+  "pola": {}
+ }
+}
