@@ -23,7 +23,7 @@
   "dialog_dimas_1": "sudah ada",
   "dialog_dimas_2": "sudah ada",
   "dialog_dimas_3": "sudah ada",
-  "dialog_bapak_3": "GAGAL: semua kunci Gemini habis kuota (429)"
+  "dialog_bapak_3": "baru"
  },
- "selesai": false
+ "selesai": true
 }
