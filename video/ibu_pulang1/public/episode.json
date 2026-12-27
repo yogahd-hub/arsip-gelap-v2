@@ -1,0 +1,482 @@
+{
+ "id": "ibu_pulang1",
+ "title": "Ibu Pulang — Part 1",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh satu tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "LARAS": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh satu tahun berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, pelan dan agak bingung, sama sekali tidak berbisik"
+  },
+  "BAPAK": {
+   "voice": "Algenib",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "bapak desa Jawa empat puluh delapan tahun yang sangat capek dan berduka, suara berat dan rendah, bicara pelan, pendek-pendek, datar, menahan sesuatu"
+  },
+  "DIMAS": {
+   "voice": "Leda",
+   "nada": 1.2,
+   "speed": 1.0,
+   "style": "anak laki-laki kecil umur sembilan tahun, suara kecil, tinggi, dan polos seperti anak SD, bicara pelan dan manja kepada kakaknya sebelum tidur"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 12
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Ibuku dikubur hari Senin. Selasa malam, dia pulang.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Senin": 0.4
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s01b",
+     "at": "Selasa"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Laras. Aku kuliah di kota, jadi aku baru sampai rumah Senin malam.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.3,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "baru"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Kata Bapak, Ibu kecelakaan motor. Waktu aku sampai, semuanya sudah selesai. Aku nggak sempat lihat wajahnya.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "Waktu"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03c",
+     "at": "sempat"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Di rumah tinggal Bapak, sama adikku, Dimas. Umurnya sembilan tahun.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "Dimas"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Sejak aku pulang, Dimas nggak mau jauh dari aku. Tangannya juga dingin terus.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "Tangannya"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Dia juga nggak mau makan. Kata Bapak, biarin aja, namanya juga lagi sedih.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "makan": 0.3
+   },
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "Bapak"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Siangnya Bu Narti datang bawa nasi. Cuma dua bungkus. Mungkin dia lupa ada Dimas.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "Cuma"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Dia pegang bahuku. Katanya, kami berdua harus kuat. Habis itu dia buru-buru pulang.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "kuat": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "Habis"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Sorenya, Bapak masang grendel baru di pintu depan. Dua sekaligus.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "pintu"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "[BAPAK] \"Kalau ada yang ngetuk malam-malam, jangan dibukain. Walaupun kamu kenal suaranya.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "dibukain": 0.4
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10c",
+     "at": "jangan"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "Walaupun",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "[LARAS] \"Memangnya siapa, Pak?\" Bapak nggak jawab. Dia cuma ngelihatin Dimas.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "jawab": 0.4
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "jawab"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "Malamnya, aku tidur di sebelah Dimas. [DIMAS] \"Mbak, pintunya udah dikunci?\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "Mbak",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "[LARAS] \"Udah, dua-duanya.\" Dia senyum, terus genggam tanganku sampai aku ketiduran.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "senyum": 0.3
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s13b",
+     "at": "genggam"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "Jam dua belas, aku kebangun. Ada bunyi dari halaman, kayak karung dijatuhin. Berat, pelan-pelan.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kebangun": 0.4,
+    "halaman": 0.3
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "bunyi"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14c",
+     "at": "Berat"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Bunyinya makin dekat. Terus berhenti, tepat di depan pagar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "dekat": 0.8
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "berhenti"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "Aku ngintip dari celah gorden. Di balik pagar, ada yang berdiri, diikat dari kepala sampai kaki.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "gorden": 0.4
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "pagar"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16c",
+     "at": "diikat"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Aku lari ke ruang tamu. Bapak belum tidur. Dia duduk ngadep pintu, megangin kunci.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tidur": 0.3
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "duduk"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "[BAPAK] \"Itu Ibumu, Ras. Balik ke kamar. Temenin adikmu.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Ras": 0.7
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "Balik",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "Aku ngintip sekali lagi. Dia nggak ngadep ke pintu. Dia ngadep ke jendela kamar kami.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pintu": 0.6
+   },
+   "jeda_akhir": 3.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "pintu"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19c",
+     "at": "@akhir"
+    }
+   ]
+  }
+ ],
+ "narator_tokoh": "LARAS",
+ "vo_pilih": "utuh_31",
+ "vo_pilih_tokoh": {
+  "BAPAK": 9,
+  "LARAS": 1,
+  "DIMAS": 2
+ },
+ "cover": {
+  "title": [
+   "KENAPA IBU",
+   "BERDIRI DI",
+   "DEPAN RUMAH?"
+  ],
+  "accent": [
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 104,
+  "elements": []
+ }
+}

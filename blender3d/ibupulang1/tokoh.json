@@ -1,0 +1,5 @@
+{"laras": {"ras":"indonesia","kelamin":"P","umur":21,"seed":6208,"rambut":"kuncir","panjang_rambut":0.30,"warna_rambut":"hitam","pakai":["kaos","lengan_panjang","celana"],"badan":0.26,"tinggi":0.47},
+ "bapak": {"ras":"indonesia","kelamin":"L","umur":54,"seed":7719,"rambut":"cepak","warna_rambut":[0.075,0.073,0.070],"kumis":true,"pakai":["kemeja","lengan_panjang","sarung"],"badan":0.10,"otot":0.35,"tinggi":0.50},
+ "dimas": {"ras":"indonesia","kelamin":"L","umur":9,"seed":5533,"rambut":"pendek","warna_rambut":"hitam","kulit":[0.43,0.275,0.19],"pakai":["kaos","celana"],"badan":0.35,"otot":0.30,"tinggi":0.40},
+ "narti": {"ras":"indonesia","kelamin":"P","umur":55,"seed":2391,"pakai":["gamis","lengan_panjang","kerudung","sandal"],"badan":0.90,"tinggi":0.40},
+ "ibu": {"ras":"indonesia","kelamin":"P","umur":47,"seed":8846,"pakai":["gamis","lengan_panjang","kerudung"],"badan":0.50,"tinggi":0.45}}
