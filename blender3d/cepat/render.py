@@ -3,7 +3,7 @@ python render.py --set panggil --video video/panggil3d/public --out hasil [--par
 Tes lokal: --lokal s05a:0-32"""
 import argparse, json, os, sys, time, glob
 D = os.path.dirname(os.path.abspath(__file__)); ap = argparse.ArgumentParser(); A = ap.add_argument
-A('--set', required=True); A('--video', required=True); A('--out', default='hasil'); A('--part', type=int, default=0); A('--parts', type=int, default=1); A('--w', type=int, default=576); A('--samples', type=int, default=3); A('--uk', type=int, default=24); A('--lokal'); A('--lengkapi', action='store_true', help='render hanya potongan yang berkasnya belum ada di --out'); A('--penuh', action='store_true', help='tanpa frame antara'); a = ap.parse_args(); T0 = time.time()
+A('--set', required=True); A('--video', required=True); A('--out', default='hasil'); A('--part', type=int, default=0); A('--parts', type=int, default=1); A('--w', type=int, default=576); A('--samples', type=int, default=2); A('--uk', type=int, default=24); A('--lokal'); A('--lengkapi', action='store_true', help='render hanya potongan yang berkasnya belum ada di --out'); A('--penuh', action='store_true', help='tanpa frame antara'); a = ap.parse_args(); T0 = time.time()
 sys.path[:0] = [os.path.join(os.path.dirname(D), a.set), os.path.dirname(D), D]
 import cv2, numpy as np, bpy, kit, scenes; from komposit import Komposit, Tulis
 R = json.load(open(os.path.join(os.path.dirname(D), a.set, 'rencana.json'))); K = Komposit(a.video, fx=os.path.join(D, 'fx') if os.path.isdir(D + '/fx') else None); os.makedirs(a.out, exist_ok=True); TMP = '/dev/shm/f' + str(os.getpid()) + '.jpg'; SID = {s['id']: s for s in R['shots']}; off = {}; st = {}
