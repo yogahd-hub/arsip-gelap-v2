@@ -8,7 +8,7 @@
   "dialog_gilang_1": "sudah ada",
   "dialog_pak_karso_1": "sudah ada",
   "dialog_lala_1": "sudah ada",
-  "dialog_danu_1": "GAGAL: semua kunci Gemini habis kuota (429)"
+  "dialog_danu_1": "baru"
  },
- "selesai": false
+ "selesai": true
 }
