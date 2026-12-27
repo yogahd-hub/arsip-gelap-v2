@@ -1,0 +1,230 @@
+{
+ "id": "jangan_lihat4",
+ "title": "Jangan Lihat Punggungnya — Part 4",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 1.0,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh dua tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "NISA": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh dua tahun berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, hati-hati dan sedikit gugup, sama sekali tidak berbisik"
+  },
+  "BU RATMI": {
+   "voice": "Gacrux",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "ibu kos Jawa lima puluh lima tahun yang lembut dan keibuan, bicara pelan, tenang, dan ramah, seperti menyembunyikan sesuatu"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Aku milih Bu Ratmi. Itu kesalahan terbesarku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Ratmi": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Nisa. Semua penghuni kos ini punggungnya bolong. Tinggal aku sama Bu Ratmi yang belum.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "bolong": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s03",
+   "narration": "Punggung Bu Ratmi normal. Aku sampai ngecek dua kali.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "normal": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s04",
+   "narration": "Dia ngunci pintunya, terus ngasih aku teh panas. Tangannya tenang banget.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s05",
+   "narration": "[BU RATMI] \"Udah ketemu semua teman-temannya Sekar, ya?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s06",
+   "narration": "Di dindingnya ada foto. Bu Ratmi, sama perempuan yang mirip banget sama Sekar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "foto": 0.4
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s07",
+   "narration": "[BU RATMI] \"Itu anak saya. Dia nggak tahu kalau dia sudah meninggal.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "saya": 0.6
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s08",
+   "narration": "Makanya semua cermin ditutup. Biar Sekar nggak pernah lihat punggungnya sendiri.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "ditutup": 0.4
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s09",
+   "narration": "[BU RATMI] \"Dia cuma takut kesepian. Jadi saya cariin teman.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kesepian": 0.5
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s10",
+   "narration": "Sekarang aku paham kenapa kos ini murah banget.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s11",
+   "narration": "Tehnya nggak kuminum. Kubilang, adikku besok mau datang, dia pasti nyariin aku.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s12",
+   "narration": "Bu Ratmi malah senyum. [BU RATMI] \"Rara, kan? Tadi sudah Ibu balas chat-nya.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kan": 0.4
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s13",
+   "narration": "HP-ku ada di mejanya. Di layarnya, Rara nulis, siap, besok pagi aku sampai.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mejanya": 0.4
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s14",
+   "narration": "[NISA] \"Rara jangan dibawa-bawa, Bu.\" Dia nggak dengerin. Dia ngelihatin punggungku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Bu": 0.5
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s15",
+   "narration": "[BU RATMI] \"Kamu nggak usah takut lagi, Nis. Sebentar lagi juga kebiasa.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Nis": 0.5
+   },
+   "jeda_akhir": 1.1
+  },
+  {
+   "id": "s16",
+   "narration": "Dari luar, siulannya datang. Bukan satu. Banyak.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "datang": 0.5,
+    "satu": 0.5
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s17",
+   "narration": "Pintunya dibuka Bu Ratmi sendiri. Sekar berdiri di situ, kali ini bukan bentuk yang kukenal.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "sendiri": 0.5
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s18",
+   "narration": "Gaunnya putih panjang. Rambutnya nutupin muka. Dia jalan masuk, pelan, sambil bersenandung.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "muka": 0.4
+   },
+   "jeda_akhir": 1.1
+  },
+  {
+   "id": "s19",
+   "narration": "Di meja ada HP-ku. Di dinding ada kunci gerbang. Aku cuma sempat ambil satu.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "HP-ku": 0.3,
+    "gerbang": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s20",
+   "narration": "Kalian jadi aku, pilih mana? Ambil HP buat ngabarin Rara, atau kunci gerbang buat kabur sendiri?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mana": 0.4
+   },
+   "jeda_akhir": 0.6
+  }
+ ],
+ "narator_tokoh": "NISA"
+}

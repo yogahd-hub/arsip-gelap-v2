@@ -1,0 +1,267 @@
+{
+ "id": "jangan_lihat5",
+ "title": "Jangan Lihat Punggungnya — Part 5",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 1.0,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh dua tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "NISA": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh dua tahun berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, hati-hati dan sedikit gugup, sama sekali tidak berbisik"
+  },
+  "SEKAR": {
+   "voice": "Aoede",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh tiga tahun yang ceria, hangat, dan ramah kepada teman kosnya, santai dan manis, bersuara penuh"
+  },
+  "BU RATMI": {
+   "voice": "Gacrux",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "ibu kos Jawa lima puluh lima tahun yang lembut dan keibuan, bicara pelan, tenang, dan ramah, seperti menyembunyikan sesuatu"
+  },
+  "RARA": {
+   "voice": "Leda",
+   "nada": 0.8,
+   "speed": 1.0,
+   "style": "gadis tujuh belas tahun yang ceria dan manja kepada kakaknya, suara ringan dan polos, santai"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "HP-nya kuambil. Layarnya retak, tapi masih nyala.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Nisa. Adikku dalam perjalanan ke kos yang isinya orang-orang berpunggung bolong.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s03",
+   "narration": "Kuketik, jangan ke sini, Ra. Belum kekirim, tanganku dipegang Sekar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Ra": 0.4
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s04",
+   "narration": "[SEKAR] \"Kok buru-buru? Kita kan belum sempat ngobrol.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "buru-buru": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s05",
+   "narration": "Suaranya masih Sekar yang ramah itu. Mukanya yang bukan.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "itu": 0.5
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s06",
+   "narration": "Terus aku ingat kata Bu Ratmi. Dia nggak tahu kalau dia sudah meninggal.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Ratmi": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s07",
+   "narration": "Kutarik tanganku, aku lari ke lorong. Ke cermin yang kainnya dipaku.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "lorong": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s08",
+   "narration": "Dewi sama Yuli ada di situ. Anehnya, mereka minggir. Ngasih aku jalan.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "situ": 0.4
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s09",
+   "narration": "Kutarik kainnya sekuat tenaga. Pakunya lepas satu-satu.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s10",
+   "narration": "Siulannya kenceng banget di belakangku. [BU RATMI] \"Jangan, Nis! Jangan sampai dia lihat!\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "belakangku": 0.4
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s11",
+   "narration": "Kainnya jatuh. [NISA] \"Sekar, coba kamu balik badan.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "jatuh": 0.6
+   },
+   "jeda_akhir": 1.1
+  },
+  {
+   "id": "s12",
+   "narration": "Buat pertama kalinya, Sekar ngebelakangin aku. Dia nengok ke cermin lewat bahunya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "aku": 0.7
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s13",
+   "narration": "Dia diam lama banget. Terus tangannya pelan-pelan ngeraba punggungnya sendiri.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "banget": 0.9
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s14",
+   "narration": "[SEKAR] \"Bu... ini kenapa?\" Itu pertama kalinya suaranya kedengeran takut.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "kenapa": 0.9
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s15",
+   "narration": "Siulannya berubah jadi angin kenceng. Semua kain di lorong ketarik ke punggungnya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kenceng": 0.4
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s16",
+   "narration": "Bu Ratmi lari, meluk anaknya dari belakang. Terus dua-duanya hilang gitu aja.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "belakang": 0.7
+   },
+   "jeda_akhir": 1.2
+  },
+  {
+   "id": "s17",
+   "narration": "Cerminnya pecah. Anginnya berhenti. Dewi sama Yuli masih berdiri di lorong, senyum ke aku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pecah": 0.5,
+    "berhenti": 0.7
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s18",
+   "narration": "Paginya, gerbangnya kebuka. Rara sudah nunggu di depan, bawa koper.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s19",
+   "narration": "Kupeluk dia lama banget. Kubilang, kita cari kos lain aja.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "banget": 0.5
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s20",
+   "narration": "[RARA] \"Kakak jalan duluan, aku di belakang.\" Aku nggak mau. Kusuruh dia duluan.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "belakang": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s21",
+   "narration": "Sambil nunggu ojek, aku duduk nempel ke tembok.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s22",
+   "narration": "Punggungku masih dingin. Terus ada siulan pelan, kayak angin lewat botol kosong.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "dingin": 0.5
+   },
+   "jeda_akhir": 1.2
+  },
+  {
+   "id": "s23",
+   "narration": "[RARA] \"Kak, kok dari tadi Kakak nggak pernah ngebelakangin aku?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 3.2
+  }
+ ],
+ "narator_tokoh": "NISA"
+}
