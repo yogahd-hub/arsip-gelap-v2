@@ -1,0 +1,27 @@
+{
+ "episode": "jangan_lihat2",
+ "model": "gemini-2.5-flash-preview-tts",
+ "voice": "Achernar",
+ "scenes": {
+  "utuh_1": "baru",
+  "utuh_2": "baru",
+  "utuh_3": "baru",
+  "utuh_4": "baru",
+  "utuh_5": "baru",
+  "utuh_6": "baru",
+  "utuh_7": "baru",
+  "utuh_8": "baru",
+  "utuh_9": "baru",
+  "utuh_10": "baru",
+  "dialog_sekar_1": "baru",
+  "dialog_sekar_2": "baru",
+  "dialog_sekar_3": "baru",
+  "dialog_dewi_1": "baru",
+  "dialog_dewi_2": "baru",
+  "dialog_dewi_3": "baru",
+  "dialog_sekar_bisik_1": "baru",
+  "dialog_sekar_bisik_2": "baru",
+  "dialog_sekar_bisik_3": "baru"
+ },
+ "selesai": true
+}
