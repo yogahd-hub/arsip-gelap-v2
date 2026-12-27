@@ -21,7 +21,8 @@
   - C: halaman depan kos, gerbang besi, teras kecil dengan bangku menempel ke tembok
 - **Yang baru di part ini:** Tempat, tokoh, dan bunyi siulan dibuat di part ini dan dipakai ulang di semua part.
 - **Aturan cerita di gambar (penting):**
-  - Lubang punggung: rongga oval gelap dan kosong, tepinya halus seperti tanah liat. TANPA darah, daging, tulang, atau luka
+  - Lubang punggung: rongga oval gelap dan kosong, tepinya tidak rata. Di sekeliling tepi dan kain bajunya ada BERCAK DARAH KERING: merah tua kecokelatan hampir hitam, kusam, meresap ke kain, bentuknya tidak beraturan. Jangan merah terang, mengilap, atau kental seperti saus. Darahnya tidak menetes atau mengalir. TANPA daging, tulang, atau organ
+  - Banyaknya bercak: Sekar jelas (di daster merah tua dibuat lebih gelap dari kainnya; di gaun putih sundel bolong paling terlihat, melebar dari tepi lubang ke bawah), Dewi tipis di tepi robekan jaket, Nisa tipis dan hanya di shot terakhir Part 5. Bercak tidak boleh terlihat dari depan sebelum lubangnya dibuka naskah
   - Punggung Sekar, Dewi, dan Yuli tidak boleh terlihat di gambar sebelum naskah membukanya. Mereka selalu menghadap Nisa, bersandar ke tembok, atau berjalan mundur
   - Punggung Nisa terlihat utuh satu kali di Part 1 s13. **Mulai Part 2 s16, punggung Nisa tidak boleh terlihat sama sekali** sampai shot terakhir Part 5. Bidikan DARI BALIK BAHU Nisa hanya memuat kepala dan bahunya
   - Bunyi khas "siulan": angin lewat mulut botol, nada rendah dan pelan. Dibuat sekali di Part 1, lalu berkas yang sama dipakai di semua part. Makin dekat, makin keras
@@ -56,7 +57,7 @@
 | s14 | Sekar berdiri di depan cermin, ngadep ke arahku. Kayaknya dia lagi nungguin sesuatu. | ① [A] WIDE: lorong remang, Sekar berdiri diam membelakangi cermin yang tertutup kain, wajahnya ke arah pintu Nisa ② [@Kayaknya] MEDIUM: Sekar menunduk, rambutnya bergoyang pelan tertiup angin | akhir=0.7 | none · musik hening |
 | s15 | Dia nggak lihat aku. Terus kain penutup cerminnya merosot, jatuh ke lantai. | ① [A] CLOSE-UP: sudut kain terlepas dari cermin ② [@merosot] WIDE: kain jatuh di belakang Sekar, cerminnya terbuka penuh | aku=0.3 · akhir=0.8 | kain jatuh @jatuh · musik hening |
 | s16 | Di cermin itu, buat pertama kalinya, aku lihat punggung Sekar. | ① [A] MEDIUM: bahu Sekar dari depan, di cermin di belakangnya mulai terlihat pantulan rambut dan bajunya | akhir=1.0 | none · musik hening |
-| s17 | Punggungnya bolong. Kosong, sampai tembus ke depan. | ① [A] CLOSE-UP: pantulan punggung Sekar di cermin, lubang gelap besar di tengah punggungnya ② [@Kosong] DARI BAWAH: wajah Nisa di celah pintu, tangannya menutup mulut | bolong=0.9 · akhir=1.0 | hit @bolong · musik hening |
+| s17 | Punggungnya bolong. Kosong, sampai tembus ke depan. | ① [A] CLOSE-UP: pantulan punggung Sekar di cermin, lubang gelap besar di tengah punggungnya, bercak darah kering di sekeliling tepinya ② [@Kosong] DARI BAWAH: wajah Nisa di celah pintu, tangannya menutup mulut | bolong=0.9 · akhir=1.0 | hit @bolong · musik hening |
 | s18 | Siulan itu angin. Angin yang lewat di lubang punggungnya. | ① [A] CLOSE-UP: ujung rambut dan kain baju Sekar tertarik angin ke arah lubang itu | akhir=0.9 | siulan @angin · musik hening |
 | s19 | Aku mundur pelan-pelan. Lantainya bunyi. [SEKAR] "Nisa? Kamu lihat apa di belakangku?" | ① [B] DARI ATAS: tumit Nisa menginjak lantai kayu yang berderit ② [@Kamu] MEDIUM: [A] kepala Sekar terangkat ke arah pintu, tersenyum, mulutnya mengikuti suara | bunyi=0.8 · akhir=2.2 | derit @bunyi · musik hening |
 
