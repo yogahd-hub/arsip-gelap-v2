@@ -9,7 +9,7 @@ V = {'PAK SURYA': P['voices']['PAK SURYA'],
      'RANI BISIK': {'voice': 'Achernar', 'nada': 0, 'speed': 1.0, 'keras': -3, 'style': 'perempuan muda dua puluh tiga tahun berbisik panik dan sangat pendek supaya tidak ketahuan, setiap kata tetap terdengar jelas, dekat ke mikrofon'},
      'LARAS': {'voice': 'Achernar', 'nada': 0, 'speed': 1.0, 'style': 'perempuan muda dua puluh satu tahun berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, pelan dan agak bingung, sama sekali tidak berbisik'},
      'BAPAK': {'voice': 'Algenib', 'nada': 0, 'speed': 1.0, 'style': 'bapak desa Jawa empat puluh delapan tahun yang sangat capek dan berduka, suara berat dan rendah, bicara pelan, pendek-pendek, datar, menahan sesuatu'},
-     'DIMAS': {'voice': 'Leda', 'nada': 1.2, 'speed': 1.0, 'style': 'anak laki-laki kecil umur sembilan tahun, suara kecil, tinggi, dan polos seperti anak SD, bicara pelan dan manja kepada kakaknya sebelum tidur'},
+     'DIMAS': {'voice': 'Leda', 'nada': 2.0, 'speed': 1.0, 'style': 'anak laki-laki kecil umur sembilan tahun, suara kecil, tinggi, dan polos seperti anak SD, bicara pelan dan manja kepada kakaknya sebelum tidur'},
      'DIMAS BISIK': {'voice': 'Leda', 'nada': 1.2, 'speed': 1.0, 'keras': -3, 'style': 'anak laki-laki kecil umur sembilan tahun, suara kecil, tinggi, dan polos, berbisik pelan sekali dekat telinga kakaknya, setiap kata tetap terdengar jelas'}}
 for l in L:
     if not re.match(r'\| s\d\d \|', l): continue
