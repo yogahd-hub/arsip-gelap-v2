@@ -49,7 +49,18 @@
    "music": "hening",
    "sfx": "none",
    "jeda": {},
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s01b",
+     "at": "Layarnya"
+    }
+   ]
   },
   {
    "id": "s02",
@@ -57,7 +68,18 @@
    "music": "hening",
    "sfx": "none",
    "jeda": {},
-   "jeda_akhir": 0.5
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "isinya"
+    }
+   ]
   },
   {
    "id": "s03",
@@ -67,7 +89,18 @@
    "jeda": {
     "Ra": 0.4
    },
-   "jeda_akhir": 0.7
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "Belum"
+    }
+   ]
   },
   {
    "id": "s04",
@@ -77,7 +110,14 @@
    "jeda": {
     "buru-buru": 0.4
    },
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a",
+     "mulut": true
+    }
+   ]
   },
   {
    "id": "s05",
@@ -87,7 +127,18 @@
    "jeda": {
     "itu": 0.5
    },
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "Mukanya"
+    }
+   ]
   },
   {
    "id": "s06",
@@ -97,7 +148,18 @@
    "jeda": {
     "Ratmi": 0.4
    },
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "tahu"
+    }
+   ]
   },
   {
    "id": "s07",
@@ -107,7 +169,18 @@
    "jeda": {
     "lorong": 0.3
    },
-   "jeda_akhir": 0.5
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "lari"
+    }
+   ]
   },
   {
    "id": "s08",
@@ -117,7 +190,18 @@
    "jeda": {
     "situ": 0.4
    },
-   "jeda_akhir": 0.7
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "mereka"
+    }
+   ]
   },
   {
    "id": "s09",
@@ -125,7 +209,18 @@
    "music": "redup",
    "sfx": "none",
    "jeda": {},
-   "jeda_akhir": 0.5
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "Pakunya"
+    }
+   ]
   },
   {
    "id": "s10",
@@ -135,7 +230,19 @@
    "jeda": {
     "belakangku": 0.4
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "Nis",
+     "mulut": true
+    }
+   ]
   },
   {
    "id": "s11",
@@ -145,7 +252,19 @@
    "jeda": {
     "jatuh": 0.6
    },
-   "jeda_akhir": 1.1
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "Sekar",
+     "mulut": true
+    }
+   ]
   },
   {
    "id": "s12",
@@ -155,7 +274,18 @@
    "jeda": {
     "aku": 0.7
    },
-   "jeda_akhir": 0.9
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "nengok"
+    }
+   ]
   },
   {
    "id": "s13",
@@ -165,7 +295,18 @@
    "jeda": {
     "banget": 0.9
    },
-   "jeda_akhir": 1.0
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s13b",
+     "at": "tangannya"
+    }
+   ]
   },
   {
    "id": "s14",
@@ -175,7 +316,19 @@
    "jeda": {
     "kenapa": 0.9
    },
-   "jeda_akhir": 1.0
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "pertama"
+    }
+   ]
   },
   {
    "id": "s15",
@@ -185,7 +338,18 @@
    "jeda": {
     "kenceng": 0.4
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "Semua"
+    }
+   ]
   },
   {
    "id": "s16",
@@ -195,7 +359,18 @@
    "jeda": {
     "belakang": 0.7
    },
-   "jeda_akhir": 1.2
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "Terus"
+    }
+   ]
   },
   {
    "id": "s17",
@@ -206,7 +381,18 @@
     "pecah": 0.5,
     "berhenti": 0.7
    },
-   "jeda_akhir": 0.9
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "Dewi"
+    }
+   ]
   },
   {
    "id": "s18",
@@ -214,7 +400,18 @@
    "music": "normal",
    "sfx": "none",
    "jeda": {},
-   "jeda_akhir": 0.4
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "Rara"
+    }
+   ]
   },
   {
    "id": "s19",
@@ -224,7 +421,18 @@
    "jeda": {
     "banget": 0.5
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "Kubilang"
+    }
+   ]
   },
   {
    "id": "s20",
@@ -234,7 +442,19 @@
    "jeda": {
     "belakang": 0.4
    },
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s20a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s20b",
+     "at": "mau"
+    }
+   ]
   },
   {
    "id": "s21",
@@ -242,7 +462,13 @@
    "music": "hening",
    "sfx": "none",
    "jeda": {},
-   "jeda_akhir": 0.9
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s21a"
+    }
+   ]
   },
   {
    "id": "s22",
@@ -252,7 +478,18 @@
    "jeda": {
     "dingin": 0.5
    },
-   "jeda_akhir": 1.2
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s22a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s22b",
+     "at": "siulan"
+    }
+   ]
   },
   {
    "id": "s23",
@@ -260,8 +497,52 @@
    "music": "hening",
    "sfx": "none",
    "jeda": {},
-   "jeda_akhir": 3.2
+   "jeda_akhir": 3.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s23a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s23b",
+     "at": "nggak"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s23c",
+     "at": "@akhir"
+    }
+   ]
   }
  ],
- "narator_tokoh": "NISA"
+ "narator_tokoh": "NISA",
+ "vo_pilih": "utuh_10",
+ "vo_pilih_tokoh": {
+  "SEKAR": 3,
+  "BU RATMI": 2,
+  "NISA": 2,
+  "RARA": 2
+ },
+ "cover": {
+  "title": [
+   "KENAPA",
+   "CERMINNYA",
+   "HARUS DITUTUP?"
+  ],
+  "accent": [
+   1
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 100,
+  "elements": []
+ },
+ "tamat": {
+  "teks": "TAMAT",
+  "detik": 3
+ }
 }
