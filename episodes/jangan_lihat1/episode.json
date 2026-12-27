@@ -1,0 +1,214 @@
+{
+ "id": "jangan_lihat1",
+ "title": "Jangan Lihat Punggungnya — Part 1",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh dua tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "NISA": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh dua tahun berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, hati-hati dan sedikit gugup, sama sekali tidak berbisik"
+  },
+  "BU RATMI": {
+   "voice": "Gacrux",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "ibu kos Jawa lima puluh lima tahun yang lembut dan keibuan, bicara pelan, tenang, dan ramah, seperti menyembunyikan sesuatu"
+  },
+  "SEKAR": {
+   "voice": "Aoede",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh tiga tahun yang ceria, hangat, dan ramah kepada teman kosnya, santai dan manis, bersuara penuh"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Teman kosku nggak pernah ngebelakangin aku. Kukira dia sopan.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Nisa. Aku baru dapat kerja, jadi pindah ke kos putri yang murah ini.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.3
+  },
+  {
+   "id": "s03",
+   "narration": "Murahnya kebangetan. Kamarnya luas, ada kipas, dan cuma tiga ratus ribu sebulan.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "kebangetan": 0.3
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s04",
+   "narration": "Bu Ratmi, ibu kosnya, cuma punya satu aturan. [BU RATMI] \"Di lorong, jangan pernah jalan di belakang orang.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "aturan": 0.4
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s05",
+   "narration": "[NISA] \"Kenapa, Bu?\" Katanya, nggak sopan. Terus dia ngasih aku kunci kamar lima.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "Bu": 0.3
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s06",
+   "narration": "Penghuninya ada tiga. Yang pertama nyapa aku Sekar, dari kamar dua.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.3
+  },
+  {
+   "id": "s07",
+   "narration": "[SEKAR] \"Kamar lima, ya? Akhirnya keisi juga.\" Dia ramah banget, suka ketawa.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "juga": 0.4
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s08",
+   "narration": "Cuma, ada yang aneh. Habis ngobrol, dia pergi sambil jalan mundur.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "aneh": 0.4
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s09",
+   "narration": "Pas makan bareng, dia selalu duduk nempel ke tembok.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s10",
+   "narration": "Kalau ke dapur, dia nyuruh aku jalan duluan.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s11",
+   "narration": "Di lorong ada cermin besar, tapi ditutup kain. Kata Bu Ratmi, kacanya retak.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "kain": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s12",
+   "narration": "Malam ketiga, aku kebangun. Ada suara siulan pelan, kayak angin lewat botol kosong.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kebangun": 0.4
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s13",
+   "narration": "Suaranya dari lorong. Aku buka pintu sedikit, terus ngintip.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s14",
+   "narration": "Sekar berdiri di depan cermin, ngadep ke arahku. Kayaknya dia lagi nungguin sesuatu.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s15",
+   "narration": "Dia nggak lihat aku. Terus kain penutup cerminnya merosot, jatuh ke lantai.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "aku": 0.3
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s16",
+   "narration": "Di cermin itu, buat pertama kalinya, aku lihat punggung Sekar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s17",
+   "narration": "Punggungnya bolong. Kosong, sampai tembus ke depan.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "bolong": 0.9
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s18",
+   "narration": "Siulan itu angin. Angin yang lewat di lubang punggungnya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s19",
+   "narration": "Aku mundur pelan-pelan. Lantainya bunyi. [SEKAR] \"Nisa? Kamu lihat apa di belakangku?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "bunyi": 0.8
+   },
+   "jeda_akhir": 2.2
+  }
+ ],
+ "narator_tokoh": "NISA"
+}

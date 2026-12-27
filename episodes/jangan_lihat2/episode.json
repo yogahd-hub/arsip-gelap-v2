@@ -1,0 +1,223 @@
+{
+ "id": "jangan_lihat2",
+ "title": "Jangan Lihat Punggungnya — Part 2",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh dua tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "SEKAR": {
+   "voice": "Aoede",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh tiga tahun yang ceria, hangat, dan ramah kepada teman kosnya, santai dan manis, bersuara penuh"
+  },
+  "SEKAR BISIK": {
+   "voice": "Aoede",
+   "nada": 0,
+   "speed": 1.0,
+   "keras": -3,
+   "style": "perempuan muda dua puluh tiga tahun berbisik pelan dan manis dari balik pintu, setiap kata tetap terdengar jelas"
+  },
+  "DEWI": {
+   "voice": "Kore",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan dua puluh enam tahun yang lelah dan pasrah, bicara pelan dan rendah kepada temannya, tetap bersuara dan tidak berbisik"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Aku pura-pura ngigau, terus nutup pintu.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Nisa. Barusan aku lihat punggung teman kosku di cermin, dan punggungnya bolong.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s03",
+   "narration": "Paginya Sekar sudah duduk di ruang tengah. Dia senyum, kayak nggak ada apa-apa.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s04",
+   "narration": "[SEKAR] \"Semalam kamu kebangun, ya, Nis?\" Aku bilang nggak, tidurku pulas.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Nis": 0.6
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s05",
+   "narration": "Cermin di lorong sudah ditutup lagi. Kali ini kainnya dipaku.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "lagi": 0.4
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s06",
+   "narration": "Aku harus cerita ke orang. Jadi kutunggu Dewi, penghuni kamar tiga, pulang kerja.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s07",
+   "narration": "Belum sempat aku ngomong, dia narik aku ke dapur. [DEWI] \"Kamu udah lihat, kan?\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "dapur": 0.4
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s08",
+   "narration": "[DEWI] \"Jangan sampai dia tahu. Yang lihat punggungnya, jadi giliran berikutnya.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tahu": 0.5
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s09",
+   "narration": "Kutanya, giliran apa. Dewi nggak jawab, cuma ngerapetin jaketnya.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "apa": 0.4
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s10",
+   "narration": "Malamnya pintu kukunci dua kali. Kursi juga kuganjalin di bawah gagangnya.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s11",
+   "narration": "Jam dua belas, siulan itu kedengeran lagi. Pelan, dari ujung lorong.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "belas": 0.4
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s12",
+   "narration": "Makin lama makin kenceng. Berarti dia makin dekat ke kamarku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kenceng": 0.6
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s13",
+   "narration": "Terus berhenti. Di celah bawah pintu, ada sepasang kaki.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "berhenti": 1.0
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s14",
+   "narration": "Tumitnya yang ngadep ke aku. Dia berdiri ngebelakangin pintuku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "aku": 0.8
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s15",
+   "narration": "Gagangnya gerak sendiri. Aku lari, kutahan pintunya pakai punggung.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "sendiri": 0.5
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s16",
+   "narration": "Dari lubang kunci, ada angin masuk. Dinginnya tepat kena punggungku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "masuk": 0.5
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s17",
+   "narration": "Suaranya nempel di balik pintu. [SEKAR BISIK] \"Nis, punggungmu anget, ya.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pintu": 0.5
+   },
+   "jeda_akhir": 1.4
+  },
+  {
+   "id": "s18",
+   "narration": "Siulannya menjauh. HP-ku nyala, dari Dewi. Isinya, sini ke kamarku, cepat.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "menjauh": 0.8
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s19",
+   "narration": "Kalian jadi aku, pilih mana? Pindah ke kamar Dewi, atau kabur lewat gerbang depan?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mana": 0.4
+   },
+   "jeda_akhir": 0.6
+  }
+ ],
+ "narator_tokoh": "NISA"
+}
