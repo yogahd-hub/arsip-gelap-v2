@@ -10,7 +10,15 @@ V = {'PAK SURYA': P['voices']['PAK SURYA'],
      'LARAS': {'voice': 'Achernar', 'nada': 0, 'speed': 1.0, 'style': 'perempuan muda dua puluh satu tahun berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, pelan dan agak bingung, sama sekali tidak berbisik'},
      'BAPAK': {'voice': 'Algenib', 'nada': 0, 'speed': 1.0, 'style': 'bapak desa Jawa empat puluh delapan tahun yang sangat capek dan berduka, suara berat dan rendah, bicara pelan, pendek-pendek, datar, menahan sesuatu'},
      'DIMAS': {'voice': 'Leda', 'nada': 2.0, 'speed': 1.0, 'style': 'anak laki-laki kecil umur sembilan tahun, suara kecil, tinggi, dan polos seperti anak SD, bicara pelan dan manja kepada kakaknya sebelum tidur'},
-     'DIMAS BISIK': {'voice': 'Leda', 'nada': 1.2, 'speed': 1.0, 'keras': -3, 'style': 'anak laki-laki kecil umur sembilan tahun, suara kecil, tinggi, dan polos, berbisik pelan sekali dekat telinga kakaknya, setiap kata tetap terdengar jelas'}}
+     'DIMAS BISIK': {'voice': 'Leda', 'nada': 1.2, 'speed': 1.0, 'keras': -3, 'style': 'anak laki-laki kecil umur sembilan tahun, suara kecil, tinggi, dan polos, berbisik pelan sekali dekat telinga kakaknya, setiap kata tetap terdengar jelas'},
+     # Jangan Lihat Punggungnya
+     'NISA': {'voice': 'Achernar', 'nada': 0, 'speed': 1.0, 'style': 'perempuan muda dua puluh dua tahun berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, hati-hati dan sedikit gugup, sama sekali tidak berbisik'},
+     'BU RATMI': {'voice': 'Gacrux', 'nada': 0, 'speed': 1.0, 'style': 'ibu kos Jawa lima puluh lima tahun yang lembut dan keibuan, bicara pelan, tenang, dan ramah, seperti menyembunyikan sesuatu'},
+     'SEKAR': {'voice': 'Aoede', 'nada': 0, 'speed': 1.0, 'style': 'perempuan muda dua puluh tiga tahun yang ceria, hangat, dan ramah kepada teman kosnya, santai dan manis, bersuara penuh'},
+     'SEKAR BISIK': {'voice': 'Aoede', 'nada': 0, 'speed': 1.0, 'keras': -3, 'style': 'perempuan muda dua puluh tiga tahun berbisik pelan dan manis dari balik pintu, setiap kata tetap terdengar jelas'},
+     'DEWI': {'voice': 'Kore', 'nada': 0, 'speed': 1.0, 'style': 'perempuan dua puluh enam tahun yang lelah dan pasrah, bicara pelan dan rendah kepada temannya, tetap bersuara dan tidak berbisik'},
+     'DEWI BISIK': {'voice': 'Kore', 'nada': 0, 'speed': 1.0, 'keras': -3, 'style': 'perempuan dua puluh enam tahun berbisik sedih dan pelan di dekat temannya, setiap kata tetap terdengar jelas'},
+     'RARA': {'voice': 'Leda', 'nada': 0.8, 'speed': 1.0, 'style': 'gadis tujuh belas tahun yang ceria dan manja kepada kakaknya, suara ringan dan polos, santai'}}
 for l in L:
     if not re.match(r'\| s\d\d \|', l): continue
     _, i, n, g, j, e, _ = [c.strip() for c in l.split('|')]; jd = {}; ak = 0
