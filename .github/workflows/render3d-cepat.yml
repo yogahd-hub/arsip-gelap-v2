@@ -17,8 +17,8 @@ concurrency:
   cancel-in-progress: false   # dua episode berurutan: yang kedua menunggu, tidak membatalkan yang pertama
 
 env:
-  ID: ibu_pulang4
-  SET: ibupulang4
+  ID: ibu_pulang5
+  SET: ibupulang5
 
 jobs:
   render:
@@ -37,8 +37,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /blender3d/
-            /video/ibu_pulang4/public/*.json
-            /video/ibu_pulang4/public/audio.m4a
+            /video/ibu_pulang5/public/*.json
+            /video/ibu_pulang5/public/audio.m4a
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"

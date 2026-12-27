@@ -1,0 +1,565 @@
+{
+ "id": "ibu_pulang5",
+ "title": "Ibu Pulang — Part 5",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 1.03,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh satu tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "LARAS": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh satu tahun berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, pelan dan agak bingung, sama sekali tidak berbisik, hati-hati seperti sedang menguji lawan bicaranya"
+  },
+  "BAPAK": {
+   "voice": "Algenib",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "bapak desa Jawa empat puluh delapan tahun yang sangat capek dan berduka, suara berat dan rendah, bicara pelan, pendek-pendek, datar, menahan sesuatu, kali ini sangat datar, tenang, dan tanpa emosi sama sekali"
+  },
+  "DIMAS": {
+   "voice": "Leda",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "anak laki-laki kecil umur sembilan tahun, suara kecil, tinggi, dan polos seperti anak SD, kalimat-kalimat pertama manja dan pelan kepada kakaknya, lalu satu kata pendek diucapkan datar tanpa emosi, dan kalimat-kalimat terakhir menangis ketakutan memohon kepada kakaknya"
+  }
+ },
+ "vo_take": 4,
+ "vo_take_babak": {
+  "1": 22
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Aku bilang, kuncinya mau kucek dulu.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Laras. Yang meluk aku dari belakang ini bukan Dimas, adikku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "belakang"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Pelukannya lepas, pelan-pelan. Aku jalan ke lemari yang ngeganjal pintu.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pelan-pelan": 0.4
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "jalan"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Lemarinya kudorong. Baru geser sedikit, dia sudah berdiri di sebelahku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "sedikit": 0.6
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "geser"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "[DIMAS] \"Mbak mau ngapain? Itu hantu, Mbak.\" Suaranya masih persis suara adikku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05c",
+     "at": "Itu",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "Suaranya"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "[LARAS] \"Dimas, biasanya kamu manggil aku apa?\" Dia diam, lama banget.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "apa": 0.8
+   },
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "Dia"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "[DIMAS] \"Mbak.\" Terus dia senyum, tapi matanya nggak ikut senyum.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Mbak": 0.8
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "matanya"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Tanganku dipegangnya. Birunya langsung naik, dari tangan sampai ke leher.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "dipegangnya": 0.4
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "naik"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Kakiku lemas. Dari luar, pintunya diketuk. Tiga kali.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "diketuk": 1.6
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "@sesudah diketuk"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "[DIMAS] \"Jangan, Mbak! Nanti aku dibawa! Aku takut!\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "@sesudah dibawa",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Itu tangisan adikku. Persis. Tanganku sampai berhenti ngedorong.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Persis": 0.5
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "Tanganku"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "Terus aku ingat pesan Bapak. Jangan dibukain, walaupun kamu kenal suaranya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Bapak": 0.4
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "dibukain"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Kudorong lemarinya pakai bahu, sekuat tenaga. Pintunya langsung kebuka lebar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tenaga": 0.5
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s13b",
+     "at": "@sesudah tenaga"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "Ibu masuk. Buat pertama kalinya, dia ngelihatin aku.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "masuk": 0.6
+   },
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "pertama"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Cuma sebentar. Terus dia lompat, ke arah anak itu.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "sebentar": 0.4
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "Terus"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "Ujung kafannya lepas, terus ngelilit anak itu, dari kaki sampai ke kepala.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "lepas": 0.4
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "ngelilit"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Dia menjerit. Lampunya kedip-kedip. Tapi kali ini, Ibu nggak pergi.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kedip-kedip": 0.5
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "Tapi"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "Terus semuanya diam. Kainnya jatuh ke lantai. Kosong. Ibu juga sudah nggak ada.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "diam": 0.8,
+    "Kosong": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "Kosong"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "Sabtu pagi, birunya hilang. Bapak bangun juga, cuma tangannya masih dingin.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "hilang": 0.4
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "Bapak"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "narration": "Siangnya, papan Dimas kupasang lagi, di sebelah makam Ibu.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s20a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s20b",
+     "at": "kupasang"
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "narration": "Malamnya, aku nengok ke luar jendela. Ibu masih berdiri di pagar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "jendela": 0.6
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s21a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s21b",
+     "at": "Ibu"
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "narration": "Kukira dia mau pamit. Tapi dia nggak ngelihatin aku. Dia ngelihatin ke belakangku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pamit": 0.5,
+    "aku": 0.6
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s22a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s22b",
+     "at": "Tapi"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s22c",
+     "at": "@sesudah aku"
+    }
+   ]
+  },
+  {
+   "id": "s23",
+   "narration": "Terus dari belakang, Bapak nanya, pelan banget. [BAPAK] \"Laras, pintunya udah dikunci?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "banget": 0.8
+   },
+   "jeda_akhir": 3.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s23a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s23b",
+     "at": "nanya"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s23c",
+     "at": "Laras",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s23d",
+     "at": "@akhir"
+    }
+   ]
+  }
+ ],
+ "narator_tokoh": "LARAS",
+ "tamat": {
+  "teks": "TAMAT",
+  "detik": 3
+ },
+ "vo_pilih_tokoh": {
+  "BAPAK": 4,
+  "LARAS": 3,
+  "DIMAS": 4
+ },
+ "vo_pilih": "utuh_14",
+ "cover": {
+  "title": [
+   "PINTUNYA",
+   "DIBUKA",
+   "ATAU JANGAN?"
+  ],
+  "accent": [
+   1
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 104,
+  "elements": []
+ }
+}
