@@ -1,0 +1,248 @@
+{
+ "id": "ibu_pulang4",
+ "title": "Ibu Pulang — Part 4",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh satu tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "LARAS": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh satu tahun berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, pelan dan agak bingung, sama sekali tidak berbisik, mendesak dan menuntut jawaban"
+  },
+  "BAPAK": {
+   "voice": "Algenib",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "bapak desa Jawa empat puluh delapan tahun yang sangat capek dan berduka, suara berat dan rendah, bicara pelan, pendek-pendek, datar, menahan sesuatu, sangat lemah, hampir kehabisan napas, seperti orang sakit yang mengaku, tetapi setiap kata tetap terdengar jelas"
+  },
+  "DIMAS": {
+   "voice": "Leda",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "anak laki-laki kecil umur sembilan tahun, suara kecil, tinggi, dan polos seperti anak SD, bicara pelan, datar, dan dingin tanpa emosi, seperti menyuruh"
+  },
+  "DIMAS BISIK": {
+   "voice": "Leda",
+   "nada": 1.2,
+   "speed": 1.0,
+   "keras": -3,
+   "style": "anak laki-laki kecil umur sembilan tahun, suara kecil, tinggi, dan polos, berbisik pelan sekali dekat telinga kakaknya, setiap kata tetap terdengar jelas, manja"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 16
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Kupaksa Bapak ngomong. Dia cuma sanggup dua kalimat.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s02",
+   "narration": "[BAPAK] \"Senin malam ada yang ngetuk, Ras. Bapak yang bukain.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Ras": 0.6
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s03",
+   "narration": "Namaku Laras. Sudah tiga malam, ibuku yang baru dikubur pulang ke rumah.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s04",
+   "narration": "[LARAS] \"Siapa yang Bapak bukain?\" Matanya ngelirik ke kamar. Terus badannya langsung ambruk.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kamar": 0.5
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s05",
+   "narration": "Birunya sudah sampai dagu. Dia masih napas, tapi nggak bisa dibangunin lagi.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "dagu": 0.4
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s06",
+   "narration": "Jumat pagi, tangan kananku nggak bisa digerakin sama sekali. Sekarang tinggal aku sama Dimas.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "sekali": 0.3
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s07",
+   "narration": "Bu Narti datang bawa bungkusan kain. Isinya papan makam yang jatuh, sudah dia bersihin.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "kain": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s08",
+   "narration": "Terus dia lihat Dimas di belakangku. Mukanya langsung pucat. Dia mundur, terus lari pulang.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "belakangku": 0.4,
+    "pucat": 0.5
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s09",
+   "narration": "Aku belum sempat buka kainnya, Dimas sudah di sebelahku. [DIMAS] \"Buang aja, Mbak. Jelek.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "sebelahku": 0.4
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s10",
+   "narration": "Aku bilang iya. Tapi nggak kubuang, kusembunyiin di bawah bantal.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "iya": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s11",
+   "narration": "Malamnya, pintu depan masih jebol. Jadi aku ngunci kamar, terus kuganjal pakai lemari.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "jebol": 0.3
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s12",
+   "narration": "Jam dua belas, bunyinya langsung dari dalam rumah. Pelan-pelan, ngelewatin Bapak di lantai.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "rumah": 0.6
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s13",
+   "narration": "Terus berhenti, persis di depan pintu kamar. Pintunya diketuk. Tiga kali.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kamar": 0.5,
+    "diketuk": 1.6
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s14",
+   "narration": "Dimas meluk pinggangku dari belakang, kenceng banget. Badannya dingin, kayak es batu.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "banget": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s15",
+   "narration": "Bantalnya kegeser. Bungkusannya jatuh ke lantai, dan kainnya kebuka.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kegeser": 0.3
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s16",
+   "narration": "Di papan itu cuma ada satu nama. Dimas. Dikubur hari Senin, bareng Ibu.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "nama": 0.9,
+    "Dimas": 1.0
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s17",
+   "narration": "Terus, yang lagi meluk aku sekarang ini siapa?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "meluk": 0.4
+   },
+   "jeda_akhir": 1.3
+  },
+  {
+   "id": "s18",
+   "narration": "Adikku selalu manggil aku Mbak Ras. Dari hari Senin, dia cuma manggil Mbak.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Ras": 0.5
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s19",
+   "narration": "Terus dia berbisik, dekat banget di telingaku. [DIMAS BISIK] \"Mbak, pintunya udah dikunci, kan?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "telingaku": 0.6
+   },
+   "jeda_akhir": 1.3
+  },
+  {
+   "id": "s20",
+   "narration": "Kalian jadi aku, pilih mana? Buka pintunya buat Ibu, atau pura-pura nggak tahu aja?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mana": 0.4
+   },
+   "jeda_akhir": 0.6
+  }
+ ],
+ "narator_tokoh": "LARAS"
+}
