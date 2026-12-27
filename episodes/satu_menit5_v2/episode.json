@@ -124,6 +124,11 @@
     {
      "background": "b3d",
      "background_variant": "s04b",
+     "at": "layar"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04c",
      "at": "Lampu"
     }
    ]
@@ -166,6 +171,12 @@
     {
      "background": "b3d",
      "background_variant": "s06b",
+     "at": "CCTV",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06c",
      "at": "ngawasin"
     }
    ]
@@ -461,7 +472,7 @@
     {
      "background": "b3d",
      "background_variant": "s19b",
-     "at": "lagi"
+     "at": "pintu"
     }
    ]
   }
@@ -474,7 +485,7 @@
  "vo_pilih_tokoh": {
   "PAK SURYA": 2,
   "RANI BISIK": 1,
-  "SARI": 3
+  "SARI": 2
  },
  "cover": {
   "title": [
