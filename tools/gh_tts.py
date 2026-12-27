@@ -48,7 +48,8 @@ def call(key, body):
     return base64.b64decode(data)
 
 
-def gemini(text, style, voice, maks=None):
+def gemini(text, style, voice, maks=None, awal=0):
+    """awal = nomor kunci yang dicoba lebih dulu; kunci lain tetap jadi cadangan."""
     prompt = f"Bacakan dengan gaya: {style}.\n\n{text}" if style else text
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -64,7 +65,8 @@ def gemini(text, style, voice, maks=None):
     if maks: body["generationConfig"]["maxOutputTokens"] = maks   # 25 token = 1 detik; rekaman macet tidak berjalan bermenit-menit
     last = None
     all_429 = True
-    for ki, key in enumerate(KEYS):
+    for u in range(len(KEYS)):
+        ki = (awal + u) % len(KEYS); key = KEYS[ki]
         label = "utama" if ki == 0 else f"cadangan-{ki}"
         for attempt in range(5):
             try:
@@ -94,8 +96,8 @@ def gemini(text, style, voice, maks=None):
             except (urllib.error.URLError, TimeoutError, OSError) as e:
                 all_429 = False
                 last = f"koneksi: {e}"; time.sleep(6 * (attempt + 1)); continue
-        if ki < len(KEYS) - 1:
-            print(f"pindah ke kunci cadangan-{ki + 1}")
+        if u < len(KEYS) - 1:
+            q = (ki + 1) % len(KEYS); print("pindah ke kunci " + ("utama" if q == 0 else f"cadangan-{q}"))
     if all_429:
         raise QuotaExhausted("semua kunci Gemini habis kuota (429)")
     return None, last or "gagal"
@@ -165,13 +167,14 @@ def utuh(ep, d, voice, gstyle, status, stop):
         if os.path.exists(wav) and os.path.exists(hf) and open(hf).read().strip() == h: status["scenes"][k] = "sudah ada"; continue
         if stop: status["scenes"][k] = "GAGAL: semua kuota harian Gemini habis (429)"; continue
         kerja.append((k, teks, gaya, voice, wav, hf, h))
+    W = max(5, min(9, len(KEYS)))   # rekaman bersamaan = jumlah kunci
     def satu(a):
-        i, (k, teks, gaya, voice, wav, hf, h) = a; time.sleep(3 * (i % 5)); t = time.time()
-        try: pcm, err = gemini(teks, gaya, voice, 700 + 22 * len(teks.split()))
+        i, (k, teks, gaya, voice, wav, hf, h) = a; time.sleep(1.5 * (i % W) if i < W else 0); t = time.time()   # tiap rekaman mulai dari kunci yang berbeda, supaya batas per menit terbagi rata
+        try: pcm, err = gemini(teks, gaya, voice, 700 + 22 * len(teks.split()), awal=i % len(KEYS))
         except QuotaExhausted as q: return k, "GAGAL: " + str(q), True
         if err: print(k, err, flush=True); return k, "GAGAL: " + err, False
         open(wav, "wb").write(pcm); open(hf, "w").write(h); print(k, "ok %.0f dtk" % (time.time() - t), flush=True); return k, "baru", False
-    with ThreadPoolExecutor(5) as ex:
+    with ThreadPoolExecutor(W) as ex:
         for k, st, q in ex.map(satu, enumerate(kerja)): status["scenes"][k] = st; stop = stop or q
     return stop
 

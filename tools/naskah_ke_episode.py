@@ -20,6 +20,6 @@ for l in L:
         else: jd[k] = float(v); assert b(k) in [b(w) for w in re.sub(r'\[[^\]]*\]', '', n).split()[:-1]], (i, k)
     S.append(dict(id=i, narration=n, music=e.split('musik ')[1], sfx='none', jeda=jd, jeda_akhir=ak))
 ep = {k: P[k] for k in ('mood', 'tts', 'voice', 'vo_mode', 'vo_wanita', 'vo_efek', 'watermark', 'vo_speed', 'vo_max_pause', 'vo_style')}
-ep = dict(id=eid, title=f'{seri} — Part {part}', **ep, voices={k: V[k] for k in tokoh.split(',') if k}, vo_take=3, vo_take_babak={'1': 8}, characters={}, scenes=S)
+ep = dict(id=eid, title=f'{seri} — Part {part}', **ep, voices={k: V[k] for k in tokoh.split(',') if k}, vo_take=3, vo_take_babak={'1': 10}, characters={}, scenes=S)
 if umur: ep['vo_style'] = ep['vo_style'].replace('dua puluh tiga', umur)
 os.makedirs(f'episodes/{eid}', exist_ok=True); json.dump(ep, open(f'episodes/{eid}/episode.json', 'w'), ensure_ascii=False, indent=1); B = gh_tts.bagi(ep); print(eid, len(S), 'adegan', len(B), 'rekaman', sum(len(t.split()) for _, _, t in B[0]), 'kata narator', {k: [q[3] for q in v] for k, v in gh_tts.dialog(ep).items()})
