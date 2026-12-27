@@ -18,7 +18,14 @@ V = {'PAK SURYA': P['voices']['PAK SURYA'],
      'SEKAR BISIK': {'voice': 'Aoede', 'nada': 0, 'speed': 1.0, 'keras': -3, 'style': 'perempuan muda dua puluh tiga tahun berbisik pelan dan manis dari balik pintu, setiap kata tetap terdengar jelas'},
      'DEWI': {'voice': 'Kore', 'nada': 0, 'speed': 1.0, 'style': 'perempuan dua puluh enam tahun yang lelah dan pasrah, bicara pelan dan rendah kepada temannya, tetap bersuara dan tidak berbisik'},
      'DEWI BISIK': {'voice': 'Kore', 'nada': 0, 'speed': 1.0, 'keras': -3, 'style': 'perempuan dua puluh enam tahun berbisik sedih dan pelan di dekat temannya, setiap kata tetap terdengar jelas'},
-     'RARA': {'voice': 'Leda', 'nada': 0.8, 'speed': 1.0, 'style': 'gadis tujuh belas tahun yang ceria dan manja kepada kakaknya, suara ringan dan polos, santai'}}
+     'RARA': {'voice': 'Leda', 'nada': 0.8, 'speed': 1.0, 'style': 'gadis tujuh belas tahun yang ceria dan manja kepada kakaknya, suara ringan dan polos, santai'},
+     # Jangan Dihitung
+     'TARI': {'voice': 'Achernar', 'nada': 0, 'speed': 1.0, 'style': 'perempuan muda dua puluh empat tahun, guru sekolah dasar, berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, sedikit tegang, sama sekali tidak berbisik'},
+     'TARI BISIK': {'voice': 'Achernar', 'nada': 0, 'speed': 1.0, 'keras': -3, 'style': 'perempuan muda dua puluh empat tahun berbisik tegang kepada muridnya di dalam gelap, setiap kata tetap terdengar jelas'},
+     'PAK KARSO': {'voice': 'Algenib', 'nada': -0.5, 'speed': 1.0, 'style': 'penjaga sekolah Jawa enam puluh dua tahun, suara tua, berat, dan rendah, bicara pelan dan lelah, menyimpan rasa bersalah'},
+     'LALA': {'voice': 'Zephyr', 'nada': 2.0, 'speed': 1.0, 'style': 'anak perempuan umur sepuluh tahun, suara kecil, ceria, manis, dan sopan kepada gurunya, polos seperti anak SD'},
+     'GILANG': {'voice': 'Leda', 'nada': 2.2, 'speed': 1.0, 'style': 'anak laki-laki kecil umur delapan tahun, suara kecil, tinggi, polos, dan manja kepada gurunya'},
+     'DANU': {'voice': 'Leda', 'nada': 1.2, 'speed': 1.0, 'style': 'anak laki-laki umur sepuluh tahun yang pendiam, suara kecil, pelan, dan serius kepada gurunya, tetap bersuara dan tidak berbisik'}}
 for l in L:
     if not re.match(r'\| s\d\d \|', l): continue
     _, i, n, g, j, e, _ = [c.strip() for c in l.split('|')]; jd = {}; ak = 0
