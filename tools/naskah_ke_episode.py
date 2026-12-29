@@ -25,7 +25,12 @@ V = {'PAK SURYA': P['voices']['PAK SURYA'],
      'PAK KARSO': {'voice': 'Algenib', 'nada': -0.5, 'speed': 1.0, 'style': 'penjaga sekolah Jawa enam puluh dua tahun, suara tua, berat, dan rendah, bicara pelan dan lelah, menyimpan rasa bersalah'},
      'LALA': {'voice': 'Zephyr', 'nada': 2.0, 'speed': 1.0, 'style': 'anak perempuan umur sepuluh tahun, suara kecil, ceria, manis, dan sopan kepada gurunya, polos seperti anak SD'},
      'GILANG': {'voice': 'Leda', 'nada': 2.2, 'speed': 1.0, 'style': 'anak laki-laki kecil umur delapan tahun, suara kecil, tinggi, polos, dan manja kepada gurunya'},
-     'DANU': {'voice': 'Leda', 'nada': 1.2, 'speed': 1.0, 'style': 'anak laki-laki umur sepuluh tahun yang pendiam, suara kecil, pelan, dan serius kepada gurunya, tetap bersuara dan tidak berbisik'}}
+     'DANU': {'voice': 'Leda', 'nada': 1.2, 'speed': 1.0, 'style': 'anak laki-laki umur sepuluh tahun yang pendiam, suara kecil, pelan, dan serius kepada gurunya, tetap bersuara dan tidak berbisik'},
+     # Jangan Berhenti Nari
+     'AYU': {'voice': 'Achernar', 'nada': 0, 'speed': 1.0, 'style': 'perempuan muda dua puluh satu tahun, penari, berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, tegang dan sedikit terengah, sama sekali tidak berbisik'},
+     'DINDA': {'voice': 'Aoede', 'nada': 0.5, 'speed': 1.0, 'style': 'perempuan muda dua puluh satu tahun yang lembut dan ketakutan, suaranya gemetar menahan tangis, berbicara kepada sahabatnya, tetap bersuara dan tidak berbisik'},
+     'BAGAS': {'voice': 'Puck', 'nada': 0, 'speed': 1.0, 'style': 'laki-laki muda Indonesia dua puluh dua tahun, akrab dan santai kepada temannya, terdengar capek dan mulai takut, bersuara penuh'},
+     'MBAH LASTRI': {'voice': 'Gacrux', 'nada': -1.0, 'speed': 1.0, 'style': 'nenek Jawa enam puluh tujuh tahun, suara tua dan agak serak, bicara pelan dan tegas, capek, menyimpan rasa bersalah'}}
 for l in L:
     if not re.match(r'\| s\d\d \|', l): continue
     _, i, n, g, j, e, _ = [c.strip() for c in l.split('|')]; jd = {}; ak = 0
