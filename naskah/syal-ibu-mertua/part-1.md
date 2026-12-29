@@ -60,8 +60,8 @@
 | s15 | Itu kepala. Badannya nggak ada. Di bawahnya cuma menjuntai-juntai, panjang. | ① [C] MEDIUM: kepala perempuan melayang, wajahnya tertutup rambut ② [@Badannya] DARI BAWAH: untaian gelap menjuntai di bawah lehernya | kepala=0.7 · ada=0.5 · akhir=1.1 | hit @kepala · musik hening |
 | s16 | Dia berhenti di atas rumah tetangga. Persis di atas kamar bayinya. | ① [C] WIDE: kepala itu melayang diam di atas atap rumah tetangga yang lampunya menyala | tetangga=0.4 · akhir=0.9 | rumble @Persis · musik hening |
 | s17 | Aku lari ke kamar Bu Marni. Pintunya kebuka sedikit. | ① [A] MEDIUM: Nadia berjalan cepat menyusuri lorong gelap (`walk` dipercepat) ② [@Marni] CLOSE-UP: pintu kamar yang renggang, gelap di dalam | Marni=0.3 · akhir=0.6 | none · musik hening |
-| s18 | Selimutnya gembung, kayak ada orang tidur. Tapi di bantalnya nggak ada kepala. | ① [B] WIDE: kasur Bu Marni dengan selimut yang menggembung ② [@Tapi] DARI ATAS: bantal yang kosong, hanya ada syal cokelat di atasnya | tidur=0.6 · akhir=1.2 | hit @bantalnya · musik hening |
-| s19 | [BU MARNI] "Nyari saya, Nad? Malam-malam begini?" | ① [B] MEDIUM: wajah Nadia membeku, dan di belakang bahunya wajah Bu Marni muncul dari gelap, mulutnya mengikuti suara | Nad=0.5 · akhir=2.0 | none · musik hening |
+| s18 | Selimutnya gembung, kayak ada orang tidur. Tapi di bantalnya nggak ada kepala. | ① [B] WIDE: kasur Bu Marni dengan selimut yang menggembung ② [@Tapi] DARI ATAS: bantal yang kosong, hanya ada syal cokelat cadangan di atasnya | tidur=0.6 · akhir=1.2 | hit @bantalnya · musik hening |
+| s19 | [BU MARNI] "Nyari saya, Nad? Malam-malam begini?" | ① [B] MEDIUM: wajah Nadia membeku, dan di belakang bahunya wajah Bu Marni muncul dari gelap dengan syal tetap melilit rapat, mulutnya mengikuti suara | Nad=0.5 · akhir=2.0 | none · musik hening |
 
 **Layar pilihan:** tidak ada. Pilihan A/B mulai di Part 2.
 

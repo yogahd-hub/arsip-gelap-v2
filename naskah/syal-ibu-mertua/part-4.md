@@ -37,7 +37,7 @@
   - Bergegas memakai `walk` yang dipercepat, bukan `run-stealth` atau `jog`. Air mata tipis dan bening
   - Aset: `orang.py` untuk tokoh, `hantu.py` (kuyang), `ruang.py` (`Ruang(..., lantai='papan', dinding='papan')`, `kamar`), `tempat.py`, `perabot.py`, `properti.py`. Tanpa aset bergaya kartun
   - Ukuran file akhir di bawah 100 MB
-- **Judul sampul:** BEKAS DI / LEHERNYA ITU / GIGITAN
+- **Judul sampul:** SIAPA YANG / GIGIT LEHER / BU MARNI?
 - **Gambar sampul:** WIDE: Bu Marni merentangkan tangan di depan kasur Rena, kepala Rena berambut panjang melayang marah di balik jendela
 - **Watermark:** "Syal Ibu Mertua", "Part 4", dan "Arsip Gelap" sepanjang video
 
