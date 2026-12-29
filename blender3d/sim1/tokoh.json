@@ -1,0 +1,261 @@
+{
+ "nadia": {
+  "ras": "indonesia",
+  "warna_rambut": "hitam",
+  "kelamin": "P",
+  "umur": 20,
+  "seed": 61482,
+  "rambut": "bob",
+  "panjang_rambut": 0.12,
+  "kulit": [
+   0.43,
+   0.268,
+   0.178
+  ],
+  "pakai": [
+   "kaos",
+   "lengan_panjang",
+   "celana"
+  ],
+  "badan": 0.3,
+  "otot": 0.35,
+  "tinggi": 0.5,
+  "jenis": "pemudi",
+  "tubuh": 1.6,
+  "pola": {},
+  "warna": {
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "baju": [
+    0.04,
+    0.15,
+    0.135
+   ],
+   "celana": [
+    0.33,
+    0.27,
+    0.175
+   ]
+  }
+ },
+ "rena": {
+  "ras": "indonesia",
+  "warna_rambut": "hitam",
+  "kelamin": "P",
+  "umur": 27,
+  "seed": 61482,
+  "rambut": "panjang",
+  "panjang_rambut": 0.6,
+  "kulit": [
+   0.45,
+   0.288,
+   0.198
+  ],
+  "pakai": [
+   "gaun"
+  ],
+  "badan": 0.42,
+  "otot": 0.3,
+  "tinggi": 0.55,
+  "jenis": "ibu daster",
+  "tubuh": 1.62,
+  "pola": {},
+  "warna": {
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "baju": [
+    0.17,
+    0.27,
+    0.38
+   ],
+   "bawahan": [
+    0.17,
+    0.27,
+    0.38
+   ]
+  }
+ },
+ "marni": {
+  "ras": "indonesia",
+  "warna_rambut": [
+   0.075,
+   0.073,
+   0.07
+  ],
+  "kelamin": "P",
+  "umur": 64,
+  "seed": 27715,
+  "rambut": "kuncir",
+  "panjang_rambut": 0.05,
+  "kulit": [
+   0.345,
+   0.205,
+   0.13
+  ],
+  "pakai": [
+   "kaos",
+   "lengan_panjang",
+   "sarung"
+  ],
+  "badan": 0.34,
+  "otot": 0.35,
+  "tinggi": 0.42,
+  "jenis": "nenek",
+  "tubuh": 1.54,
+  "pola": {},
+  "warna": {
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "baju": [
+    0.058,
+    0.031,
+    0.019
+   ],
+   "bawahan": [
+    0.095,
+    0.052,
+    0.036
+   ]
+  }
+ },
+ "tetangga": {
+  "ras": "indonesia",
+  "warna_rambut": "hitam",
+  "kelamin": "P",
+  "umur": 30,
+  "seed": 90331,
+  "rambut": "kuncir",
+  "panjang_rambut": 0.16,
+  "kulit": [
+   0.4,
+   0.245,
+   0.16
+  ],
+  "pakai": [
+   "gaun"
+  ],
+  "badan": 0.62,
+  "otot": 0.35,
+  "tinggi": 0.42,
+  "jenis": "ibu daster",
+  "tubuh": 1.55,
+  "pola": {},
+  "warna": {
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "baju": [
+    0.05,
+    0.15,
+    0.075
+   ],
+   "bawahan": [
+    0.05,
+    0.15,
+    0.075
+   ]
+  }
+ },
+ "bayi": {
+  "ras": "indonesia",
+  "warna_rambut": "hitam",
+  "kelamin": "P",
+  "umur": 1,
+  "seed": 3307,
+  "rambut": "cepak",
+  "kulit": [
+   0.44,
+   0.29,
+   0.21
+  ],
+  "pakai": [
+   "kaos",
+   "celana"
+  ],
+  "badan": 0.55,
+  "otot": 0.15,
+  "tinggi": 0.45,
+  "wajah_halus": 0.45,
+  "jenis": "balita",
+  "tubuh": 0.74,
+  "pola": {},
+  "warna": {
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "baju": [
+    0.4,
+    0.38,
+    0.3
+   ],
+   "celana": [
+    0.4,
+    0.38,
+    0.3
+   ]
+  }
+ }
+}
