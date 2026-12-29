@@ -3,19 +3,19 @@
  "model": "gemini-2.5-flash-preview-tts",
  "voice": "Achernar",
  "scenes": {
-  "utuh_1": "baru",
-  "utuh_2": "baru",
-  "utuh_3": "baru",
-  "utuh_4": "baru",
-  "utuh_5": "baru",
-  "utuh_6": "baru",
-  "utuh_7": "GAGAL: semua kunci Gemini habis kuota (429)",
-  "utuh_8": "GAGAL: semua kunci Gemini habis kuota (429)",
-  "utuh_9": "GAGAL: semua kunci Gemini habis kuota (429)",
-  "utuh_10": "baru",
-  "dialog_rena_1": "GAGAL: semua kunci Gemini habis kuota (429)",
-  "dialog_rena_2": "baru",
-  "dialog_rena_3": "GAGAL: semua kunci Gemini habis kuota (429)"
+  "utuh_1": "sudah ada",
+  "utuh_2": "sudah ada",
+  "utuh_3": "sudah ada",
+  "utuh_4": "sudah ada",
+  "utuh_5": "sudah ada",
+  "utuh_6": "sudah ada",
+  "utuh_10": "sudah ada",
+  "dialog_rena_2": "sudah ada",
+  "utuh_7": "baru",
+  "utuh_8": "baru",
+  "utuh_9": "baru",
+  "dialog_rena_1": "baru",
+  "dialog_rena_3": "baru"
  },
- "selesai": false
+ "selesai": true
 }
