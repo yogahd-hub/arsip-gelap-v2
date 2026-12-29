@@ -17,9 +17,9 @@ def airmata(n, k=1.0):
     for q in (-1, 1):
         for x, z, r in ((.031, -.020, .0062), (.034, -.036, .0080), (.034, -.055, .0050)): p = v[np.argmin((v[:, 0] - q * x * s) ** 2 + (v[:, 2] - H['ez'] - z * s) ** 2 + .15 * (v[:, 1] - H['cy'] + H['b']) ** 2)]; ball((p[0], p[1] - .0004, p[2]), (.0022, .0018, r), am, e, 3)
     pasang(n, 'head', e); return e
-def tangan_kasur(m, t, K):
-    """Mbah Lastri menari dengan tangan kanannya saja di atas selimut: pergelangan berputar, jari menekuk dan membuka bergiliran."""
-    b = titik(m, 'pelvis', False); a = t * 1.35; p = Vector((b.x - .06 + .035 * sin(a), b.y + .18 + .02 * cos(a), K.ks.atas + .36 + .025 * sin(a * 1.0 + .8))); w = .55 * sin(a); tgn(m, 'r', p, (.25 + .35 * w, -.75, .42 + .25 * w), (-.35 - .3 * w, -.25, -.75), siku=(-.9, .1, -.5))
+def tangan_kasur(m, t, K, di=None):
+    """Mbah Lastri menari dengan tangan kanannya saja di atas selimut: pergelangan berputar, jari menekuk dan membuka bergiliran. di = tempat pergelangan (kalau tidak di kasur)."""
+    b = titik(m, 'pelvis', False); a = t * 1.35; b = Vector(di) if di is not None else Vector((b.x - .06, b.y + .18, K.ks.atas + .36)); p = b + Vector((.035 * sin(a), .02 * cos(a), .025 * sin(a * 1.0 + .8))); w = .55 * sin(a); tgn(m, 'r', p, (.25 + .35 * w, -.75, .42 + .25 * w), (-.35 - .3 * w, -.25, -.75), siku=(-.9, .1, -.5))
     for i, j in enumerate(('index', 'middle', 'ring', 'pinky')): g = .5 + .5 * sin(a * 1.6 - i * .75); m.tekuk('r', j, -6 + 46 * g, 4 + 48 * g, 2 + 28 * g)
     m.jempol('r', 30 + 14 * sin(a * 1.6), 14)
 def _kamar_l(tanpa=('depan', 'kiri')): K = KamarT(lastri_=True, tanpa=tanpa); return K

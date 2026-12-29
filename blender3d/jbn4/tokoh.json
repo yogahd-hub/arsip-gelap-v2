@@ -1,0 +1,170 @@
+{
+ "penabuh1": {
+  "ras": "indonesia",
+  "warna_rambut": "hitam",
+  "pola": {},
+  "kelamin": "L",
+  "umur": 45,
+  "seed": 5121,
+  "rambut": "pendek",
+  "pakai": [
+   "kaos",
+   "lengan_panjang",
+   "sarung"
+  ],
+  "badan": 0.48,
+  "otot": 0.7,
+  "tinggi": 0.6,
+  "kulit": [
+   0.36,
+   0.21,
+   0.135
+  ],
+  "jenis": "penabuh gamelan",
+  "tubuh": 1.74,
+  "warna": {
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "baju": [
+    0.045,
+    0.05,
+    0.075
+   ],
+   "celana": [
+    0.125,
+    0.13,
+    0.138
+   ],
+   "bawahan": [
+    0.12,
+    0.07,
+    0.035
+   ]
+  }
+ },
+ "penabuh2": {
+  "ras": "indonesia",
+  "warna_rambut": "hitam",
+  "pola": {},
+  "kelamin": "L",
+  "umur": 33,
+  "seed": 7733,
+  "rambut": "pendek",
+  "pakai": [
+   "kaos",
+   "lengan_panjang",
+   "sarung"
+  ],
+  "badan": 0.48,
+  "otot": 0.7,
+  "tinggi": 0.6,
+  "kulit": [
+   0.42,
+   0.25,
+   0.165
+  ],
+  "jenis": "penabuh gamelan",
+  "tubuh": 1.74,
+  "warna": {
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "baju": [
+    0.1,
+    0.07,
+    0.045
+   ],
+   "celana": [
+    0.125,
+    0.13,
+    0.138
+   ],
+   "bawahan": [
+    0.12,
+    0.07,
+    0.035
+   ]
+  }
+ },
+ "penabuh3": {
+  "ras": "indonesia",
+  "warna_rambut": "hitam",
+  "pola": {},
+  "kelamin": "L",
+  "umur": 52,
+  "seed": 9214,
+  "rambut": "pendek",
+  "pakai": [
+   "kaos",
+   "lengan_panjang",
+   "sarung"
+  ],
+  "badan": 0.48,
+  "otot": 0.7,
+  "tinggi": 0.6,
+  "kulit": [
+   0.33,
+   0.19,
+   0.12
+  ],
+  "jenis": "penabuh gamelan",
+  "tubuh": 1.74,
+  "warna": {
+   "sepatu": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "sol": [
+    0.3,
+    0.29,
+    0.27
+   ],
+   "tali": [
+    0.018,
+    0.018,
+    0.021
+   ],
+   "baju": [
+    0.045,
+    0.05,
+    0.075
+   ],
+   "celana": [
+    0.125,
+    0.13,
+    0.138
+   ],
+   "bawahan": [
+    0.12,
+    0.07,
+    0.035
+   ]
+  }
+ }
+}

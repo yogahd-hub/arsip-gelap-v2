@@ -1,0 +1,253 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+],
+[
+"b",
+"siang"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"bukan"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"bisa"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"Kutanya"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"paling"
+],
+[
+"c",
+"Dia"
+]
+],
+"s06": [
+[
+"a"
+],
+[
+"b",
+"lampunya"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"juga"
+],
+[
+"c",
+"Padahal"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"kalau"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"nggak"
+]
+],
+"s10": [
+[
+"a"
+],
+[
+"b",
+"Nungguin"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"aja"
+],
+[
+"c",
+"Lastri"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"gantiin"
+],
+[
+"c",
+"Saya"
+]
+],
+"s13": [
+[
+"a"
+],
+[
+"b",
+"bawah"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"lagi"
+],
+[
+"c",
+"kayak"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"tega"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"Kakimu"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"Matanya"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"Ratih"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"nurut"
+]
+],
+"s20": [
+[
+"a"
+],
+[
+"b",
+"Ambil"
+],
+[
+"c",
+"lari"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s03b",
+"s05a",
+"s05c",
+"s07a",
+"s07c",
+"s11a",
+"s12a",
+"s12c",
+"s16a"
+],
+"ep": {
+"cover": {
+"title": [
+"KENAPA",
+"GONGNYA",
+"DIKUBUR?"
+],
+"accent": [
+2
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 100,
+"elements": []
+},
+"pilihan": {
+"adegan": "s20",
+"a": [
+"AMBIL",
+"GONGNYA"
+],
+"a_at": "Ambil",
+"b": [
+"LARI CARI",
+"BANTUAN"
+],
+"b_at": "lari",
+"lanjut": "Part 5",
+"ajakan": "Kalian jadi Ayu. Pilih yang mana?"
+}
+}
+}
