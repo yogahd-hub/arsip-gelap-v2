@@ -161,7 +161,7 @@ def nari(n, t, x=0, y=0, rz=0, fase=0, tempo=1.0, kuat=1.0, kaku=0, jalur=None, 
     PO._tulis_W(n, W_); upd(); n.pegang_ = {}; ya = X[2] + math.radians((dd[2] * kuat)); R = rz_(ya)
     for q, g in (('r', 1), ('l', -1)):
         if q not in tangan: continue
-        p, f_, N_, pc = P_[q]; mr = lambda v: Vector((v[0] * g, v[1], v[2])); b = titik(n, 'upperarm_' + q, False); k = s * n.S / .9; p = Vector(p); p.z -= .16 * lemas; p.x *= (.55 + .45 * kuat); osc = Vector((.012 * sin(u * 5 + g), 0, .014 * sin(u * 4.2 + g))); n.letak(q, b + R @ mr(p + osc) * k, R @ mr(f_), R @ mr(N_), siku=R @ mr((-.85, .25, -.55 + .4 * (p.z > -.15)))); lentik(n, q, pc); n.pegang_[q] = P_['pg' if q == 'r' else 'pgl']
+        p, f_, N_, pc = P_[q]; mr = lambda v: Vector((v[0] * g, v[1], v[2])); b = titik(n, 'upperarm_' + q, False); k = s * n.S / .9; p = Vector(p); p.z -= .16 * min(1, lemas); p.x *= (.55 + .45 * kuat); osc = Vector((.012 * sin(u * 5 + g), 0, .014 * sin(u * 4.2 + g))); n.letak(q, b + R @ mr(p + osc) * k, R @ mr(f_), R @ mr(N_), siku=R @ mr((-.85, .25, -.55 + .4 * (p.z > -.15)))); lentik(n, q, pc); n.pegang_[q] = P_['pg' if q == 'r' else 'pgl']
     return P_
 def selesai(n, t, angin=.15, pegang=None):
     """Panggil terakhir tiap frame: selendang + rambut."""

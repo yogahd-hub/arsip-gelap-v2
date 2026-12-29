@@ -17,8 +17,8 @@ concurrency:
   cancel-in-progress: false   # dua episode berurutan: yang kedua menunggu, tidak membatalkan yang pertama
 
 env:
-  ID: jangan_berhenti_nari2
-  SET: jbn2
+  ID: jangan_berhenti_nari3
+  SET: jbn3
 
 jobs:
   render:
@@ -37,8 +37,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /blender3d/
-            /video/jangan_berhenti_nari2/public/*.json
-            /video/jangan_berhenti_nari2/public/audio.m4a
+            /video/jangan_berhenti_nari3/public/*.json
+            /video/jangan_berhenti_nari3/public/audio.m4a
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
