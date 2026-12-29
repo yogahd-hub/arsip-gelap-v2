@@ -1,0 +1,228 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+],
+[
+"b",
+"belakangku"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"yakin"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"Jendelanya"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"Malam"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"Tandanya"
+]
+],
+"s06": [
+[
+"a"
+],
+[
+"b",
+"sekali"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"ngurung"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"Lehernya"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"Sebelum"
+]
+],
+"s10": [
+[
+"a"
+],
+[
+"b",
+"Biar"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"Aku"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"Kutarik"
+]
+],
+"s13": [
+[
+"a"
+],
+[
+"b",
+"melingkar"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"Kamu"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"Dia"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"dekat"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"Jam"
+],
+[
+"c",
+"Bukain"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"kenapa"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"Keluarin"
+],
+[
+"c",
+"awasi"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s03a",
+"s03b",
+"s07b",
+"s09a",
+"s09b",
+"s14b",
+"s15a",
+"s17b",
+"s17c"
+],
+"ep": {
+"cover": {
+"title": [
+"DI BALIK",
+"SYALNYA",
+"ADA APA?"
+],
+"accent": [
+1
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 100,
+"elements": []
+},
+"pilihan": {
+"adegan": "s19",
+"a": [
+"KELUARIN",
+"MBAK RENA"
+],
+"a_at": "Keluarin",
+"b": [
+"AWASI",
+"BU MARNI"
+],
+"b_at": "awasi",
+"lanjut": "Part 3",
+"ajakan": "Kalian jadi Nadia. Pilih yang mana?"
+}
+}
+}

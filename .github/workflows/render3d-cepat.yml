@@ -17,8 +17,8 @@ concurrency:
   cancel-in-progress: false   # dua episode berurutan: yang kedua menunggu, tidak membatalkan yang pertama
 
 env:
-  ID: syal_ibu_mertua1
-  SET: sim1
+  ID: syal_ibu_mertua2
+  SET: sim2
 
 jobs:
   render:
@@ -37,8 +37,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /blender3d/
-            /video/syal_ibu_mertua1/public/*.json
-            /video/syal_ibu_mertua1/public/audio.m4a
+            /video/syal_ibu_mertua2/public/*.json
+            /video/syal_ibu_mertua2/public/audio.m4a
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
