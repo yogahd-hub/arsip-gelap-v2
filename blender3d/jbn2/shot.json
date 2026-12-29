@@ -1,0 +1,229 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"siapa"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"Yang"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"Soalnya"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"retak-retak"
+]
+],
+"s06": [
+[
+"a"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"Dinda"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"Sekarang"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"Dia"
+]
+],
+"s10": [
+[
+"a"
+],
+[
+"b",
+"Kakinya"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"Bagas"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"Dua"
+]
+],
+"s13": [
+[
+"a"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"itu"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"malam"
+],
+[
+"c",
+"tahun"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"Nyari"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"Kaki"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"jalannya"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"Cuma"
+],
+[
+"c",
+"enam"
+]
+],
+"s20": [
+[
+"a"
+],
+[
+"b",
+"Nari"
+],
+[
+"c",
+"kabur"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s07a",
+"s10a",
+"s10b",
+"s15a",
+"s15b",
+"s15c",
+"s17a",
+"s17b",
+"s18a"
+],
+"ep": {
+"cover": {
+"title": [
+"DIA NUNGGUIN",
+"SIAPA YANG",
+"CAPEK DULUAN"
+],
+"accent": [
+2
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 100,
+"elements": []
+},
+"pilihan": {
+"adegan": "s20",
+"a": [
+"NARI LAGI",
+"GANTIIN MBAH"
+],
+"a_at": "Nari",
+"b": [
+"KABUR",
+"LEWAT HUTAN"
+],
+"b_at": "kabur",
+"lanjut": "Part 3",
+"ajakan": "Kalian jadi Ayu. Pilih yang mana?"
+}
+}
+}
