@@ -1,0 +1,513 @@
+{
+ "id": "jangan_berhenti_nari1",
+ "title": "Jangan Berhenti Nari — Part 1",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh satu tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "AYU": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh satu tahun, penari, berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, tegang dan sedikit terengah, sama sekali tidak berbisik"
+  },
+  "BAGAS": {
+   "voice": "Puck",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "laki-laki muda Indonesia dua puluh dua tahun, akrab dan santai kepada temannya, terdengar capek dan mulai takut, bersuara penuh"
+  },
+  "MBAH LASTRI": {
+   "voice": "Gacrux",
+   "nada": -1.0,
+   "speed": 1.0,
+   "style": "nenek Jawa enam puluh tujuh tahun, suara tua dan agak serak, bicara pelan dan tegas, capek, menyimpan rasa bersalah"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Kalau gamelannya bunyi sendiri, kamu harus ikut nari.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "sendiri": 0.4
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s01b",
+     "at": "kamu"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Jangan berhenti, sampai dia berhenti. Itu pesan Mbah Lastri, yang punya sanggar.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "Itu"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Namaku Ayu. Aku, Dinda, sama Bagas harusnya ikut lomba nari di kota.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "Ayu": 0.4
+   },
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "Bagas"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Tapi jalannya longsor. Malam itu, cuma sanggar ini yang lampunya nyala.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "longsor": 0.4
+   },
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "Malam"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Mbah Lastri awalnya nggak mau. [MBAH LASTRI] \"Jangan di sini. Tidur di mobil aja.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "mau": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "Jangan",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05c",
+     "at": "Tidur",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Tapi Dinda udah menggigil. Akhirnya kami dikasih satu kamar.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "Akhirnya"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Di tengah sanggar ada gamelan tua. Bersih, kayak dipakai tiap hari.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "tua": 0.4
+   },
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "Bersih"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Yang aneh, tempat gongnya kosong. Tinggal tali gantungannya.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "kosong": 0.5
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "Tinggal"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "[AYU] \"Gongnya mana, Mbah?\" Mbah Lastri pura-pura nggak dengar.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "Lastri"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Terus kulihat kakinya. Telapaknya hitam, tebal, kayak orang jalan jauh tiap malam.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "kakinya": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "tebal"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Jam dua belas, aku kebangun. Ada bunyi gamelan. Pelan banget.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kebangun": 0.6
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "Ada"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "[BAGAS] \"Siapa yang main jam segini?\" Kami bertiga ngintip dari pintu.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "segini": 0.4
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "bertiga"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Nggak ada yang main. Pemukulnya gerak sendiri.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "main": 0.6
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s13b",
+     "at": "Pemukulnya"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "Di depannya Mbah Lastri lagi nari. Sendirian, matanya merem, keringatnya netes.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "nari": 0.4
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "Sendirian"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Terus ada bunyi gelang kaki. Padahal kaki Mbah Lastri nggak pakai apa-apa.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "Padahal"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "Dinda nunjuk ke lantai. Bayangannya ada dua.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "lantai": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "Bayangannya"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Satu bayangan Mbah Lastri. Satunya lagi pakai sanggul, sama selendang.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Lastri": 0.6
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "Satunya"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "Pintunya kesenggol tanganku. Mbah Lastri nggak nengok, nggak berhenti.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tanganku": 0.7
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "Mbah"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "[MBAH LASTRI] \"Kalian udah denger gamelannya juga, ya?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "gamelannya",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "narration": "Di belakangnya ada selendang merah, naik pelan-pelan. Ada yang lagi megang.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "merah": 0.4
+   },
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s20a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s20b",
+     "at": "pelan-pelan"
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "narration": "[MBAH LASTRI] \"Kalau udah denger, ya harus nari. Sekarang.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "nari": 0.7
+   },
+   "jeda_akhir": 2.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s21a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s21b",
+     "at": "Sekarang",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s21c",
+     "at": "@akhir"
+    }
+   ]
+  }
+ ],
+ "narator_tokoh": "AYU",
+ "vo_pilih": "utuh_2",
+ "vo_pilih_tokoh": {
+  "MBAH LASTRI": 1,
+  "BAGAS": 1,
+  "AYU": 1
+ },
+ "cover": {
+  "title": [
+   "KENAPA NGGAK",
+   "BOLEH BERHENTI",
+   "NARI?"
+  ],
+  "accent": [
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 100,
+  "elements": []
+ }
+}
