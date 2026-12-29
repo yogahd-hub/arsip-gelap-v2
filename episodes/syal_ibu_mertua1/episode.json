@@ -1,0 +1,225 @@
+{
+ "id": "syal_ibu_mertua1",
+ "title": "Syal Ibu Mertua — Part 1",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda bersuara cerah dan agak tinggi, dua puluh tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "NADIA": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh tahun, berbicara langsung kepada orang di depannya, bersuara penuh, cerah, dan wajar, tegang, sama sekali tidak berbisik"
+  },
+  "RENA": {
+   "voice": "Kore",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh tujuh tahun, lembut dan sayang kepada adiknya, suaranya pelan dan lemah tetapi tetap bersuara"
+  },
+  "BU MARNI": {
+   "voice": "Gacrux",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan lima puluh delapan tahun, datar, dingin, dan tegas, bicara pendek-pendek, capek, bersuara penuh"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Ibu mertua kakakku nggak pernah lepas syal.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s02",
+   "narration": "Masak dipakai, tidur juga dipakai. Katanya, lehernya gampang masuk angin.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s03",
+   "narration": "Namaku Nadia. Aku nginep di sana, nemenin Mbak Rena yang lagi hamil besar.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "Nadia": 0.4
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s04",
+   "narration": "Suaminya kerja di kapal. Jadi dia cuma tinggal berdua sama mertuanya, Bu Marni.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "kapal": 0.4
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s05",
+   "narration": "[RENA] \"Untung kamu datang, Dek. Aku takut sendirian.\"",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "Dek": 0.4
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s06",
+   "narration": "Mbak Rena lagi ngidam yang asem-asem. Cuka sebotol, sehari habis.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "asem-asem": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s07",
+   "narration": "Yang bikin nggak enak, Bu Marni ngelihatin dia terus.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "enak": 0.3
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s08",
+   "narration": "Jam sembilan malam, dia ngunci kamar Mbak Rena. Dari luar.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Rena": 0.7
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s09",
+   "narration": "[NADIA] \"Kok dikunci, Bu?\" [BU MARNI] \"Biar nggak ada yang keluar.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Bu": 0.5
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s10",
+   "narration": "Terus di bawah jendela kamarnya, dia nabur garam sama pecahan kaca.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s11",
+   "narration": "Tengah malam, aku kebangun. Bayi tetangga nangis, nggak berhenti-berhenti.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kebangun": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s12",
+   "narration": "Terus ada yang lewat di atas atap. Pelan. Kayak kain basah diseret.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "atap": 0.6
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s13",
+   "narration": "Kuintip dari jendela. Ada yang terbang.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "jendela": 0.5
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s14",
+   "narration": "Kukira burung. Tapi burung nggak punya rambut panjang.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s15",
+   "narration": "Itu kepala. Badannya nggak ada. Di bawahnya cuma menjuntai-juntai, panjang.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kepala": 0.7,
+    "ada": 0.5
+   },
+   "jeda_akhir": 1.1
+  },
+  {
+   "id": "s16",
+   "narration": "Dia berhenti di atas rumah tetangga. Persis di atas kamar bayinya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tetangga": 0.4
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s17",
+   "narration": "Aku lari ke kamar Bu Marni. Pintunya kebuka sedikit.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Marni": 0.3
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s18",
+   "narration": "Selimutnya gembung, kayak ada orang tidur. Tapi di bantalnya nggak ada kepala.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tidur": 0.6
+   },
+   "jeda_akhir": 1.2
+  },
+  {
+   "id": "s19",
+   "narration": "[BU MARNI] \"Nyari saya, Nad? Malam-malam begini?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Nad": 0.5
+   },
+   "jeda_akhir": 2.0
+  }
+ ],
+ "narator_tokoh": "NADIA"
+}
