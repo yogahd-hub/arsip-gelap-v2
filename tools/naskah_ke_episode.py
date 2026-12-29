@@ -30,7 +30,11 @@ V = {'PAK SURYA': P['voices']['PAK SURYA'],
      'AYU': {'voice': 'Achernar', 'nada': 0, 'speed': 1.0, 'style': 'perempuan muda dua puluh satu tahun, penari, berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, tegang dan sedikit terengah, sama sekali tidak berbisik'},
      'DINDA': {'voice': 'Aoede', 'nada': 0.5, 'speed': 1.0, 'style': 'perempuan muda dua puluh satu tahun yang lembut dan ketakutan, suaranya gemetar menahan tangis, berbicara kepada sahabatnya, tetap bersuara dan tidak berbisik'},
      'BAGAS': {'voice': 'Puck', 'nada': 0, 'speed': 1.0, 'style': 'laki-laki muda Indonesia dua puluh dua tahun, akrab dan santai kepada temannya, terdengar capek dan mulai takut, bersuara penuh'},
-     'MBAH LASTRI': {'voice': 'Gacrux', 'nada': -1.0, 'speed': 1.0, 'style': 'nenek Jawa enam puluh tujuh tahun, suara tua dan agak serak, bicara pelan dan tegas, capek, menyimpan rasa bersalah'}}
+     'MBAH LASTRI': {'voice': 'Gacrux', 'nada': -1.0, 'speed': 1.0, 'style': 'nenek Jawa enam puluh tujuh tahun, suara tua dan agak serak, bicara pelan dan tegas, capek, menyimpan rasa bersalah'},
+     # Syal Ibu Mertua
+     'NADIA': {'voice': 'Achernar', 'nada': 0, 'speed': 1.0, 'style': 'perempuan muda dua puluh tahun, berbicara langsung kepada orang di depannya, bersuara penuh, cerah, dan wajar, tegang, sama sekali tidak berbisik'},
+     'RENA': {'voice': 'Kore', 'nada': 0, 'speed': 1.0, 'style': 'perempuan muda dua puluh tujuh tahun, lembut dan sayang kepada adiknya, suaranya pelan dan lemah tetapi tetap bersuara'},
+     'BU MARNI': {'voice': 'Gacrux', 'nada': 0, 'speed': 1.0, 'style': 'perempuan lima puluh delapan tahun, datar, dingin, dan tegas, bicara pendek-pendek, capek, bersuara penuh'}}
 for l in L:
     if not re.match(r'\| s\d\d \|', l): continue
     _, i, n, g, j, e, _ = [c.strip() for c in l.split('|')]; jd = {}; ak = 0
