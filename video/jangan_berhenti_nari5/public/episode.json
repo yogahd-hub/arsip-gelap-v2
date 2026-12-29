@@ -1,0 +1,557 @@
+{
+ "id": "jangan_berhenti_nari5",
+ "title": "Jangan Berhenti Nari — Part 5",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 1.12,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda bersuara cerah dan agak tinggi, dua puluh satu tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat dan lancar tanpa jeda panjang, tegang tapi tidak berlebihan",
+ "voices": {
+  "AYU": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh satu tahun, penari, berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, tegang dan sedikit terengah, sama sekali tidak berbisik"
+  },
+  "DINDA": {
+   "voice": "Aoede",
+   "nada": 0.5,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh satu tahun yang lembut dan ketakutan, suaranya gemetar menahan tangis, berbicara kepada sahabatnya, tetap bersuara dan tidak berbisik"
+  },
+  "MBAH LASTRI": {
+   "voice": "Gacrux",
+   "nada": -1.0,
+   "speed": 1.0,
+   "style": "nenek Jawa enam puluh tujuh tahun, suara tua dan agak serak, bicara pelan dan tegas, capek, menyimpan rasa bersalah"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Aku nggak boleh berhenti. Jadi kuambil gongnya sambil nari.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "berhenti": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s01b",
+     "at": "kuambil"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Ayu. Dua temanku badannya udah diambil. Sisa aku sendiri.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Ayu": 0.3,
+    "diambil": 0.3
+   },
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "badannya"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02c",
+     "at": "Sisa"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Papannya kucongkel pakai kaki. Di bawahnya ada kain batik. Isinya gong.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kaki": 0.3,
+    "batik": 0.4
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "kain"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Berat banget. Kuseret selangkah-selangkah, ngikutin irama.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "banget": 0.3
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "Kuseret"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Ratih lihat gongnya. Buat pertama kalinya, senyumnya hilang.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "gongnya": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "pertama"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Dia langsung nyamperin aku. Gelang kakinya makin cepat, makin dekat.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "aku": 0.4
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "Gelang"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Kukira dia mau marah. Tapi matanya kayak orang minta tolong.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "marah": 0.7
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "Tapi"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Gongnya kugantung. Terus kucari pemukulnya. Nggak ada di mana-mana.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kugantung": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "kucari"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "[DINDA] \"Ayu, aku udah nggak kuat lagi.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Terus ada yang keluar dari kamar. Jalannya pincang. Dia udah nggak nari.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kamar": 0.5
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "Jalannya"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "[MBAH LASTRI] \"Ini pemukulnya. Dari dulu saya simpan di bawah bantal.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pemukulnya": 0.5
+   },
+   "jeda_akhir": 0.55,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "Dari",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "[AYU] \"Jangan, Mbah! Nanti Mbah yang gantiin!\" Dia cuma senyum.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "gantiin": 0.4
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "gantiin"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Dia berdiri di depan Ratih. Dekat banget.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Ratih": 0.4
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s13b",
+     "at": "Dekat"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "[MBAH LASTRI] \"Maaf ya, Tih. Saya kelamaan datangnya.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Tih": 0.7
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "Saya",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Terus dia angkat pemukulnya. Satu kali, sekuat tenaga.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pemukulnya": 0.6
+   },
+   "jeda_akhir": 2.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "Satu"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "Semuanya berhenti. Gamelannya. Bagas. Dinda. Gelang kakinya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "berhenti": 0.7,
+    "Gamelannya": 0.4,
+    "Bagas": 0.4
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "Bagas"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16c",
+     "at": "Gelang"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Ratih duduk. Dia nyembah, pelan banget. Terus hilang.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "duduk": 0.5,
+    "banget": 0.6
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "nyembah"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17c",
+     "at": "hilang"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "Paginya jalan udah kebuka. Mbah Lastri lemas, jadi kami bawa ke rumah sakit.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "kebuka": 0.3
+   },
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "lemas"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "Aku yang nyetir. Semuanya diam. Akhirnya nggak ada bunyi apa-apa.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "nyetir": 0.4
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "Akhirnya"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "narration": "Terus kulihat spion. Di tengah sanggar, ada yang lagi nari.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "spion": 0.7
+   },
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s20a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s20b",
+     "at": "tengah"
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "narration": "Kebaya hitam. Rambutnya putih. Kakinya udah nggak pincang.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "hitam": 0.5,
+    "putih": 0.5
+   },
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s21a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s21b",
+     "at": "Kakinya"
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "narration": "[DINDA] \"Yu, Mbah Lastri udah nggak napas. Tapi kok tangannya masih gerak?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "napas": 0.8
+   },
+   "jeda_akhir": 3.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s22a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s22b",
+     "at": "Tapi",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s22c",
+     "at": "@akhir"
+    }
+   ]
+  }
+ ],
+ "narator_tokoh": "AYU",
+ "vo_pilih": "utuh_10",
+ "vo_pilih_tokoh": {
+  "MBAH LASTRI": 1,
+  "DINDA": 3,
+  "AYU": 1
+ },
+ "cover": {
+  "title": [
+   "SIAPA YANG",
+   "GANTIIN DIA",
+   "NARI?"
+  ],
+  "accent": [
+   1
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 100,
+  "elements": []
+ },
+ "tamat": {
+  "teks": "TAMAT",
+  "detik": 3
+ }
+}
