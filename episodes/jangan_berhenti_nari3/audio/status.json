@@ -3,6 +3,16 @@
  "model": "gemini-2.5-flash-preview-tts",
  "voice": "Achernar",
  "scenes": {
+  "utuh_1": "sudah ada",
+  "utuh_2": "sudah ada",
+  "utuh_3": "sudah ada",
+  "utuh_4": "sudah ada",
+  "utuh_5": "sudah ada",
+  "utuh_6": "sudah ada",
+  "utuh_7": "sudah ada",
+  "utuh_8": "sudah ada",
+  "utuh_9": "sudah ada",
+  "utuh_10": "sudah ada",
   "dialog_mbah_lastri_1": "sudah ada",
   "dialog_mbah_lastri_2": "sudah ada",
   "dialog_mbah_lastri_3": "sudah ada",
@@ -11,17 +21,7 @@
   "dialog_bagas_3": "sudah ada",
   "dialog_ayu_1": "sudah ada",
   "dialog_ayu_2": "sudah ada",
-  "dialog_ayu_3": "sudah ada",
-  "utuh_1": "baru",
-  "utuh_2": "baru",
-  "utuh_3": "baru",
-  "utuh_4": "baru",
-  "utuh_5": "baru",
-  "utuh_6": "baru",
-  "utuh_7": "baru",
-  "utuh_8": "baru",
-  "utuh_9": "baru",
-  "utuh_10": "baru"
+  "dialog_ayu_3": "sudah ada"
  },
  "selesai": true
 }
