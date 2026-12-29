@@ -1,0 +1,266 @@
+{
+ "id": "jangan_berhenti_nari5",
+ "title": "Jangan Berhenti Nari — Part 5",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh satu tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "AYU": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh satu tahun, penari, berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, tegang dan sedikit terengah, sama sekali tidak berbisik"
+  },
+  "DINDA": {
+   "voice": "Aoede",
+   "nada": 0.5,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh satu tahun yang lembut dan ketakutan, suaranya gemetar menahan tangis, berbicara kepada sahabatnya, tetap bersuara dan tidak berbisik"
+  },
+  "MBAH LASTRI": {
+   "voice": "Gacrux",
+   "nada": -1.0,
+   "speed": 1.0,
+   "style": "nenek Jawa enam puluh tujuh tahun, suara tua dan agak serak, bicara pelan dan tegas, capek, menyimpan rasa bersalah"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Aku nggak boleh berhenti. Jadi kuambil gongnya sambil nari.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "berhenti": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Ayu. Dua temanku badannya udah diambil. Sisa aku sendiri.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Ayu": 0.3,
+    "diambil": 0.3
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s03",
+   "narration": "Papannya kucongkel pakai kaki. Di bawahnya ada kain batik. Isinya gong.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kaki": 0.3,
+    "batik": 0.4
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s04",
+   "narration": "Berat banget. Kuseret selangkah-selangkah, ngikutin irama.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "banget": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s05",
+   "narration": "Ratih lihat gongnya. Buat pertama kalinya, senyumnya hilang.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "gongnya": 0.6
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s06",
+   "narration": "Dia langsung nyamperin aku. Gelang kakinya makin cepat, makin dekat.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "aku": 0.4
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s07",
+   "narration": "Kukira dia mau marah. Tapi matanya kayak orang minta tolong.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "marah": 0.7
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s08",
+   "narration": "Gongnya kugantung. Terus kucari pemukulnya. Nggak ada di mana-mana.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kugantung": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s09",
+   "narration": "[DINDA] \"Ayu, aku udah nggak kuat lagi.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s10",
+   "narration": "Terus ada yang keluar dari kamar. Jalannya pincang. Dia udah nggak nari.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kamar": 0.5
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s11",
+   "narration": "[MBAH LASTRI] \"Ini pemukulnya. Dari dulu saya simpan di bawah bantal.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pemukulnya": 0.5
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s12",
+   "narration": "[AYU] \"Jangan, Mbah! Nanti Mbah yang gantiin!\" Dia cuma senyum.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "gantiin": 0.4
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s13",
+   "narration": "Dia berdiri di depan Ratih. Dekat banget.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Ratih": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s14",
+   "narration": "[MBAH LASTRI] \"Maaf ya, Tih. Saya kelamaan datangnya.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Tih": 0.7
+   },
+   "jeda_akhir": 1.2
+  },
+  {
+   "id": "s15",
+   "narration": "Terus dia angkat pemukulnya. Satu kali, sekuat tenaga.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "pemukulnya": 0.6
+   },
+   "jeda_akhir": 2.0
+  },
+  {
+   "id": "s16",
+   "narration": "Semuanya berhenti. Gamelannya. Bagas. Dinda. Gelang kakinya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "berhenti": 0.7,
+    "Gamelannya": 0.4,
+    "Bagas": 0.4
+   },
+   "jeda_akhir": 1.2
+  },
+  {
+   "id": "s17",
+   "narration": "Ratih duduk. Dia nyembah, pelan banget. Terus hilang.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "duduk": 0.5,
+    "banget": 0.6
+   },
+   "jeda_akhir": 1.2
+  },
+  {
+   "id": "s18",
+   "narration": "Paginya jalan udah kebuka. Mbah Lastri lemas, jadi kami bawa ke rumah sakit.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "kebuka": 0.3
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s19",
+   "narration": "Aku yang nyetir. Semuanya diam. Akhirnya nggak ada bunyi apa-apa.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "nyetir": 0.4
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s20",
+   "narration": "Terus kulihat spion. Di tengah sanggar, ada yang lagi nari.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "spion": 0.7
+   },
+   "jeda_akhir": 1.1
+  },
+  {
+   "id": "s21",
+   "narration": "Kebaya hitam. Rambutnya putih. Kakinya udah nggak pincang.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "hitam": 0.5,
+    "putih": 0.5
+   },
+   "jeda_akhir": 1.1
+  },
+  {
+   "id": "s22",
+   "narration": "[DINDA] \"Yu, Mbah Lastri udah nggak napas. Tapi kok tangannya masih gerak?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "napas": 0.8
+   },
+   "jeda_akhir": 3.4
+  }
+ ],
+ "narator_tokoh": "AYU"
+}

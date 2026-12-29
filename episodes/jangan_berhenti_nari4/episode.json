@@ -1,0 +1,234 @@
+{
+ "id": "jangan_berhenti_nari4",
+ "title": "Jangan Berhenti Nari — Part 4",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda dua puluh satu tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "AYU": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh satu tahun, penari, berbicara langsung kepada orang di depannya, bersuara penuh dan wajar, tegang dan sedikit terengah, sama sekali tidak berbisik"
+  },
+  "BAGAS": {
+   "voice": "Puck",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "laki-laki muda Indonesia dua puluh dua tahun, akrab dan santai kepada temannya, terdengar capek dan mulai takut, bersuara penuh"
+  },
+  "MBAH LASTRI": {
+   "voice": "Gacrux",
+   "nada": -1.0,
+   "speed": 1.0,
+   "style": "nenek Jawa enam puluh tujuh tahun, suara tua dan agak serak, bicara pelan dan tegas, capek, menyimpan rasa bersalah"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Bagas nari sampai pagi. Sampai siang, belum berhenti juga.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "pagi": 0.5
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Ayu. Badan temanku nari terus, dan bukan dia yang gerakin.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Ayu": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s03",
+   "narration": "Kami pegangin berdua, tetap nggak bisa. [BAGAS] \"Capek, Yu. Capek banget.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "bisa": 0.3
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s04",
+   "narration": "Kudatangi Mbah Lastri. Kutanya, sebenarnya dia itu siapa?",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Lastri": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s05",
+   "narration": "[MBAH LASTRI] \"Ratih. Penari paling bagus di sini. Dia teman saya.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Ratih": 0.5
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s06",
+   "narration": "Tiga puluh tahun lalu, mereka pentas di sini. Terus lampunya jatuh, kainnya kebakar.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "sini": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s07",
+   "narration": "[MBAH LASTRI] \"Semua orang lari. Saya juga lari. Padahal saya yang megang gong.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s08",
+   "narration": "Di tarian itu, penarinya baru boleh berhenti kalau gongnya udah bunyi.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s09",
+   "narration": "Dan malam itu, gongnya nggak pernah bunyi.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "itu": 0.5
+   },
+   "jeda_akhir": 1.3
+  },
+  {
+   "id": "s10",
+   "narration": "Jadi Ratih nari terus. Nungguin ada yang nutup.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "terus": 0.6
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s11",
+   "narration": "[AYU] \"Kenapa nggak dipukul aja gongnya, Mbah?\" Mbah Lastri diam lama.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s12",
+   "narration": "[MBAH LASTRI] \"Yang mukul gongnya, nanti gantiin dia. Saya takut, Nduk.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "dia": 0.8
+   },
+   "jeda_akhir": 1.1
+  },
+  {
+   "id": "s13",
+   "narration": "Makanya gongnya dikubur, di bawah lantai sanggar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "dikubur": 0.4
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s14",
+   "narration": "Terus malam datang. Gamelannya bunyi lagi, cepat banget, kayak orang marah.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "datang": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s15",
+   "narration": "Bagas udah nggak kuat berdiri. Dinda nggak tega. Bagas dia peluk.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "berdiri": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s16",
+   "narration": "[AYU] \"Dinda, lepasin! Kakimu jangan sampai berhenti!\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "lepasin": 0.3
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s17",
+   "narration": "Dinda nengok ke aku. Matanya nangis, tapi bibirnya senyum.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "aku": 0.7
+   },
+   "jeda_akhir": 1.3
+  },
+  {
+   "id": "s18",
+   "narration": "Sekarang mereka nari berdua. Ratih di tengahnya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "berdua": 0.5
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s19",
+   "narration": "Tinggal badanku yang masih nurut sama aku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s20",
+   "narration": "Kalian jadi aku, pilih mana? Ambil gongnya di bawah lantai, atau lari cari bantuan ke desa?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mana": 0.4
+   },
+   "jeda_akhir": 0.6
+  }
+ ],
+ "narator_tokoh": "AYU"
+}
