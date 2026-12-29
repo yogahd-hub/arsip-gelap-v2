@@ -72,5 +72,5 @@
 **Layar pilihan:** tidak ada.
 **Kartu akhir:** "TAMAT", 3 detik
 
-**Caption:** Akhirnya gongnya bunyi. Part terakhir Jangan Berhenti Nari, tonton sampai tangannya kelihatan. (Cerita fiksi)
+**Caption:** Akhirnya gongnya bunyi. Part terakhir Jangan Berhenti Nari, tonton sampai detik terakhir, ya. (Cerita fiksi)
 **Hashtag:** #ArsipGelap #ceritahoror #arwahpenari #animasi3d
