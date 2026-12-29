@@ -1,0 +1,27 @@
+{
+ "episode": "jangan_berhenti_nari3",
+ "model": "gemini-2.5-flash-preview-tts",
+ "voice": "Achernar",
+ "scenes": {
+  "utuh_1": "baru",
+  "utuh_2": "baru",
+  "utuh_3": "baru",
+  "utuh_4": "baru",
+  "utuh_5": "baru",
+  "utuh_6": "baru",
+  "utuh_7": "baru",
+  "utuh_8": "baru",
+  "utuh_9": "baru",
+  "utuh_10": "baru",
+  "dialog_mbah_lastri_1": "baru",
+  "dialog_mbah_lastri_2": "baru",
+  "dialog_mbah_lastri_3": "baru",
+  "dialog_bagas_1": "baru",
+  "dialog_bagas_2": "baru",
+  "dialog_bagas_3": "baru",
+  "dialog_ayu_1": "baru",
+  "dialog_ayu_2": "baru",
+  "dialog_ayu_3": "baru"
+ },
+ "selesai": true
+}
