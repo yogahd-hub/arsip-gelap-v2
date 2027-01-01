@@ -1,0 +1,255 @@
+{
+ "id": "syal_ibu_mertua5",
+ "title": "Syal Ibu Mertua — Part 5",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda bersuara cerah dan agak tinggi, dua puluh tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "NADIA": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh tahun, berbicara langsung kepada orang di depannya, bersuara penuh, cerah, dan wajar, kalimat pertama menangis dan memohon, kalimat kedua pelan dan cemas, sama sekali tidak berbisik"
+  },
+  "RENA": {
+   "voice": "Kore",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh tujuh tahun; kalimat pertama marah dan memohon dengan suara keras, kalimat kedua lirih, lemah, dan ketakutan, tetap bersuara"
+  },
+  "BU MARNI": {
+   "voice": "Gacrux",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan lima puluh delapan tahun, tegas tetapi sudah lelah dan sedih, bicara pendek-pendek, bersuara penuh; kalimat pertama diteriakkan karena mendesak, kalimat terakhir pelan menahan tangis"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Sisa setengah jam sebelum matahari terbit.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Nadia. Kepala kakakku masih di luar, dan minyaknya belum ketemu.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Nadia": 0.4
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s03",
+   "narration": "Lemari, kasur, bawah lantai, semuanya udah pernah dicari Bu Marni.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s04",
+   "narration": "Terus aku ingat. Cuka sebotol, sehari habis.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "ingat": 0.6
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s05",
+   "narration": "Di antara botol cuka itu, ada satu yang isinya hitam.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "itu": 0.5
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s06",
+   "narration": "Dia langsung tahu. Jeritannya sampai bikin atap getar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tahu": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s07",
+   "narration": "[RENA] \"Jangan dibuang, Dek! Nanti aku jelek lagi!\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Dek": 0.3
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s08",
+   "narration": "Kutuang ke tungku. Apinya langsung naik.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tungku": 0.4
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s09",
+   "narration": "Terus dia jatuh. Kayak buah jatuh dari pohon. Gelinding di lantai.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "dia": 0.3
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s10",
+   "narration": "Matanya kebuka. Kali ini, itu beneran kakakku.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "kebuka": 0.6
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s11",
+   "narration": "[RENA] \"Dek, aku takut. Badanku di mana?\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "takut": 0.5
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s12",
+   "narration": "Kugendong kepala kakakku, kupeluk di dada, terus aku jalan.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kakakku": 0.3
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s13",
+   "narration": "Mataharinya udah mulai masuk ke kamar. Garis cahayanya merayap ke kasur.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kamar": 0.3
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s14",
+   "narration": "Bu Marni nutupin jendelanya pakai badan. [BU MARNI] \"Cepat, Nad!\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "badan": 0.2
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s15",
+   "narration": "Kutaruh di bantal, kurapetin ke lehernya. Terus napasnya berhenti.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "bantal": 0.3,
+    "lehernya": 0.6
+   },
+   "jeda_akhir": 1.8
+  },
+  {
+   "id": "s16",
+   "narration": "[NADIA] \"Mbak. Mbak Rena. Bangun, Mbak. Tolong.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.6
+  },
+  {
+   "id": "s17",
+   "narration": "Terus dia batuk. Megang perutnya. Pagi itu juga, bayinya lahir.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "batuk": 0.6
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s18",
+   "narration": "Sebulan kemudian, Bu Marni udah nggak pakai syal. Mbak Rena udah bisa ketawa.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "syal": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s19",
+   "narration": "Aku yang mandiin bayinya. Kubuka bedongnya pelan-pelan.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "bayinya": 0.3
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s20",
+   "narration": "[NADIA] \"Bu, kok di lehernya ada garis?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.4
+  },
+  {
+   "id": "s21",
+   "narration": "Bu Marni nggak jawab. Dia cuma ngambil syalnya lagi.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "jawab": 0.7
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s22",
+   "narration": "[BU MARNI] \"Mulai sekarang, ini jangan pernah dilepas.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "sekarang": 0.5
+   },
+   "jeda_akhir": 3.4
+  }
+ ],
+ "narator_tokoh": "NADIA"
+}
