@@ -34,7 +34,14 @@ V = {'PAK SURYA': P['voices']['PAK SURYA'],
      # Syal Ibu Mertua
      'NADIA': {'voice': 'Achernar', 'nada': 0, 'speed': 1.0, 'style': 'perempuan muda dua puluh tahun, berbicara langsung kepada orang di depannya, bersuara penuh, cerah, dan wajar, tegang, sama sekali tidak berbisik'},
      'RENA': {'voice': 'Kore', 'nada': 0, 'speed': 1.0, 'style': 'perempuan muda dua puluh tujuh tahun, lembut dan sayang kepada adiknya, suaranya pelan dan lemah tetapi tetap bersuara'},
-     'BU MARNI': {'voice': 'Gacrux', 'nada': 0, 'speed': 1.0, 'style': 'perempuan lima puluh delapan tahun, datar, dingin, dan tegas, bicara pendek-pendek, capek, bersuara penuh'}}
+     'BU MARNI': {'voice': 'Gacrux', 'nada': 0, 'speed': 1.0, 'style': 'perempuan lima puluh delapan tahun, datar, dingin, dan tegas, bicara pendek-pendek, capek, bersuara penuh'},
+     # Angkat Kakimu
+     'VINA': {'voice': 'Achernar', 'nada': 0, 'speed': 1.0, 'style': 'perempuan muda dua puluh dua tahun, berbicara langsung kepada orang di depannya, bersuara penuh, cerah, dan wajar, tegang, sama sekali tidak berbisik'},
+     'NENEK': {'voice': 'Gacrux', 'nada': -0.8, 'speed': 1.0, 'style': 'nenek tujuh puluh dua tahun, suara tua, hangat, dan agak serak, sayang kepada cucunya, bersuara penuh'},
+     'SUSTER RATNA': {'voice': 'Aoede', 'nada': -0.8, 'speed': 1.0, 'style': 'perawat perempuan empat puluh lima tahun, tenang, tegas, dan lelah, bicara pendek-pendek, bersuara penuh'},
+     'PAK TONO': {'voice': 'Algenib', 'nada': 0, 'speed': 1.0, 'style': 'bapak-bapak lima puluh lima tahun, santai, agak ngantuk, ramah, bersuara penuh'},
+     'DENI': {'voice': 'Puck', 'nada': -0.5, 'speed': 1.0, 'style': 'laki-laki muda dua puluh enam tahun, percaya diri dan nekat, berbicara cepat kepada orang yang baru dikenalnya, bersuara penuh'},
+     'SUSTER NGESOT BISIK': {'voice': 'Kore', 'nada': 0, 'speed': 1.0, 'keras': -3, 'style': 'perawat perempuan muda berbisik pelan, lembut, dan sopan tepat di dekat telinga, setiap kata tetap terdengar jelas'}}
 for l in L:
     if not re.match(r'\| s\d\d \|', l): continue
     _, i, n, g, j, e, _ = [c.strip() for c in l.split('|')]; jd = {}; ak = 0
