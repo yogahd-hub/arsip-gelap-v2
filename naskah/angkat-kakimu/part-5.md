@@ -18,13 +18,13 @@
   - Dokter dan dua perawat: hanya latar di Part 2, tidak berbicara
 - **Tempat** (dibuat sekali, sama di semua part):
   - A: bangsal rumah sakit tua, enam ranjang besi putih berderet dua sisi, lantai tegel krem, dinding dua warna yang pudar, lampu neon panjang, kursi kayu di samping tiap ranjang, meja jaga perawat di dekat pintu, jendela tinggi yang sebagian ditutup triplek
-  - B: lorong rumah sakit yang panjang dan lurus, lampu neon berderet di langit-langit, pintu bangsal di satu ujung, pintu keluar di ujung lain, pintu ruang genset di tengah-tengah sisi kanan, pintu besi bangsal lama yang dirantai
+  - B: lorong rumah sakit yang panjang dan lurus, lampu neon berderet di langit-langit, pintu bangsal di satu ujung, pintu keluar di ujung lain, pintu ruang genset di sisi kanan dekat pintu keluar, pintu besi bangsal lama yang dirantai
   - C: ruang genset kecil, mesin genset besar dengan kolong, pintu besi, tuas merah tinggi di dinding (hanya Part 5)
   - D: gerbang depan rumah sakit, pagi hari, hanya satu shot di Part 5
 - **Yang baru di part ini:** Ruang genset, Nenek yang berjalan, dan sepasang sandal kuning yang keluar gerbang.
 - **Aturan cerita di gambar (paling penting, karena penonton pasti memperhatikan kaki):**
   - Posisi kaki setiap orang harus benar di setiap shot. Waktu gelap, kaki yang menapak hanya yang tertulis di naskah
-  - Suster ngesot hanya ada di tempat gelap. Begitu lampu menyala, ia sudah tidak terlihat
+  - Suster ngesot hanya ada di tempat gelap. Begitu lampu menyala, ia sudah tidak terlihat. Satu-satunya pengecualian: kolong ranjang yang tetap gelap di shot terakhir Part 1
   - Waktu gelap, tetap ada cahaya biru dari jendela atau layar HP supaya wajah, tangan, dan lantai terbaca
   - Sandal kuning: dipakai Vina di Part 1-5, ditata rapi oleh suster ngesot di Part 1 s14, hilang dari kakinya di Part 5 s20, dipakai sepasang kaki pucat di shot terakhir. Di shot terakhir cukup terlihat dari lutut ke bawah
   - Petunjuk yang harus kelihatan tapi tidak disorot: kaki Nenek yang diam, bekas seretan mengilap di lantai lorong
@@ -53,7 +53,7 @@
 | s06 | Aku masuk ruang genset. Pintunya kubanting, kuganjal pakai kursi roda. | ① [C] MEDIUM: kursi roda menerobos pintu, Vina menariknya sampai tertutup ② [@kubanting] CLOSE-UP: punggung kursi roda menempel menahan pintu besi | genset=0.3 · akhir=0.5 | pintu besi @kubanting · musik hening |
 | s07 | Tuasnya ada. Di tembok, tinggi. Dari kursi, tanganku nggak nyampe. | ① [C] DARI BAWAH: tuas besi merah di dinding, jauh di atas kepala Vina ② [@Dari] MEDIUM: tangan Vina terulur, kurang sejengkal dari tuas | ada=0.3 · tinggi=0.5 · akhir=0.8 | none · musik hening |
 | s08 | Kurang sejengkal aja. Aku harus berdiri. | ① [C] CLOSE-UP: mata Vina turun dari tuas ke lantai yang gelap | aja=0.7 · akhir=1.2 | none · musik hening |
-| s09 | Pintunya udah nggak digedor. Ruangannya sunyi banget. | ① [C] WIDE: ruang genset yang gelap, Vina di tengah, celah bawah pintunya kosong | digedor=0.5 · akhir=1.2 | none · musik hening |
+| s09 | Di luar nggak ada suara apa-apa. Kukira dia udah pergi. | ① [C] WIDE: ruang genset yang gelap, Vina di tengah, celah bawah pintunya kosong | apa-apa=0.5 · akhir=1.2 | none · musik hening |
 | s10 | Kupikir, cuma sedetik. Kutaruh kakiku di lantai. | ① [C] DARI BAWAH: kedua kaki Vina bersandal kuning turun pelan, lalu menapak | sedetik=0.6 · akhir=0.8 | none · musik hening |
 | s11 | Tuasnya kena. Dan di pergelangan kakiku, ada yang dingin. | ① [C] MEDIUM: jari Vina menggenggam tuas ② [@pergelangan] DARI BAWAH: dari kolong mesin genset, dua tangan pucat melingkari pergelangan kakinya | kena=0.5 · akhir=1.0 | hit @dingin · musik hening |
 | s12 | [SUSTER NGESOT BISIK] "Pas. Ini yang pas." | ① [C] CLOSE-UP: wajah pucatnya di dekat lantai tersenyum memandang kaki Vina, mulutnya mengikuti suara | akhir=1.3 | none · musik hening |
