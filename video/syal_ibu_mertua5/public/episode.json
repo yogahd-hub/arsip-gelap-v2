@@ -1,0 +1,527 @@
+{
+ "id": "syal_ibu_mertua5",
+ "title": "Syal Ibu Mertua — Part 5",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 1.05,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda bersuara cerah dan agak tinggi, dua puluh tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "NADIA": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh tahun, berbicara langsung kepada orang di depannya, bersuara penuh, cerah, dan wajar, kalimat pertama menangis dan memohon, kalimat kedua pelan dan cemas, sama sekali tidak berbisik"
+  },
+  "RENA": {
+   "voice": "Kore",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh tujuh tahun; kalimat pertama marah dan memohon dengan suara keras, kalimat kedua lirih, lemah, dan ketakutan, tetap bersuara"
+  },
+  "BU MARNI": {
+   "voice": "Gacrux",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan lima puluh delapan tahun, tegas tetapi sudah lelah dan sedih, bicara pendek-pendek, bersuara penuh; kalimat pertama diteriakkan karena mendesak, kalimat terakhir pelan menahan tangis"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Sisa setengah jam sebelum matahari terbit.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s01b",
+     "at": "sebelum"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Nadia. Kepala kakakku masih di luar, dan minyaknya belum ketemu.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Nadia": 0.4
+   },
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "minyaknya"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Lemari, kasur, bawah lantai, semuanya udah pernah dicari Bu Marni.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "semuanya"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Terus aku ingat. Cuka sebotol, sehari habis.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "ingat": 0.6
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "Cuka"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Di antara botol cuka itu, ada satu yang isinya hitam.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "itu": 0.5
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "ada"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Dia langsung tahu. Jeritannya sampai bikin atap getar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tahu": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "Jeritannya"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "[RENA] \"Jangan dibuang, Dek! Nanti aku jelek lagi!\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Dek": 0.3
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "Nanti",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Kutuang ke tungku. Apinya langsung naik.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tungku": 0.4
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "Apinya"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Terus dia jatuh. Kayak buah jatuh dari pohon. Gelinding di lantai.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "dia": 0.3
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "Gelinding"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Matanya kebuka. Kali ini, itu beneran kakakku.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "kebuka": 0.6
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "Kali"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "[RENA] \"Dek, aku takut. Badanku di mana?\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "takut": 0.5
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "Badanku",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "Kugendong kepala kakakku, kupeluk di dada, terus aku jalan.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kakakku": 0.3
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "kupeluk"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Mataharinya udah mulai masuk ke kamar. Garis cahayanya merayap ke kasur.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kamar": 0.3
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s13b",
+     "at": "Garis"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "Bu Marni nutupin jendelanya pakai badan. [BU MARNI] \"Cepat, Nad!\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "badan": 0.2
+   },
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "Cepat",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Kutaruh di bantal, kurapetin ke lehernya. Terus napasnya berhenti.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "bantal": 0.3,
+    "lehernya": 0.6
+   },
+   "jeda_akhir": 1.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "Terus"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "[NADIA] \"Mbak. Mbak Rena. Bangun, Mbak. Tolong.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "Bangun",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Terus dia batuk. Megang perutnya. Pagi itu juga, bayinya lahir.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "batuk": 0.6
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "Pagi"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "Sebulan kemudian, Bu Marni udah nggak pakai syal. Mbak Rena udah bisa ketawa.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "syal": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "Mbak"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "Aku yang mandiin bayinya. Kubuka bedongnya pelan-pelan.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "bayinya": 0.3
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "Kubuka"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "narration": "[NADIA] \"Bu, kok di lehernya ada garis?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.25,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s20a",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "narration": "Bu Marni nggak jawab. Dia cuma ngambil syalnya lagi.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "jawab": 0.7
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s21a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s21b",
+     "at": "Dia"
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "narration": "[BU MARNI] \"Mulai sekarang, ini jangan pernah dilepas.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "sekarang": 0.5
+   },
+   "jeda_akhir": 3.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s22a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s22b",
+     "at": "@akhir"
+    }
+   ]
+  }
+ ],
+ "narator_tokoh": "NADIA",
+ "vo_pilih": "utuh_11",
+ "vo_pilih_tokoh": {
+  "RENA": 2,
+  "BU MARNI": 3,
+  "NADIA": 3
+ },
+ "cover": {
+  "title": [
+   "SEBELUM",
+   "MATAHARINYA",
+   "TERBIT"
+  ],
+  "accent": [
+   1
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 100,
+  "elements": []
+ },
+ "tamat": {
+  "teks": "TAMAT",
+  "detik": 3
+ }
+}
