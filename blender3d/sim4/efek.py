@@ -1,0 +1,10 @@
+"""Part 4. Kolom Efek: hit s01 @kubanting, kaca pecah s06 @pecah, hit s07 @Lehernya, jeritan s08 @jerit, rumble s13 @kepalanya, detak s16 @dinding. Suara buatan sendiri dari sim1/."""
+import importlib.util as _u; _s = _u.spec_from_file_location('efek_sim1', __file__.rsplit('/', 2)[0] + '/sim1/efek.py'); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); hit, seret, rumble = _m.hit, _m.seret, _m.rumble
+def efek(X):
+    t, alas = X.taruh, X.alas; ada = lambda s, k, l: X.K.get(s, {}).get(k, l); kayu = (.9, .16, 5000)
+    hit(X, 's01a', 'kubanting', .7); t('s01a', max(.05, ada('s01a', 'kubanting', .7) - .06), 'pintu1', -9, gema=kayu); t('s01b', .1, 'seret_basah', -15); alas('s02a', 's05b', 'jangkrik', -32, hi=3000); t('s02b', .3, 'seret_basah', -17)
+    t('s04a', .1, 'derit_1', -17, gema=kayu); [t('s04a', .3 + .42 * i, 'ketuklembut', -19, nada=.8) for i in range(5)]; t('s04b', .2, 'batu_1', -23, nada=1.7); t('s05a', .3, 'kain', -19)
+    a = max(.05, ada('s06a', 'pecah', .6) - .04); t('s06a', a, 'kaca_pecah', -8, gema=(1.0, .16, 7000)); t('s06b', .05, 'seret_basah', -11, gema=(1.4, .22, 3000)); t('s07a', .6, 'seret_basah', -13); hit(X, 's07b', 'lehernya', .1); t('s07b', .1, 'kain', -12)
+    t('s08a', max(.05, ada('s08a', 'dilempar', .5)), 'batu_2', -14, nada=1.8); t('s08b', max(.05, ada('s08b', 'jerit', .1) - .05), 'jerit', -10, nada=.94, gema=(2.6, .34, 4000)); alas('s08b', 's11b', 'jangkrik', -31, hi=3000); t('s09a', max(.05, ada('s09a', 'robek', .5) - .1), 'kain', -11, nada=1.2); t('s09a', max(.05, ada('s09a', 'robek', .5) + .25), 'kain', -16, nada=.7)
+    t('s13a', .15, 'foley-plastic-touch', -19, nada=.7); rumble(X, 's13b', 'kepalanya'); t('s13b', .2, 'seret_basah', -17); alas('s14a', 's14b', 'ruang', -29); t('s14a', .15, 'foley-wood-slide', -13); t('s14a', 1.1, 'foley-wood-slide', -16, nada=.85)
+    alas('s15a', 's15c', 'jangkrik', -32, hi=3000); alas('s16a', 's16b', 'jam', -17); alas('s17a', 's17b', 'angin', -26); t('s17b', .2, 'bayi_jauh', -26, nada=.6) if 0 else None; alas('s18a', 's18b', 'ruang', -30); t('s18b', .25, 'foley-wood-slide', -15); [t('s18c', .2 + .13 * i, 'ketuklembut', -18, nada=1.3) for i in range(9)]

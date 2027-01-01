@@ -8,7 +8,7 @@
  "vo_wanita": true,
  "vo_efek": false,
  "watermark": "ARSIP GELAP",
- "vo_speed": 0.95,
+ "vo_speed": 1.1,
  "vo_max_pause": 0.45,
  "vo_style": "perempuan muda bersuara cerah dan agak tinggi, dua puluh tahun menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
  "voices": {
@@ -45,7 +45,18 @@
    "jeda": {
     "kubanting": 0.4
    },
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s01b",
+     "at": "Rambutnya"
+    }
+   ]
   },
   {
    "id": "s02",
@@ -55,7 +66,18 @@
    "jeda": {
     "Nadia": 0.4
    },
-   "jeda_akhir": 0.5
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "kepalanya"
+    }
+   ]
   },
   {
    "id": "s03",
@@ -65,7 +87,20 @@
    "jeda": {
     "Dek": 0.5
    },
-   "jeda_akhir": 0.9
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "Di",
+     "mulut": true
+    }
+   ]
   },
   {
    "id": "s04",
@@ -75,7 +110,18 @@
    "jeda": {
     "lidi": 0.4
    },
-   "jeda_akhir": 0.5
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "Dia"
+    }
+   ]
   },
   {
    "id": "s05",
@@ -85,7 +131,20 @@
    "jeda": {
     "disentuh": 0.4
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "Jagain",
+     "mulut": true
+    }
+   ]
   },
   {
    "id": "s06",
@@ -95,7 +154,18 @@
    "jeda": {
     "pecah": 0.5
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "Dia"
+    }
+   ]
   },
   {
    "id": "s07",
@@ -105,7 +175,18 @@
    "jeda": {
     "depanku": 0.4
    },
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "Lehernya"
+    }
+   ]
   },
   {
    "id": "s08",
@@ -115,7 +196,18 @@
    "jeda": {
     "dilempar": 0.3
    },
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "jerit"
+    }
+   ]
   },
   {
    "id": "s09",
@@ -125,7 +217,18 @@
    "jeda": {
     "robek": 0.5
    },
-   "jeda_akhir": 0.7
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "Baru"
+    }
+   ]
   },
   {
    "id": "s10",
@@ -135,7 +238,18 @@
    "jeda": {
     "garis": 0.6
    },
-   "jeda_akhir": 0.9
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "numpuk-numpuk"
+    }
+   ]
   },
   {
    "id": "s11",
@@ -145,7 +259,20 @@
    "jeda": {
     "bilang": 0.6
    },
-   "jeda_akhir": 1.0
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "Kamu",
+     "mulut": true
+    }
+   ]
   },
   {
    "id": "s12",
@@ -155,7 +282,18 @@
    "jeda": {
     "minyak": 0.4
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "Biar"
+    }
+   ]
   },
   {
    "id": "s13",
@@ -165,7 +303,18 @@
    "jeda": {
     "ada": 0.4
    },
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s13b",
+     "at": "kepalanya"
+    }
+   ]
   },
   {
    "id": "s14",
@@ -175,7 +324,18 @@
    "jeda": {
     "botolnya": 0.4
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "Nggak"
+    }
+   ]
   },
   {
    "id": "s15",
@@ -185,7 +345,24 @@
    "jeda": {
     "Nad": 0.7
    },
-   "jeda_akhir": 1.1
+   "jeda_akhir": 1.1,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "mati"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15c",
+     "at": "Bayinya"
+    }
+   ]
   },
   {
    "id": "s16",
@@ -193,7 +370,18 @@
    "music": "hening",
    "sfx": "none",
    "jeda": {},
-   "jeda_akhir": 1.0
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "Udah"
+    }
+   ]
   },
   {
    "id": "s17",
@@ -203,7 +391,18 @@
    "jeda": {
     "rumah": 0.4
    },
-   "jeda_akhir": 0.8
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "Nangis"
+    }
+   ]
   },
   {
    "id": "s18",
@@ -213,8 +412,61 @@
    "jeda": {
     "mana": 0.4
    },
-   "jeda_akhir": 0.6
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "Cari"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18c",
+     "at": "bukain"
+    }
+   ]
   }
  ],
- "narator_tokoh": "NADIA"
+ "narator_tokoh": "NADIA",
+ "vo_pilih": "utuh_7",
+ "vo_pilih_tokoh": {
+  "RENA": 1,
+  "BU MARNI": 3,
+  "NADIA": 1
+ },
+ "cover": {
+  "title": [
+   "SIAPA YANG",
+   "GIGIT LEHER",
+   "BU MARNI?"
+  ],
+  "accent": [
+   1
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 100,
+  "elements": []
+ },
+ "pilihan": {
+  "adegan": "s18",
+  "a": [
+   "CARI BOTOL",
+   "MINYAKNYA"
+  ],
+  "a_at": "Cari",
+  "b": [
+   "BUKAIN",
+   "JENDELANYA"
+  ],
+  "b_at": "bukain",
+  "lanjut": "Part 5",
+  "ajakan": "Kalian jadi Nadia. Pilih yang mana?"
+ }
 }
