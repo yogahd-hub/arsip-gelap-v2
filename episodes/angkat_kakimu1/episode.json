@@ -1,0 +1,232 @@
+{
+ "id": "angkat_kakimu1",
+ "title": "Angkat Kakimu — Part 1",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda bersuara cerah dan agak tinggi, dua puluh dua tahun, menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "VINA": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh dua tahun, berbicara langsung kepada orang di depannya, bersuara penuh, cerah, dan wajar, tegang, sama sekali tidak berbisik"
+  },
+  "SUSTER RATNA": {
+   "voice": "Aoede",
+   "nada": -0.8,
+   "speed": 1.0,
+   "style": "perawat perempuan empat puluh lima tahun, tenang, tegas, dan lelah, bicara pendek-pendek, bersuara penuh"
+  },
+  "NENEK": {
+   "voice": "Gacrux",
+   "nada": -0.8,
+   "speed": 1.0,
+   "style": "nenek tujuh puluh dua tahun, suara tua, hangat, dan agak serak, sayang kepada cucunya, bersuara penuh"
+  },
+  "PAK TONO": {
+   "voice": "Algenib",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "bapak-bapak lima puluh lima tahun, santai, agak ngantuk, ramah, bersuara penuh"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Di rumah sakit ini, kalau lampunya mati, angkat kakimu.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s02",
+   "narration": "Jangan nanya kenapa. Itu kata Suster Ratna, perawat jaga malamnya.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "kenapa": 0.4
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s03",
+   "narration": "Namaku Vina. Aku lagi nungguin Nenek, yang udah tiga tahun nggak bisa jalan.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "Vina": 0.4
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s04",
+   "narration": "Lumpuhnya aneh. Dokter bilang kakinya sehat, nggak ada yang rusak.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "aneh": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s05",
+   "narration": "[NENEK] \"Nenek nggak suka di sini, Vin. Dulu juga dirawat di sini.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Vin": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s06",
+   "narration": "Terus kuperhatiin satu hal. Semua orang di bangsal ini duduknya sama.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "hal": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s07",
+   "narration": "Kakinya di atas kursi semua. Nggak ada satu pun yang nyentuh lantai.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "semua": 0.4
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s08",
+   "narration": "Kecuali Pak Tono. Dia baru datang sore itu, nungguin istrinya.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "Tono": 0.4
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s09",
+   "narration": "[SUSTER RATNA] \"Kakinya dinaikin, Pak.\" [PAK TONO] \"Ah, biarin, Sus. Pegel.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Pak": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s10",
+   "narration": "Jam satu malam, lampunya mati. Semua kaki langsung naik.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mati": 0.7
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s11",
+   "narration": "Terus dari ujung bangsal, ada yang nyeret. Pelan. Berhenti. Nyeret lagi.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "nyeret": 0.6,
+    "Berhenti": 0.6
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s12",
+   "narration": "Ada tangan megang kaki ranjang. Terus badannya ikut, nempel di lantai.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "ranjang": 0.6
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s13",
+   "narration": "Dia lewat persis di bawah kursiku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.2
+  },
+  {
+   "id": "s14",
+   "narration": "Sandalku disentuh. Dibalik. Terus ditaruh lagi, rapi banget.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "disentuh": 0.5,
+    "Dibalik": 0.5
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s15",
+   "narration": "Kayak orang yang lagi nyari ukuran.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s16",
+   "narration": "Terus dia belok. Ke kursi Pak Tono. Kaki Pak Tono masih di lantai.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "belok": 0.5
+   },
+   "jeda_akhir": 1.2
+  },
+  {
+   "id": "s17",
+   "narration": "Aku mau teriak. Tapi lampunya keburu nyala.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "teriak": 0.4
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s18",
+   "narration": "Nggak ada siapa-siapa. Pak Tono baru bangun, terus mau berdiri.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "siapa-siapa": 0.5
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s19",
+   "narration": "[PAK TONO] \"Mbak, kok kaki saya nggak kerasa, ya?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 2.2
+  }
+ ],
+ "narator_tokoh": "VINA"
+}

@@ -1,0 +1,247 @@
+{
+ "id": "angkat_kakimu2",
+ "title": "Angkat Kakimu — Part 2",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda bersuara cerah dan agak tinggi, dua puluh dua tahun, menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "VINA": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh dua tahun, berbicara langsung kepada orang di depannya, bersuara penuh, cerah, dan wajar, tegang, sama sekali tidak berbisik"
+  },
+  "SUSTER RATNA": {
+   "voice": "Aoede",
+   "nada": -0.8,
+   "speed": 1.0,
+   "style": "perawat perempuan empat puluh lima tahun, tenang, tegas, dan lelah, bicara pendek-pendek, bersuara penuh"
+  },
+  "NENEK": {
+   "voice": "Gacrux",
+   "nada": -0.8,
+   "speed": 1.0,
+   "style": "nenek tujuh puluh dua tahun, suara tua, hangat, dan agak serak, sayang kepada cucunya, bersuara penuh"
+  },
+  "SUSTER NGESOT BISIK": {
+   "voice": "Kore",
+   "nada": 0,
+   "speed": 1.0,
+   "keras": -3,
+   "style": "perawat perempuan muda berbisik pelan, lembut, dan sopan tepat di dekat telinga, setiap kata tetap terdengar jelas"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Kaki Pak Tono utuh, tapi nggak bisa berdiri.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "utuh": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Vina. Di bangsal ini, tiap lampu mati, ada yang ngambil kaki orang.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Vina": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s03",
+   "narration": "Dokternya bingung. Katanya, sarafnya bagus, tulangnya juga bagus.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "bingung": 0.4
+   },
+   "jeda_akhir": 0.4
+  },
+  {
+   "id": "s04",
+   "narration": "Persis kayak omongan dokter soal Nenek, tiga tahun lalu.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Nenek": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s05",
+   "narration": "[VINA] \"Nek, dulu waktu dirawat di sini, lampunya pernah mati?\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Nek": 0.3
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s06",
+   "narration": "[NENEK] \"Pernah. Kaki Nenek waktu itu lagi di bawah.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Pernah": 0.6
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s07",
+   "narration": "Kudatangi Suster Ratna. Kutanya, itu siapa yang di bawah?",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Ratna": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s08",
+   "narration": "[SUSTER RATNA] \"Dulu perawat sini. Ketinggalan waktu bangsal lama ditutup, padahal dia nggak bisa jalan.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "sini": 0.5
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s09",
+   "narration": "Makanya dia nyari kaki. Sepasang aja. Tapi sampai sekarang belum ada yang pas.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "aja": 0.5
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s10",
+   "narration": "Malam itu aku nggak mau tidur. Kakiku kulipat, kuikat pakai selimut.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "tidur": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s11",
+   "narration": "Tapi jam tiga, aku ketiduran juga. Selimutnya lepas.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "juga": 0.4
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s12",
+   "narration": "Aku kebangun gara-gara dingin. Lampunya udah mati.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "dingin": 0.5
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s13",
+   "narration": "Ada jari dingin di telapak kakiku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.4
+  },
+  {
+   "id": "s14",
+   "narration": "Jarinya jalan. Dari tumit, pelan-pelan, sampai ke jempol.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "jalan": 0.5,
+    "tumit": 0.3
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s15",
+   "narration": "Dia lagi ngukur. Satu jengkal, persis dari ujung ke ujung.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "ngukur": 0.6
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s16",
+   "narration": "Terus dia ngangkat muka. Buat pertama kalinya, dia ngelihat aku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "muka": 0.7
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s17",
+   "narration": "[SUSTER NGESOT BISIK] \"Pas. Ini yang pas.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.6
+  },
+  {
+   "id": "s18",
+   "narration": "Kutarik kakiku sekuat tenaga. Lampunya nyala. Dia udah nggak ada.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tenaga": 0.5,
+    "nyala": 0.4
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s19",
+   "narration": "Tapi di telapakku ada bekasnya. Lima jari, biru.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "bekasnya": 0.5
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s20",
+   "narration": "Kalian jadi aku, pilih mana? Bawa Nenek keluar malam ini, atau bertahan di kursi sampai pagi?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mana": 0.4
+   },
+   "jeda_akhir": 0.6
+  }
+ ],
+ "narator_tokoh": "VINA"
+}
