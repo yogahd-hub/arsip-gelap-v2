@@ -1,0 +1,4 @@
+s08b AMAN
+TOTAL 0
+
+TERANG s08b [66] gelap% [8]
