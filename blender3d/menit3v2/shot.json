@@ -1,0 +1,281 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+],
+[
+"b",
+"Kuncinya"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"dikejar"
+],
+[
+"c",
+"lebih"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"Berarti"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"Orang"
+],
+[
+"c",
+"jalannya"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"malah"
+],
+[
+"c",
+"Jangan"
+]
+],
+"s06": [
+[
+"a"
+],
+[
+"b",
+"satu"
+]
+],
+"s07": [
+[
+"a"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"Sekarang"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"dia"
+]
+],
+"s10": [
+[
+"a"
+],
+[
+"b",
+"remang"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"nyari"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"sama"
+]
+],
+"s13": [
+[
+"a"
+],
+[
+"b",
+"sudah"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"Kamera"
+],
+[
+"c",
+"kayak"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"Kaus"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"bukan"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"bukan"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"Kalian"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"pecahin"
+]
+]
+},
+"cctv": {
+"s02b": [
+"00.05",
+"RUANG TENGAH",
+2
+],
+"s06b": [
+"00.06",
+"RUANG TENGAH",
+2
+],
+"s08b": [
+"00.07",
+"RUANG TENGAH",
+2
+],
+"s14b": [
+"00.09",
+"",
+4
+],
+"s14c": [
+"00.09",
+"",
+4
+],
+"s15a": [
+"00.09",
+"",
+4
+],
+"s15b": [
+"00.09",
+"",
+4
+],
+"s16a": [
+"00.09",
+"",
+4
+],
+"s16b": [
+"00.09",
+"",
+4
+]
+},
+"mulut": [
+"s02a",
+"s02c",
+"s03b",
+"s05a",
+"s05c",
+"s07a",
+"s08a",
+"s09a",
+"s10b",
+"s13a",
+"s17a",
+"s18b"
+],
+"ep": {
+"cover": {
+"title": [
+"KENAPA DIA",
+"SELALU TAHU",
+"AKU DI MANA?"
+],
+"accent": [
+1
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 104,
+"elements": []
+},
+"pilihan": {
+"adegan": "s19",
+"a": [
+"CARI",
+"SARI"
+],
+"a_at": "Cari",
+"b": [
+"PECAHIN",
+"JENDELA"
+],
+"b_at": "pecahin",
+"lanjut": "Part 4",
+"ajakan": "Kalian jadi Rani. Pilih yang mana?"
+}
+}
+}

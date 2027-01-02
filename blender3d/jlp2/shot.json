@@ -1,0 +1,216 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"cermin"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"senyum"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"bilang"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"Kali"
+]
+],
+"s06": [
+[
+"a"
+],
+[
+"b",
+"Dewi"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"Kamu"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"lihat"
+],
+[
+"c",
+"giliran"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"jawab"
+]
+],
+"s10": [
+[
+"a"
+],
+[
+"b",
+"Kursi"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"Pelan"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"Berarti"
+]
+],
+"s13": [
+[
+"a"
+],
+[
+"b",
+"celah"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"Dia"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"lari"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"Dinginnya"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"Nis"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"Dewi"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"kabur"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s04a",
+"s07b",
+"s08a",
+"s08c",
+"s17b"
+],
+"ep": {
+"cover": {
+"title": [
+"KAKI SIAPA",
+"DI DEPAN",
+"PINTUKU?"
+],
+"accent": [
+0
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 108,
+"elements": []
+},
+"pilihan": {
+"adegan": "s19",
+"a": [
+"KE KAMAR",
+"DEWI"
+],
+"a_at": "Pindah",
+"b": [
+"KABUR LEWAT",
+"GERBANG"
+],
+"b_at": "kabur",
+"lanjut": "Part 3",
+"ajakan": "Kalian jadi Nisa. Pilih yang mana?"
+}
+}
+}

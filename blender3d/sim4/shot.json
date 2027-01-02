@@ -1,0 +1,217 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+],
+[
+"b",
+"Rambutnya"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"kepalanya"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"Di"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"Dia"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"Jagain"
+]
+],
+"s06": [
+[
+"a"
+],
+[
+"b",
+"Dia"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"Lehernya"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"jerit"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"Baru"
+]
+],
+"s10": [
+[
+"a"
+],
+[
+"b",
+"numpuk-numpuk"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"Kamu"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"Biar"
+]
+],
+"s13": [
+[
+"a"
+],
+[
+"b",
+"kepalanya"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"Nggak"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"mati"
+],
+[
+"c",
+"Bayinya"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"Udah"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"Nangis"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"Cari"
+],
+[
+"c",
+"bukain"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s03a",
+"s03b",
+"s05a",
+"s05b",
+"s11a",
+"s11b",
+"s15a"
+],
+"ep": {
+"cover": {
+"title": [
+"SIAPA YANG",
+"GIGIT LEHER",
+"BU MARNI?"
+],
+"accent": [
+1
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 100,
+"elements": []
+},
+"pilihan": {
+"adegan": "s18",
+"a": [
+"CARI BOTOL",
+"MINYAKNYA"
+],
+"a_at": "Cari",
+"b": [
+"BUKAIN",
+"JENDELANYA"
+],
+"b_at": "bukain",
+"lanjut": "Part 5",
+"ajakan": "Kalian jadi Nadia. Pilih yang mana?"
+}
+}
+}

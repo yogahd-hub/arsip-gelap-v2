@@ -1,0 +1,87 @@
+{
+ "nisa": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 22,
+  "seed": 4417,
+  "rambut": "bob",
+  "panjang_rambut": 0.13,
+  "warna_rambut": "hitam",
+  "pakai": [
+   "kaos",
+   "lengan_panjang",
+   "celana"
+  ],
+  "badan": 0.42,
+  "tinggi": 0.45
+ },
+ "sekar": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 23,
+  "seed": 9052,
+  "rambut": "panjang",
+  "panjang_rambut": 0.52,
+  "warna_rambut": "hitam",
+  "kulit": [
+   0.46,
+   0.3,
+   0.215
+  ],
+  "pakai": [
+   "gaun"
+  ],
+  "badan": 0.18,
+  "tinggi": 0.55
+ },
+ "dewi": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 27,
+  "seed": 8815,
+  "rambut": "kuncir",
+  "panjang_rambut": 0.18,
+  "warna_rambut": "hitam",
+  "pakai": [
+   "hoodie",
+   "lengan_panjang",
+   "celana"
+  ],
+  "badan": 0.3,
+  "tinggi": 0.52
+ },
+ "yuli": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 24,
+  "seed": 1377,
+  "rambut": "bob",
+  "warna_rambut": "hitam",
+  "pakai": [
+   "kaos",
+   "rok"
+  ],
+  "badan": 0.2,
+  "tinggi": 0.32,
+  "panjang_rambut": 0.04
+ },
+ "ratmi": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 57,
+  "seed": 1284,
+  "rambut": "cepak",
+  "warna_rambut": [
+   0.17,
+   0.165,
+   0.16
+  ],
+  "pakai": [
+   "kemeja",
+   "lengan_panjang",
+   "sarung"
+  ],
+  "badan": 0.8,
+  "tinggi": 0.4
+ }
+}

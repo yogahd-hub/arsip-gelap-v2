@@ -1,0 +1,241 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+],
+[
+"b",
+"cuma"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"ngetuk"
+],
+[
+"c",
+"Bapak"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"dikubur"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"Matanya"
+],
+[
+"c",
+"Terus"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"napas"
+]
+],
+"s06": [
+[
+"a"
+],
+[
+"b",
+"Sekarang"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"papan"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"Mukanya"
+],
+[
+"c",
+"mundur"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"Buang"
+]
+],
+"s10": [
+[
+"a"
+],
+[
+"b",
+"nggak"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"Jadi"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"Pelan-pelan"
+]
+],
+"s13": [
+[
+"a"
+],
+[
+"b",
+"@sesudah diketuk"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"Badannya"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"Bungkusannya"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"Dimas"
+],
+[
+"c",
+"hari"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"sekarang"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"Senin"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"Mbak"
+]
+],
+"s20": [
+[
+"a"
+],
+[
+"b",
+"pura-pura"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s02a",
+"s02c",
+"s04a",
+"s09b",
+"s19b"
+],
+"ep": {
+"cover": {
+"title": [
+"SIAPA YANG",
+"DIBUKAIN",
+"BAPAK?"
+],
+"accent": [
+1
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 104,
+"elements": []
+},
+"pilihan": {
+"adegan": "s20",
+"a": [
+"BUKA",
+"PINTUNYA"
+],
+"a_at": "Buka",
+"b": [
+"PURA-PURA",
+"NGGAK TAHU"
+],
+"b_at": "pura-pura",
+"lanjut": "Part 5",
+"ajakan": "Kalian jadi Laras. Pilih yang mana?"
+}
+}
+}

@@ -1,0 +1,255 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"belakang"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"jalan"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"geser"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"c",
+"Itu"
+],
+[
+"b",
+"Suaranya"
+]
+],
+"s06": [
+[
+"a"
+],
+[
+"b",
+"Dia"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"matanya"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"naik"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"@sesudah diketuk"
+]
+],
+"s10": [
+[
+"a"
+],
+[
+"b",
+"@sesudah dibawa"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"Tanganku"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"dibukain"
+]
+],
+"s13": [
+[
+"a"
+],
+[
+"b",
+"@sesudah tenaga"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"pertama"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"Terus"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"ngelilit"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"Tapi"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"Kosong"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"Bapak"
+]
+],
+"s20": [
+[
+"a"
+],
+[
+"b",
+"kupasang"
+]
+],
+"s21": [
+[
+"a"
+],
+[
+"b",
+"Ibu"
+]
+],
+"s22": [
+[
+"a"
+],
+[
+"b",
+"Tapi"
+],
+[
+"c",
+"@sesudah aku"
+]
+],
+"s23": [
+[
+"a"
+],
+[
+"b",
+"nanya"
+],
+[
+"c",
+"Laras"
+],
+[
+"d",
+"@akhir"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s05a",
+"s05c",
+"s06a",
+"s07a",
+"s10a",
+"s10b",
+"s23c"
+],
+"ep": {
+"cover": {
+"title": [
+"PINTUNYA",
+"DIBUKA",
+"ATAU JANGAN?"
+],
+"accent": [
+1
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 104,
+"elements": []
+},
+"tamat": {
+"teks": "TAMAT",
+"detik": 3
+}
+}
+}

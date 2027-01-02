@@ -1,0 +1,11 @@
+"""Part 5 (tamat). Kolom Efek: detak s01, hit s05 @hitam, jeritan s06 @Jeritannya, api besar s08 @Apinya, benda jatuh s09 @Gelinding, tangis bayi s17 @lahir."""
+import importlib.util as _u; _s = _u.spec_from_file_location('efek_sim1', __file__.rsplit('/', 2)[0] + '/sim1/efek.py'); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); hit, seret, rumble = _m.hit, _m.seret, _m.rumble
+def efek(X):
+    t, alas = X.taruh, X.alas; ada = lambda s, k, l: X.K.get(s, {}).get(k, l); kayu = (.9, .16, 5000)
+    alas('s01a', 's01b', 'jam', -17); t('s01b', .15, 'foley-wood-slide', -13); alas('s02a', 's03b', 'ruang', -29); t('s02a', .5, 'kayu_2', -18); t('s02a', 1.7, 'foley-wood-slide', -18); t('s03a', .85, 'mendarat', -18, nada=1.2); alas('s04a', 's05b', 'ruang', -31)
+    t('s04b', .4, 'tuang', -15); [t('s05a', .35 + .47 * i, 'kaca1', -19, nada=1.1 + .05 * i) for i in range(4)]; t('s05b', .35, 'kaca1', -17); hit(X, 's05b', 'hitam', 1.6)
+    t('s06a', .5, 'seret_basah', -13, gema=(1.8, .28, 3000)); t('s06b', .03, 'jerit', -9, nada=.90, gema=(2.6, .34, 4000)); t('s06b', .1, 'impact-deep-soft', -13, nada=.7); t('s07a', .05, 'seret_basah', -16)
+    alas('s08a', 's11b', 'api_k', -25); t('s08a', .55, 'tuang', -19, nada=.8); t('s08b', .03, 'api_besar', -9); j = max(.45, ada('s09a', 'jatuh', .7)); t('s09a', j - .02, 'mendarat', -9, nada=.9); t('s09a', j + .36, 'ketuklembut', -13, nada=.7); [t('s09b', .05 + .24 * i, 'ketuklembut', -15 - 1.5 * i, nada=.75) for i in range(4)]
+    t('s12a', .2, 'kain', -19); [t('s12b', .15 + .36 * i, 'ketuklembut', -17, nada=.8) for i in range(6)]; alas('s13a', 's16b', 'burung_j', -32) if 0 else None; t('s13a', .6, 'burung', -25, gema=(1.4, .3, 4000), hi=5000); t('s14a', .2, 'kain', -17); t('s15a', .5, 'kain', -19)
+    b = ada('s17a', 'batuk', .6); t('s17a', max(.05, b), 'batuk', -11, nada=1.12); t('s17b', max(.05, ada('s17b', 'lahir', 1.4) - .1), 'bayi', -13, gema=(.9, .16, 5000)); t('s18a', .8, 'tuang', -19, nada=1.2); t('s18a', .1, 'burung', -26, hi=6000); t('s18b', .9, 'burung', -27, nada=1.1, hi=6000)
+    t('s19a', .3, 'kain', -19); t('s19b', .2, 'kain', -17); t('s19b', .95, 'kain', -18); t('s21b', .5, 'kait', -15); t('s21b', .9, 'kain', -14, nada=.8); rumble(X, 's22b', 'x', .15)

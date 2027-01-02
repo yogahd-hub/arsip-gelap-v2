@@ -1,0 +1,231 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+],
+[
+"b",
+"tapi"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"Di"
+],
+[
+"c",
+"ada"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"Katanya"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"tiga"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"lampunya"
+]
+],
+"s06": [
+[
+"a"
+],
+[
+"b",
+"waktu"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"Kutanya"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"bangsal"
+],
+[
+"c",
+"padahal"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"Tapi"
+]
+],
+"s10": [
+[
+"a"
+],
+[
+"b",
+"Kakiku"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"aku"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"Lampunya"
+]
+],
+"s13": [
+[
+"a"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"pelan-pelan"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"Satu"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"Buat"
+]
+],
+"s17": [
+[
+"a"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"Lampunya"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"Lima"
+]
+],
+"s20": [
+[
+"a"
+],
+[
+"b",
+"Bawa"
+],
+[
+"c",
+"bertahan"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s05a",
+"s05b",
+"s06a",
+"s06b",
+"s08a",
+"s08c",
+"s17a"
+],
+"ep": {
+"cover": {
+"title": [
+"DIA LAGI",
+"NYARI UKURAN",
+"SIAPA?"
+],
+"accent": [
+2
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 100,
+"elements": []
+},
+"pilihan": {
+"adegan": "s20",
+"a": [
+"BAWA NENEK",
+"KELUAR"
+],
+"a_at": "Bawa",
+"b": [
+"BERTAHAN",
+"SAMPAI PAGI"
+],
+"b_at": "bertahan",
+"lanjut": "Part 3",
+"ajakan": "Kalian jadi Vina. Pilih yang mana?"
+}
+}
+}

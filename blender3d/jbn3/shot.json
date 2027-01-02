@@ -1,0 +1,233 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"Jangan"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"pakai"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"dengerin"
+],
+[
+"c",
+"Aku"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"Kali"
+]
+],
+"s06": [
+[
+"a"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"Selendangnya"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"Dari"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"jam"
+]
+],
+"s10": [
+[
+"a"
+],
+[
+"b",
+"Gitu"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"Bagas"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"Tapi"
+]
+],
+"s13": [
+[
+"a"
+],
+[
+"b",
+"dari"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"dia"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"gamelannya"
+],
+[
+"c",
+"Dia"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"bangun"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"Badannya"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"satu-satu"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"Ini"
+]
+],
+"s20": [
+[
+"a"
+],
+[
+"b",
+"Tanya"
+],
+[
+"c",
+"seret"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s04a",
+"s04b",
+"s09a",
+"s09b",
+"s11a",
+"s16a",
+"s16b",
+"s19a",
+"s19b"
+],
+"ep": {
+"cover": {
+"title": [
+"GAMELANNYA",
+"BERHENTI.",
+"DIA BELUM."
+],
+"accent": [
+2
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 100,
+"elements": []
+},
+"pilihan": {
+"adegan": "s20",
+"a": [
+"TANYA",
+"MBAH LASTRI"
+],
+"a_at": "Tanya",
+"b": [
+"SERET BAGAS",
+"KELUAR"
+],
+"b_at": "seret",
+"lanjut": "Part 4",
+"ajakan": "Kalian jadi Ayu. Pilih yang mana?"
+}
+}
+}

@@ -1,0 +1,245 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+],
+[
+"b",
+"Dimas"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"dikubur"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"berdiri"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"udah"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"Jariku"
+]
+],
+"s06": [
+[
+"a"
+],
+[
+"b",
+"Jadi"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"Bunganya"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"Tanahnya"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"jongkok"
+]
+],
+"s10": [
+[
+"a"
+],
+[
+"b",
+"Pulang"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"Bukan"
+],
+[
+"c",
+"Jangan"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"kerah"
+],
+[
+"c",
+"Lehernya"
+]
+],
+"s13": [
+[
+"a"
+],
+[
+"b",
+"Dia"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"Kali"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"Grendel"
+],
+[
+"c",
+"Terus"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"Ibu"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"anakku"
+],
+[
+"c",
+"Biarin"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"lompat"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"mati"
+],
+[
+"c",
+"Tinggal"
+]
+],
+"s20": [
+[
+"a"
+],
+[
+"b",
+"balik"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s04b",
+"s10b",
+"s11a",
+"s11b",
+"s17b"
+],
+"ep": {
+"cover": {
+"title": [
+"KUBURAN",
+"SIAPA YANG",
+"SATU LAGI?"
+],
+"accent": [
+2
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 104,
+"elements": []
+},
+"pilihan": {
+"adegan": "s20",
+"a": [
+"PAKSA BAPAK",
+"NGOMONG"
+],
+"a_at": "Paksa",
+"b": [
+"BALIK",
+"KE MAKAM"
+],
+"b_at": "balik",
+"lanjut": "Part 4",
+"ajakan": "Kalian jadi Laras. Pilih yang mana?"
+}
+}
+}

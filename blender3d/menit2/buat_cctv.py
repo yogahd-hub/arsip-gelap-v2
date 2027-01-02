@@ -1,0 +1,7 @@
+"""Gambar rekaman baru Part 2. python3 menit2/buat_cctv.py"""
+import os, sys; D = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [D, os.path.dirname(D)]
+import bpy, kit, cv2, numpy as np; from scenes import *
+def foto(f, c, no, jam, w=480):
+    S = bpy.context.scene; r = S.render; y = S.cycles; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = w, w * 3 // 4; y.samples = 12; y.use_denoising = True; y.max_bounces = 3; y.min_transparent_bounces = 64; S.view_settings.exposure = 1.0; r.image_settings.file_format = 'JPEG'; r.filepath = f; bpy.ops.render.render(write_still=True); im = cv2.imread(f).astype(np.float32); im[::4] *= .72; im = im.clip(0, 255).astype(np.uint8); cv2.putText(im, f'CAM 0{no}', (16, 34), 0, .85, (190, 255, 200), 2, 16); s = cv2.getTextSize(jam, 0, .95, 2)[0][0]; cv2.putText(im, jam, (w - s - 14, w * 3 // 4 - 16), 0, .95, (190, 255, 200), 2, 16); cv2.imwrite(f, im, [1, 90])
+if len(sys.argv) < 2: kit.reset(); u = M.s19a(); u(1, 3); [bpy.data.objects.remove(o) for o in list(bpy.context.scene.objects) if o.parent == bpy.context.scene.camera]; [o.__setattr__('hide_render', True) for o in milik('rani')]; foto(M.SD + '/cctv/kolong_kosong.jpg', None, 3, '00:06')
+kit.reset(); suasana(.004, (.002, .010, .004), (0, .002, .001)); K = Kamar(nyala=0, kursi=None, pintu=1.55); R = Ruang(0); hijau((-1.2, 7.4, 2.7), (.6, 4.4, .8), 120, .5); c = Cam(62); c.at((-1.7, 8.2, 2.5), (.66, 4.1, 1.12)); foto(D + '/cctv/pintu_buka.jpg', c, 2, '00:08:55', 540)

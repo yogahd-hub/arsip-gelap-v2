@@ -1,0 +1,205 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"Ada"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"Badannya"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"Lari"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"lampu"
+]
+],
+"s06": [
+[
+"a"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"itu"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"Kakimu"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"Kursinya"
+]
+],
+"s10": [
+[
+"a"
+],
+[
+"b",
+"Dia"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"Tapi"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"megang"
+]
+],
+"s13": [
+[
+"a"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"bayangan"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"Sekarang"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"Makin"
+]
+],
+"s17": [
+[
+"a"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"Pintu"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"Balik"
+],
+[
+"c",
+"terus"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s04a",
+"s04b",
+"s08a",
+"s08b",
+"s12a",
+"s12b"
+],
+"ep": {
+"cover": {
+"title": [
+"KENAPA DIA",
+"MAKIN LAMA",
+"MAKIN TINGGI?"
+],
+"accent": [
+2
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 100,
+"elements": []
+},
+"pilihan": {
+"adegan": "s19",
+"a": [
+"BALIK",
+"KE BANGSAL"
+],
+"a_at": "Balik",
+"b": [
+"TERUS KE",
+"PINTU KELUAR"
+],
+"b_at": "terus",
+"lanjut": "Part 4",
+"ajakan": "Kalian jadi Vina. Pilih yang mana?"
+}
+}
+}

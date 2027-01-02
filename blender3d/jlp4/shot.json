@@ -1,0 +1,227 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"Tinggal"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"sampai"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"ngasih"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"teman-temannya"
+]
+],
+"s06": [
+[
+"a"
+],
+[
+"b",
+"perempuan"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"tahu"
+]
+],
+"s08": [
+[
+"a"
+],
+[
+"b",
+"Sekar"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"Jadi"
+]
+],
+"s10": [
+[
+"a"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"adikku"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"Tadi"
+]
+],
+"s13": [
+[
+"a"
+],
+[
+"b",
+"Rara"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"dengerin"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"Sebentar"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"siulannya"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"berdiri"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"jalan"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"dinding"
+]
+],
+"s20": [
+[
+"a"
+],
+[
+"b",
+"Ambil"
+],
+[
+"c",
+"kunci"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s05a",
+"s07a",
+"s07b",
+"s09a",
+"s12a",
+"s12b",
+"s14a",
+"s15a",
+"s15b",
+"s05b",
+"s09b"
+],
+"ep": {
+"cover": {
+"title": [
+"KENAPA KOS",
+"INI MURAH",
+"BANGET?"
+],
+"accent": [
+1
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 108,
+"elements": []
+},
+"pilihan": {
+"adegan": "s20",
+"a": [
+"AMBIL HP",
+"KABARIN RARA"
+],
+"a_at": "Ambil",
+"b": [
+"AMBIL KUNCI",
+"GERBANG"
+],
+"b_at": "kunci",
+"lanjut": "Part 5 (tamat)",
+"ajakan": "Kalian jadi Nisa. Pilih yang mana?"
+}
+}
+}

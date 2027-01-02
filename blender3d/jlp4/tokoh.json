@@ -1,0 +1,72 @@
+{
+ "sundel": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 23,
+  "seed": 9052,
+  "rambut": "panjang",
+  "panjang_rambut": 0.62,
+  "warna_rambut": "hitam",
+  "kulit": [
+   0.5,
+   0.47,
+   0.42
+  ],
+  "pakai": [
+   "gamis"
+  ],
+  "badan": 0.18,
+  "tinggi": 0.66
+ },
+ "sekar_p": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 23,
+  "seed": 9052,
+  "rambut": "panjang",
+  "panjang_rambut": 0.6,
+  "warna_rambut": "hitam",
+  "kulit": [
+   0.46,
+   0.3,
+   0.215
+  ],
+  "pakai": [
+   "gamis"
+  ],
+  "badan": 0.18,
+  "tinggi": 0.66
+ },
+ "rara": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 18,
+  "seed": 4417,
+  "rambut": "kuncir",
+  "panjang_rambut": 0.2,
+  "warna_rambut": "hitam",
+  "pakai": [
+   "hoodie",
+   "lengan_panjang",
+   "celana",
+   "sepatu"
+  ],
+  "badan": 0.26,
+  "tinggi": 0.32
+ },
+ "ratmi_m": {
+  "ras": "indonesia",
+  "kelamin": "P",
+  "umur": 44,
+  "seed": 1284,
+  "rambut": "cepak",
+  "warna_rambut": "hitam",
+  "pakai": [
+   "kemeja",
+   "lengan_panjang",
+   "sarung"
+  ],
+  "badan": 0.8,
+  "tinggi": 0.4
+ }
+}

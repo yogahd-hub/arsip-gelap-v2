@@ -1,0 +1,8 @@
+"""Part 2. Kolom Efek: rumble s04 @Nenek, hit s16 @ngangkat, lampu nyala s18 @nyala."""
+import importlib.util as _u; _s = _u.spec_from_file_location('efek_akk1', __file__.rsplit('/', 2)[0] + '/akk1/efek.py'); _m = _u.module_from_spec(_s); _s.loader.exec_module(_m); hit, rumble, seretan, padam, nyala, GM = _m.hit, _m.rumble, _m.seretan, _m.padam, _m.nyala, _m.GM
+def efek(X):
+    t, alas = X.taruh, X.alas; ada = lambda s, k, l: X.K.get(s, {}).get(k, l)
+    alas('s01a', 's03b', 'ruang', -29); t('s01a', .2, 'kain', -17); t('s01b', .95, 'kursi', -19, nada=.8); [t('s03a', .35 + .78 * i, 'ketuklembut', -20, nada=1.3) for i in range(2)]; rumble(X, 's04a', 'nenek', 1.77); alas('s05a', 's08a', 'ruang', -31); [t('s07a', .1 + .48 * i, 'ketuklembut', -19, nada=.9) for i in range(3)]
+    alas('s08b', 's08b', 'angin', -27, hi=900); t('s08b', .35, 'kait', -19, gema=(2.2, .4, 2500)); alas('s09a', 's09b', 'angin', -26, hi=900); t('s09b', .5, 'seretan', -19, gema=(2.6, .55, 1600)); t('s10a', .3, 'kain', -18); t('s10b', .3, 'kain', -14); t('s10b', 1.5, 'kain', -17, nada=1.15); alas('s11a', 's11b', 'jam', -25); t('s11b', .9, 'kain', -19, nada=.8)
+    alas('s12a', 's17a', 'angin', -33, hi=900); padam(X, 's12a', .02, -15); t('s13a', .55, 'napas', -24, nada=1.1); t('s14a', .2, 'kain', -28, hi=1800); alas('s13a', 's15b', 'jantung', -24); t('s14b', .5, 'napas', -18, nada=1.15); hit(X, 's16a', 'ngangkat', .68); t('s18a', .35, 'kain', -13); t('s18a', .6, 'kursi', -16); nyala(X, 's18b', ada('s18b', 'nyala', .5)); alas('s19a', 's20b', 'ruang', -29)
+    [t('s20a', a, 'neon_nyala', -22, gema=(1.8, .4, 3000)) for a in (.3, 1.3)]; alas('s20c', 's20c', 'jam', -24)
