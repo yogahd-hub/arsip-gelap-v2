@@ -1,0 +1,7 @@
+s12a TEMBUS
+   lantai.001 x ngesot.baju: 6.0 cm di frame 95
+   lantai.001 x ngesot.kulit: 3.8 cm di frame 32
+   genset.001 x ngesot.kulit: 1.7 cm di frame 0
+TOTAL 3
+
+TERANG s12a [51] gelap% [33]
