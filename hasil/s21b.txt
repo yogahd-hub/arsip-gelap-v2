@@ -1,0 +1,5 @@
+s21b TEMBUS
+   ngesot.kulit x box.002: 2.5 cm di frame 0
+TOTAL 1
+
+TERANG s21b [102] gelap% [1]
