@@ -1,0 +1,7 @@
+s09b TEMBUS
+   kursi_roda.001 x vina.kulit: 1.5 cm di frame 21
+   kursi_roda.003 x vina.kulit: 1.3 cm di frame 31
+   kursi_roda.001 x vina.baju: 1.2 cm di frame 10
+TOTAL 3
+
+TERANG s09b [40] gelap% [25]
