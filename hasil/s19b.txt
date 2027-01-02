@@ -1,0 +1,7 @@
+s19b TEMBUS
+   lantai.001 x vina.baju: 3.7 cm di frame 10
+   lantai.001 x vina.celana: 2.0 cm di frame 115
+   kursi_roda.002 x vina.kulit: 1.3 cm di frame 115
+TOTAL 3
+
+TERANG s19b [52] gelap% [9]

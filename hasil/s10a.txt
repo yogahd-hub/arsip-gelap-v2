@@ -1,0 +1,6 @@
+s10a TEMBUS
+   kursi_roda.002 x vina.kulit: 1.2 cm di frame 57
+   kursi_roda.001 x vina.kulit: 1.2 cm di frame 0
+TOTAL 2
+
+TERANG s10a [38] gelap% [30]
