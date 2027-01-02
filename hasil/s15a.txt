@@ -1,0 +1,7 @@
+s15a TEMBUS
+   vina.baju [lowerarm] x vina.celana (badan sendiri): 7.8 cm di frame 0
+   lantai.001 x vina.baju: 3.7 cm di frame 42
+   lantai.001 x vina.celana: 2.0 cm di frame 42
+TOTAL 3
+
+TERANG s15a [50] gelap% [12]

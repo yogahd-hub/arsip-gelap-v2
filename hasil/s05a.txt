@@ -1,0 +1,8 @@
+s05a TEMBUS
+   kursi_roda.003 x vina.kulit: 12.2 cm di frame 11
+   roda.004 x vina.kulit: 1.4 cm di frame 34
+   roda.001 x vina.kulit: 1.4 cm di frame 11
+   kursi_roda.001 x vina.baju: 1.2 cm di frame 11
+TOTAL 4
+
+TERANG s05a [57] gelap% [11]
