@@ -1,0 +1,6 @@
+s20a TEMBUS
+   lantai.001 x vina.baju: 3.7 cm di frame 45
+   lantai.001 x vina.celana: 1.9 cm di frame 34
+TOTAL 2
+
+TERANG s20a [63] gelap% [9]
