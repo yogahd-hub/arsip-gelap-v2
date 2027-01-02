@@ -1,0 +1,4 @@
+s16c AMAN
+TOTAL 0
+
+TERANG s16c [72] gelap% [2]

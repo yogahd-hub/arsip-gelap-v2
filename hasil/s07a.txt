@@ -1,0 +1,5 @@
+s07a TEMBUS
+   kursi_roda.001 x vina.kulit: 1.4 cm di frame 0
+TOTAL 1
+
+TERANG s07a [52] gelap% [19]
