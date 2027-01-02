@@ -1,0 +1,5 @@
+s21a TEMBUS
+   daun_p x nenek.kulit: 2.0 cm di frame 42
+TOTAL 1
+
+TERANG s21a [79] gelap% [3]
