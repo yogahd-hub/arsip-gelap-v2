@@ -1,0 +1,6 @@
+s04a TEMBUS
+   roda.001 x vina.kulit: 1.4 cm di frame 9
+   roda.004 x vina.kulit: 1.4 cm di frame 9
+TOTAL 2
+
+TERANG s04a [43] gelap% [24]
