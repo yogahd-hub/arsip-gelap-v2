@@ -1,0 +1,522 @@
+{
+ "id": "angkat_kakimu5",
+ "title": "Angkat Kakimu — Part 5",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 1.05,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda bersuara cerah dan agak tinggi, dua puluh dua tahun, menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "VINA": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh dua tahun, berbicara langsung kepada orang di depannya, bersuara penuh, cerah, dan wajar, tegang, sama sekali tidak berbisik"
+  },
+  "NENEK": {
+   "voice": "Gacrux",
+   "nada": -0.8,
+   "speed": 1.0,
+   "style": "nenek tujuh puluh dua tahun, suara tua, hangat, dan agak serak, sayang kepada cucunya, bersuara penuh, terharu sampai suaranya bergetar"
+  },
+  "SUSTER NGESOT BISIK": {
+   "voice": "Kore",
+   "nada": 0,
+   "speed": 1.0,
+   "keras": -3,
+   "style": "perawat perempuan muda berbisik pelan, lembut, dan sopan tepat di dekat telinga, setiap kata tetap terdengar jelas"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Lantainya nggak boleh kusentuh. Jadi kupakai kursi roda.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kusentuh": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s01b",
+     "at": "Jadi"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Vina. Gensetnya di ujung lorong, dan di belakangku, dia lagi belajar jalan.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Vina": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "Gensetnya"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02c",
+     "at": "dan"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Langkahnya nggak rata. Satu nyeret, satu napak. Makin lama makin lancar.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "rata": 0.4
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "Satu"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03c",
+     "at": "Makin"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "Tanganku udah perih. Rodanya kuputar terus, nggak berani nengok.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "perih": 0.3
+   },
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "Rodanya"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Terus langkahnya jadi cepat. Dia udah bisa lari.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "cepat": 0.6
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "Dia"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Aku masuk ruang genset. Pintunya kubanting, kuganjal pakai kursi roda.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "genset": 0.3
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s06b",
+     "at": "Pintunya"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Tuasnya ada. Di tembok, tinggi. Dari kursi, tanganku nggak nyampe.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "ada": 0.3,
+    "tinggi": 0.5
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "Di"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07c",
+     "at": "Dari"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "Kurang sejengkal aja. Aku harus berdiri.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "aja": 0.7
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "Aku"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Di luar nggak ada suara apa-apa. Kukira dia udah pergi.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "apa-apa": 0.5
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "Kukira"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Kupikir, cuma sedetik. Kutaruh kakiku di lantai.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "sedetik": 0.6
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "Kutaruh"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Tuasnya kena. Dan di pergelangan kakiku, ada yang dingin.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kena": 0.5
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "Dan"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "[SUSTER NGESOT BISIK] \"Pas. Ini yang pas.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.3,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Tuasnya langsung kutarik. Semua lampu nyala.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kutarik": 0.4
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s13b",
+     "at": "Semua"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "Dia hilang. Di lantai cuma ada seragamnya, kosong.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "hilang": 0.6
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "Di"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Terus dari bangsal, aku dengar orang teriak. Teriak seneng.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "bangsal": 0.3
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "Teriak"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "Pak Tono udah bisa berdiri. Deni juga. Suster Ratna lari nyariin aku.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "berdiri": 0.3
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "Deni"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16c",
+     "at": "Suster"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Terus di belakangnya, ada yang jalan pelan-pelan, sambil megang tembok. Nenek.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "tembok": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17b",
+     "at": "sambil"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s17c",
+     "at": "Nenek"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "[NENEK] \"Vin, lihat! Nenek bisa jalan, Vin!\"",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "lihat": 0.3
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "Nenek",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "Aku ketawa, aku nangis. Aku mau berdiri, mau meluk dia.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "nangis": 0.3
+   },
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "Aku"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "narration": "Kakiku nggak mau.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s20a"
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "narration": "[NENEK] \"Vin, sandal kamu ke mana?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 3.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s21a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s21b",
+     "at": "@akhir"
+    }
+   ]
+  }
+ ],
+ "narator_tokoh": "VINA",
+ "cover": {
+  "title": [
+   "SANDAL",
+   "KUNINGNYA",
+   "KE MANA?"
+  ],
+  "accent": [
+   1
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 100,
+  "elements": []
+ },
+ "tamat": {
+  "teks": "TAMAT",
+  "detik": 3
+ },
+ "vo_pilih": "utuh_2",
+ "vo_pilih_tokoh": {
+  "NENEK": 2
+ }
+}
