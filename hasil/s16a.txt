@@ -1,0 +1,7 @@
+s16a TEMBUS
+   tono.kulit x deni.kulit: 30.1 cm di frame 52
+   tono.baju x deni.kulit: 3.6 cm di frame 52
+   tono.kulit x deni.baju: 3.3 cm di frame 10
+TOTAL 3
+
+TERANG s16a [83] gelap% [2]

@@ -1,0 +1,6 @@
+s06a TEMBUS
+   roda.004 x vina.kulit: 1.5 cm di frame 49
+   roda.001 x vina.kulit: 1.4 cm di frame 29
+TOTAL 2
+
+TERANG s06a [33] gelap% [40]
