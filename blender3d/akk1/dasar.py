@@ -108,7 +108,7 @@ def merayap(n, t, dari, ke=None, T=1.25, L=.40, rendah=0., mulai=0., dongak=0., 
     n.panggul_ = P; return P
 def _kaki_lutut(n, W, t, langkah=0, fase=0):
     g = sin(fase)
-    for q, z_ in (('l', 1), ('r', -1)): W['thigh_' + q] = _QY(-5 * z_) @ _QX(-langkah * z_ * g); W['calf_' + q] = _QX(86 - 7 * max(0, z_ * cos(fase)) * (langkah > 0)); W['foot_' + q] = _QX(146); W['ball_' + q] = _QX(146)
+    for q, z_ in (('l', 1), ('r', -1)): W['thigh_' + q] = _QY(-5 * z_) @ _QX(-langkah * z_ * g); W['calf_' + q] = _QX(86 - 7 * max(0, z_ * cos(fase)) * (langkah > 0)); W['foot_' + q] = _QX(164); W['ball_' + q] = _QX(160)
 def berlutut(n, t, dari, ke=None, laju=.16, bungkuk=10, tegak=1.0, langkah=15):
     """Berlutut tegak; ke diisi = bergeser maju lutut demi lutut. tegak 0..1 = bangkit dari membungkuk. Dua lengan menggantung lemas."""
     A = V((*dari[:2], 0)); d = (V((*ke[:2], 0)) - A) if ke is not None else None; rz = n.r.rotation_euler.z if d is None else math.atan2(d.x, -d.y); s = 0; fs = 0
@@ -117,7 +117,7 @@ def berlutut(n, t, dari, ke=None, laju=.16, bungkuk=10, tegak=1.0, langkah=15):
     gerak(n, 'idle-subtle', t * .6); _lurus(n); W = _baca_W(n); q1 = 1 - tegak; b = bungkuk + 62 * q1; sw = 3 * sin(t * 1.1)
     for x, a, y in (('pelvis', .25, .3), ('spine_01', .5, .5), ('spine_02', .8, .8), ('spine_03', 1, 1), ('neck_01', 1.9, 1.6), ('head', 2.4, 2.6)): W[x] = _QY(sw * y + 3.5 * y) @ _QX(a * b * (1 if x not in ('neck_01', 'head') else .55) + (6 if x == 'head' else 0))
     for q in 'lr': W['clavicle_' + q] = W['spine_03'] @ _QX(0)
-    _kaki_lutut(n, W, t, langkah if d is not None else 0, fs); _tulis_W(n, W); n.r.pose.bones['pelvis'].location = (0, 0, 0); n.r.rotation_euler = (0, 0, rz); zs = n.r.scale.z; L_ = _letak_W(n, W); lo = min(L_['calf_l'].z, L_['calf_r'].z); n.r.location = (P.x, P.y, .058 * n.S * zs - lo * zs); upd(); u_ = lambda v: V((cos(rz) * v[0] - sin(rz) * v[1], sin(rz) * v[0] + cos(rz) * v[1], v[2]))
+    _kaki_lutut(n, W, t, langkah if d is not None else 0, fs); _tulis_W(n, W); n.r.pose.bones['pelvis'].location = (0, 0, 0); n.r.rotation_euler = (0, 0, rz); zs = n.r.scale.z; L_ = _letak_W(n, W); lo = min(L_['calf_l'].z, L_['calf_r'].z); n.r.location = (P.x, P.y, (.072 if n.m['sol'] < .005 else .095) * n.S * zs - lo * zs); upd(); u_ = lambda v: V((cos(rz) * v[0] - sin(rz) * v[1], sin(rz) * v[0] + cos(rz) * v[1], v[2]))
     for q, z_ in (('l', 1), ('r', -1)): h = titik(n, 'upperarm_' + q, False); w = sin(t * 1.1 + z_); tgn(n, q, h + u_((.055 * z_ + .012 * w, -.07 - .10 * q1, -.515 * n.S * zs)), u_((-.06 * z_, -.16, -1)), u_((-z_, 0, 0)), siku=u_((.35 * z_, .8, -.3))); n.jari(q, 14, 8)
     return P
 def berdiri_miring(n, t, di=None, rz=None, kuat=1.0):
@@ -242,15 +242,15 @@ class Lorong:
     YL = [1.5 + 3.0 * i for i in range(9)]
     def __init__(s, terang=1.0, tanpa=(), jejak=True, isi_=True, bulan=1.0, buka=(0, 0), y1=27.0, kabut=.010):
         D = [dict(di='depan', pos=0, gaya='kaca', daun=2, ukuran=(1.50, 2.12), warna=(.33, .34, .30)), dict(di='belakang', pos=0, gaya='kaca', daun=2, ukuran=(1.60, 2.15), warna=(.30, .32, .30)), dict(di='kanan', pos=24.2, gaya='besi', warna=(.13, .15, .15), ukuran=(.95, 2.05)), dict(di='kiri', pos=21.5, gaya='besi', warna=(.165, .120, .085), ukuran=(1.05, 2.10))] + [dict(di=d, pos=y, gaya='polos', warna=(.25, .27, .24), nomor=int(y * 3)) for d, y in (('kiri', 4.6), ('kanan', 7.2), ('kiri', 10.4), ('kanan', 13.2), ('kiri', 16.4), ('kanan', 19.0))]
-        s.R = R = P_R.Ruang(2.7, 27.0, 2.95, dinding='dua warna', warna=(.335, .330, .275), warna2=(.120, .190, .165), lantai='keramik', warna_lantai=(.36, .31, .215), plafon='polos', warna_kayu=(.27, .27, .24), pintu=D, jendela=[], lampu='neon', posisi_lampu=[(0, y) for y in s.YL], kuat=.27, hari='malam', tanpa=tanpa, kabut=kabut); s.pk = [p for p in R.pintu]
+        s.R = R = P_R.Ruang(2.7, 27.0, 2.95, dinding='dua warna', warna=(.335, .330, .275), warna2=(.120, .190, .165), lantai='keramik', warna_lantai=(.36, .31, .215), plafon='polos', warna_kayu=(.27, .27, .24), pintu=D, jendela=[], lampu='neon', posisi_lampu=[(0, y) for y in s.YL], kuat=.38, hari='malam', tanpa=tanpa, kabut=kabut); s.pk = [p for p in R.pintu]
         for l in R.lampu: l.e.rotation_euler.z = pi / 2
         R.cahaya.data.energy = 0; s.sg = []
-        if 'belakang' not in tanpa: m = mat('tanda_keluar', (.02, .30, .12), .4, emit=(.05, 1, .38), power=2.2, fog=False); s.mk = m; balok_([(0, 26.93, 2.50, .62, .05, .20)], mat('kotak_tanda', (.05, .06, .055), .5)); balok_([(0, 26.90, 2.50, .58, .01, .165)], m); teks('KELUAR', .115, mat('tks_keluar', (.9, .95, .9), .5, emit=(.9, 1, .92), power=2.5, fog=False), None, (0, 26.885, 2.46)); s.lk = light('AREA', (0, 26.6, 2.30), 9, (.35, 1, .60), .5, target=(0, 25.0, .4), gl=False)
+        if 'belakang' not in tanpa: m = mat('tanda_keluar', (.02, .30, .12), .4, emit=(.03, .75, .28), power=.55, fog=False); s.mk = m; balok_([(0, 26.93, 2.50, .62, .05, .20)], mat('kotak_tanda', (.05, .06, .055), .5)); balok_([(0, 26.90, 2.50, .58, .01, .165)], m); teks('KELUAR', .115, mat('tks_keluar', (.9, .95, .9), .5, emit=(.9, 1, .92), power=1.5, fog=False), None, (0, 26.885, 2.46)); s.lk = light('AREA', (0, 26.6, 2.30), 9, (.35, 1, .60), .5, target=(0, 25.0, .4), gl=False)
         teks('GENSET', .10, mat('tks_gs', (.55, .52, .40), .6), None, (1.333, 24.2, 2.22), (pi / 2, 0, -pi / 2)) if 'kanan' not in tanpa else None
         'kiri' not in tanpa and s.rantai()
         if jejak: s.jejak()
         if isi_: P.kursi(1.08, 10.2, 0, -90, gaya='bangku', warna=(.15, .18, .17), ukuran=(1.4, .40, .42)); PR.tempat_sampah(-1.12, 8.4, warna=(.10, .16, .14)); P.kursi(-1.08, 18.6, 0, 90, gaya='bangku', warna=(.15, .18, .17), ukuran=(1.4, .40, .42))
-        s.bl = [light('AREA', (-1.2, y, 2.3), 3.2 * bulan, BM, .9, target=(.5, y - .4, .0), gl=False) for y in (3, 9, 15, 21)]; s.nyala(terang)
+        s.bl = [light('AREA', (-1.2, y, 2.3), 7.5 * bulan, BM, .9, target=(.5, y - .4, .0), gl=False) for y in (3, 9, 15, 21)]; s.nyala(terang)
     def rantai(s):
         x = -1.298; m = bahan('besi', (.46, .44, .40), metal=.25); g = [(x + .012, 21.5 - .30, 1.20), (x + .03, 21.38, 1.04), (x + .035, 21.52, .99), (x + .03, 21.66, 1.05), (x + .012, 21.82, 1.20)]; g2 = [(x + .012, 21.18, 1.0), (x + .03, 21.36, 1.10), (x + .035, 21.55, 1.13), (x + .03, 21.70, 1.10), (x + .012, 21.84, .98)]
         for G in (g, g2):
@@ -266,7 +266,7 @@ class Lorong:
     def nyala(s, k):
         """k angka atau daftar 9 nilai (0 dekat bangsal .. 8 dekat pintu keluar)."""
         K = list(k) if hasattr(k, '__len__') else [k] * 9; [l.nyala(a) for l, a in zip(s.R.lampu, K)]; s.K = K
-    def tanda(s, k): terang(s.mk, 2.2 * k); s.lk.data.energy = 9 * k
+    def tanda(s, k): terang(s.mk, .55 * k); s.lk.data.energy = 9 * k
 def roda(x, y, putar=0):
     """Kursi roda + besi pijakan di belakang (tempat Vina berdiri). .di(x, y, putar, guling)."""
     k = PR.kursi_roda(x, y, 0, putar, warna=(.05, .065, .075)); K = Rakit(k.e); kr = bahan('krom', 'krom'); [K.p(kr, [(q * .245, .22, .20), (q * .245, .34, .145), (q * .245, .50, .135)], .011) for q in (-1, 1)]; K.p(kr, [(-.245, .46, .136), (.245, .46, .136)], .012, halus=False); K.p(kr, [(-.245, .38, .140), (.245, .38, .140)], .010, halus=False); [o.__setitem__('tempel', 1) for o in K.jadi('pijakan')]
@@ -303,7 +303,7 @@ def rebah(n, t, x, y, rz, miring=1):
     for b, a in (('pelvis', 88), ('spine_01', 87), ('spine_02', 85 - nf), ('spine_03', 83 - nf), ('neck_01', 80)): W[b] = _QZ((3 if b != 'pelvis' else 0) * miring) @ _QX(a)
     W['head'] = _QX(90) @ _QZ(62 * miring)
     for q, s in (('l', 1), ('r', -1)): W['clavicle_' + q] = W['spine_03'].copy(); W['thigh_' + q] = _QZ(7 * s + 2) @ _QX(88.5); W['calf_' + q] = _QZ(9 * s - 4) @ _QX(91); W['foot_' + q] = _QZ(24 * s) @ _QX(160); W['ball_' + q] = W['foot_' + q].copy()
-    _tulis_W(n, W); n.r.pose.bones['pelvis'].location = (0, 0, 0); n.r.rotation_euler = (0, 0, rz); z = n.r.scale.z; L = _letak_W(n, W); n.r.location = (x, y, .128 * n.S * z - L['pelvis'].z * z); upd()
+    _tulis_W(n, W); n.r.pose.bones['pelvis'].location = (0, 0, 0); n.r.rotation_euler = (0, 0, rz); z = n.r.scale.z; L = _letak_W(n, W); n.r.location = (x, y, .168 * n.S * z - L['pelvis'].z * z); upd()
     for q, s in (('l', 1), ('r', -1)): b = titik(n, 'upperarm_' + q, False); u = (.16, -.30) if s * miring > 0 else (.20, .30); p = b + arah(n, (s * u[0], u[1], 0)); p.z = .036; tgn(n, q, p, arah(n, (-.3 * s, -1 if u[1] < 0 else 1, 0)), (0, 0, -1 if u[1] < 0 else 1), siku=arah(n, (1.0 * s, .1, .25))); n.jari(q, 16, 10)
 def campur_sikap(n, A, B_, q):
     """Antara dua potret sikap (PO._potret), q 0..1."""

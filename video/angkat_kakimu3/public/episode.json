@@ -1,0 +1,456 @@
+{
+ "id": "angkat_kakimu3",
+ "title": "Angkat Kakimu — Part 3",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 1.06,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda bersuara cerah dan agak tinggi, dua puluh dua tahun, menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "VINA": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh dua tahun, berbicara langsung kepada orang di depannya, bersuara penuh, cerah, dan wajar, tegang, sama sekali tidak berbisik"
+  },
+  "DENI": {
+   "voice": "Puck",
+   "nada": -0.5,
+   "speed": 1.0,
+   "style": "laki-laki muda dua puluh enam tahun, percaya diri dan nekat, berbicara cepat kepada orang yang baru dikenalnya, bersuara penuh"
+  },
+  "NENEK": {
+   "voice": "Gacrux",
+   "nada": -0.8,
+   "speed": 1.0,
+   "style": "nenek tujuh puluh dua tahun, suara tua, hangat, dan agak serak, sayang kepada cucunya, bersuara penuh"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Malam itu juga, Nenek kubawa pakai kursi roda.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s01a"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Vina. Ada yang bilang kakiku pas, dan aku nggak mau nunggu dia balik.",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Vina": 0.4
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s02a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s02b",
+     "at": "Ada"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "narration": "Yang bantuin aku Deni, anaknya Pak Tono. Badannya gede, orangnya nekat.",
+   "music": "normal",
+   "sfx": "none",
+   "jeda": {
+    "Tono": 0.3
+   },
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s03a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s03b",
+     "at": "Badannya"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "narration": "[DENI] \"Lorongnya cuma lima puluh meter, Mbak. Lari bentar juga sampai.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Mbak": 0.3
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s04a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s04b",
+     "at": "Lari",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "narration": "Baru setengah jalan, lampu paling belakang mati.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s05a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s05b",
+     "at": "lampu"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "narration": "Terus yang di depannya. Terus yang di depannya lagi.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.8,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s06a"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "narration": "Gelapnya ngejar kami. Di dalam gelap itu, ada yang nyeret, cepat.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kami": 0.5
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s07a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s07b",
+     "at": "itu"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "narration": "[NENEK] \"Vin, naik! Kakimu naikin ke kursi Nenek!\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "naik": 0.3
+   },
+   "jeda_akhir": 0.4,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s08a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s08b",
+     "at": "Kakimu",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "narration": "Aku lompat ke besi di belakang kursinya. Kursinya jalan sendiri, meluncur.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s09a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s09b",
+     "at": "Kursinya"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "narration": "Lampu di atas kami mati. Dia lewat di bawah rodanya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mati": 0.6
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s10a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s10b",
+     "at": "Dia"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "narration": "Aku aman. Nenek aman. Tapi Deni masih lari di belakang.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s11a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s11b",
+     "at": "Tapi"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "narration": "[DENI] \"Mbak! Ada yang megang kaki saya!\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Mbak": 0.4
+   },
+   "jeda_akhir": 0.9,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s12a",
+     "mulut": true
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s12b",
+     "at": "megang",
+     "mulut": true
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "narration": "Dia langsung jatuh, kayak talinya diputus.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s13a"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "narration": "Senternya nyorot tembok. Ada bayangan di situ. Bayangannya naik.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "tembok": 0.5,
+    "situ": 0.5
+   },
+   "jeda_akhir": 1.0,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s14a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s14b",
+     "at": "bayangan"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "narration": "Tadi dia cuma bisa ngesot. Sekarang dia udah berlutut.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "ngesot": 0.7
+   },
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s15a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s15b",
+     "at": "Sekarang"
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "narration": "Tiap ngambil kaki orang, dia makin kuat. Makin tinggi.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kuat": 0.5
+   },
+   "jeda_akhir": 0.7,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s16a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s16b",
+     "at": "Makin"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "narration": "Berarti satu orang lagi, dia bisa berdiri.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {},
+   "jeda_akhir": 1.2,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s17a"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "narration": "Lampunya nyala lagi. Deni udah pingsan. Pintu keluar tinggal dua puluh meter.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "lagi": 0.4,
+    "pingsan": 0.3
+   },
+   "jeda_akhir": 0.5,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s18a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s18b",
+     "at": "Pintu"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "narration": "Kalian jadi aku, pilih mana? Balik ke bangsal bawa Deni, atau terus lari ke pintu keluar?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mana": 0.4
+   },
+   "jeda_akhir": 0.6,
+   "shots": [
+    {
+     "background": "b3d",
+     "background_variant": "s19a"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19b",
+     "at": "Balik"
+    },
+    {
+     "background": "b3d",
+     "background_variant": "s19c",
+     "at": "terus"
+    }
+   ]
+  }
+ ],
+ "narator_tokoh": "VINA",
+ "vo_pilih": "utuh_9",
+ "vo_pilih_tokoh": {
+  "DENI": 3,
+  "NENEK": 1
+ },
+ "cover": {
+  "title": [
+   "KENAPA DIA",
+   "MAKIN LAMA",
+   "MAKIN TINGGI?"
+  ],
+  "accent": [
+   2
+  ],
+  "background": "b3d",
+  "background_variant": "s90c",
+  "photo_at": 1.0,
+  "text_y": 100,
+  "size": 100,
+  "elements": []
+ },
+ "pilihan": {
+  "adegan": "s19",
+  "a": [
+   "BALIK",
+   "KE BANGSAL"
+  ],
+  "a_at": "Balik",
+  "b": [
+   "TERUS KE",
+   "PINTU KELUAR"
+  ],
+  "b_at": "terus",
+  "lanjut": "Part 4",
+  "ajakan": "Kalian jadi Vina. Pilih yang mana?"
+ }
+}
