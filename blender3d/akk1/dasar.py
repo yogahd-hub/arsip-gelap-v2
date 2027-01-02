@@ -123,7 +123,8 @@ def berlutut(n, t, dari, ke=None, laju=.16, bungkuk=10, tegak=1.0, langkah=15):
 def berdiri_miring(n, t, di=None, rz=None, kuat=1.0):
     """Part 4: berdiri goyah, badan miring, satu lutut menekuk, gemetar."""
     sikap(n, 'zombie', t, di=di, rz=rz); W = _baca_W(n); g = (sin(t * 23) + .6 * sin(t * 31 + 1)) * .7 * kuat
-    for x, a in (('spine_01', .4), ('spine_02', .8), ('spine_03', 1), ('neck_01', 1), ('head', 1)): W[x] = _QY(g * a) @ W[x]
+    for x, a, m in (('pelvis', .1, 5), ('spine_01', .4, 9), ('spine_02', .8, 14), ('spine_03', 1, 18), ('neck_01', 1, 21), ('head', 1, 26), *((f'{b}_{q}', 1, 18) for b in ('clavicle', 'upperarm', 'lowerarm', 'hand') for q in 'lr')): W[x] = _QY(g * a + m * kuat + 2.5 * sin(t * 1.7) * a) @ W[x]
+    for q, s in (('l', 1), ('r', -1)): a = kuat * (1.3 * sin(t * 27 + s) + .8 * sin(t * 41 + 2 * s)); W['thigh_' + q] = _QX(-5 * (s > 0) - a * .6) @ W['thigh_' + q]; W['calf_' + q] = _QX(9 * (s > 0) + a) @ W['calf_' + q]
     _tulis_W(n, W); tapak(n)
 def timpang(n, t, dari, ke, sembuh=0., detik=None):
     """Part 5: berjalan timpang (sembuh 0) yang makin lancar sampai langkah biasa (sembuh 1)."""
@@ -212,7 +213,7 @@ class Bangsal:
             for i, y in enumerate(KY_): s.kursi[f'k{i}'] = kursi_rs(-2.30, y - (1.20 if i == 1 else 1.06), 180 if i == 1 else 90 + 14 * (i - 1)); s.kursi[f'n{i}'] = kursi_rs(1.95 if i == 1 else 2.1, y - 1.06, -90 - 10 * (i - 1))
         for i, y in enumerate(KY_): [P.meja(q * 3.34, y + .72, 0, 90 * -q, gaya='nakas', warna=(.36, .37, .34), ukuran=(.42, .38, .60)) for q in (-1, 1)]
         PR.infus(-3.32, 4.42, 0, 40); PR.infus(3.15, 7.72, 0, -60)
-        if meja: s.meja = P.meja(-2.65, 1.45, 0, 180, gaya='kayu', warna=(.24, .16, .10), ukuran=(1.25, .62, .76)); s.kursi['jaga'] = kursi_rs(-1.45, 1.25, 180, (.10, .13, .12)); PR.buku(-2.50, 1.50, .76, 12, warna=(.06, .10, .16), jumlah=2) if hasattr(PR, 'buku') else None; s.lm = P.lampu(-2.95, 1.35, .76, gaya='meja', kuat=.20, warna=(.20, .30, .26))
+        if meja: s.meja = P.meja(-2.65, 1.45, 0, 180, gaya='kayu', warna=(.24, .16, .10), ukuran=(1.25, .62, .76)); s.kursi['jaga'] = kursi_rs(-1.45, 1.25, 180, (.10, .13, .12)); s.bk = PR.buku(-2.50, 1.50, .76, 12, warna=(.06, .10, .16), jumlah=2); s.lm = P.lampu(-2.95, 1.35, .76, gaya='meja', kuat=.20, warna=(.20, .30, .26))
         for p, tj, e, u in (((-3.3, 4.35, 2.1), (.2, 4.6, .3), 15, .8), ((-3.3, 7.05, 2.1), (.4, 6.4, .3), 15, .8), ((3.3, 4.35, 2.3), (.3, 4.0, .4), 9, .7), ((-1.75, 10.0, 2.1), (-.5, 6.5, .2), 26, 1.1), ((1.75, 10.0, 1.8), (.4, 6.5, .2), 15, 1.0)): s.bulan.append(light('AREA', p, e * bulan, BM, u, target=tj, gl=False))
         s.e_b = [l.data.energy for l in s.bulan]; s.terang = terang; s.nyala(terang); s.orang = {}; s.sel = {}
         if ramai: s.ramai(ramai)

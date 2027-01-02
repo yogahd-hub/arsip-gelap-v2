@@ -17,8 +17,8 @@ concurrency:
   cancel-in-progress: false   # dua episode berurutan: yang kedua menunggu, tidak membatalkan yang pertama
 
 env:
-  ID: angkat_kakimu3
-  SET: akk3
+  ID: angkat_kakimu4
+  SET: akk4
 
 jobs:
   render:
@@ -37,8 +37,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /blender3d/
-            /video/angkat_kakimu3/public/*.json
-            /video/angkat_kakimu3/public/audio.m4a
+            /video/angkat_kakimu4/public/*.json
+            /video/angkat_kakimu4/public/audio.m4a
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"

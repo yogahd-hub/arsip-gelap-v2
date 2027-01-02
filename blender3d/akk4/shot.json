@@ -1,0 +1,228 @@
+{
+"shots": {
+"s01": [
+[
+"a"
+],
+[
+"b",
+"Terus"
+]
+],
+"s02": [
+[
+"a"
+],
+[
+"b",
+"Dia"
+]
+],
+"s03": [
+[
+"a"
+],
+[
+"b",
+"Aku"
+]
+],
+"s04": [
+[
+"a"
+],
+[
+"b",
+"Dia"
+]
+],
+"s05": [
+[
+"a"
+],
+[
+"b",
+"Lutut"
+]
+],
+"s06": [
+[
+"a"
+],
+[
+"b",
+"Selimutnya"
+]
+],
+"s07": [
+[
+"a"
+],
+[
+"b",
+"Tiga"
+],
+[
+"c",
+"Dua"
+],
+[
+"d",
+"Satu"
+]
+],
+"s08": [
+[
+"a"
+]
+],
+"s09": [
+[
+"a"
+],
+[
+"b",
+"Dua"
+]
+],
+"s10": [
+[
+"a"
+]
+],
+"s11": [
+[
+"a"
+],
+[
+"b",
+"Nggak"
+]
+],
+"s12": [
+[
+"a"
+],
+[
+"b",
+"Dan"
+]
+],
+"s13": [
+[
+"a"
+],
+[
+"b",
+"Miring"
+],
+[
+"c",
+"kayak"
+]
+],
+"s14": [
+[
+"a"
+],
+[
+"b",
+"Kakiku"
+],
+[
+"c",
+"tapi"
+]
+],
+"s15": [
+[
+"a"
+],
+[
+"b",
+"itu"
+]
+],
+"s16": [
+[
+"a"
+],
+[
+"b",
+"Kacanya"
+]
+],
+"s17": [
+[
+"a"
+],
+[
+"b",
+"Dia"
+]
+],
+"s18": [
+[
+"a"
+],
+[
+"b",
+"Nyalain"
+]
+],
+"s19": [
+[
+"a"
+],
+[
+"b",
+"Nyalain"
+],
+[
+"c",
+"sembunyi"
+]
+]
+},
+"cctv": {},
+"mulut": [
+"s08a",
+"s10a",
+"s15a",
+"s15b",
+"s18a",
+"s18b"
+],
+"ep": {
+"cover": {
+"title": [
+"SEKARANG DIA",
+"BISA BERDIRI"
+],
+"accent": [
+1
+],
+"background": "b3d",
+"background_variant": "s90c",
+"photo_at": 1.0,
+"text_y": 100,
+"size": 100,
+"elements": []
+},
+"pilihan": {
+"adegan": "s19",
+"a": [
+"NYALAIN",
+"GENSET"
+],
+"a_at": "Nyalain",
+"b": [
+"SEMBUNYI",
+"SAMPAI PAGI"
+],
+"b_at": "sembunyi",
+"lanjut": "Part 5",
+"ajakan": "Kalian jadi Vina. Pilih yang mana?"
+}
+}
+}
