@@ -1,0 +1,5 @@
+s18b TEMBUS
+   daun_p x nenek.kulit: 2.0 cm di frame 69
+TOTAL 1
+
+TERANG s18b [83] gelap% [2]

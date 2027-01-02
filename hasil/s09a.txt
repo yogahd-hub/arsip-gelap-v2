@@ -1,0 +1,5 @@
+s09a TEMBUS
+   kursi_roda.001 x vina.baju: 1.2 cm di frame 52
+TOTAL 1
+
+TERANG s09a [51] gelap% [12]
