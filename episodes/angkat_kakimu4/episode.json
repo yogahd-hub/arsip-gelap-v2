@@ -1,0 +1,244 @@
+{
+ "id": "angkat_kakimu4",
+ "title": "Angkat Kakimu — Part 4",
+ "mood": "horor",
+ "tts": "gemini",
+ "voice": "Achernar",
+ "vo_mode": "utuh",
+ "vo_wanita": true,
+ "vo_efek": false,
+ "watermark": "ARSIP GELAP",
+ "vo_speed": 0.95,
+ "vo_max_pause": 0.45,
+ "vo_style": "perempuan muda bersuara cerah dan agak tinggi, dua puluh dua tahun, menceritakan pengalamannya sendiri kepada teman, bahasa sehari-hari yang santai dan natural, bersuara penuh dan jelas dengan pita suara, sama sekali tidak berbisik, tempo sedang ke cepat, tegang tapi tidak berlebihan",
+ "voices": {
+  "VINA": {
+   "voice": "Achernar",
+   "nada": 0,
+   "speed": 1.0,
+   "style": "perempuan muda dua puluh dua tahun, berbicara langsung kepada orang di depannya, bersuara penuh, cerah, dan wajar, tegang, sama sekali tidak berbisik, berteriak panik melarang"
+  },
+  "SUSTER RATNA": {
+   "voice": "Aoede",
+   "nada": -0.8,
+   "speed": 1.0,
+   "style": "perawat perempuan empat puluh lima tahun, tenang, tegas, dan lelah, bicara pendek-pendek, bersuara penuh, berseru lantang memancing perhatian, menahan takut"
+  },
+  "NENEK": {
+   "voice": "Gacrux",
+   "nada": -0.8,
+   "speed": 1.0,
+   "style": "nenek tujuh puluh dua tahun, suara tua, hangat, dan agak serak, sayang kepada cucunya, bersuara penuh, tegas dan mendesak waktu genting"
+  },
+  "SUSTER NGESOT BISIK": {
+   "voice": "Kore",
+   "nada": 0,
+   "speed": 1.0,
+   "keras": -3,
+   "style": "perawat perempuan muda berbisik pelan, lembut, dan sopan tepat di dekat telinga, setiap kata tetap terdengar jelas"
+  }
+ },
+ "vo_take": 3,
+ "vo_take_babak": {
+  "1": 10
+ },
+ "characters": {},
+ "scenes": [
+  {
+   "id": "s01",
+   "narration": "Deni kami seret ke bangsal. Terus listriknya mati.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "bangsal": 0.3
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s02",
+   "narration": "Namaku Vina. Udah dua orang yang kakinya diambil. Dia butuh satu lagi.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Vina": 0.4,
+    "diambil": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s03",
+   "narration": "Semuanya naik ke kasur. Aku meluk Nenek, kaki kami di atas.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kasur": 0.4
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s04",
+   "narration": "Suster Ratna nggak kebagian kasur. Dia naik ke mejanya.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kasur": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s05",
+   "narration": "Terus bunyinya datang. Bukan nyeret lagi. Lutut, ngetuk lantai, gantian.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "datang": 0.5,
+    "lagi": 0.4
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s06",
+   "narration": "Dia ngecek kasur satu-satu. Selimutnya diangkat, kakinya diraba.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "satu-satu": 0.4
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s07",
+   "narration": "Makin dekat ke kasurku. Tiga kasur lagi. Dua. Satu.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kasurku": 0.4,
+    "lagi": 0.5,
+    "Dua": 0.6
+   },
+   "jeda_akhir": 1.1
+  },
+  {
+   "id": "s08",
+   "narration": "[SUSTER RATNA] \"Hei! Sini! Kamu nyari kaki, kan?\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "Hei": 0.3,
+    "Sini": 0.3
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s09",
+   "narration": "Suster Ratna turun dari meja. Dua kakinya sengaja dia taruh di lantai.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "meja": 0.5
+   },
+   "jeda_akhir": 0.9
+  },
+  {
+   "id": "s10",
+   "narration": "[VINA] \"Suster Ratna, jangan! Naik lagi sekarang!\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "jangan": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s11",
+   "narration": "Dua puluh tahun dia jaga malam di sini. Nggak pernah sekali pun kakinya turun.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "sini": 0.3
+   },
+   "jeda_akhir": 0.6
+  },
+  {
+   "id": "s12",
+   "narration": "Terus dia jatuh. Dan yang satunya, naik.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "jatuh": 0.7
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s13",
+   "narration": "Dia berdiri. Miring, goyang, kayak anak baru belajar jalan.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "berdiri": 0.8
+   },
+   "jeda_akhir": 1.3
+  },
+  {
+   "id": "s14",
+   "narration": "Aturannya udah nggak guna. Kakiku di atas kasur, tapi mukanya sekarang setinggi kasurku.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "guna": 0.6
+   },
+   "jeda_akhir": 1.2
+  },
+  {
+   "id": "s15",
+   "narration": "[SUSTER NGESOT BISIK] \"Yang ini kebesaran. Yang itu kekecilan.\"",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "kebesaran": 0.6
+   },
+   "jeda_akhir": 1.0
+  },
+  {
+   "id": "s16",
+   "narration": "Nenek ngelempar gelasnya ke jendela. Kacanya pecah, lampu jalan masuk.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "jendela": 0.3
+   },
+   "jeda_akhir": 0.5
+  },
+  {
+   "id": "s17",
+   "narration": "Kena cahaya, dia mundur. Dia cuma bisa di tempat gelap.",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mundur": 0.5
+   },
+   "jeda_akhir": 0.8
+  },
+  {
+   "id": "s18",
+   "narration": "[NENEK] \"Gensetnya di ujung lorong, Vin. Nyalain lampunya.\"",
+   "music": "redup",
+   "sfx": "none",
+   "jeda": {
+    "Vin": 0.5
+   },
+   "jeda_akhir": 0.7
+  },
+  {
+   "id": "s19",
+   "narration": "Kalian jadi aku, pilih mana? Nyalain genset di ujung lorong, atau sembunyi di sini sampai pagi?",
+   "music": "hening",
+   "sfx": "none",
+   "jeda": {
+    "mana": 0.4
+   },
+   "jeda_akhir": 0.6
+  }
+ ],
+ "narator_tokoh": "VINA"
+}
