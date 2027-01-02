@@ -252,11 +252,11 @@ class Lorong:
         if isi_: P.kursi(1.08, 10.2, 0, -90, gaya='bangku', warna=(.15, .18, .17), ukuran=(1.4, .40, .42)); PR.tempat_sampah(-1.12, 8.4, warna=(.10, .16, .14)); P.kursi(-1.08, 18.6, 0, 90, gaya='bangku', warna=(.15, .18, .17), ukuran=(1.4, .40, .42))
         s.bl = [light('AREA', (-1.2, y, 2.3), 3.2 * bulan, BM, .9, target=(.5, y - .4, .0), gl=False) for y in (3, 9, 15, 21)]; s.nyala(terang)
     def rantai(s):
-        x = -1.298; m = bahan('besi', (.16, .135, .11), metal=.6); g = [(x + .012, 21.5 - .30, 1.20), (x + .03, 21.38, 1.04), (x + .035, 21.52, .99), (x + .03, 21.66, 1.05), (x + .012, 21.82, 1.20)]; g2 = [(x + .012, 21.18, 1.0), (x + .03, 21.36, 1.10), (x + .035, 21.55, 1.13), (x + .03, 21.70, 1.10), (x + .012, 21.84, .98)]
+        x = -1.298; m = bahan('besi', (.46, .44, .40), metal=.25); g = [(x + .012, 21.5 - .30, 1.20), (x + .03, 21.38, 1.04), (x + .035, 21.52, .99), (x + .03, 21.66, 1.05), (x + .012, 21.82, 1.20)]; g2 = [(x + .012, 21.18, 1.0), (x + .03, 21.36, 1.10), (x + .035, 21.55, 1.13), (x + .03, 21.70, 1.10), (x + .012, 21.84, .98)]
         for G in (g, g2):
             C = JD._halus(G, 42)
             for i in range(0, len(C) - 1): a = V(C[i]); d = (V(C[min(len(C) - 1, i + 1)]) - a); o = torus(.0135, .0042, m, None, tuple(a), 'X' if i % 2 else 'Z', 14, 6); o.scale = (1, 1.35, 1)
-        K = Rakit(empty('gembok', (x + .048, 21.53, .985))); K.k(bahan('kuningan', (.30, .22, .09)), 0, 0, -.045, .022, .062, .058, bv=.006); K.p(bahan('krom', 'krom'), [(0, -.018, -.018), (0, -.018, .012), (0, 0, .026), (0, .018, .012), (0, .018, -.018)], .0045); K.jadi('gembok'); teks('BANGSAL LAMA', .075, mat('tks_bl', (.42, .40, .32), .7), None, (x + .008, 21.5, 1.66), (pi / 2, 0, pi / 2))
+        K = Rakit(empty('gembok', (x + .048, 21.53, .985))); K.k(bahan('kuningan', (.55, .42, .16)), 0, 0, -.045, .022, .062, .058, bv=.006); K.p(bahan('krom', 'krom'), [(0, -.018, -.018), (0, -.018, .012), (0, 0, .026), (0, .018, .012), (0, .018, -.018)], .0045); K.jadi('gembok'); teks('BANGSAL LAMA', .075, mat('tks_bl', (.42, .40, .32), .7), None, (x + .008, 21.5, 1.66), (pi / 2, 0, pi / 2))
     def jejak(s):
         """Bekas seretan panjang mengilap di lantai, dari bangsal lama sampai pintu bangsal."""
         Y = np.linspace(.6, 21.2, 160); cx = .28 + .13 * np.sin(Y * .9) + .05 * np.sin(Y * 2.3) - np.clip((Y - 19.6) / 1.6, 0, 1) ** 2 * 1.25; g = np.random.default_rng(4); A = []; F = []; m = mat('jejak', (.055, .050, .040), .035, coat=1, alpha=.40); n = 0
